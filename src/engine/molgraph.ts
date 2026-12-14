@@ -123,3 +123,22 @@ export function diffGraphs(a: MolGraph, b: MolGraph): string[] {
   }
   return out;
 }
+
+const VALENCE_E: Record<string, number> = {
+  H: 1, Li: 1, Na: 1, K: 1, Mg: 2, B: 3, C: 4, Si: 4, N: 5, P: 5, O: 6, S: 6, F: 7, Cl: 7, Br: 7, I: 7,
+};
+
+/** Lone pairs on an atom: (valence e- − bond orders − charge − implicit H) / 2, floored at 0. */
+export function lonePairCount(g: MolGraph, map: number): number {
+  const a = g.atoms.get(map);
+  if (!a || a.symbol === 'H') return 0;
+  if (a.symbol === '*') return a.charge < 0 ? 1 : 0;
+  const ve = VALENCE_E[a.symbol];
+  if (ve === undefined) return 0;
+  let bo = 0;
+  for (const [k, v] of g.bonds) {
+    const [x, y] = k.split('-').map(Number);
+    if (x === map || y === map) bo += v;
+  }
+  return Math.max(0, Math.floor((ve - bo - a.charge - a.implicitH) / 2));
+}

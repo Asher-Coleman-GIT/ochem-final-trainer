@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { getRDKit } from './rdkit';
-import { parseMapped } from './molgraph';
+import { parseMapped, lonePairCount } from './molgraph';
 
 describe('parseMapped', () => {
   it('throws on unmapped heavy atom', async () => {
@@ -41,5 +41,23 @@ describe('isotopes', () => {
     expect(d.atoms.get(1)!.isotope).toBe(2);
     const diff = diffGraphs(d, parseMapped(rd, '[H:1][CH3:2]'));
     expect(diff).toContain('atom 1 isotope: expected 0, got 2');
+  });
+});
+
+describe('lonePairCount', () => {
+  const lp = async (smi: string, map = 1) => lonePairCount(parseMapped(await getRDKit(), smi), map);
+  it('counts lone pairs', async () => {
+    expect(await lp('[OH-:1]')).toBe(3);
+    expect(await lp('[OH2:1]')).toBe(2);
+    expect(await lp('[CH2-:1]')).toBe(1);
+    expect(await lp('[CH3+:1]')).toBe(0);
+    expect(await lp('[CH4:1]')).toBe(0);
+    expect(await lp('[Br-:1]')).toBe(4);
+    expect(await lp('[NH3:1]')).toBe(1);
+  });
+  it('H is 0; dummy * is 1 only if negative', async () => {
+    expect(await lp('[H:1][H:2]')).toBe(0);
+    expect(await lp('[*-:900]', 900)).toBe(1);
+    expect(await lp('[*:900]', 900)).toBe(0);
   });
 });
