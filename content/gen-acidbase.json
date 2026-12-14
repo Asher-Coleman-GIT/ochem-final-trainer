@@ -1,0 +1,689 @@
+[
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-eq-acetic-ammonia",
+    "type": "equilibrium",
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "pka"
+    ],
+    "points": 4,
+    "difficulty": 1,
+    "prompt": "Acetic acid (pKa 4.75) + ammonia ⇌ acetate + ammonium ion (pKa 9.25). Pick the favored side, then give log Keq (+ if the right side is favored, − if the left side is favored).",
+    "reaction": "CC(=O)O.N>>CC(=O)[O-].[NH4+]",
+    "pKaLeft": 4.75,
+    "pKaRight": 9.25,
+    "correctSide": "right",
+    "correctLogK": 4.5,
+    "explanation": "The equilibrium favors the weaker acid. Ammonium (pKa 9.25) is a weaker acid than acetic acid (pKa 4.75), so the right side is favored. ΔpKa = 9.25 − 4.75 = 4.5, so Keq ≈ +10^4.5."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-eq-phenol-acetate",
+    "type": "equilibrium",
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "pka",
+      "resonance"
+    ],
+    "points": 4,
+    "difficulty": 2,
+    "prompt": "Phenol (pKa 10) + sodium acetate ⇌ sodium phenoxide + acetic acid (pKa 4.75). Pick the favored side, then give log Keq (+ if the right side is favored, − if the left side is favored).",
+    "reaction": "Oc1ccccc1.CC(=O)[O-]>>[O-]c1ccccc1.CC(=O)O",
+    "pKaLeft": 10,
+    "pKaRight": 4.75,
+    "correctSide": "left",
+    "correctLogK": -5.25,
+    "explanation": "Acetic acid (pKa 4.75) is a stronger acid than phenol (pKa 10), so the equilibrium lies to the LEFT (on the side of the weaker acid, phenol). ΔpKa = 4.75 − 10 = −5.25, so Keq ≈ 10^−5.25 (reported as −10^5.25 in the course sign convention). Acetate is too weak a base to deprotonate phenol."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-eq-alkyne-hydroxide",
+    "type": "equilibrium",
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "pka",
+      "alkynes"
+    ],
+    "points": 4,
+    "difficulty": 1,
+    "prompt": "Hex-1-yne (terminal C–H pKa 25) + NaOH ⇌ sodium hexynide + water (pKa 14). Pick the favored side, then give log Keq (+ if the right side is favored, − if the left side is favored).",
+    "reaction": "CCCCC#C.[OH-]>>CCCCC#[C-].O",
+    "pKaLeft": 25,
+    "pKaRight": 14,
+    "correctSide": "left",
+    "correctLogK": -11,
+    "explanation": "Water (pKa 14) is a much stronger acid than the terminal alkyne (pKa 25), so the left side is favored: hydroxide cannot make an acetylide. ΔpKa = 14 − 25 = −11, Keq ≈ 10^−11 (−10^11). A base whose conjugate acid has pKa > 25 (NaNH2, n-BuLi, NaH) is needed."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-eq-alkyne-buli",
+    "type": "equilibrium",
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "pka",
+      "alkynes"
+    ],
+    "points": 4,
+    "difficulty": 1,
+    "prompt": "Hex-1-yne (pKa 25) + n-butyllithium ⇌ lithium hexynide + butane (pKa 50). Pick the favored side, then give log Keq (+ if the right side is favored, − if the left side is favored).",
+    "reaction": "CCCCC#C.[CH2-]CCC>>CCCCC#[C-].CCCC",
+    "pKaLeft": 25,
+    "pKaRight": 50,
+    "correctSide": "right",
+    "correctLogK": 25,
+    "explanation": "Butane (pKa ~50) is by far the weaker acid, so the right side is favored. ΔpKa = 50 − 25 = 25, Keq ≈ +10^25: deprotonation is complete. The sp carbanion (50% s-character) is much more stable than the sp3 butyl anion."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-eq-acetone-ethoxide",
+    "type": "equilibrium",
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "pka",
+      "resonance"
+    ],
+    "points": 4,
+    "difficulty": 2,
+    "prompt": "Acetone (α-C–H pKa 19) + sodium ethoxide ⇌ the enolate of acetone + ethanol (pKa 16). Pick the favored side, then give log Keq (+ if the right side is favored, − if the left side is favored).",
+    "reaction": "CC(C)=O.CC[O-]>>C=C(C)[O-].CCO",
+    "pKaLeft": 19,
+    "pKaRight": 16,
+    "correctSide": "left",
+    "correctLogK": -3,
+    "explanation": "Ethanol (pKa 16) is the stronger acid, so the left side is favored; ΔpKa = 16 − 19 = −3, Keq ≈ 10^−3 (−10^3). Even so, the α-C–H of a ketone is unusually acidic for a C–H because the enolate is resonance-stabilized (charge shared by C and O); only a small amount of enolate is present at equilibrium."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-eq-methylammonium-hydroxide",
+    "type": "equilibrium",
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "pka"
+    ],
+    "points": 4,
+    "difficulty": 1,
+    "prompt": "Methylammonium chloride (CH3NH3⁺, pKa 10.6) + NaOH ⇌ methylamine + water (pKa 14). Pick the favored side, then give log Keq (+ if the right side is favored, − if the left side is favored).",
+    "reaction": "C[NH3+].[OH-]>>CN.O",
+    "pKaLeft": 10.6,
+    "pKaRight": 14,
+    "correctSide": "right",
+    "correctLogK": 3.4,
+    "explanation": "Water (pKa 14) is the weaker acid, so the right side is favored. ΔpKa = 14 − 10.6 = 3.4, Keq ≈ +10^3.4. This is why adding NaOH frees an amine from its ammonium salt."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-eq-hcl-water",
+    "type": "equilibrium",
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "pka"
+    ],
+    "points": 4,
+    "difficulty": 2,
+    "prompt": "HCl (pKa −7) dissolves in water: HCl + H2O ⇌ Cl⁻ + H3O⁺ (pKa −1.7). Pick the favored side, then give log Keq (+ if the right side is favored, − if the left side is favored).",
+    "reaction": "Cl.O>>[Cl-].[OH3+]",
+    "pKaLeft": -7,
+    "pKaRight": -1.7,
+    "correctSide": "right",
+    "correctLogK": 5.3,
+    "explanation": "H3O⁺ (pKa −1.7) is a weaker acid than HCl (pKa −7), so the right side is favored. ΔpKa = −1.7 − (−7) = 5.3, Keq ≈ +10^5.3: HCl is completely ionized in water."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-eq-tbuoh-hydroxide",
+    "type": "equilibrium",
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "pka"
+    ],
+    "points": 4,
+    "difficulty": 2,
+    "prompt": "tert-Butanol (pKa 19) + NaOH ⇌ sodium tert-butoxide + water (pKa 14). Pick the favored side, then give log Keq (+ if the right side is favored, − if the left side is favored).",
+    "reaction": "CC(C)(C)O.[OH-]>>CC(C)(C)[O-].O",
+    "pKaLeft": 19,
+    "pKaRight": 14,
+    "correctSide": "left",
+    "correctLogK": -5,
+    "explanation": "Water (pKa 14) is the stronger acid, so the left side is favored. ΔpKa = 14 − 19 = −5, Keq ≈ 10^−5 (−10^5). tert-Butanol is less acidic than water because the bulky alkyl groups hinder solvation of the alkoxide; KOtBu is made with K metal (or KH), not with hydroxide."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-rank-acidity-classes",
+    "type": "rank",
+    "topic": [
+      "acid-base",
+      "acidity",
+      "pka"
+    ],
+    "points": 5,
+    "difficulty": 1,
+    "prompt": "Rank these compounds by acidity of their most acidic proton.",
+    "items": [
+      {
+        "id": "hex",
+        "smiles": "CCCCCC",
+        "text": "hexane"
+      },
+      {
+        "id": "yne",
+        "smiles": "CCCCC#C",
+        "text": "hex-1-yne"
+      },
+      {
+        "id": "ac",
+        "smiles": "CC(=O)O",
+        "text": "acetic acid"
+      },
+      {
+        "id": "eth",
+        "smiles": "CCO",
+        "text": "ethanol"
+      },
+      {
+        "id": "ph",
+        "smiles": "Oc1ccccc1",
+        "text": "phenol"
+      }
+    ],
+    "correctOrder": [
+      "ac",
+      "ph",
+      "eth",
+      "yne",
+      "hex"
+    ],
+    "direction": "most acidic first",
+    "explanation": "Approximate pKa: acetic acid 4.75 (carboxylate shared over two O by resonance) < phenol 10 (phenoxide delocalized into the ring) < ethanol 16 (localized alkoxide) < terminal alkyne 25 (sp carbanion) < alkane ~50 (sp3 carbanion)."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-rank-basicity",
+    "type": "rank",
+    "topic": [
+      "acid-base",
+      "basicity",
+      "pka"
+    ],
+    "points": 5,
+    "difficulty": 2,
+    "prompt": "Rank these anions by base strength.",
+    "items": [
+      {
+        "id": "oac",
+        "smiles": "CC(=O)[O-]",
+        "text": "acetate"
+      },
+      {
+        "id": "oet",
+        "smiles": "CC[O-]",
+        "text": "ethoxide"
+      },
+      {
+        "id": "acet",
+        "smiles": "CC#[C-]",
+        "text": "propynide"
+      },
+      {
+        "id": "et",
+        "smiles": "C[CH2-]",
+        "text": "ethyl anion (as in EtLi / EtMgBr)"
+      },
+      {
+        "id": "phO",
+        "smiles": "[O-]c1ccccc1",
+        "text": "phenoxide"
+      }
+    ],
+    "correctOrder": [
+      "et",
+      "acet",
+      "oet",
+      "phO",
+      "oac"
+    ],
+    "direction": "strongest base first",
+    "explanation": "The stronger the base, the weaker its conjugate acid (higher pKa). Conjugate acids: ethane ~50, propyne 25, ethanol 16, phenol 10, acetic acid 4.75. Charge on sp3 C (least stable) > sp C > localized O > O delocalized into a ring > O delocalized over two O atoms (most stable, weakest base)."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-rank-induction",
+    "type": "rank",
+    "topic": [
+      "acid-base",
+      "acidity",
+      "induction"
+    ],
+    "points": 4,
+    "difficulty": 1,
+    "prompt": "Rank these carboxylic acids by acidity.",
+    "items": [
+      {
+        "id": "a0",
+        "smiles": "CC(=O)O",
+        "text": "acetic acid"
+      },
+      {
+        "id": "a1",
+        "smiles": "ClCC(=O)O",
+        "text": "chloroacetic acid"
+      },
+      {
+        "id": "a2",
+        "smiles": "ClC(Cl)C(=O)O",
+        "text": "dichloroacetic acid"
+      },
+      {
+        "id": "a3",
+        "smiles": "ClC(Cl)(Cl)C(=O)O",
+        "text": "trichloroacetic acid"
+      }
+    ],
+    "correctOrder": [
+      "a3",
+      "a2",
+      "a1",
+      "a0"
+    ],
+    "direction": "most acidic first",
+    "explanation": "Each electronegative Cl pulls electron density through the σ bonds (inductive effect) and stabilizes the carboxylate. More Cl = more stabilization = stronger acid. pKa ≈ 0.7 (Cl3), 1.3 (Cl2), 2.9 (Cl), 4.75 (none)."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-rank-ario-row",
+    "type": "rank",
+    "topic": [
+      "acid-base",
+      "acidity",
+      "ario"
+    ],
+    "points": 4,
+    "difficulty": 1,
+    "prompt": "Rank these second-row hydrides by acidity.",
+    "items": [
+      {
+        "id": "hf",
+        "smiles": "F",
+        "text": "HF"
+      },
+      {
+        "id": "h2o",
+        "smiles": "O",
+        "text": "H2O"
+      },
+      {
+        "id": "nh3",
+        "smiles": "N",
+        "text": "NH3"
+      },
+      {
+        "id": "ch4",
+        "smiles": "C",
+        "text": "CH4"
+      }
+    ],
+    "correctOrder": [
+      "hf",
+      "h2o",
+      "nh3",
+      "ch4"
+    ],
+    "direction": "most acidic first",
+    "explanation": "ARIO \"Atom\": across a row, the more electronegative atom holds the negative charge better, so F⁻ > HO⁻ > H2N⁻ > H3C⁻ in stability. pKa: HF 3.2, H2O 14–15.7, NH3 ~35–38, CH4 ~50."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-click-acid-diacid",
+    "type": "click_atom",
+    "topic": [
+      "acid-base",
+      "acidity",
+      "resonance"
+    ],
+    "points": 3,
+    "difficulty": 1,
+    "prompt": "Tap the most acidic proton of 4-hydroxyphenylacetic acid.",
+    "smiles": "[H:1][O:2][c:3]1[cH:4][cH:5][c:6]([C:7]([H:8])([H:9])[C:10](=[O:11])[O:12][H:13])[cH:14][cH:15]1",
+    "correct": [
+      13,
+      12
+    ],
+    "mode": "any",
+    "explanation": "The carboxylic acid O–H (pKa ~4.3) is most acidic: its conjugate base spreads the charge equally over two oxygens. The phenol O–H (pKa ~10) gives a phenoxide whose charge is delocalized onto ring carbons, which is less effective. The CH2 protons (pKa > 20) are far less acidic."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-click-acid-diketone",
+    "type": "click_atom",
+    "topic": [
+      "acid-base",
+      "acidity",
+      "resonance"
+    ],
+    "points": 3,
+    "difficulty": 2,
+    "prompt": "Tap the most acidic proton of pentane-2,4-dione (keto form shown).",
+    "smiles": "[CH3:1][C:2](=[O:3])[C:4]([H:5])([H:6])[C:7](=[O:8])[CH3:9]",
+    "correct": [
+      5,
+      6,
+      4
+    ],
+    "mode": "any",
+    "explanation": "The CH2 between the two carbonyls (pKa ~9) is most acidic: removing it gives an enolate whose charge is delocalized onto BOTH oxygens (three resonance structures). The terminal CH3 protons (pKa ~19–20, like acetone) give an enolate stabilized by only one C=O."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-click-protonate-amide",
+    "type": "click_atom",
+    "topic": [
+      "acid-base",
+      "basicity",
+      "protonation-site",
+      "resonance"
+    ],
+    "points": 3,
+    "difficulty": 2,
+    "prompt": "N-Methylacetamide is treated with a strong acid. Tap the atom that is protonated.",
+    "smiles": "[CH3:1][C:2](=[O:3])[N:4]([H:5])[CH3:6]",
+    "correct": [
+      3
+    ],
+    "mode": "any",
+    "explanation": "Amides protonate on the carbonyl OXYGEN. The N lone pair is delocalized into the C=O (amide resonance), so it is not available; protonating N would destroy that resonance. Protonating O gives a cation stabilized by resonance with the N lone pair (positive charge shared by C, O and N)."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-click-protonate-dmap",
+    "type": "click_atom",
+    "topic": [
+      "acid-base",
+      "basicity",
+      "protonation-site",
+      "resonance"
+    ],
+    "points": 3,
+    "difficulty": 3,
+    "prompt": "4-(Dimethylamino)pyridine (DMAP) is treated with one equivalent of HCl. Tap the nitrogen that is protonated.",
+    "smiles": "[CH3:1][N:2]([CH3:3])[c:4]1[cH:5][cH:6][n:7][cH:8][cH:9]1",
+    "correct": [
+      7
+    ],
+    "mode": "any",
+    "explanation": "The ring N is protonated. Its lone pair is in an sp2 orbital in the plane of the ring (not part of the aromatic π system), so it is available. The NMe2 lone pair is delocalized into the ring and pushes electron density onto the ring N (resonance), making the ring N even more basic (DMAP-H⁺ pKa ≈ 9.6 vs pyridinium 5.2), and the protonated form is resonance-stabilized with + shared onto the NMe2 nitrogen. Protonating NMe2 would break that conjugation."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-classify-hybridization",
+    "type": "classify",
+    "topic": [
+      "hybridization",
+      "resonance",
+      "structure"
+    ],
+    "points": 4,
+    "difficulty": 2,
+    "prompt": "Give the hybridization of each labeled atom in N-methylacetamide (CH3–CO–NH–CH3) and acetonitrile (CH3–C≡N).",
+    "smiles": [
+      "CC(=O)NC",
+      "CC#N"
+    ],
+    "items": [
+      {
+        "id": "n",
+        "label": "amide N",
+        "choices": [
+          "sp",
+          "sp2",
+          "sp3"
+        ],
+        "correct": "sp2"
+      },
+      {
+        "id": "o",
+        "label": "amide carbonyl O",
+        "choices": [
+          "sp",
+          "sp2",
+          "sp3"
+        ],
+        "correct": "sp2"
+      },
+      {
+        "id": "nme",
+        "label": "N–CH3 carbon of the amide",
+        "choices": [
+          "sp",
+          "sp2",
+          "sp3"
+        ],
+        "correct": "sp3"
+      },
+      {
+        "id": "cn",
+        "label": "nitrile N",
+        "choices": [
+          "sp",
+          "sp2",
+          "sp3"
+        ],
+        "correct": "sp"
+      }
+    ],
+    "explanation": "The amide N looks like an amine but its lone pair is delocalized into the C=O by resonance; a delocalized lone pair sits in a p orbital, so N is sp2 (planar). The carbonyl O is sp2. The N–CH3 carbon has four σ bonds (sp3). The nitrile N (triple bond) is sp."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-classify-allyl-anion-mo",
+    "type": "classify",
+    "topic": [
+      "mo-theory",
+      "allyl",
+      "homo-lumo",
+      "nodes"
+    ],
+    "points": 4,
+    "difficulty": 2,
+    "prompt": "Consider the π molecular orbitals of the allyl ANION (CH2=CH–CH2⁻), ψ1 (lowest) to ψ3 (highest).",
+    "smiles": [
+      "[CH2-]C=C"
+    ],
+    "items": [
+      {
+        "id": "ne",
+        "label": "Number of π electrons",
+        "choices": [
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": "4"
+      },
+      {
+        "id": "homo",
+        "label": "HOMO",
+        "choices": [
+          "ψ1",
+          "ψ2",
+          "ψ3"
+        ],
+        "correct": "ψ2"
+      },
+      {
+        "id": "lumo",
+        "label": "LUMO",
+        "choices": [
+          "ψ1",
+          "ψ2",
+          "ψ3"
+        ],
+        "correct": "ψ3"
+      },
+      {
+        "id": "nodes",
+        "label": "Number of nodes in the HOMO",
+        "choices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "correct": "1"
+      },
+      {
+        "id": "where",
+        "label": "Where the HOMO has its density (nucleophilic sites)",
+        "choices": [
+          "C2 only",
+          "C1 and C3",
+          "all three carbons equally"
+        ],
+        "correct": "C1 and C3"
+      }
+    ],
+    "explanation": "The allyl anion has 4 π electrons: ψ1 (bonding, 0 nodes) and ψ2 (nonbonding, 1 node) are filled, so the HOMO is ψ2 and the LUMO is ψ3 (antibonding, 2 nodes). ψ2 has its node on the central carbon, so the electron density (and the negative charge, matching the two resonance structures) is on C1 and C3."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-classify-aromaticity",
+    "type": "classify",
+    "topic": [
+      "aromaticity",
+      "huckel",
+      "stability"
+    ],
+    "points": 5,
+    "difficulty": 2,
+    "prompt": "Classify each species as aromatic, antiaromatic or nonaromatic (assume planar geometry only if the molecule can adopt it).",
+    "smiles": [
+      "[cH-]1cccc1",
+      "C1=CC=CC=CC=C1",
+      "c1cc[nH]c1",
+      "[CH+]1C=CC=C1",
+      "c1cc[cH+]ccc1"
+    ],
+    "items": [
+      {
+        "id": "cp-",
+        "label": "cyclopentadienyl anion",
+        "choices": [
+          "aromatic",
+          "antiaromatic",
+          "nonaromatic"
+        ],
+        "correct": "aromatic"
+      },
+      {
+        "id": "cp+",
+        "label": "cyclopentadienyl cation",
+        "choices": [
+          "aromatic",
+          "antiaromatic",
+          "nonaromatic"
+        ],
+        "correct": "antiaromatic"
+      },
+      {
+        "id": "trop",
+        "label": "cycloheptatrienyl (tropylium) cation",
+        "choices": [
+          "aromatic",
+          "antiaromatic",
+          "nonaromatic"
+        ],
+        "correct": "aromatic"
+      },
+      {
+        "id": "cot",
+        "label": "cyclooctatetraene",
+        "choices": [
+          "aromatic",
+          "antiaromatic",
+          "nonaromatic"
+        ],
+        "correct": "nonaromatic"
+      },
+      {
+        "id": "pyr",
+        "label": "pyrrole",
+        "choices": [
+          "aromatic",
+          "antiaromatic",
+          "nonaromatic"
+        ],
+        "correct": "aromatic"
+      }
+    ],
+    "explanation": "Hückel: cyclic, planar, fully conjugated, 4n+2 π electrons = aromatic; 4n = antiaromatic. Cyclopentadienyl anion: 6 π (lone pair in a p orbital), aromatic. Cyclopentadienyl cation: 4 π, antiaromatic. Tropylium: 6 π over 7 carbons, aromatic. Cyclooctatetraene (8 π) avoids antiaromaticity by puckering into a tub, so it is nonaromatic. Pyrrole: the N lone pair is part of the π system, 6 π, aromatic."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-explain-diketone",
+    "type": "explain",
+    "topic": [
+      "acid-base",
+      "acidity",
+      "resonance"
+    ],
+    "points": 5,
+    "difficulty": 2,
+    "prompt": "The CH2 protons of pentane-2,4-dione have pKa ≈ 9, while the CH3 protons of acetone have pKa ≈ 19. Explain the 10 pKa-unit difference using resonance structures.",
+    "keyAnswer": "Compare the conjugate bases. Deprotonating acetone gives an enolate with two resonance structures: charge on the α-carbon or on the one carbonyl O. Deprotonating the CH2 of pentane-2,4-dione gives an anion flanked by two carbonyls, with three resonance structures: charge on the central carbon or on either oxygen. Two of the three put the charge on an electronegative O, so the charge is spread over more atoms (more delocalization). The more stable conjugate base means the stronger acid, so the diketone is about 10^10 times more acidic.",
+    "rubric": [
+      "Compares the stabilities of the conjugate bases (not the acids)",
+      "Draws acetone enolate with two resonance structures (C⁻ and O⁻)",
+      "Draws the pentane-2,4-dione anion with three resonance structures (C⁻ and both O⁻)",
+      "States that more delocalization onto electronegative O = more stable anion = stronger acid"
+    ],
+    "explanation": "Generated variant of the course's \"justify with resonance structures\" questions."
+  },
+  {
+    "exam": 1,
+    "source": "generated",
+    "id": "gen-acidbase-explain-phenol",
+    "type": "explain",
+    "topic": [
+      "acid-base",
+      "acidity",
+      "resonance"
+    ],
+    "points": 5,
+    "difficulty": 1,
+    "prompt": "Phenol (pKa 10) is about a million times more acidic than cyclohexanol (pKa ~16–18). Explain why.",
+    "keyAnswer": "Both deprotonate at O–H, so compare the conjugate bases. Cyclohexoxide has its negative charge localized on one sp3 O. In phenoxide, the O is attached to the aromatic ring, and its charge is delocalized by resonance into the ring onto the two ortho carbons and the para carbon (four resonance structures in total). Spreading the charge stabilizes phenoxide, so phenol is the stronger acid. (The sp2 ring carbon is also slightly electron-withdrawing inductively.)",
+    "rubric": [
+      "Compares the conjugate bases: phenoxide vs cyclohexoxide",
+      "Phenoxide charge is delocalized by resonance onto the ortho and para ring carbons",
+      "Cyclohexoxide charge is localized on O (no resonance)",
+      "Concludes the more stabilized anion means the stronger acid (lower pKa)"
+    ],
+    "explanation": "Generated variant of the resonance/ARIO explanation questions."
+  }
+]
