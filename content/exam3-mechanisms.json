@@ -1,0 +1,1339 @@
+[
+  {
+    "id": "q3key-p2-q2a",
+    "exam": 3,
+    "topic": [
+      "mechanism",
+      "carbocation",
+      "acid-catalyzed-cyclization",
+      "cannabinoids"
+    ],
+    "points": 10,
+    "source": "Quiz_3_Key p2 Q2a",
+    "group": "Quiz_3_Key Q2 CBD to THC",
+    "difficulty": 2,
+    "type": "mechanism",
+    "prompt": "Cannabidiol (CBD) is converted into Δ9-THC by treatment with acid (H2SO4, H2O, 90 °C). Push arrows for the conversion of CBD to Δ9-THC. (H–A = the acid; its conjugate base A⁻ is the base.)",
+    "steps": [
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH2:4][CH2:5][c:6]1[cH:7][c:8]([OH:23])[c:10]([C@@H:13]2[CH:14]=[C:15]([CH3:16])[CH2:17][CH2:18][C@H:19]2[C:20](=[CH2:21])[CH3:22])[c:11]([O:24][H:41])[cH:12]1.[H:901][*:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                20,
+                21
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                21,
+                901
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                901,
+                902
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 902
+            }
+          }
+        ],
+        "label": "protonation (Markovnikov)",
+        "hint": "The isopropenyl C=C takes H⁺ at the CH2 end so the cation is tertiary."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH2:4][CH2:5][c:6]1[cH:7][c:8]([OH:23])[c:10]([C@@H:13]2[CH:14]=[C:15]([CH3:16])[CH2:17][CH2:18][C@H:19]2[C+:20]([CH2:21][H:901])[CH3:22])[c:11]([O:24][H:41])[cH:12]1.[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 24
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                24,
+                20
+              ]
+            }
+          }
+        ],
+        "label": "nucleophilic attack by the phenol O",
+        "hint": "A phenol O–H oxygen is close to the cation and closes a six-membered ring."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH2:4][CH2:5][c:6]1[cH:7][c:8]([OH:23])[c:10]([C@@H:13]2[CH:14]=[C:15]([CH3:16])[CH2:17][CH2:18][C@H:19]2[C:20]3([CH2:21][H:901])[CH3:22])[c:11]([O+:24]3[H:41])[cH:12]1.[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 902
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                902,
+                41
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                24,
+                41
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 24
+            }
+          }
+        ],
+        "label": "deprotonation",
+        "hint": "Remove the H from the oxonium ion to give the neutral ether."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH2:4][CH2:5][c:6]1[cH:7][c:8]([OH:23])[c:10]([C@@H:13]2[CH:14]=[C:15]([CH3:16])[CH2:17][CH2:18][C@H:19]2[C:20]3([CH2:21][H:901])[CH3:22])[c:11]([O:24]3)[cH:12]1.[H:41][*:902]",
+        "arrows": []
+      }
+    ],
+    "product": "CCCCCC1=CC(=C2[C@@H]3C=C(CC[C@H]3C(OC2=C1)(C)C)C)O",
+    "explanation": "Key: (1) the isopropenyl alkene is protonated by H⁺ at the terminal CH2 (Markovnikov), giving a tertiary carbocation; (2) the lone pair of the neighboring phenol OH attacks the cation to form the pyran ring (oxonium ion); (3) a base (B:) removes the O–H proton to give Δ9-THC. The two stereocenters (6aR,10aR) are untouched."
+  },
+  {
+    "id": "q3key-p2-q2b",
+    "exam": 3,
+    "topic": [
+      "mechanism",
+      "carbocation",
+      "alkene-isomerization",
+      "cannabinoids"
+    ],
+    "points": 10,
+    "source": "Quiz_3_Key p2 Q2b",
+    "group": "Quiz_3_Key Q2 CBD to THC",
+    "difficulty": 2,
+    "type": "mechanism",
+    "prompt": "Under the same acidic conditions Δ9-THC isomerizes to Δ8-THC. Push arrows for the isomerization of Δ9-THC to Δ8-THC. (H–A = the acid; A⁻ serves as the base.)",
+    "steps": [
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH2:4][CH2:5][c:6]1[cH:7][c:8]([OH:23])[c:10]([C@@H:13]2[CH:14]=[C:15]([CH3:16])[CH:17]([H:42])[CH2:18][C@H:19]2[C:20]3([CH3:21])[CH3:22])[c:11]([O:24]3)[cH:12]1.[H:901][*:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                14,
+                15
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                14,
+                901
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                901,
+                902
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 902
+            }
+          }
+        ],
+        "label": "protonation (Markovnikov)",
+        "hint": "Protonate the ring C=C at C10 so the cation sits on the tertiary carbon bearing CH3 (C9)."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH2:4][CH2:5][c:6]1[cH:7][c:8]([OH:23])[c:10]([C@@H:13]2[CH:14]([H:901])[C+:15]([CH3:16])[CH:17]([H:42])[CH2:18][C@H:19]2[C:20]3([CH3:21])[CH3:22])[c:11]([O:24]3)[cH:12]1.[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 902
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                902,
+                42
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                17,
+                42
+              ]
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                15,
+                17
+              ]
+            }
+          }
+        ],
+        "label": "deprotonation (E1)",
+        "hint": "Remove an H from C8, on the other side of the cation, to move the double bond."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH2:4][CH2:5][c:6]1[cH:7][c:8]([OH:23])[c:10]([C@@H:13]2[CH:14]([H:901])[C:15]([CH3:16])=[CH:17][CH2:18][C@H:19]2[C:20]3([CH3:21])[CH3:22])[c:11]([O:24]3)[cH:12]1.[H:42][*:902]",
+        "arrows": []
+      }
+    ],
+    "product": "CCCCCC1=CC(=C2[C@@H]3CC(=CC[C@H]3C(OC2=C1)(C)C)C)O",
+    "explanation": "Key: H⁺ adds to C10 of the Δ9 alkene to give the tertiary C9 carbocation; a base (B:) then removes a proton from C8 (E1), giving the Δ8 double bond. Δ8-THC is the more stable isomer (the alkene is no longer strained by / conjugated toward the ring fusion), so under acid the isomerization cannot be avoided."
+  },
+  {
+    "id": "q3key-p3-q3b",
+    "exam": 3,
+    "topic": [
+      "mechanism",
+      "e2",
+      "intramolecular",
+      "cannabinoids"
+    ],
+    "points": 5,
+    "source": "Quiz_3_Key p3 Q3b",
+    "group": "Quiz_3_Key Q3 HBr/NaH",
+    "difficulty": 3,
+    "type": "mechanism",
+    "prompt": "The C9 bromide from HBr is treated with NaH in THF and gives Δ9-THC as the ONLY isomer. Push arrows for this step. (NaH supplies hydride, shown as the base B:.)",
+    "steps": [
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH2:4][CH2:5][c:6]1[cH:7][c:8]([O:23][H:44])[c:10]([C@@H:13]2[CH:14]([H:43])[C:15]([CH3:16])([Br:25])[CH2:17][CH2:18][C@H:19]2[C:20]3([CH3:21])[CH3:22])[c:11]([O:24]3)[cH:12]1.[*-:903]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 903
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                903,
+                44
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                23,
+                44
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 23
+            }
+          }
+        ],
+        "label": "deprotonation of the phenol",
+        "hint": "NaH is only a base: it removes the acidic phenol O–H."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH2:4][CH2:5][c:6]1[cH:7][c:8]([O-:23])[c:10]([C@@H:13]2[CH:14]([H:43])[C:15]([CH3:16])([Br:25])[CH2:17][CH2:18][C@H:19]2[C:20]3([CH3:21])[CH3:22])[c:11]([O:24]3)[cH:12]1.[H:44][*:903]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 23
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                23,
+                43
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                14,
+                43
+              ]
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                14,
+                15
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                15,
+                25
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 25
+            }
+          }
+        ],
+        "label": "intramolecular E2 (6-membered TS)",
+        "hint": "The phenoxide can only reach the H on C10, not the H on C8."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH2:4][CH2:5][c:6]1[cH:7][c:8]([O:23][H:43])[c:10]([C@@H:13]2[CH:14]=[C:15]([CH3:16])[CH2:17][CH2:18][C@H:19]2[C:20]3([CH3:21])[CH3:22])[c:11]([O:24]3)[cH:12]1.[Br-:25].[H:44][*:903]",
+        "arrows": []
+      }
+    ],
+    "product": "CCCCCC1=CC(=C2[C@@H]3C=C(CC[C@H]3C(OC2=C1)(C)C)C)O",
+    "explanation": "Key: hydride (H⁻ from NaH) deprotonates the phenol. The phenoxide O⁻ then removes the C10–H intramolecularly through a six-membered ring transition state (O, aromatic C, C10b, C10a, C10, H) while Br⁻ leaves from C9 (E2). The phenoxide cannot reach the C8 hydrogens, so only the Δ9 alkene forms: \"intramolecular deprotonation or E2 via 6-membered ring T.S.\""
+  },
+  {
+    "id": "q3key-p4-q4-e2",
+    "exam": 3,
+    "topic": [
+      "mechanism",
+      "e2",
+      "kinetic-isotope-effect",
+      "anti-periplanar"
+    ],
+    "points": 5,
+    "source": "Quiz_3_Key p4 Q4",
+    "group": "Quiz_3_Key Q4 KIE",
+    "difficulty": 2,
+    "type": "mechanism",
+    "prompt": "cis-4-tert-Butylcyclohexyl tosylate carrying one deuterium on a β-carbon (D trans to OTs) is treated with NaOEt/EtOH at 0 °C to give a 98:2 mixture of the alkene that keeps D (C–H broken) and the alkene that lost D (C–D broken). Heating the same tosylate in acetic acid at 100 °C gives a ~1:1 mixture. A C–D bond is ~1.2 kcal/mol stronger than a C–H bond. Push arrows for the E2 step that gives the MAJOR (98%) alkene.",
+    "steps": [
+      {
+        "smiles": "[O:24]([S:25](=[O:26])(=[O:27])[c:28]9[cH:29][cH:30][c:31]([CH3:32])[cH:33][cH:34]9)[C@@H:1]1[C@@H:2]([2H:20])[CH2:3][C@H:4]([C:7]([CH3:8])([CH3:9])[CH3:10])[CH2:5][CH:6]1[H:21].[O-:40][CH2:41][CH3:42]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 40
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                40,
+                21
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                6,
+                21
+              ]
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                6
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                24
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 24
+            }
+          }
+        ],
+        "label": "E2 (concerted)",
+        "hint": "Ethoxide removes the axial H anti-periplanar to the axial OTs on the carbon WITHOUT deuterium."
+      },
+      {
+        "smiles": "[CH:1]1[C@@H:2]([2H:20])[CH2:3][C@H:4]([C:7]([CH3:8])([CH3:9])[CH3:10])[CH2:5][CH:6]=1.[O-:24][S:25](=[O:26])(=[O:27])[c:28]9[cH:29][cH:30][c:31]([CH3:32])[cH:33][cH:34]9.[H:21][O:40][CH2:41][CH3:42]",
+        "arrows": []
+      }
+    ],
+    "product": "C1[C@@H]([2H])C[C@H](C(C)(C)C)CC=1",
+    "explanation": "Key chair: t-Bu equatorial, OTs axial, and the D axial on one β-carbon (anti-periplanar to OTs); the other β-carbon has an axial H. In one concerted step EtO⁻ removes a β-H, the C–H electrons form the π bond, and TsO⁻ leaves. Breaking C–H is easier than breaking C–D, so the major product keeps D on the allylic carbon."
+  },
+  {
+    "id": "q3key-p5-q5b",
+    "exam": 3,
+    "topic": [
+      "mechanism",
+      "halogenation",
+      "bromonium",
+      "anti-addition"
+    ],
+    "points": 8,
+    "source": "Quiz_3_Key p5 Q5b",
+    "group": "Quiz_3_Key Q5 bromination",
+    "difficulty": 2,
+    "type": "mechanism",
+    "prompt": "Both products from 1-methylcyclohexene + Br2 (Et2O) have the Br atoms anti; no syn isomers form. Push arrows for the formation of product A, (1R,2R)-1,2-dibromo-1-methylcyclohexane.",
+    "steps": [
+      {
+        "smiles": "[CH3:7][C:1]1=[CH:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[Br:8][Br:9]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                2,
+                8
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                8,
+                9
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 9
+            }
+          }
+        ],
+        "alternates": [
+          [
+            {
+              "from": {
+                "kind": "bond",
+                "atoms": [
+                  1,
+                  2
+                ]
+              },
+              "to": {
+                "kind": "new_bond",
+                "atoms": [
+                  1,
+                  8
+                ]
+              }
+            },
+            {
+              "from": {
+                "kind": "lone_pair",
+                "atom": 8
+              },
+              "to": {
+                "kind": "new_bond",
+                "atoms": [
+                  8,
+                  2
+                ]
+              }
+            },
+            {
+              "from": {
+                "kind": "bond",
+                "atoms": [
+                  8,
+                  9
+                ]
+              },
+              "to": {
+                "kind": "atom",
+                "atom": 9
+              }
+            }
+          ]
+        ],
+        "label": "bromonium ion formation",
+        "hint": "The π bond attacks one Br, a Br lone pair bridges back to the other carbon, and Br⁻ leaves."
+      },
+      {
+        "smiles": "[CH3:7][C:1]12[CH:2]([Br+:8]2)[CH2:3][CH2:4][CH2:5][CH2:6]1.[Br-:9]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 9
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                9,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "anti opening by Br⁻",
+        "hint": "Br⁻ attacks from the face opposite the bromonium, at the more substituted carbon (it carries more δ+)."
+      },
+      {
+        "smiles": "[CH3:7][C@@:1]1([Br:9])[CH2:6][CH2:5][CH2:4][CH2:3][C@H:2]1[Br:8]",
+        "arrows": []
+      }
+    ],
+    "product": "C[C@@]1(Br)CCCC[C@H]1Br",
+    "explanation": "Key: Br–Br is attacked by the alkene to give a bridged bromonium ion (drawn on the top face). Br⁻ then attacks the tertiary carbon from the bottom face (backside, SN2-like), opening the ring with inversion, so the two Br atoms end up anti (trans-diaxial in the chair). Bromonium formation on the other face gives enantiomer B. Product A's configuration (1R,2R) was read from the key's chair drawing; the bromonium intermediate is drawn without wedges."
+  },
+  {
+    "id": "q3key-p5-q5c",
+    "exam": 3,
+    "topic": [
+      "mechanism",
+      "halogenation",
+      "bromonium",
+      "carbocation-rearrangement",
+      "alkyl-shift"
+    ],
+    "points": 8,
+    "source": "Quiz_3_Key p5 Q5c",
+    "group": "Quiz_3_Key Q5 bromination",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "mechanism",
+    "prompt": "When α-pinene is treated with Br2 in diethyl ether, 2,6-dibromobornane is the only product (not the expected 1,2-dibromide). Push arrows for the selective formation of 2,6-dibromobornane.",
+    "steps": [
+      {
+        "smiles": "[CH3:8][C:2]1=[CH:3][CH2:4][CH:5]2[CH2:7][CH:1]1[C:6]2([CH3:9])[CH3:10].[Br:11][Br:12]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                3
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                3,
+                11
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 11
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                11,
+                2
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                11,
+                12
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 12
+            }
+          }
+        ],
+        "alternates": [
+          [
+            {
+              "from": {
+                "kind": "bond",
+                "atoms": [
+                  2,
+                  3
+                ]
+              },
+              "to": {
+                "kind": "new_bond",
+                "atoms": [
+                  2,
+                  11
+                ]
+              }
+            },
+            {
+              "from": {
+                "kind": "lone_pair",
+                "atom": 11
+              },
+              "to": {
+                "kind": "new_bond",
+                "atoms": [
+                  11,
+                  3
+                ]
+              }
+            },
+            {
+              "from": {
+                "kind": "bond",
+                "atoms": [
+                  11,
+                  12
+                ]
+              },
+              "to": {
+                "kind": "atom",
+                "atom": 12
+              }
+            }
+          ]
+        ],
+        "label": "bromonium ion formation",
+        "hint": "The bromonium can only form on the face away from the gem-dimethyl bridge."
+      },
+      {
+        "smiles": "[CH3:8][C:2]13[CH:3]([Br+:11]3)[CH2:4][CH:5]2[CH2:7][CH:1]1[C:6]2([CH3:9])[CH3:10].[Br-:12]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                6
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                6,
+                2
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                11
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 11
+            }
+          }
+        ],
+        "label": "1,2-alkyl shift (ring expansion) opening the bromonium",
+        "hint": "Backside attack by Br⁻ is blocked, so the strained four-membered-ring C–C bond migrates to the carbon bearing CH3 instead."
+      },
+      {
+        "smiles": "[CH3:8][C:2]12[CH:3]([Br:11])[CH2:4][CH:5]([CH2:7][CH+:1]1)[C:6]2([CH3:9])[CH3:10].[Br-:12]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 12
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                12,
+                1
+              ]
+            }
+          }
+        ],
+        "label": "capture of the bornyl cation by Br⁻",
+        "hint": "Bromide adds to the new (secondary, bornyl) cation."
+      },
+      {
+        "smiles": "[CH3:8][C:2]12[CH:3]([Br:11])[CH2:4][CH:5]([CH2:7][CH:1]1[Br:12])[C:6]2([CH3:9])[CH3:10]",
+        "arrows": []
+      }
+    ],
+    "product": "CC12C(Br)CC(CC1Br)C2(C)C",
+    "explanation": "Key: the bromonium ion can only form from the bottom face (the gem-dimethyl bridge blocks the top), and Br⁻ attack on that bromonium (from the top) is blocked too. Instead the strained cyclobutane C–C bond undergoes a 1,2-shift (Wagner–Meerwein ring expansion) onto the tertiary carbon as the bromonium opens, giving the bornyl skeleton with a cation at C2 and Br at C6. Br⁻ captures that cation to give 2,6-dibromobornane. NEEDS REVIEW: stereochemistry is omitted (the key does not clearly fix the exo/endo configuration of the two Br atoms); the key draws the shift concurrent with bromonium opening, which is how the steps are split here."
+  },
+  {
+    "id": "pq3-p6-q5a",
+    "exam": 3,
+    "topic": [
+      "mechanism",
+      "epoxide-opening",
+      "acid-catalyzed-cyclization"
+    ],
+    "points": 8,
+    "source": "Quizzaam_3_Practice p6 Q5a",
+    "group": "Quizzaam_3_Practice Q5 epoxide",
+    "difficulty": 2,
+    "needs_review": true,
+    "type": "mechanism",
+    "prompt": "Researchers tried to make 2,2-dimethyltetrahydrofuran-3-ol by an acid-catalyzed cyclization of 2-(3,3-dimethyloxiran-2-yl)ethan-1-ol (H2SO4, H2O). Push arrows for the formation of this anticipated product. (H–A = the acid; A⁻ serves as the base.)",
+    "steps": [
+      {
+        "smiles": "[H:20][O:1][CH2:2][CH2:3][CH:4]1[O:5][C:6]1([CH3:7])[CH3:8].[H:901][*:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 5
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                5,
+                901
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                901,
+                902
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 902
+            }
+          }
+        ],
+        "label": "protonation of the epoxide O",
+        "hint": "Acid activates the epoxide by protonating its oxygen."
+      },
+      {
+        "smiles": "[H:20][O:1][CH2:2][CH2:3][CH:4]1[O+:5]([H:901])[C:6]1([CH3:7])[CH3:8].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 1
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                1,
+                6
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                5,
+                6
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 5
+            }
+          }
+        ],
+        "label": "intramolecular ring opening",
+        "hint": "Under acid, the nucleophile attacks the more substituted epoxide carbon (it carries more δ+)."
+      },
+      {
+        "smiles": "[H:20][O+:1]1[CH2:2][CH2:3][CH:4]([O:5][H:901])[C:6]1([CH3:7])[CH3:8].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 902
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                902,
+                20
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                20
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 1
+            }
+          }
+        ],
+        "label": "deprotonation",
+        "hint": "Remove the H from the oxonium ion."
+      },
+      {
+        "smiles": "[O:1]1[CH2:2][CH2:3][CH:4]([O:5][H:901])[C:6]1([CH3:7])[CH3:8].[H:20][*:902]",
+        "arrows": []
+      }
+    ],
+    "product": "CC1(C)OCCC1O",
+    "explanation": "Acid-catalyzed epoxide opening: protonate the epoxide O, then the pendant OH attacks the more substituted (tertiary) epoxide carbon, which best holds the partial positive charge, forming a five-membered ring with inversion at that carbon; deprotonation gives the THF alcohol. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "id": "pq3-p8-q5c",
+    "exam": 3,
+    "topic": [
+      "mechanism",
+      "epoxide-opening",
+      "hydride-shift",
+      "carbocation-rearrangement"
+    ],
+    "points": 7,
+    "source": "Quizzaam_3_Practice p8 Q5c",
+    "group": "Quizzaam_3_Practice Q5 epoxide",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "mechanism",
+    "prompt": "Push arrows for the formation of the isolated product, 1-hydroxy-4-methylpentan-3-one, from 2-(3,3-dimethyloxiran-2-yl)ethan-1-ol with H2SO4/H2O. (H–A = the acid; A⁻ serves as the base.)",
+    "steps": [
+      {
+        "smiles": "[H:20][O:1][CH2:2][CH2:3][C:4]1([H:21])[O:5][C:6]1([CH3:7])[CH3:8].[H:901][*:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 5
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                5,
+                901
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                901,
+                902
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 902
+            }
+          }
+        ],
+        "label": "protonation of the epoxide O",
+        "hint": "Activate the epoxide with acid."
+      },
+      {
+        "smiles": "[H:20][O:1][CH2:2][CH2:3][C:4]1([H:21])[O+:5]([H:901])[C:6]1([CH3:7])[CH3:8].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                5,
+                6
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 5
+            }
+          }
+        ],
+        "label": "ring opening to the tertiary carbocation",
+        "hint": "The C–O bond to the more substituted carbon breaks, leaving a tertiary cation."
+      },
+      {
+        "smiles": "[H:20][O:1][CH2:2][CH2:3][C:4]([H:21])([O:5][H:901])[C+:6]([CH3:7])[CH3:8].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                4,
+                21
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                21,
+                6
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 5
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                5,
+                4
+              ]
+            }
+          }
+        ],
+        "label": "1,2-hydride shift (O lone pair assists)",
+        "hint": "The H on the carbon bearing OH shifts to the cation; the OH lone pair stabilizes the new cation as a protonated ketone."
+      },
+      {
+        "smiles": "[H:20][O:1][CH2:2][CH2:3][C:4](=[O+:5][H:901])[C:6]([H:21])([CH3:7])[CH3:8].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 902
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                902,
+                901
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                5,
+                901
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 5
+            }
+          }
+        ],
+        "label": "deprotonation",
+        "hint": "Remove H⁺ from the protonated carbonyl."
+      },
+      {
+        "smiles": "[H:20][O:1][CH2:2][CH2:3][C:4](=[O:5])[C:6]([H:21])([CH3:7])[CH3:8].[H:901][*:902]",
+        "arrows": []
+      }
+    ],
+    "product": "CC(C)C(=O)CCO",
+    "explanation": "Meinwald (semipinacol-type) rearrangement: after protonation the epoxide opens to the tertiary carbocation. A 1,2-hydride shift from the neighboring carbon (which carries the OH) gives an oxygen-stabilized cation (protonated ketone), which is much more stable than the tertiary carbocation. Loss of H⁺ gives the ketone. The hydride shift is drawn together with the O lone pair forming C=O⁺. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "id": "pq3-p9-q6-1",
+    "exam": 3,
+    "topic": [
+      "mechanism",
+      "tosylate",
+      "alcohols"
+    ],
+    "points": 5,
+    "source": "Quizzaam_3_Practice p9 Q6 step 1",
+    "group": "Quizzaam_3_Practice Q6 sequence",
+    "difficulty": 1,
+    "needs_review": true,
+    "type": "mechanism",
+    "prompt": "Sequence: diol → 1. TsCl, Et3N; 2. NaH; 3. HBr, Et2O; 4. NaOMe, MeOH. Step 1: push arrows for the reaction with TsCl/Et3N (Et3N shown as the base B:).",
+    "steps": [
+      {
+        "smiles": "[CH3:2][C:1]([CH3:3])([O:4][H:30])[CH2:5][CH2:6][C:7]1=[C:8]([CH2:13][O:14][H:31])[CH2:9][CH2:10][CH2:11][CH2:12]1.[Cl:50][S:40](=[O:41])(=[O:42])[c:43]9[cH:44][cH:45][c:46]([CH3:47])[cH:48][cH:49]9.[*-:901]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 14
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                14,
+                40
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                40,
+                50
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 50
+            }
+          }
+        ],
+        "label": "O attacks S, Cl⁻ leaves",
+        "hint": "The unhindered primary OH attacks sulfur; the tertiary OH is too hindered."
+      },
+      {
+        "smiles": "[CH3:2][C:1]([CH3:3])([O:4][H:30])[CH2:5][CH2:6][C:7]1=[C:8]([CH2:13][O+:14]([H:31])[S:40](=[O:41])(=[O:42])[c:43]9[cH:44][cH:45][c:46]([CH3:47])[cH:48][cH:49]9)[CH2:9][CH2:10][CH2:11][CH2:12]1.[Cl-:50].[*-:901]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 901
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                901,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                14,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 14
+            }
+          }
+        ],
+        "label": "deprotonation",
+        "hint": "Et3N removes the proton from the oxonium."
+      },
+      {
+        "smiles": "[CH3:2][C:1]([CH3:3])([O:4][H:30])[CH2:5][CH2:6][C:7]1=[C:8]([CH2:13][O:14][S:40](=[O:41])(=[O:42])[c:43]9[cH:44][cH:45][c:46]([CH3:47])[cH:48][cH:49]9)[CH2:9][CH2:10][CH2:11][CH2:12]1.[Cl-:50].[H:31][*:901]",
+        "arrows": []
+      }
+    ],
+    "product": "CC(C)(O)CCC1=C(COS(=O)(=O)c2ccc(C)cc2)CCCC1",
+    "explanation": "TsCl selectively tosylates the primary (allylic) alcohol; the tertiary alcohol is too hindered. The O lone pair attacks S, displacing Cl⁻, and Et3N removes the proton. The C–O bond is not broken. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "id": "pq3-p9-q6-2",
+    "exam": 3,
+    "topic": [
+      "mechanism",
+      "sn2-prime",
+      "intramolecular",
+      "alkoxide"
+    ],
+    "points": 5,
+    "source": "Quizzaam_3_Practice p9 Q6 step 2",
+    "group": "Quizzaam_3_Practice Q6 sequence",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "mechanism",
+    "prompt": "Step 2 of the sequence: the allylic tosylate is treated with NaH (hydride shown as B:). Push arrows for this step. NOTE: the printed product shows the gem-dimethyl carbon bonded to the spiro carbon and the ring O bonded to CH2; that connectivity cannot arise from this starting material. The chemically consistent product (O between the spiro carbon and CMe2, i.e. 2,2,6-trimethyl-1-oxaspiro[4.5]dec-6-ene) is used here — confirm with the instructor.",
+    "steps": [
+      {
+        "smiles": "[CH3:2][C:1]([CH3:3])([O:4][H:30])[CH2:5][CH2:6][C:7]1=[C:8]([CH2:13][O:14][S:40](=[O:41])(=[O:42])[c:43]9[cH:44][cH:45][c:46]([CH3:47])[cH:48][cH:49]9)[CH2:9][CH2:10][CH2:11][CH2:12]1.[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 902
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                902,
+                30
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                4,
+                30
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 4
+            }
+          }
+        ],
+        "label": "deprotonation",
+        "hint": "NaH is a base only: it deprotonates the remaining (tertiary) OH."
+      },
+      {
+        "smiles": "[CH3:2][C:1]([CH3:3])([O-:4])[CH2:5][CH2:6][C:7]1=[C:8]([CH2:13][O:14][S:40](=[O:41])(=[O:42])[c:43]9[cH:44][cH:45][c:46]([CH3:47])[cH:48][cH:49]9)[CH2:9][CH2:10][CH2:11][CH2:12]1.[H:30][*:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 4
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                4,
+                7
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                7,
+                8
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                13
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                13,
+                14
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 14
+            }
+          }
+        ],
+        "label": "intramolecular SN2′",
+        "hint": "The alkoxide attacks the alkene carbon that closes a 5-membered ring; the π bond shifts and pushes out TsO⁻."
+      },
+      {
+        "smiles": "[CH3:2][C:1]1([CH3:3])[O:4][C:7]2([CH2:6][CH2:5]1)[C:8](=[CH2:13])[CH2:9][CH2:10][CH2:11][CH2:12]2.[O-:14][S:40](=[O:41])(=[O:42])[c:43]9[cH:44][cH:45][c:46]([CH3:47])[cH:48][cH:49]9.[H:30][*:902]",
+        "arrows": []
+      }
+    ],
+    "product": "C=C1CCCCC12CCC(C)(C)O2",
+    "explanation": "Hydride deprotonates the tertiary alcohol. The alkoxide then attacks the near alkene carbon (5-membered ring, spiro center) while the π bond shifts toward the CH2OTs carbon and tosylate leaves (SN2′, allylic transposition). Direct SN2 at CH2OTs would make a 7-membered ring, which is slower. Product: exocyclic methylene spiro-THF. NOTE: the printed product shows the gem-dimethyl carbon bonded to the spiro carbon and the ring O bonded to CH2; that connectivity cannot arise from this starting material. The chemically consistent product (O between the spiro carbon and CMe2, i.e. 2,2,6-trimethyl-1-oxaspiro[4.5]dec-6-ene) is used here — confirm with the instructor. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "id": "pq3-p9-q6-3",
+    "exam": 3,
+    "topic": [
+      "mechanism",
+      "hbr-addition",
+      "markovnikov"
+    ],
+    "points": 5,
+    "source": "Quizzaam_3_Practice p9 Q6 step 3",
+    "group": "Quizzaam_3_Practice Q6 sequence",
+    "difficulty": 1,
+    "needs_review": true,
+    "type": "mechanism",
+    "prompt": "Step 3 of the sequence: the exocyclic-methylene spiro ether is treated with HBr in Et2O. Push arrows for this step. NOTE: the printed product shows the gem-dimethyl carbon bonded to the spiro carbon and the ring O bonded to CH2; that connectivity cannot arise from this starting material. The chemically consistent product (O between the spiro carbon and CMe2, i.e. 2,2,6-trimethyl-1-oxaspiro[4.5]dec-6-ene) is used here — confirm with the instructor.",
+    "steps": [
+      {
+        "smiles": "[CH3:2][C:1]1([CH3:3])[O:4][C:7]2([CH2:6][CH2:5]1)[C:8](=[CH2:13])[CH2:9][CH2:10][CH2:11][CH2:12]2.[H:60][Br:61]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                8,
+                13
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                13,
+                60
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                60,
+                61
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 61
+            }
+          }
+        ],
+        "label": "protonation (Markovnikov)",
+        "hint": "Put H on the CH2 end so the cation is tertiary."
+      },
+      {
+        "smiles": "[CH3:2][C:1]1([CH3:3])[O:4][C:7]2([CH2:6][CH2:5]1)[C+:8]([CH2:13][H:60])[CH2:9][CH2:10][CH2:11][CH2:12]2.[Br-:61]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 61
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                61,
+                8
+              ]
+            }
+          }
+        ],
+        "label": "bromide capture",
+        "hint": "Br⁻ adds to the carbocation."
+      },
+      {
+        "smiles": "[CH3:2][C:1]1([CH3:3])[O:4][C:7]2([CH2:6][CH2:5]1)[C:8]([CH2:13][H:60])([Br:61])[CH2:9][CH2:10][CH2:11][CH2:12]2",
+        "arrows": []
+      }
+    ],
+    "product": "CC1(C)CCC2(O1)C(C)(Br)CCCC2",
+    "explanation": "Markovnikov HBr addition: protonation of the 1,1-disubstituted alkene at CH2 gives the tertiary cation, which Br⁻ traps to give the tertiary bromide. NOTE: the printed product shows the gem-dimethyl carbon bonded to the spiro carbon and the ring O bonded to CH2; that connectivity cannot arise from this starting material. The chemically consistent product (O between the spiro carbon and CMe2, i.e. 2,2,6-trimethyl-1-oxaspiro[4.5]dec-6-ene) is used here — confirm with the instructor. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "id": "pq3-p9-q6-4",
+    "exam": 3,
+    "topic": [
+      "mechanism",
+      "e2",
+      "zaitsev"
+    ],
+    "points": 5,
+    "source": "Quizzaam_3_Practice p9 Q6 step 4",
+    "group": "Quizzaam_3_Practice Q6 sequence",
+    "difficulty": 2,
+    "needs_review": true,
+    "type": "mechanism",
+    "prompt": "Step 4 of the sequence: the tertiary bromide is treated with NaOMe in MeOH. Push arrows for this step. NOTE: the printed product shows the gem-dimethyl carbon bonded to the spiro carbon and the ring O bonded to CH2; that connectivity cannot arise from this starting material. The chemically consistent product (O between the spiro carbon and CMe2, i.e. 2,2,6-trimethyl-1-oxaspiro[4.5]dec-6-ene) is used here — confirm with the instructor.",
+    "steps": [
+      {
+        "smiles": "[CH3:2][C:1]1([CH3:3])[O:4][C:7]2([CH2:6][CH2:5]1)[C:8]([CH2:13][H:60])([Br:61])[CH:9]([H:32])[CH2:10][CH2:11][CH2:12]2.[O-:70][CH3:71]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 70
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                70,
+                32
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                9,
+                32
+              ]
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                8,
+                9
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                8,
+                61
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 61
+            }
+          }
+        ],
+        "label": "E2 (Zaitsev)",
+        "hint": "Methoxide removes a ring CH2 hydrogen to give the more substituted, endocyclic alkene."
+      },
+      {
+        "smiles": "[CH3:2][C:1]1([CH3:3])[O:4][C:7]2([CH2:6][CH2:5]1)[C:8]([CH2:13][H:60])=[CH:9][CH2:10][CH2:11][CH2:12]2.[Br-:61].[H:32][O:70][CH3:71]",
+        "arrows": []
+      }
+    ],
+    "product": "CC1=CCCCC12CCC(C)(C)O2",
+    "explanation": "Methoxide (strong, unhindered base) with a tertiary bromide: E2. Removing a ring H gives the trisubstituted endocyclic alkene (Zaitsev), not the exocyclic one. Net effect of steps 3–4: the double bond moves into the ring (compare Quiz 3 Q3). NOTE: the printed product shows the gem-dimethyl carbon bonded to the spiro carbon and the ring O bonded to CH2; that connectivity cannot arise from this starting material. The chemically consistent product (O between the spiro carbon and CMe2, i.e. 2,2,6-trimethyl-1-oxaspiro[4.5]dec-6-ene) is used here — confirm with the instructor. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  }
+]

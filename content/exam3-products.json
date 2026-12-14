@@ -1,0 +1,879 @@
+[
+  {
+    "id": "q3key-p3-q3a",
+    "exam": 3,
+    "topic": [
+      "hbr-addition",
+      "markovnikov",
+      "carbocation",
+      "cannabinoids"
+    ],
+    "points": 5,
+    "source": "Quiz_3_Key p3 Q3a",
+    "group": "Quiz_3_Key Q3 HBr/NaH",
+    "difficulty": 2,
+    "type": "pick_product",
+    "prompt": "A mixture of Δ8-THC and Δ9-THC (R = n-pentyl) is treated with HBr in diethyl ether (as solvent). Both isomers give a single product. What is it?",
+    "reactant": "CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C)=C[C@@H]21",
+    "reagents": "HBr, Et2O (applied to the Δ8/Δ9-THC mixture)",
+    "options": [
+      {
+        "id": "c9br",
+        "smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C)(Br)C[C@@H]21",
+        "text": "tertiary bromide at C9 (Br and CH3 on the same carbon)"
+      },
+      {
+        "id": "c10br",
+        "smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C)C(Br)[C@@H]21",
+        "text": "secondary bromide at C10"
+      },
+      {
+        "id": "c8br",
+        "smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CC(Br)C(C)C[C@@H]21",
+        "text": "secondary bromide at C8"
+      },
+      {
+        "id": "thc8",
+        "smiles": "CCCCCC1=CC(=C2[C@@H]3CC(=CC[C@H]3C(OC2=C1)(C)C)C)O",
+        "text": "Δ8-THC (acid only isomerizes the alkene)"
+      },
+      {
+        "id": "c9oh",
+        "smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C)(O)C[C@@H]21",
+        "text": "tertiary alcohol at C9"
+      }
+    ],
+    "correct": "c9br",
+    "explanation": "Key draws Br and CH3 on C9. Protonating either alkene (Δ9: H to C10; Δ8: H to C8) gives the SAME tertiary C9 carbocation, and Br⁻ traps it (Markovnikov). So the isomer mixture converges on one bromide. Converted from \"draw the structure\" to multiple choice; the C9 configuration is not specified in the key."
+  },
+  {
+    "id": "q3key-p4-q4-classify",
+    "exam": 3,
+    "topic": [
+      "kinetic-isotope-effect",
+      "e2",
+      "e1"
+    ],
+    "points": 5,
+    "source": "Quiz_3_Key p4 Q4",
+    "group": "Quiz_3_Key Q4 KIE",
+    "difficulty": 2,
+    "type": "classify",
+    "prompt": "cis-4-tert-Butylcyclohexyl tosylate carrying one deuterium on a β-carbon (D trans to OTs) is treated with NaOEt/EtOH at 0 °C to give a 98:2 mixture of the alkene that keeps D (C–H broken) and the alkene that lost D (C–D broken). Heating the same tosylate in acetic acid at 100 °C gives a ~1:1 mixture. A C–D bond is ~1.2 kcal/mol stronger than a C–H bond. Classify each condition.",
+    "smiles": [
+      "O(S(=O)(=O)c9ccc(C)cc9)[C@@H]1[C@@H]([2H])C[C@H](C(C)(C)C)CC1"
+    ],
+    "items": [
+      {
+        "id": "mech1",
+        "label": "Mechanism with NaOEt/EtOH, 0 °C",
+        "choices": [
+          "E2",
+          "E1",
+          "SN2",
+          "SN1"
+        ],
+        "correct": "E2"
+      },
+      {
+        "id": "mech2",
+        "label": "Mechanism in AcOH, 100 °C",
+        "choices": [
+          "E2",
+          "E1",
+          "SN2",
+          "SN1"
+        ],
+        "correct": "E1"
+      },
+      {
+        "id": "rds1",
+        "label": "With NaOEt, is the C–H/C–D bond broken in the rate-determining step?",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "correct": "Yes"
+      },
+      {
+        "id": "rds2",
+        "label": "In AcOH, is the C–H/C–D bond broken in the rate-determining step?",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "correct": "No"
+      }
+    ],
+    "explanation": "Key: with NaOEt the reaction is E2; deprotonation is concerted with loss of the leaving group and is part of the RDS, so the stronger C–D bond is broken much more slowly (2%). In AcOH at 100 °C it is E1; ionization to the carbocation is the RDS and the later deprotonation is so fast it \"doesn't care\" whether it breaks C–H or C–D (~1:1). (Free-response converted to dropdowns.)"
+  },
+  {
+    "id": "q3key-p4-q4-explain",
+    "exam": 3,
+    "topic": [
+      "kinetic-isotope-effect",
+      "e2",
+      "e1",
+      "reaction-coordinate"
+    ],
+    "points": 10,
+    "source": "Quiz_3_Key p4 Q4",
+    "group": "Quiz_3_Key Q4 KIE",
+    "difficulty": 3,
+    "type": "explain",
+    "prompt": "cis-4-tert-Butylcyclohexyl tosylate carrying one deuterium on a β-carbon (D trans to OTs) is treated with NaOEt/EtOH at 0 °C to give a 98:2 mixture of the alkene that keeps D (C–H broken) and the alkene that lost D (C–D broken). Heating the same tosylate in acetic acid at 100 °C gives a ~1:1 mixture. A C–D bond is ~1.2 kcal/mol stronger than a C–H bond. Explain this result. (Reaction diagrams, hypothetical transition states and mechanisms are preferred over verbiage.)",
+    "keyAnswer": "NaOEt/EtOH is E2. In the chair with t-Bu equatorial, OTs is axial and the anti-periplanar β-hydrogens are axial: one β-carbon has an axial D, the other an axial H. In the E2 transition state the C–H (or C–D) bond breaks at the same time as the C–OTs bond, so bond breaking to H/D is part of the rate-determining step. The C–D bond is stronger (zero-point energy, ~1.2 kcal/mol), so the TS for removing D is higher in energy and that pathway is slower: removal of H wins 98:2 (primary kinetic isotope effect). In AcOH at 100 °C the reaction is E1: the RDS is ionization of the tosylate to the carbocation. The following deprotonation is fast and after the RDS, so it barely discriminates between C–H and C–D, giving ~1:1. Energy diagram: E2 has one TS that includes C–H/D cleavage; E1 has a high first TS (ionization) and a low second TS (deprotonation).",
+    "rubric": [
+      "Identifies NaOEt conditions as E2 and AcOH/heat as E1",
+      "Draws/states the anti-periplanar (diaxial) H/D–C–C–OTs arrangement in the chair with t-Bu equatorial",
+      "States that in E2 C–H/C–D cleavage occurs in the rate-determining (single) TS, so the stronger C–D bond raises Ea and gives the 98:2 ratio",
+      "States that in E1 the RDS is carbocation formation and deprotonation is fast/after the RDS, so H vs D barely matters (~1:1)",
+      "Supports the argument with a reaction-coordinate diagram or transition-state drawings"
+    ],
+    "explanation": "Key: \"In an E2 T.S. deprotonation is concerted with leaving group departure and involved in RDS. Thus stronger C–D bond is harder to deprotonate (higher T.S. energy) thus slower to form e.g. 2%. In AcOH @ 100 °C this is an E1 reaction, thus formation of carbocation is RDS. Deprotonation is so fast it doesn't care if C–H or C–D.\""
+  },
+  {
+    "id": "q3key-p5-q5a",
+    "exam": 3,
+    "topic": [
+      "stereochemistry",
+      "halogenation",
+      "enantiomers"
+    ],
+    "points": 4,
+    "source": "Quiz_3_Key p5 Q5a",
+    "group": "Quiz_3_Key Q5 bromination",
+    "difficulty": 1,
+    "type": "classify",
+    "prompt": "When 1-methylcyclohexene is treated with Br2 in diethyl ether, two products A and B (both trans-1,2-dibromo-1-methylcyclohexane, Br atoms anti) form in a 1:1 ratio. What is the relationship between A (first structure) and B (second structure)?",
+    "smiles": [
+      "C[C@@]1(Br)CCCC[C@H]1Br",
+      "C[C@]1(Br)CCCC[C@@H]1Br"
+    ],
+    "items": [
+      {
+        "id": "rel",
+        "label": "A and B are…",
+        "choices": [
+          "Identical",
+          "Enantiomers",
+          "Diastereomers",
+          "Constitutional isomers",
+          "Conformers"
+        ],
+        "correct": "Enantiomers"
+      }
+    ],
+    "explanation": "Key: enantiomers. Both are trans (anti) dibromides; the bromonium ion forms equally on either face of the planar alkene, so the two non-superimposable mirror images form 1:1 (racemate). The quiz shows them as chairs; here they are drawn as SMILES structures."
+  },
+  {
+    "exam": 3,
+    "points": 3,
+    "source": "Quiz_3_Key p6 Q6-1",
+    "group": "Quiz_3_Key Q6 major product",
+    "type": "pick_product",
+    "id": "q3key-p6-q6-1",
+    "topic": [
+      "sn2",
+      "stereochemistry",
+      "thiol"
+    ],
+    "difficulty": 1,
+    "prompt": "Choose the expected major product: (S)-(1-bromobutyl)benzene treated with ethanethiol (EtSH), Et3N, THF/H2O.",
+    "reactant": "CCC[C@H](Br)c1ccccc1",
+    "reagents": "EtSH, Et3N, THF/H2O",
+    "options": [
+      {
+        "id": "ret",
+        "smiles": "CCC[C@H](SCC)c1ccccc1",
+        "text": "thioether, retention"
+      },
+      {
+        "id": "alkene",
+        "smiles": "CC/C=C/c1ccccc1",
+        "text": "E2 alkene"
+      },
+      {
+        "id": "inv",
+        "smiles": "CCC[C@@H](SCC)c1ccccc1",
+        "text": "thioether, inversion"
+      },
+      {
+        "id": "ring",
+        "smiles": "CCCC=C1C=CC=CC1SCC",
+        "text": "attack on the ring (dearomatized)"
+      }
+    ],
+    "correct": "inv",
+    "explanation": "Key circles the inverted thioether. EtS⁻ (formed with Et3N) is an excellent, weakly basic nucleophile, so SN2 at the benzylic carbon wins over E2: backside attack, inversion of configuration ((S) → (R))."
+  },
+  {
+    "exam": 3,
+    "points": 3,
+    "source": "Quiz_3_Key p6 Q6-2",
+    "group": "Quiz_3_Key Q6 major product",
+    "type": "pick_product",
+    "id": "q3key-p6-q6-2",
+    "topic": [
+      "tosylate",
+      "e2",
+      "alkene-stereochemistry"
+    ],
+    "difficulty": 1,
+    "prompt": "Choose the expected major product: 2-cyclopropyl-1-phenylethan-1-ol treated with 1. TsCl, Et3N; 2. NaOEt, EtOH.",
+    "reactant": "OC(CC1CC1)c1ccccc1",
+    "reagents": "1. TsCl, Et3N; 2. NaOEt, EtOH",
+    "options": [
+      {
+        "id": "etherCl",
+        "smiles": "CCOC(c1ccccc1)C(Cl)C1CC1",
+        "text": "chloro ether"
+      },
+      {
+        "id": "E",
+        "smiles": "C1CC1/C=C/c1ccccc1",
+        "text": "(E)-alkene"
+      },
+      {
+        "id": "ether",
+        "smiles": "CCOC(Cc1ccccc1)C1CC1",
+        "text": "ethyl ether"
+      },
+      {
+        "id": "Z",
+        "smiles": "C1CC1/C=C\\c1ccccc1",
+        "text": "(Z)-alkene"
+      }
+    ],
+    "correct": "E",
+    "explanation": "Key circles the (E)-alkene. TsCl converts the OH into a tosylate (good leaving group, retention). Ethoxide, a strong base, then gives E2; the conjugated (styrene-type) trans alkene is the more stable product."
+  },
+  {
+    "exam": 3,
+    "points": 3,
+    "source": "Quiz_3_Key p6 Q6-3",
+    "group": "Quiz_3_Key Q6 major product",
+    "type": "pick_product",
+    "id": "q3key-p6-q6-3",
+    "topic": [
+      "hydroboration",
+      "chemoselectivity",
+      "sterics"
+    ],
+    "difficulty": 2,
+    "prompt": "Choose the expected major product: (R)-1,5,5-trimethyl-3-vinylcyclohex-1-ene treated with 1 equiv. disiamylborane, then H2O2, NaOH.",
+    "reactant": "CC1=C[C@@H](C=C)CC(C)(C)C1",
+    "reagents": "1 equiv. disiamylborane (Sia2BH); then H2O2, NaOH",
+    "options": [
+      {
+        "id": "enol",
+        "smiles": "CC1=C[C@@H](/C=C/O)CC(C)(C)C1",
+        "text": "enol"
+      },
+      {
+        "id": "tert",
+        "smiles": "CCC1(O)C=C(C)CC(C)(C)C1",
+        "text": "tertiary alcohol"
+      },
+      {
+        "id": "prim",
+        "smiles": "CC1=C[C@@H](CCO)CC(C)(C)C1",
+        "text": "primary alcohol on the side chain"
+      },
+      {
+        "id": "ring",
+        "smiles": "CC1(O)C[C@@H](C=C)CC(C)(C)C1",
+        "text": "ring tertiary alcohol"
+      }
+    ],
+    "correct": "prim",
+    "explanation": "Key circles the primary alcohol. Disiamylborane is very bulky, so with one equivalent it hydroborates only the least hindered alkene, the monosubstituted vinyl group, with B on the terminal CH2 (anti-Markovnikov). Oxidation replaces B by OH. The trisubstituted ring alkene and the stereocenter are untouched."
+  },
+  {
+    "exam": 3,
+    "points": 3,
+    "source": "Quiz_3_Key p6 Q6-4",
+    "group": "Quiz_3_Key Q6 major product",
+    "type": "pick_product",
+    "id": "q3key-p6-q6-4",
+    "topic": [
+      "halohydrin",
+      "epoxide",
+      "epoxide-opening",
+      "stereochemistry"
+    ],
+    "difficulty": 3,
+    "prompt": "Choose the expected major product: 1-phenylcyclohexene treated with 1. Br2, H2O; 2. NaH, THF; 3. TsOH, MeOH.",
+    "reactant": "C1CCC(c2ccccc2)=CC1",
+    "reagents": "1. Br2, H2O; 2. NaH, THF; 3. TsOH, MeOH",
+    "options": [
+      {
+        "id": "ans",
+        "smiles": "O[C@@H]1CCCC[C@]1(OC)c1ccccc1",
+        "text": "trans-2-methoxy-2-phenylcyclohexan-1-ol"
+      },
+      {
+        "id": "epox",
+        "smiles": "C1CCC2(c3ccccc3)OC2C1",
+        "text": "epoxide"
+      },
+      {
+        "id": "bromoether",
+        "smiles": "CO[C@@H]1CCCC[C@]1(c1ccccc1)Br",
+        "text": "bromo methyl ether"
+      },
+      {
+        "id": "bromohydrin",
+        "smiles": "Br[C@H]1CCCC[C@]1(c1ccccc1)O",
+        "text": "bromohydrin"
+      }
+    ],
+    "correct": "ans",
+    "explanation": "Key circles the trans methoxy alcohol. (1) Br2/H2O gives the bromohydrin: bromonium ion, then water attacks the more substituted (benzylic, tertiary) carbon anti → OH on C(Ph), Br trans on the neighbor. (2) NaH deprotonates the OH and the alkoxide displaces Br intramolecularly → epoxide. (3) Under acid the epoxide is protonated and MeOH attacks the more substituted (benzylic) carbon with inversion → OMe on C(Ph), OH on the other carbon, trans."
+  },
+  {
+    "exam": 3,
+    "points": 3,
+    "source": "Quiz_3_Key p6 Q6-5",
+    "group": "Quiz_3_Key Q6 major product",
+    "type": "pick_product",
+    "id": "q3key-p6-q6-5",
+    "topic": [
+      "hbr-addition",
+      "hydride-shift",
+      "e2",
+      "zaitsev"
+    ],
+    "difficulty": 2,
+    "prompt": "Choose the expected major product: vinylcyclohexane treated with 1. HBr, Et2O; 2. NaOEt, EtOH.",
+    "reactant": "C=CC1CCCCC1",
+    "reagents": "1. HBr, Et2O; 2. NaOEt, EtOH",
+    "options": [
+      {
+        "id": "ether3",
+        "smiles": "CCOC1(CC)CCCCC1",
+        "text": "tertiary ethyl ether"
+      },
+      {
+        "id": "exo",
+        "smiles": "CC=C1CCCCC1",
+        "text": "ethylidenecyclohexane"
+      },
+      {
+        "id": "endo",
+        "smiles": "CCC1=CCCCC1",
+        "text": "1-ethylcyclohexene"
+      },
+      {
+        "id": "ether2",
+        "smiles": "CCOC(C)C1CCCCC1",
+        "text": "secondary ethyl ether"
+      }
+    ],
+    "correct": "endo",
+    "explanation": "Key circles 1-ethylcyclohexene. HBr protonates the vinyl group to the secondary cation, which undergoes a 1,2-hydride shift to the tertiary ring carbon; Br⁻ gives 1-bromo-1-ethylcyclohexane. Ethoxide (strong base, tertiary bromide) gives E2 by the Zaitsev rule; the endocyclic trisubstituted alkene is favored over the exocyclic one."
+  },
+  {
+    "exam": 3,
+    "points": 3,
+    "source": "Quiz_3_Key p6 Q6-6",
+    "group": "Quiz_3_Key Q6 major product",
+    "type": "pick_product",
+    "id": "q3key-p6-q6-6",
+    "topic": [
+      "halonium",
+      "iodoetherification",
+      "e2",
+      "cyclization"
+    ],
+    "difficulty": 3,
+    "prompt": "Choose the expected major product: 2,6-dimethylhept-5-en-2-ol treated with 1. I2, CHCl3 (solvent); 2. NaOEt, EtOH.",
+    "reactant": "CC(C)=CCCC(C)(C)O",
+    "reagents": "1. I2, CHCl3; 2. NaOEt, EtOH",
+    "options": [
+      {
+        "id": "iodide",
+        "smiles": "CC(C)=CCCC(C)(C)I",
+        "text": "tertiary iodide"
+      },
+      {
+        "id": "diene",
+        "smiles": "CC(C)=CCC=C(C)C",
+        "text": "diene"
+      },
+      {
+        "id": "dhp",
+        "smiles": "CC1(C)CC=CC(C)(C)O1",
+        "text": "2,2,6,6-tetramethyl-3,6-dihydro-2H-pyran"
+      },
+      {
+        "id": "iodoTHP",
+        "smiles": "CC1(C)CC(I)CC(C)(C)O1",
+        "text": "4-iodo-2,2,6,6-tetramethyltetrahydropyran"
+      }
+    ],
+    "correct": "dhp",
+    "explanation": "Key circles the dihydropyran. I2 forms an iodonium ion on the trisubstituted alkene; the tertiary OH attacks the more substituted carbon (Markovnikov, 6-membered ring), giving 3-iodo-2,2,6,6-tetramethyltetrahydropyran after loss of H⁺. Ethoxide then removes HI by E2 to put the C=C between C4 and C5 (next to the CMe2)."
+  },
+  {
+    "id": "pq3-p3-q2a",
+    "exam": 3,
+    "topic": [
+      "e2",
+      "anti-periplanar",
+      "zaitsev",
+      "nmr",
+      "cyclohexane"
+    ],
+    "points": 8,
+    "source": "Quizzaam_3_Practice p3 Q2",
+    "group": "Quizzaam_3_Practice Q2 neomenthyl",
+    "difficulty": 2,
+    "needs_review": true,
+    "type": "pick_product",
+    "prompt": "Neomenthyl chloride (Me up, Cl and isopropyl down) is treated with NaOEt in EtOH, giving two products A (78%) and B (22%), both C10H18. Product A ¹H NMR (read from the printed spectrum): δ ~5.37 (1H, m); ~2.5 (1H, septet-like m); ~1.7–2.1 (5H, m); ~1.5 (2H, m); ~1.04 (6H, d); ~0.95 (3H, d). Which structure is A?",
+    "reactant": "CC(C)[C@@H]1CC[C@@H](C)C[C@@H]1Cl",
+    "reagents": "NaOEt, EtOH",
+    "options": [
+      {
+        "id": "m3",
+        "smiles": "CC(C)C1CC[C@@H](C)CC=1",
+        "text": "p-menth-3-ene (trisubstituted alkene, iPr on the alkene carbon)"
+      },
+      {
+        "id": "m2",
+        "smiles": "CC(C)[C@@H]1CC[C@@H](C)C=C1",
+        "text": "p-menth-2-ene (disubstituted alkene between the CH–Me and CH–iPr carbons)"
+      },
+      {
+        "id": "m1",
+        "smiles": "CC1=CCC(C(C)C)CC1",
+        "text": "p-menth-1-ene (Me on the alkene carbon)"
+      },
+      {
+        "id": "ether",
+        "smiles": "CC(C)[C@@H]1CC[C@@H](C)C[C@H]1OCC",
+        "text": "ethyl ether (SN2, inversion)"
+      }
+    ],
+    "correct": "m3",
+    "explanation": "In the chair with Me and iPr equatorial, the Cl of neomenthyl chloride is axial, so E2 is fast and both β-carbons have an axial H anti-periplanar to Cl. Zaitsev gives the more substituted p-menth-3-ene as the major product (A, 78%). NMR fits: one vinyl H (5.4), an isopropyl CH on the alkene carbon (~2.2–2.5, septet), the iPr CH3 doublet (6H), and the CH3 doublet (3H) on the sp3 CH. The ether is excluded by the formula C10H18. Converted from \"draw the structure\" to multiple choice. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "id": "pq3-p3-q2b",
+    "exam": 3,
+    "topic": [
+      "e2",
+      "anti-periplanar",
+      "zaitsev",
+      "nmr",
+      "cyclohexane"
+    ],
+    "points": 7,
+    "source": "Quizzaam_3_Practice p3 Q2",
+    "group": "Quizzaam_3_Practice Q2 neomenthyl",
+    "difficulty": 2,
+    "needs_review": true,
+    "type": "pick_product",
+    "prompt": "Neomenthyl chloride (Me up, Cl and isopropyl down) is treated with NaOEt in EtOH, giving two products A (78%) and B (22%), both C10H18. Product B ¹H NMR (read from the printed spectrum): δ ~5.5–5.9 (2H, m); ~2.15 (1H, m); ~1.75–1.95 (4H, m); ~1.5 (2H, m); ~1.08 (3H, d); ~0.92 (6H, d). Which structure is B?",
+    "reactant": "CC(C)[C@@H]1CC[C@@H](C)C[C@@H]1Cl",
+    "reagents": "NaOEt, EtOH",
+    "options": [
+      {
+        "id": "m3",
+        "smiles": "CC(C)C1CC[C@@H](C)CC=1",
+        "text": "p-menth-3-ene (trisubstituted alkene, iPr on the alkene carbon)"
+      },
+      {
+        "id": "m2",
+        "smiles": "CC(C)[C@@H]1CC[C@@H](C)C=C1",
+        "text": "p-menth-2-ene (disubstituted alkene between the CH–Me and CH–iPr carbons)"
+      },
+      {
+        "id": "m1",
+        "smiles": "CC1=CCC(C(C)C)CC1",
+        "text": "p-menth-1-ene (Me on the alkene carbon)"
+      },
+      {
+        "id": "ether",
+        "smiles": "CC(C)[C@@H]1CC[C@@H](C)C[C@H]1OCC",
+        "text": "ethyl ether (SN2, inversion)"
+      }
+    ],
+    "correct": "m2",
+    "explanation": "B is the minor (22%) E2 product from removing the other anti-periplanar axial H (on the CH2 between the Cl carbon and the CH–Me carbon): p-menth-2-ene, a disubstituted alkene. NMR fits: two vinyl H (2H near 5.5–5.9), and the iPr is no longer on an alkene carbon. Both stereocenters (C1 and C4) are retained. Converted from \"draw the structure\" to multiple choice. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "id": "pq3-p4-q3",
+    "exam": 3,
+    "topic": [
+      "e2",
+      "anti-periplanar",
+      "cyclohexane",
+      "conformations",
+      "menthyl"
+    ],
+    "points": 15,
+    "source": "Quizzaam_3_Practice p4 Q3",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "explain",
+    "prompt": "Conversely, when menthyl chloride (Me up, Cl up, isopropyl down: the C–Cl epimer of neomenthyl chloride) is treated with NaOEt in EtOH, product B (p-menth-2-ene) is formed in 100% yield. Provide a rationale for this selectivity. A comprehensive conformational analysis is required for full credit.",
+    "keyAnswer": "E2 needs the C–H and C–Cl bonds anti-periplanar, which on a cyclohexane means both axial (trans-diaxial). In menthyl chloride the most stable chair has all three groups (Me, iPr, Cl) equatorial, so Cl is equatorial and cannot eliminate. E2 must go through the ring-flipped chair in which Me, iPr and Cl are all axial (high energy, small population, so the reaction is slow). In that chair, C2 (the CH2 next to C–Cl on the Me side) has an axial H anti to Cl, but C4 (the CH bearing iPr) has its axial position occupied by iPr; its H is equatorial and not anti-periplanar. So only the C2–H can be removed, and only p-menth-2-ene (B, disubstituted, non-Zaitsev) forms. Neomenthyl chloride, by contrast, has Cl axial in its stable all-equatorial-alkyl chair, with axial H on both C2 and C4, so it reacts fast and gives mainly the Zaitsev product p-menth-3-ene (A).",
+    "rubric": [
+      "States the E2 requirement: H and Cl anti-periplanar = both axial on the cyclohexane",
+      "Draws both chairs of menthyl chloride and identifies the all-equatorial chair as most stable (Cl equatorial, no E2 possible)",
+      "Identifies the reactive ring-flipped chair with Cl (and Me, iPr) axial",
+      "Shows that in that chair only the C2 H is axial/anti to Cl; the C4 axial position holds iPr, so no Zaitsev (menth-3-ene) product",
+      "Concludes p-menth-2-ene (B) is the only product (and that menthyl reacts more slowly than neomenthyl)"
+    ],
+    "explanation": "Classic menthyl vs neomenthyl chloride E2 selectivity (Klein, E2 on cyclohexanes). NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "exam": 3,
+    "points": 3,
+    "source": "Quizzaam_3_Practice p5 Q4-1",
+    "group": "Quizzaam_3_Practice Q4 products",
+    "type": "pick_product",
+    "needs_review": true,
+    "id": "pq3-p5-q4-1",
+    "topic": [
+      "sn2",
+      "stereochemistry"
+    ],
+    "difficulty": 1,
+    "prompt": "Give the expected major product (regio- and stereochemistry!): (R)-2-bromopentane treated with NaCN in DMSO.",
+    "reactant": "CCC[C@@H](C)Br",
+    "reagents": "NaCN, DMSO",
+    "options": [
+      {
+        "id": "inv",
+        "smiles": "CCC[C@H](C)C#N",
+        "text": "(S)-2-methylpentanenitrile"
+      },
+      {
+        "id": "ret",
+        "smiles": "CCC[C@@H](C)C#N",
+        "text": "(R)-2-methylpentanenitrile"
+      },
+      {
+        "id": "pent2",
+        "smiles": "C/C=C/CC",
+        "text": "(E)-pent-2-ene"
+      },
+      {
+        "id": "pent1",
+        "smiles": "C=CCCC",
+        "text": "pent-1-ene"
+      }
+    ],
+    "correct": "inv",
+    "explanation": "CN⁻ is a strong nucleophile and weak base in a polar aprotic solvent: SN2 at the secondary carbon with backside attack and inversion of configuration. Converted from \"give the product\" to multiple choice. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "exam": 3,
+    "points": 3,
+    "source": "Quizzaam_3_Practice p5 Q4-2",
+    "group": "Quizzaam_3_Practice Q4 products",
+    "type": "pick_product",
+    "needs_review": true,
+    "id": "pq3-p5-q4-2",
+    "topic": [
+      "e1",
+      "zaitsev",
+      "solvolysis",
+      "alkene-stereochemistry"
+    ],
+    "difficulty": 3,
+    "prompt": "Give the expected major product: (2S,3S)-3-phenylbutan-2-yl tosylate heated in isopropanol at 100 °C.",
+    "reactant": "C[C@H](OS(=O)(=O)c1ccc(C)cc1)[C@@H](C)c1ccccc1",
+    "reagents": "isopropanol (solvent), 100 °C",
+    "options": [
+      {
+        "id": "E",
+        "smiles": "C/C=C(\\C)c1ccccc1",
+        "text": "(E)-2-phenylbut-2-ene"
+      },
+      {
+        "id": "Z",
+        "smiles": "C/C=C(/C)c1ccccc1",
+        "text": "(Z)-2-phenylbut-2-ene"
+      },
+      {
+        "id": "hof",
+        "smiles": "C=C[C@@H](C)c1ccccc1",
+        "text": "3-phenylbut-1-ene"
+      },
+      {
+        "id": "ether",
+        "smiles": "CCC(C)(OC(C)C)c1ccccc1",
+        "text": "2-isopropoxy-2-phenylbutane"
+      }
+    ],
+    "correct": "E",
+    "explanation": "Weak base/weak nucleophile, polar protic solvent and heat favor E1. Ionization gives a secondary cation (a 1,2-hydride shift to the tertiary benzylic cation is also possible); loss of H⁺ gives the most stable, conjugated trisubstituted alkene. Being E1, it is not stereospecific; the more stable (E) isomer predominates. Caveat: SN1 trapping by isopropanol (an ether) competes; heat was taken to favor elimination. Converted from \"give the product\" to multiple choice. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "exam": 3,
+    "points": 3,
+    "source": "Quizzaam_3_Practice p5 Q4-3",
+    "group": "Quizzaam_3_Practice Q4 products",
+    "type": "pick_product",
+    "needs_review": true,
+    "id": "pq3-p5-q4-3",
+    "topic": [
+      "e2",
+      "hofmann",
+      "bulky-base"
+    ],
+    "difficulty": 2,
+    "prompt": "Give the expected major product: (2S,3S)-3-phenylbutan-2-yl tosylate treated with KOtBu in tBuOH.",
+    "reactant": "C[C@H](OS(=O)(=O)c1ccc(C)cc1)[C@@H](C)c1ccccc1",
+    "reagents": "KOtBu, tBuOH",
+    "options": [
+      {
+        "id": "hof",
+        "smiles": "C=C[C@@H](C)c1ccccc1",
+        "text": "3-phenylbut-1-ene (stereocenter retained)"
+      },
+      {
+        "id": "E",
+        "smiles": "C/C=C(\\C)c1ccccc1",
+        "text": "(E)-2-phenylbut-2-ene"
+      },
+      {
+        "id": "Z",
+        "smiles": "C/C=C(/C)c1ccccc1",
+        "text": "(Z)-2-phenylbut-2-ene"
+      },
+      {
+        "id": "ether",
+        "smiles": "C[C@@H](OC(C)(C)C)[C@@H](C)c1ccccc1",
+        "text": "tert-butyl ether (SN2)"
+      }
+    ],
+    "correct": "hof",
+    "explanation": "KOtBu is a strong, bulky base: E2 with Hofmann selectivity, removing an H from the unhindered CH3 rather than the hindered tertiary benzylic C–H. This matches the course reaction sheet (\"E2-Hoffman\" for this exact substrate type). The benzylic stereocenter is not involved and is retained. Converted from \"give the product\" to multiple choice. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "exam": 3,
+    "points": 3,
+    "source": "Quizzaam_3_Practice p5 Q4-4",
+    "group": "Quizzaam_3_Practice Q4 products",
+    "type": "pick_product",
+    "needs_review": true,
+    "id": "pq3-p5-q4-4",
+    "topic": [
+      "tosylate",
+      "sn2",
+      "acetylide",
+      "stereochemistry"
+    ],
+    "difficulty": 3,
+    "prompt": "Give the expected major product: trans-(1R,3R)-3-methylcyclopentan-1-ol treated with 1. TsCl, pyridine; 2. lithium 3-methylbut-1-yn-1-ide.",
+    "reactant": "C[C@@H]1CC[C@@H](O)C1",
+    "reagents": "1. TsCl, pyridine; 2. (CH3)2CH–C≡C⁻ Li⁺",
+    "options": [
+      {
+        "id": "inv",
+        "smiles": "C[C@@H]1CC[C@H](C#CC(C)C)C1",
+        "text": "cis alkyne (inversion)"
+      },
+      {
+        "id": "ret",
+        "smiles": "C[C@@H]1CC[C@@H](C#CC(C)C)C1",
+        "text": "trans alkyne (retention)"
+      },
+      {
+        "id": "alk4",
+        "smiles": "CC1CC=CC1",
+        "text": "4-methylcyclopentene"
+      },
+      {
+        "id": "alk3",
+        "smiles": "CC1C=CCC1",
+        "text": "3-methylcyclopentene"
+      }
+    ],
+    "correct": "inv",
+    "explanation": "TsCl/pyridine converts the OH into OTs with retention (the C–O bond is not broken). The acetylide then displaces OTs by SN2 with inversion, so the alkyne ends up cis to the methyl. Caveat: Klein notes that acetylides with secondary substrates often give mainly E2; the SN2 answer assumes the question's focus on stereochemistry. Converted from \"give the product\" to multiple choice. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "exam": 3,
+    "points": 3,
+    "source": "Quizzaam_3_Practice p5 Q4-5",
+    "group": "Quizzaam_3_Practice Q4 products",
+    "type": "pick_product",
+    "needs_review": true,
+    "id": "pq3-p5-q4-5",
+    "topic": [
+      "hcl-addition",
+      "markovnikov",
+      "e2",
+      "hofmann"
+    ],
+    "difficulty": 2,
+    "prompt": "Give the expected major product: 1-methylcyclohexene treated with 1. HCl (g), Et2O; 2. KOtBu, tBuOH.",
+    "reactant": "CC1=CCCCC1",
+    "reagents": "1. HCl (g), Et2O; 2. KOtBu, tBuOH",
+    "options": [
+      {
+        "id": "exo",
+        "smiles": "C=C1CCCCC1",
+        "text": "methylenecyclohexane"
+      },
+      {
+        "id": "endo",
+        "smiles": "CC1=CCCCC1",
+        "text": "1-methylcyclohexene"
+      },
+      {
+        "id": "cl",
+        "smiles": "CC1(Cl)CCCCC1",
+        "text": "1-chloro-1-methylcyclohexane"
+      },
+      {
+        "id": "ether",
+        "smiles": "CC1(OC(C)(C)C)CCCCC1",
+        "text": "1-tert-butoxy-1-methylcyclohexane"
+      }
+    ],
+    "correct": "exo",
+    "explanation": "HCl adds Markovnikov (tertiary cation) to give 1-chloro-1-methylcyclohexane. The bulky base KOtBu then does E2 with Hofmann selectivity, removing a CH3 hydrogen, so the net result moves the double bond exocyclic: methylenecyclohexane. Converted from \"give the product\" to multiple choice. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "exam": 3,
+    "points": 3,
+    "source": "Quizzaam_3_Practice p5 Q4-6",
+    "group": "Quizzaam_3_Practice Q4 products",
+    "type": "pick_product",
+    "needs_review": true,
+    "id": "pq3-p5-q4-6",
+    "topic": [
+      "halonium",
+      "iodoetherification",
+      "cyclization",
+      "stereochemistry"
+    ],
+    "difficulty": 3,
+    "prompt": "Give the expected major product: cis-(1S,2S)-2-allylcyclohexan-1-ol treated with I2, THF/H2O, NaHCO3.",
+    "reactant": "C=CC[C@@H]1CCCC[C@@H]1O",
+    "reagents": "I2, THF/H2O, NaHCO3",
+    "options": [
+      {
+        "id": "thf",
+        "smiles": "ICC1C[C@@H]2CCCC[C@@H]2O1",
+        "text": "cis-fused 2-(iodomethyl)octahydrobenzofuran"
+      },
+      {
+        "id": "thp",
+        "smiles": "IC1COC2CCCCC2C1",
+        "text": "3-iodo-octahydrochromene (6-membered ring)"
+      },
+      {
+        "id": "iodohydrin",
+        "smiles": "OC(CI)C[C@@H]1CCCC[C@@H]1O",
+        "text": "iodohydrin (water attack)"
+      },
+      {
+        "id": "diiodide",
+        "smiles": "ICC(I)C[C@@H]1CCCC[C@@H]1O",
+        "text": "1,2-diiodide"
+      }
+    ],
+    "correct": "thf",
+    "explanation": "I2 forms an iodonium ion on the terminal alkene. The neighboring OH (intramolecular, so faster than water) attacks the more substituted internal carbon (Markovnikov, 5-membered ring), anti to the iodonium; NaHCO3 removes the H⁺. The ring fusion stays cis because those two stereocenters are not touched; the new CH(CH2I) center forms as a mixture and is left unspecified. Converted from \"give the product\" to multiple choice. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "id": "pq3-p7-q5b",
+    "exam": 3,
+    "topic": [
+      "spectroscopy",
+      "nmr",
+      "ir",
+      "mass-spec",
+      "structure-determination"
+    ],
+    "points": 7,
+    "source": "Quizzaam_3_Practice p7-8 Q5b",
+    "group": "Quizzaam_3_Practice Q5 epoxide",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "spectro",
+    "prompt": "Unfortunately the researchers isolated a different product from the H2SO4/H2O reaction of 2-(3,3-dimethyloxiran-2-yl)ethan-1-ol. MS: m/z 116 (5.00%), 117 (0.335%). IR: 3400, 2980, 1720 (strong), 1350, 1225, 1115 cm⁻¹. Propose the structure, then assign each ¹H signal. (¹H shifts read from the printed spectrum.)",
+    "formula": "C6H12O2",
+    "ms": "m/z 116 (M, 5.00%), 117 (M+1, 0.335%) → M+1/M = 6.7% ≈ 6 C",
+    "c13": [
+      "213.6",
+      "58.6",
+      "44.5",
+      "41.0",
+      "17.6"
+    ],
+    "h1": [
+      {
+        "shift": "~6.35",
+        "mult": "br s",
+        "integ": "1H"
+      },
+      {
+        "shift": "~3.82",
+        "mult": "t",
+        "integ": "2H"
+      },
+      {
+        "shift": "~3.12",
+        "mult": "t",
+        "integ": "2H"
+      },
+      {
+        "shift": "~2.58",
+        "mult": "septet",
+        "integ": "1H"
+      },
+      {
+        "shift": "~1.05",
+        "mult": "d",
+        "integ": "6H"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "ketone",
+        "smiles": "CC(C)C(=O)CCO",
+        "text": "1-hydroxy-4-methylpentan-3-one. Ha: O–H; Hb: CH2–OH; Hc: CH2–C=O; Hd: CH(CH3)2; He: CH(CH3)2"
+      },
+      {
+        "id": "thf",
+        "smiles": "CC1(C)OCCC1O",
+        "text": "2,2-dimethyltetrahydrofuran-3-ol (the anticipated product). Ha: O–H; Hb: ring O–CH2; Hc: ring CH2; Hd: CH–OH; He: C(CH3)2"
+      },
+      {
+        "id": "aldehyde",
+        "smiles": "CC(C)(CCO)C=O",
+        "text": "4-hydroxy-2,2-dimethylbutanal. Ha: CHO; Hb: CH2–OH; Hc: CH2; Hd: O–H; He: C(CH3)2"
+      },
+      {
+        "id": "methylketone",
+        "smiles": "CC(=O)C(C)CCO",
+        "text": "5-hydroxy-3-methylpentan-2-one. Ha: O–H; Hb: CH2–OH; Hc: CH2; Hd: CH(CH3); He: C(=O)CH3 and CH–CH3"
+      }
+    ],
+    "correct": "ketone",
+    "hLabels": [
+      "Ha",
+      "Hb",
+      "Hc",
+      "Hd",
+      "He"
+    ],
+    "signalToLabel": [
+      "Ha",
+      "Hb",
+      "Hc",
+      "Hd",
+      "He"
+    ],
+    "explanation": "M+1/M = 0.335/5.00 = 6.7% → 6 carbons; M = 116 → C6H12O2 (1 degree of unsaturation). IR 3400 (O–H) and 1720 (ketone C=O); ¹³C 213.6 (ketone) and only 5 signals (two equivalent CH3). ¹H: 6H doublet + 1H septet = isopropyl on the C=O; two CH2 triplets (CH2CH2) with one on O (3.8). Structure: HOCH2CH2C(=O)CH(CH3)2, from a Meinwald rearrangement (hydride shift) instead of cyclization. Shifts are approximate readings of the printed spectrum. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  }
+]

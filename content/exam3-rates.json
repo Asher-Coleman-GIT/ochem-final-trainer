@@ -1,0 +1,305 @@
+[
+  {
+    "id": "q3key-p1-q1a",
+    "exam": 3,
+    "topic": [
+      "sn2",
+      "allylic",
+      "rates"
+    ],
+    "points": 2,
+    "source": "Quiz_3_Key p1 Q1A",
+    "group": "Quiz_3_Key Q1 faster",
+    "difficulty": 1,
+    "type": "pick_faster",
+    "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both substrates are treated with NaSPh in DMSO (SN2 substitution of Br by SPh).",
+    "options": [
+      {
+        "id": "allyl",
+        "smiles": "C/C=C/CBr",
+        "text": "(E)-1-bromobut-2-ene + NaSPh, DMSO → (E)-but-2-enyl phenyl sulfide"
+      },
+      {
+        "id": "butyl",
+        "smiles": "CCCCBr",
+        "text": "1-bromobutane + NaSPh, DMSO → butyl phenyl sulfide"
+      }
+    ],
+    "correct": "allyl",
+    "explanation": "Key circles the allylic bromide. PhS⁻ is a strong nucleophile in a polar aprotic solvent, so both react by SN2. In the allylic SN2 transition state the adjacent C=C π system overlaps with the p-orbital at the reacting carbon, which lowers the TS energy, so allylic halides react faster than simple primary halides. (On the quiz the bottom product is printed with a C=C, apparently a copy slip; the saturated product is described here.)"
+  },
+  {
+    "id": "q3key-p1-q1b",
+    "exam": 3,
+    "topic": [
+      "sn1",
+      "benzylic",
+      "carbocation",
+      "rates",
+      "edg-ewg"
+    ],
+    "points": 2,
+    "source": "Quiz_3_Key p1 Q1B",
+    "group": "Quiz_3_Key Q1 faster",
+    "difficulty": 2,
+    "type": "pick_faster",
+    "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both substrates are heated in acetic acid (solvolysis to the acetate).",
+    "options": [
+      {
+        "id": "ome",
+        "smiles": "COc1ccc(C(C)Br)cc1",
+        "text": "1-(4-methoxyphenyl)ethyl bromide, AcOH, heat → acetate"
+      },
+      {
+        "id": "no2",
+        "smiles": "CC(Br)c1ccc([N+](=O)[O-])cc1",
+        "text": "1-(4-nitrophenyl)ethyl bromide, AcOH, heat → acetate"
+      }
+    ],
+    "correct": "ome",
+    "explanation": "Key circles the p-methoxy substrate. A weak nucleophile and a polar protic solvent with heat mean SN1. The rate-determining step forms a secondary benzylic carbocation. The para-OMe donates its lone pair by resonance into the ring and onto the benzylic carbon, which stabilizes the cation. The para-NO2 withdraws electron density and destabilizes it."
+  },
+  {
+    "id": "q3key-p1-q1c",
+    "exam": 3,
+    "topic": [
+      "sn1",
+      "oxocarbenium",
+      "carbocation",
+      "rates"
+    ],
+    "points": 2,
+    "source": "Quiz_3_Key p1 Q1C",
+    "group": "Quiz_3_Key Q1 faster",
+    "difficulty": 2,
+    "type": "pick_faster",
+    "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both tertiary alcohols are treated with H2SO4 in MeOH (OH → OMe).",
+    "options": [
+      {
+        "id": "cyhex",
+        "smiles": "CC1(O)CCCCC1",
+        "text": "1-methylcyclohexanol, H2SO4, MeOH → 1-methoxy-1-methylcyclohexane"
+      },
+      {
+        "id": "thp",
+        "smiles": "CC1(O)CCCCO1",
+        "text": "2-methyltetrahydropyran-2-ol, H2SO4, MeOH → 2-methoxy-2-methyltetrahydropyran"
+      }
+    ],
+    "correct": "thp",
+    "explanation": "Key circles the tetrahydropyran. Both react by SN1 (protonate OH, lose water, trap with MeOH). The cation next to the ring oxygen is an oxocarbenium ion: the O lone pair donates into the empty p-orbital (C=O⁺ resonance form, every atom with an octet). It forms much faster than the ordinary tertiary carbocation."
+  },
+  {
+    "id": "q3key-p1-q1d",
+    "exam": 3,
+    "topic": [
+      "sn1",
+      "leaving-group",
+      "allylic",
+      "rates"
+    ],
+    "points": 2,
+    "source": "Quiz_3_Key p1 Q1D",
+    "group": "Quiz_3_Key Q1 faster",
+    "difficulty": 1,
+    "type": "pick_faster",
+    "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both substrates are heated in ethanol (solvolysis to the ethyl ether).",
+    "options": [
+      {
+        "id": "iodide",
+        "smiles": "CC1(I)CCCC=C1",
+        "text": "3-iodo-3-methylcyclohexene, EtOH, heat → 3-ethoxy-3-methylcyclohexene"
+      },
+      {
+        "id": "chloride",
+        "smiles": "CC1(Cl)CCCC=C1",
+        "text": "3-chloro-3-methylcyclohexene, EtOH, heat → 3-ethoxy-3-methylcyclohexene"
+      }
+    ],
+    "correct": "iodide",
+    "explanation": "Key circles the iodide. Both form the same tertiary allylic cation by SN1, so only the leaving group differs. Leaving-group loss is rate-determining, and I⁻ is a better leaving group than Cl⁻ (weaker base, weaker C–I bond, more polarizable). The iodide ionizes faster."
+  },
+  {
+    "id": "q3key-p1-q1e",
+    "exam": 3,
+    "topic": [
+      "hydroboration",
+      "alkenes",
+      "enol-ether",
+      "rates"
+    ],
+    "points": 2,
+    "source": "Quiz_3_Key p1 Q1E",
+    "group": "Quiz_3_Key Q1 faster",
+    "difficulty": 2,
+    "type": "pick_faster",
+    "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both alkenes are treated with BH3·SMe2 (hydroboration: syn addition of H–BH2).",
+    "options": [
+      {
+        "id": "enolether",
+        "smiles": "CC1=CCCCO1",
+        "text": "6-methyl-3,4-dihydro-2H-pyran + BH3·SMe2 → cis-(2-methyltetrahydropyran-3-yl)borane"
+      },
+      {
+        "id": "alkene",
+        "smiles": "CC1=CCCCC1",
+        "text": "1-methylcyclohexene + BH3·SMe2 → trans-(2-methylcyclohexyl)borane"
+      }
+    ],
+    "correct": "enolether",
+    "explanation": "Key circles the dihydropyran (an enol ether). The ring O donates its lone pair into the C=C, so the alkene is much more electron-rich and attacks the electron-poor (empty p-orbital) borane faster. Partial positive charge builds on the carbon bearing O in the TS, and the O lone pair stabilizes it. B adds to the β-carbon, H to the O-bearing carbon, syn. (The key gives no written reason; this is the standard argument.)"
+  },
+  {
+    "id": "q3key-p1-q1f",
+    "exam": 3,
+    "topic": [
+      "sn2",
+      "sterics",
+      "rates",
+      "stereochemistry"
+    ],
+    "points": 2,
+    "source": "Quiz_3_Key p1 Q1F",
+    "group": "Quiz_3_Key Q1 faster",
+    "difficulty": 1,
+    "type": "pick_faster",
+    "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both secondary mesylates are treated with NaCN in DMF (SN2 with inversion).",
+    "options": [
+      {
+        "id": "pentyl",
+        "smiles": "CCC[C@@H](C)OS(C)(=O)=O",
+        "text": "(R)-pentan-2-yl mesylate + NaCN, DMF → (S)-2-methylpentanenitrile"
+      },
+      {
+        "id": "branched",
+        "smiles": "CC[C@H](C)[C@H](OS(C)(=O)=O)C(C)C",
+        "text": "(3R,4S)-2,4-dimethylhexan-3-yl mesylate + NaCN, DMF → (3S,4S)-nitrile"
+      }
+    ],
+    "correct": "pentyl",
+    "explanation": "Key circles the pentan-2-yl mesylate. Both are SN2 reactions (strong nucleophile, polar aprotic solvent) with backside attack and inversion. The second substrate has branching on both β-carbons (isopropyl and sec-butyl), which blocks the backside approach of CN⁻ and raises the TS energy."
+  },
+  {
+    "id": "pq3-p2-q1a",
+    "exam": 3,
+    "topic": [
+      "sn1",
+      "benzylic",
+      "edg-ewg",
+      "rates"
+    ],
+    "points": 5,
+    "source": "Quizzaam_3_Practice p2 Q1A",
+    "group": "Quizzaam_3_Practice Q1 faster",
+    "difficulty": 1,
+    "needs_review": true,
+    "type": "pick_faster",
+    "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both substrates are heated in methanol (solvolysis to the methyl ether).",
+    "options": [
+      {
+        "id": "ome",
+        "smiles": "COc1ccc(C(C)Br)cc1",
+        "text": "1-(4-methoxyphenyl)ethyl bromide, MeOH, heat → methyl ether"
+      },
+      {
+        "id": "no2",
+        "smiles": "CC(Br)c1ccc([N+](=O)[O-])cc1",
+        "text": "1-(4-nitrophenyl)ethyl bromide, MeOH, heat → methyl ether"
+      }
+    ],
+    "correct": "ome",
+    "explanation": "Weak nucleophile, polar protic solvent, heat: SN1. The rate depends on forming the benzylic carbocation; the para-OMe stabilizes it by resonance donation, the para-NO2 destabilizes it. Same logic as Quiz 3 Q1B. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "id": "pq3-p2-q1b",
+    "exam": 3,
+    "topic": [
+      "sn2",
+      "benzylic",
+      "edg-ewg",
+      "rates"
+    ],
+    "points": 5,
+    "source": "Quizzaam_3_Practice p2 Q1B",
+    "group": "Quizzaam_3_Practice Q1 faster",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "pick_faster",
+    "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both substrates are heated with NaCN (substitution of Br by CN).",
+    "options": [
+      {
+        "id": "ome",
+        "smiles": "COc1ccc(C(C)Br)cc1",
+        "text": "1-(4-methoxyphenyl)ethyl bromide, NaCN, heat → nitrile"
+      },
+      {
+        "id": "no2",
+        "smiles": "CC(Br)c1ccc([N+](=O)[O-])cc1",
+        "text": "1-(4-nitrophenyl)ethyl bromide, NaCN, heat → nitrile"
+      }
+    ],
+    "correct": "no2",
+    "explanation": "Assumed intent (paired with part A): CN⁻ is a strong nucleophile, so this is SN2 and carbocation stability no longer controls the rate. The electron-withdrawing NO2 makes the benzylic carbon more electrophilic (δ+), so the nitro substrate reacts faster. Caveat: real benzylic SN2 rates often show a U-shaped substituent dependence, and a p-OMe substrate can drift toward SN1 — confirm the intended answer with the instructor. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "id": "pq3-p2-q1c",
+    "exam": 3,
+    "topic": [
+      "sn1",
+      "oxocarbenium",
+      "rates"
+    ],
+    "points": 5,
+    "source": "Quizzaam_3_Practice p2 Q1C",
+    "group": "Quizzaam_3_Practice Q1 faster",
+    "difficulty": 1,
+    "needs_review": true,
+    "type": "pick_faster",
+    "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both tertiary alcohols are treated with H2SO4 in MeOH (OH → OMe).",
+    "options": [
+      {
+        "id": "cyhex",
+        "smiles": "CC1(O)CCCCC1",
+        "text": "1-methylcyclohexanol, H2SO4, MeOH"
+      },
+      {
+        "id": "thp",
+        "smiles": "CC1(O)CCCCO1",
+        "text": "2-methyltetrahydropyran-2-ol, H2SO4, MeOH"
+      }
+    ],
+    "correct": "thp",
+    "explanation": "SN1 via the carbocation; next to the ring O it is an oxocarbenium ion stabilized by the O lone pair, so the THP substrate is faster. Same pair as Quiz 3 Q1C. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  },
+  {
+    "id": "pq3-p2-q1d",
+    "exam": 3,
+    "topic": [
+      "sn1",
+      "leaving-group",
+      "allylic",
+      "rates"
+    ],
+    "points": 5,
+    "source": "Quizzaam_3_Practice p2 Q1D",
+    "group": "Quizzaam_3_Practice Q1 faster",
+    "difficulty": 1,
+    "needs_review": true,
+    "type": "pick_faster",
+    "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both substrates are treated with ethanol (solvolysis to the ethyl ether).",
+    "options": [
+      {
+        "id": "iodide",
+        "smiles": "CC1(I)CCC=C1",
+        "text": "3-iodo-3-methylcyclopentene, EtOH → 3-ethoxy-3-methylcyclopentene"
+      },
+      {
+        "id": "chloride",
+        "smiles": "CC1(Cl)CCC=C1",
+        "text": "3-chloro-3-methylcyclopentene, EtOH → 3-ethoxy-3-methylcyclopentene"
+      }
+    ],
+    "correct": "iodide",
+    "explanation": "Both ionize to the same tertiary allylic cation (SN1); only the leaving group differs, and I⁻ is the better leaving group. Same logic as Quiz 3 Q1D. NO KEY EXISTS for this practice quiz; the answer is agent-worked."
+  }
+]
