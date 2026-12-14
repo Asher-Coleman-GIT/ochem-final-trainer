@@ -1,28 +1,79 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { loadAllProblems } from './engine/content';
-import type { MechanismProblem } from './engine/types';
-import MechanismPlayer from './modes/MechanismPlayer';
+import { loadState, recordAttempt, saveState, type AppState, type Flag } from './modes/store';
+import Practice from './modes/Practice';
+import Exam from './modes/Exam';
+import Review from './modes/Review';
+import Audit from './modes/Audit';
 
-const DEMO_ID = 'demo-sn2-ch3br-oh';
+const TABS = [
+  { id: 'practice', label: 'Practice' },
+  { id: 'exam', label: 'Exam' },
+  { id: 'review', label: 'Review' },
+  { id: 'audit', label: 'Audit' },
+] as const;
+type Tab = (typeof TABS)[number]['id'];
+
+const tabFromHash = (): Tab => {
+  const h = window.location.hash.replace(/^#\/?/, '');
+  return (TABS.find((t) => t.id === h)?.id ?? 'practice') as Tab;
+};
+
+/** Shared handle on the persisted state that every mode receives. */
+export interface Store {
+  state: AppState;
+  record: (id: string, score: number) => void;
+  setFlag: (id: string, flag: Flag | null) => void;
+}
 
 export default function App() {
-  const [demo] = useState(
-    () => loadAllProblems().find((p): p is MechanismProblem => p.type === 'mechanism' && p.id === DEMO_ID) ?? null,
-  );
-  const [score, setScore] = useState<number | null>(null);
-  const onDone = useCallback((s: number) => setScore(s), []);
+  const problems = useMemo(() => loadAllProblems(), []);
+  const [state, setState] = useState<AppState>(() => loadState());
+  const [tab, setTab] = useState<Tab>(tabFromHash);
+  // Modes stay mounted once visited, so an exam in progress survives a tab switch.
+  const [visited, setVisited] = useState<Set<Tab>>(() => new Set([tabFromHash()]));
+
+  useEffect(() => {
+    const on = () => {
+      const t = tabFromHash();
+      setTab(t);
+      setVisited((v) => (v.has(t) ? v : new Set(v).add(t)));
+    };
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+
+  const update = useCallback((f: (s: AppState) => AppState) => {
+    setState((s) => {
+      const n = f(s);
+      saveState(n);
+      return n;
+    });
+  }, []);
+  const store: Store = useMemo(() => ({
+    state,
+    record: (id, score) => update((s) => recordAttempt(s, id, score, Date.now())),
+    setFlag: (id, flag) => update((s) => {
+      const flags = { ...s.flags };
+      if (flag) flags[id] = flag; else delete flags[id];
+      return { ...s, flags };
+    }),
+  }), [state, update]);
+
   return (
-    <main style={{ maxWidth: 640, margin: '0 auto', padding: '8px 12px', fontFamily: 'system-ui, sans-serif' }}>
-      <h1 style={{ fontSize: 22, margin: '8px 0' }}>OChem Final Trainer</h1>
-      {demo ? (
-        <>
-          <p>{demo.prompt}</p>
-          <MechanismPlayer problem={demo} onDone={onDone} immediateFeedback />
-          {score !== null && <p data-testid="final-score">Recorded score: {Math.round(score * 100)}%</p>}
-        </>
-      ) : (
-        <p role="alert">Demo problem {DEMO_ID} not found in content/.</p>
-      )}
-    </main>
+    <div className="app">
+      <header className="topbar">
+        <h1>OChem Final Trainer <span className="muted" style={{ fontWeight: 400, fontSize: 13 }}>CHEM 2311</span></h1>
+        <nav className="tabs">
+          {TABS.map((t) => (
+            <a key={t.id} href={`#/${t.id}`} aria-current={tab === t.id ? 'page' : undefined}>{t.label}</a>
+          ))}
+        </nav>
+      </header>
+      {visited.has('practice') && <div data-mode="practice" hidden={tab !== 'practice'}><Practice problems={problems} store={store} /></div>}
+      {visited.has('exam') && <div data-mode="exam" hidden={tab !== 'exam'}><Exam problems={problems} store={store} /></div>}
+      {tab === 'review' && <div data-mode="review"><Review problems={problems} store={store} /></div>}
+      {tab === 'audit' && <div data-mode="audit"><Audit problems={problems} store={store} /></div>}
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import type { PointerEvent } from 'react';
+import { useId, type PointerEvent } from 'react';
 import type { Arrow, ElectronSource } from '../engine/types';
 import type { RenderedMol } from './molsvg';
 import { arrowGeometry } from './interaction';
@@ -19,9 +19,14 @@ export default function ArrowLayer({
   mol: RenderedMol;
   arrows: { arrow: Arrow; tone: ArrowTone }[];
   selected: ElectronSource | null;
-  onTap: (x: number, y: number) => void;
+  /** Omit for a read-only (non-interactive) overlay, e.g. the Audit key view. */
+  onTap?: (x: number, y: number) => void;
 }) {
+  // Marker ids must be unique per instance: several layers can share one page (Audit, Exam).
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const markerId = (t: ArrowTone) => `head-${t}-${uid}`;
   const handle = (e: PointerEvent<SVGSVGElement>) => {
+    if (!onTap) return;
     const r = e.currentTarget.getBoundingClientRect();
     onTap(((e.clientX - r.left) * mol.width) / r.width, ((e.clientY - r.top) * mol.height) / r.height);
   };
@@ -43,14 +48,14 @@ export default function ArrowLayer({
   return (
     <svg
       viewBox={`0 0 ${mol.width} ${mol.height}`}
-      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', touchAction: 'manipulation', cursor: 'pointer' }}
-      onPointerUp={handle}
-      role="application"
-      aria-label="Arrow-pushing canvas: tap a lone pair or bond, then where the electrons go"
+      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', touchAction: 'manipulation', cursor: onTap ? 'pointer' : 'default', pointerEvents: onTap ? 'auto' : 'none' }}
+      onPointerUp={onTap ? handle : undefined}
+      role={onTap ? 'application' : 'img'}
+      aria-label={onTap ? 'Arrow-pushing canvas: tap a lone pair or bond, then where the electrons go' : 'Curved arrows'}
     >
       <defs>
         {(Object.keys(COLORS) as ArrowTone[]).map((t) => (
-          <marker key={t} id={`head-${t}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <marker key={t} id={markerId(t)} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill={COLORS[t]} />
           </marker>
         ))}
@@ -66,7 +71,7 @@ export default function ArrowLayer({
         } catch {
           return null;
         }
-        return <path key={i} d={d} fill="none" stroke={COLORS[tone]} strokeWidth={2.2} markerEnd={`url(#head-${tone})`} />;
+        return <path key={i} d={d} fill="none" stroke={COLORS[tone]} strokeWidth={2.2} markerEnd={`url(#${markerId(tone)})`} />;
       })}
     </svg>
   );
