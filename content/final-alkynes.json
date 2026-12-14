@@ -1,0 +1,1058 @@
+[
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 10,
+    "id": "final-alkynes-hydration-mech",
+    "topic": [
+      "alkynes",
+      "alkyne-hydration",
+      "markovnikov",
+      "tautomerization",
+      "enol",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p5 H2SO4/H2O alkyne hydration (Markovnikov, enol to ketone)",
+    "group": "ALL_REACTIONS_ANSWERS p5 alkyne hydration",
+    "difficulty": 2,
+    "prompt": "Pent-1-yne is treated with H2SO4 in H2O. Push arrows for the Markovnikov addition of water to give the enol, and for the acid-catalyzed tautomerization of the enol to the ketone. (H–A = the acid; A⁻ = its conjugate base.)",
+    "steps": [
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2]#[CH:1].[H:901][*:902].[O:30]([H:31])[H:32]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                1,
+                901
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                901,
+                902
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 902
+            }
+          }
+        ],
+        "label": "protonation (Markovnikov)",
+        "hint": "Put H⁺ on the terminal CH so the (vinyl) cation is on the internal, more substituted carbon."
+      },
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C+:2]=[CH:1][H:901].[*-:902].[O:30]([H:31])[H:32]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 30
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                30,
+                2
+              ]
+            }
+          }
+        ],
+        "label": "water attacks the cation",
+        "hint": "Water adds to the cationic carbon."
+      },
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2](=[CH:1][H:901])[O+:30]([H:31])[H:32].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 902
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                902,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "deprotonation → enol",
+        "hint": "Remove H⁺ from the oxonium ion; this gives the enol drawn in brackets on the sheet."
+      },
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2](=[CH:1][H:901])[O:30][H:32].[H:31][*:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 30
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                2
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                1
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                1,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                31,
+                902
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 902
+            }
+          }
+        ],
+        "label": "tautomerization 1: C-protonation",
+        "hint": "The enol is electron-rich: the O lone pair pushes into C=C and the C=C picks up H⁺ on carbon, giving a protonated ketone."
+      },
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2](=[O+:30][H:32])[CH:1]([H:901])[H:31].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 902
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                902,
+                32
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                32
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "tautomerization 2: O-deprotonation",
+        "hint": "Remove H⁺ from oxygen to give the neutral ketone."
+      },
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2](=[O:30])[CH:1]([H:901])[H:31].[H:32][*:902]",
+        "arrows": []
+      }
+    ],
+    "product": "CCCC(C)=O",
+    "explanation": "Sheet: Markovnikov addition gives the enol (in brackets), which tautomerizes to the keto form (pentan-2-one); the equilibrium lies far toward the ketone. H⁺ adds to the terminal carbon so the cation is on C2; water attacks, loss of H⁺ gives the enol. Acid-catalyzed tautomerization: protonate the enol on carbon (oxocarbenium ion), then remove the O–H proton. (Klein usually adds HgSO4 to speed up alkyne hydration; the sheet writes only H2SO4/H2O.)"
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alkynes-hydration-pick",
+    "topic": [
+      "alkynes",
+      "alkyne-hydration",
+      "markovnikov",
+      "tautomerization"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p5 H2SO4/H2O alkyne hydration (Markovnikov, enol to ketone)",
+    "group": "ALL_REACTIONS_ANSWERS p5 alkyne hydration",
+    "difficulty": 1,
+    "prompt": "Choose the isolated product of pent-1-yne with H2SO4, H2O.",
+    "reactant": "CCCC#C",
+    "reagents": "H2SO4, H2O",
+    "options": [
+      {
+        "id": "ket",
+        "smiles": "CCCC(C)=O",
+        "text": "pentan-2-one"
+      },
+      {
+        "id": "ald",
+        "smiles": "CCCCC=O",
+        "text": "pentanal"
+      },
+      {
+        "id": "enol",
+        "smiles": "C=C(O)CCC",
+        "text": "pent-1-en-2-ol (enol)"
+      },
+      {
+        "id": "ol",
+        "smiles": "CCCC(C)O",
+        "text": "pentan-2-ol"
+      }
+    ],
+    "correct": "ket",
+    "explanation": "Markovnikov addition of water puts OH on C2, giving an enol that tautomerizes to the more stable keto form: pentan-2-one. The enol is only an intermediate. Pentanal is the hydroboration–oxidation (anti-Markovnikov) product. Only one equivalent of water adds, so no alcohol forms."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 12,
+    "id": "final-alkynes-hydroboration-mech",
+    "topic": [
+      "alkynes",
+      "hydroboration-oxidation",
+      "anti-markovnikov",
+      "tautomerization",
+      "enol",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p5 BH3; H2O2/NaOH alkyne hydroboration (anti-Markovnikov, enol to aldehyde)",
+    "group": "ALL_REACTIONS_ANSWERS p5 alkyne hydroboration",
+    "difficulty": 3,
+    "prompt": "Pent-1-yne is treated with 1. BH3, then 2. H2O2, NaOH. Push arrows for hydroboration, oxidation of the vinylborane, and conversion of the enolate/enol to the aldehyde. (HOO⁻ and HO⁻ come from H2O2 + NaOH.)",
+    "steps": [
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2]#[CH:1].[H:20][BH2:21].[O-:22][OH:23].[OH:25][H:26]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                1,
+                21
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                20,
+                21
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                2
+              ]
+            }
+          }
+        ],
+        "label": "hydroboration (concerted, syn)",
+        "hint": "B adds to the terminal (less hindered) carbon and H to C2 in one step."
+      },
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2]([H:20])=[CH:1][BH2:21].[O-:22][OH:23].[OH:25][H:26]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 22
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                22,
+                21
+              ]
+            }
+          }
+        ],
+        "label": "hydroperoxide attacks boron",
+        "hint": "HOO⁻ adds to the empty p orbital on B."
+      },
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2]([H:20])=[CH:1][BH2-:21][O:22][OH:23].[OH:25][H:26]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                21
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                1,
+                22
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                22,
+                23
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 23
+            }
+          }
+        ],
+        "label": "1,2-shift from B to O, hydroxide leaves",
+        "hint": "The vinyl group migrates from B to O as the O–O bond breaks."
+      },
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2]([H:20])=[CH:1][O:22][BH2:21].[OH-:23].[OH:25][H:26]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 23
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                23,
+                21
+              ]
+            }
+          }
+        ],
+        "label": "hydroxide attacks boron",
+        "hint": "HO⁻ adds to boron."
+      },
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2]([H:20])=[CH:1][O:22][BH2-:21][OH:23].[OH:25][H:26]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                21,
+                22
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 22
+            }
+          }
+        ],
+        "label": "enolate leaves boron",
+        "hint": "The B–O bond breaks; the oxygen leaves as an enolate (the conjugate base of the enol on the sheet)."
+      },
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2]([H:20])=[CH:1][O-:22].[BH2:21][OH:23].[OH:25][H:26]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 22
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                22,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                2,
+                26
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                25,
+                26
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 25
+            }
+          }
+        ],
+        "label": "tautomerization: C-protonation of the enolate",
+        "hint": "The O⁻ lone pair re-forms C=O while the C=C takes H⁺ from water on carbon (enol/enolate → keto)."
+      },
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2]([H:20])([H:26])[CH:1]=[O:22].[BH2:21][OH:23].[OH-:25]",
+        "arrows": []
+      }
+    ],
+    "product": "CCCCC=O",
+    "explanation": "Sheet: anti-Markovnikov addition gives the enol (in brackets) with OH on the terminal carbon, which tautomerizes to the aldehyde, pentanal. H–BH2 adds syn across one π bond with B on the terminal carbon. Oxidation (HOO⁻ addition, B→O shift, B–O hydrolysis) releases the enolate; under the basic conditions the enol/enolate is protonated on carbon to give the keto (aldehyde) form. Here the enolate is protonated directly on carbon; on the sheet this appears as enol → keto. (Klein uses a bulky borane such as 9-BBN or disiamylborane so that only one π bond reacts; the sheet writes BH3.)"
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alkynes-hydroboration-pick",
+    "topic": [
+      "alkynes",
+      "hydroboration-oxidation",
+      "anti-markovnikov",
+      "tautomerization"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p5 BH3; H2O2/NaOH alkyne hydroboration (anti-Markovnikov, enol to aldehyde)",
+    "group": "ALL_REACTIONS_ANSWERS p5 alkyne hydroboration",
+    "difficulty": 1,
+    "prompt": "Choose the isolated product of pent-1-yne with 1. BH3; 2. H2O2, NaOH.",
+    "reactant": "CCCC#C",
+    "reagents": "1. BH3; 2. H2O2, NaOH",
+    "options": [
+      {
+        "id": "ald",
+        "smiles": "CCCCC=O",
+        "text": "pentanal"
+      },
+      {
+        "id": "ket",
+        "smiles": "CCCC(C)=O",
+        "text": "pentan-2-one"
+      },
+      {
+        "id": "enol",
+        "smiles": "CCC/C=C/O",
+        "text": "(E)-pent-1-en-1-ol (enol)"
+      },
+      {
+        "id": "ol",
+        "smiles": "CCCCCO",
+        "text": "pentan-1-ol"
+      },
+      {
+        "id": "acid",
+        "smiles": "CCCCC(=O)O",
+        "text": "pentanoic acid"
+      }
+    ],
+    "correct": "ald",
+    "explanation": "Hydroboration puts B (and later OH) on the terminal carbon (anti-Markovnikov). The resulting enol tautomerizes to the aldehyde, pentanal. Pentan-2-one is the Markovnikov (H2SO4/H2O) product. H2O2/NaOH does not oxidize the aldehyde to the acid."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 4,
+    "id": "final-alkynes-alkylation-mech",
+    "topic": [
+      "alkynes",
+      "acetylide",
+      "acid-base",
+      "sn2",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p5 BuLi then MeI alkyne deprotonation/alkylation",
+    "group": "ALL_REACTIONS_ANSWERS p5 alkyne alkylation",
+    "difficulty": 1,
+    "prompt": "Pent-1-yne (terminal C–H pKa ≈ 25) is treated with 1. n-BuLi, THF; 2. MeI. Push arrows for both steps. (n-BuLi is drawn with a covalent C–Li bond.)",
+    "steps": [
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2]#[C:1][H:6].[CH3:13][CH2:12][CH2:11][CH2:10][Li:14].[CH3:15][I:16]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                10,
+                14
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                10,
+                6
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                6
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 1
+            }
+          }
+        ],
+        "label": "deprotonation by BuLi",
+        "hint": "The C–Li bond electrons (a carbanion, pKa of butane ≈ 50) take the terminal alkyne H (pKa ≈ 25)."
+      },
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2]#[C-:1].[Li+:14].[CH3:13][CH2:12][CH2:11][CH2:10][H:6].[CH3:15][I:16]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 1
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                1,
+                15
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                15,
+                16
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 16
+            }
+          }
+        ],
+        "label": "SN2 on methyl iodide",
+        "hint": "The acetylide attacks the CH3 carbon from the back and iodide leaves."
+      },
+      {
+        "smiles": "[CH3:5][CH2:4][CH2:3][C:2]#[C:1][CH3:15].[Li+:14].[CH3:13][CH2:12][CH2:11][CH2:10][H:6].[I-:16]",
+        "arrows": []
+      }
+    ],
+    "product": "CCCC#CC",
+    "explanation": "Sheet: pKa ≈ 25 for the terminal alkyne C–H. BuLi (conjugate acid butane, pKa ≈ 50) deprotonates it completely to the lithium acetylide; the acetylide is a strong nucleophile that does SN2 on MeI (unhindered methyl halide), giving hex-2-yne."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alkynes-alkylation-pick",
+    "topic": [
+      "alkynes",
+      "acetylide",
+      "sn2"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p5 BuLi then MeI alkyne deprotonation/alkylation",
+    "group": "ALL_REACTIONS_ANSWERS p5 alkyne alkylation",
+    "difficulty": 1,
+    "prompt": "Choose the product of pent-1-yne treated with 1. n-BuLi, THF; 2. MeI.",
+    "reactant": "CCCC#C",
+    "reagents": "1. n-BuLi, THF; 2. MeI",
+    "options": [
+      {
+        "id": "hex",
+        "smiles": "CCCC#CC",
+        "text": "hex-2-yne"
+      },
+      {
+        "id": "non",
+        "smiles": "CCCCC#CCCC",
+        "text": "non-4-yne"
+      },
+      {
+        "id": "iodo",
+        "smiles": "CCCC#CI",
+        "text": "1-iodopent-1-yne"
+      },
+      {
+        "id": "ene",
+        "smiles": "CCC/C=C/C",
+        "text": "(E)-hex-2-ene"
+      }
+    ],
+    "correct": "hex",
+    "explanation": "BuLi acts as a base (removes the terminal alkyne H); the acetylide then does SN2 on MeI to add a methyl group: hex-2-yne. BuLi is not the alkylating agent, and nothing reduces the triple bond."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 8,
+    "id": "final-alkynes-h2-full-mech",
+    "topic": [
+      "alkynes",
+      "hydrogenation",
+      "syn-addition",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p5 H2 Pd/C saturation of alkyne",
+    "group": "ALL_REACTIONS_ANSWERS p5 alkyne H2 Pd/C",
+    "difficulty": 2,
+    "needs_review": true,
+    "prompt": "Prop-1-ynylcyclohexane is treated with H2 (2 equiv), Pd/C. Push arrows for the delivery of the four H atoms from the metal surface (each H–Pd–H unit models one H2 on the surface).",
+    "steps": [
+      {
+        "smiles": "[CH3:1][C:2]#[C:3][CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[H:20][Pd:22][H:21].[H:23][Pd:25][H:24]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                3
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                3,
+                22
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                22,
+                20
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                2
+              ]
+            }
+          }
+        ],
+        "label": "first H delivered (alkyne inserts into Pd–H)",
+        "hint": "One surface H goes to C2 while C3 bonds to Pd."
+      },
+      {
+        "smiles": "[CH3:1][C:2]([H:20])=[C:3]([Pd:22][H:21])[CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[H:23][Pd:25][H:24]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                22,
+                3
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                3,
+                21
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                21,
+                22
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 22
+            }
+          }
+        ],
+        "label": "second H delivered from the same face",
+        "hint": "The second H joins C3 on the same side as the first: cis alkene."
+      },
+      {
+        "smiles": "[H:20]/[C:2]([CH3:1])=[C:3](\\[H:21])[CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[Pd:22].[H:23][Pd:25][H:24]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                3
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                3,
+                25
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                25,
+                23
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                23,
+                2
+              ]
+            }
+          }
+        ],
+        "label": "third H delivered (alkene inserts into Pd–H)",
+        "hint": "Pd/C does not stop at the alkene: the cis alkene binds the surface again."
+      },
+      {
+        "smiles": "[CH3:1][C:2]([H:20])([H:23])[C:3]([H:21])([Pd:25][H:24])[CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[Pd:22]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                25,
+                3
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                3,
+                24
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                24,
+                25
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 25
+            }
+          }
+        ],
+        "label": "fourth H delivered",
+        "hint": "The last H gives the alkane."
+      },
+      {
+        "smiles": "[CH3:1][C:2]([H:20])([H:23])[C:3]([H:21])([H:24])[CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[Pd:22].[Pd:25]",
+        "arrows": []
+      }
+    ],
+    "product": "CCCC1CCCCC1",
+    "explanation": "Sheet: saturation of the alkyne: H2 (excess) with Pd/C adds two equivalents of H2 to give propylcyclohexane. The first equivalent gives the cis alkene, which is not released selectively on an active Pd catalyst and is reduced further. NEEDS REVIEW: Klein shows catalytic hydrogenation as H atoms on the metal surface, not with curved arrows. The surface is modeled as an H–Pd–H unit: the π bond inserts into a Pd–H bond (one H delivered), then the second H is delivered from the same face (C–Pd + Pd–H → C–H). Both H come from the metal face: syn addition."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alkynes-h2-full-pick",
+    "topic": [
+      "alkynes",
+      "hydrogenation"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p5 H2 Pd/C saturation of alkyne",
+    "group": "ALL_REACTIONS_ANSWERS p5 alkyne H2 Pd/C",
+    "difficulty": 1,
+    "prompt": "Choose the product of prop-1-ynylcyclohexane with excess H2, Pd/C.",
+    "reactant": "CC#CC1CCCCC1",
+    "reagents": "H2 (excess), Pd/C",
+    "options": [
+      {
+        "id": "ane",
+        "smiles": "CCCC1CCCCC1",
+        "text": "propylcyclohexane"
+      },
+      {
+        "id": "z",
+        "smiles": "C/C=C\\C1CCCCC1",
+        "text": "(Z)-prop-1-enylcyclohexane"
+      },
+      {
+        "id": "e",
+        "smiles": "C/C=C/C1CCCCC1",
+        "text": "(E)-prop-1-enylcyclohexane"
+      },
+      {
+        "id": "arom",
+        "smiles": "CCCc1ccccc1",
+        "text": "propylbenzene"
+      }
+    ],
+    "correct": "ane",
+    "explanation": "Pd/C with H2 reduces the alkyne all the way to the alkane. Stopping at the cis alkene needs the poisoned Lindlar catalyst; the trans alkene needs Na/NH3."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 4,
+    "id": "final-alkynes-lindlar-mech",
+    "topic": [
+      "alkynes",
+      "hydrogenation",
+      "lindlar",
+      "syn-addition",
+      "stereochemistry",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p5 H2 Lindlar's catalyst partial reduction to cis-alkene",
+    "group": "ALL_REACTIONS_ANSWERS p5 alkyne Lindlar",
+    "difficulty": 2,
+    "needs_review": true,
+    "prompt": "Prop-1-ynylcyclohexane is treated with H2 and Lindlar's catalyst (Pd/C, BaSO4, poisoned). Push arrows for the delivery of the two H atoms from the metal surface (modeled as H–Pd–H).",
+    "steps": [
+      {
+        "smiles": "[CH3:1][C:2]#[C:3][CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[H:20][Pd:22][H:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                3
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                3,
+                22
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                22,
+                20
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                2
+              ]
+            }
+          }
+        ],
+        "label": "first H delivered (alkyne inserts into Pd–H)",
+        "hint": "One surface H goes to C2 while C3 bonds to Pd."
+      },
+      {
+        "smiles": "[CH3:1][C:2]([H:20])=[C:3]([Pd:22][H:21])[CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                22,
+                3
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                3,
+                21
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                21,
+                22
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 22
+            }
+          }
+        ],
+        "label": "second H delivered from the same face",
+        "hint": "The second H joins C3 on the same side as the first: cis alkene."
+      },
+      {
+        "smiles": "[H:20]/[C:2]([CH3:1])=[C:3](\\[H:21])[CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[Pd:22]",
+        "arrows": []
+      }
+    ],
+    "product": "C/C=C\\C1CCCCC1",
+    "explanation": "Sheet: partial reduction to the cis-alkene. Both H atoms are delivered from the catalyst surface to the same face of the triple bond (syn addition), so the two new H atoms are cis and the alkene is (Z). The poisoned (deactivated) Lindlar catalyst reduces alkynes but not the alkene product, so the reaction stops after one equivalent of H2. NEEDS REVIEW: Klein shows catalytic hydrogenation as H atoms on the metal surface, not with curved arrows. The surface is modeled as an H–Pd–H unit: the π bond inserts into a Pd–H bond (one H delivered), then the second H is delivered from the same face (C–Pd + Pd–H → C–H). Both H come from the metal face: syn addition."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alkynes-lindlar-pick",
+    "topic": [
+      "alkynes",
+      "hydrogenation",
+      "lindlar",
+      "stereochemistry"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p5 H2 Lindlar's catalyst partial reduction to cis-alkene",
+    "group": "ALL_REACTIONS_ANSWERS p5 alkyne Lindlar",
+    "difficulty": 1,
+    "prompt": "Choose the product of prop-1-ynylcyclohexane with H2, Lindlar's catalyst.",
+    "reactant": "CC#CC1CCCCC1",
+    "reagents": "H2, Pd/C, BaSO4 (Lindlar's catalyst)",
+    "options": [
+      {
+        "id": "z",
+        "smiles": "C/C=C\\C1CCCCC1",
+        "text": "(Z)-prop-1-enylcyclohexane"
+      },
+      {
+        "id": "e",
+        "smiles": "C/C=C/C1CCCCC1",
+        "text": "(E)-prop-1-enylcyclohexane"
+      },
+      {
+        "id": "ane",
+        "smiles": "CCCC1CCCCC1",
+        "text": "propylcyclohexane"
+      },
+      {
+        "id": "allyl",
+        "smiles": "C=CCC1CCCCC1",
+        "text": "allylcyclohexane"
+      }
+    ],
+    "correct": "z",
+    "explanation": "Lindlar's catalyst adds one H2 syn and stops at the alkene: the cis (Z) alkene. Na/NH3 gives the trans (E) alkene; ordinary Pd/C gives the alkane."
+  },
+  {
+    "id": "final-alkynes-na-nh3-explain",
+    "exam": "final",
+    "type": "explain",
+    "points": 4,
+    "topic": [
+      "alkynes",
+      "dissolving-metal-reduction",
+      "radical",
+      "stereochemistry"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p5 Na/NH3 partial reduction to trans-alkene",
+    "group": "ALL_REACTIONS_ANSWERS p5 alkyne Na/NH3",
+    "difficulty": 3,
+    "prompt": "Prop-1-ynylcyclohexane is reduced with Na in liquid NH3 to (E)-prop-1-enylcyclohexane (trans). Outline the mechanism and explain why the trans alkene forms.",
+    "keyAnswer": "Dissolving-metal reduction. (1) Na gives one electron to the alkyne π* orbital, forming a radical anion. (2) The radical anion (a strong base) takes H⁺ from NH3, giving a vinyl radical. (3) A second Na gives an electron, forming a vinyl anion. (4) The vinyl anion takes H⁺ from NH3. The vinyl radical/anion can invert quickly, and the substituents prefer to be as far apart as possible (trans), so the H atoms are added anti and the trans (E) alkene forms. The alkene is not reduced further under these conditions.",
+    "rubric": [
+      "Single-electron transfer from Na to the alkyne (radical anion); fishhook arrows",
+      "Protonation by NH3 gives a vinyl radical; second electron transfer gives a vinyl anion",
+      "Second protonation by NH3 gives the alkene (overall two e⁻ + two H⁺)",
+      "The intermediate adopts the less hindered trans geometry (R groups apart), so the product is the trans (E) alkene",
+      "The reaction stops at the alkene"
+    ],
+    "explanation": "Sheet: partial reduction to the trans-alkene. The dissolving-metal mechanism involves single-electron steps (radical anion, vinyl radical), which the two-electron arrow engine cannot represent, so this reaction is an explain item instead of a mechanism."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alkynes-na-nh3-pick",
+    "topic": [
+      "alkynes",
+      "dissolving-metal-reduction",
+      "stereochemistry"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p5 Na/NH3 partial reduction to trans-alkene",
+    "group": "ALL_REACTIONS_ANSWERS p5 alkyne Na/NH3",
+    "difficulty": 1,
+    "prompt": "Choose the product of prop-1-ynylcyclohexane with Na, NH3 (l).",
+    "reactant": "CC#CC1CCCCC1",
+    "reagents": "Na, NH3 (l)",
+    "options": [
+      {
+        "id": "e",
+        "smiles": "C/C=C/C1CCCCC1",
+        "text": "(E)-prop-1-enylcyclohexane"
+      },
+      {
+        "id": "z",
+        "smiles": "C/C=C\\C1CCCCC1",
+        "text": "(Z)-prop-1-enylcyclohexane"
+      },
+      {
+        "id": "ane",
+        "smiles": "CCCC1CCCCC1",
+        "text": "propylcyclohexane"
+      },
+      {
+        "id": "amine",
+        "smiles": "CC(N)=CC1CCCCC1",
+        "text": "1-cyclohexylprop-1-en-2-amine"
+      }
+    ],
+    "correct": "e",
+    "explanation": "Na/NH3 adds two electrons and two protons with the substituents ending up trans: the (E) alkene. Lindlar gives the cis alkene; Pd/C gives the alkane. NH3 is only the proton source; it is not added."
+  }
+]
