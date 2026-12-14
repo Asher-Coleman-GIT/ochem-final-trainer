@@ -35,16 +35,34 @@ function canonFragments(rd: RDKitModule, smiles: string): string[] {
   return out;
 }
 
+/** Canonical SMILES (stereo kept) of a structure or reaction SMILES; the input itself if it does not parse. */
+function canonical(rd: RDKitModule, smiles: string): string {
+  const one = (s: string) => {
+    const m = rd.get_mol(s);
+    if (!m) return s;
+    try { return m.get_smiles(); } finally { m.delete(); }
+  };
+  return smiles.includes('>>') ? smiles.split('>>').map(one).join('>>') : one(smiles);
+}
+
 function checkOptions(rd: RDKitModule, opts: Option[], label: string, errs: string[]) {
   const ids = new Set<string>();
+  const seen = new Map<string, string>();
   for (const o of opts) {
     if (ids.has(o.id)) errs.push(`${label}: duplicate option id "${o.id}"`);
     ids.add(o.id);
     if (o.smiles === undefined && o.text === undefined) errs.push(`${label} option "${o.id}": needs smiles or text`);
+    let parsed = false;
     if (o.smiles !== undefined) {
       const e = checkParses(rd, o.smiles, `${label} option "${o.id}"`);
       if (e) errs.push(e);
+      else parsed = true;
     }
+    // Two options showing the same structure and the same text are indistinguishable to the student.
+    const key = `${o.smiles !== undefined && parsed ? canonical(rd, o.smiles) : o.smiles ?? ''}|${(o.text ?? '').trim().replace(/\s+/g, ' ').toLowerCase()}`;
+    const prev = seen.get(key);
+    if (prev !== undefined) errs.push(`${label}: duplicate option "${o.id}" (same structure/text as "${prev}")`);
+    else seen.set(key, o.id);
   }
   return ids;
 }
@@ -145,6 +163,7 @@ export function validateProblem(rd: RDKitModule, p: Problem): string[] {
       break;
     }
     case 'click_atom': {
+      if (p.mode !== 'any' && p.mode !== 'all') errs.push(`mode must be "any" or "all" (got ${String(p.mode)})`);
       try {
         const g = parseMapped(rd, p.smiles);
         for (const n of p.correct ?? []) if (!g.atoms.has(n)) errs.push(`correct map number ${n} does not exist in smiles`);
@@ -165,7 +184,10 @@ export function validateProblem(rd: RDKitModule, p: Problem): string[] {
     }
     case 'classify': {
       (p.smiles ?? []).forEach((s, i) => chk(s, `smiles[${i}]`));
+      const itemIds = new Set<string>();
       for (const it of p.items ?? []) {
+        if (itemIds.has(it.id)) errs.push(`duplicate item id "${it.id}"`);
+        itemIds.add(it.id);
         if (!it.choices?.includes(it.correct)) errs.push(`item "${it.id}": correct "${it.correct}" not in choices`);
       }
       break;
@@ -174,6 +196,15 @@ export function validateProblem(rd: RDKitModule, p: Problem): string[] {
       const sides = String(p.reaction ?? '').split('>>');
       if (sides.length !== 2) errs.push('reaction must be reaction SMILES "A>>B"');
       else sides.forEach((s, i) => chk(s, `reaction side ${i}`));
+      // Convention: log K = pKa(right acid) − pKa(left acid); + favors right. Allow the grader's ±0.5 for key rounding.
+      if (typeof p.pKaLeft === 'number' && typeof p.pKaRight === 'number') {
+        const d = p.pKaRight - p.pKaLeft;
+        const side = d > 0 ? 'right' : d < 0 ? 'left' : null;
+        if (side && p.correctSide !== side) errs.push(`correctSide "${p.correctSide}" contradicts pKaRight − pKaLeft = ${+d.toFixed(2)} (expected "${side}")`);
+        if (typeof p.correctLogK !== 'number' || Math.abs(p.correctLogK - d) > 0.5) {
+          errs.push(`correctLogK ${String(p.correctLogK)} is not pKaRight − pKaLeft = ${+d.toFixed(2)} (±0.5)`);
+        }
+      } else errs.push('pKaLeft and pKaRight must be numbers');
       break;
     }
     case 'chair': {
@@ -194,6 +225,9 @@ export function validateProblem(rd: RDKitModule, p: Problem): string[] {
     case 'newman': {
       const ids = new Set((p.options ?? []).map((o) => o.id));
       if (ids.size !== (p.options ?? []).length) errs.push('duplicate newman option id');
+      for (const o of p.options ?? []) {
+        if (o.dihedralOffset !== 0 && o.dihedralOffset !== 60) errs.push(`newman option "${o.id}": dihedralOffset must be 0 or 60 (got ${String(o.dihedralOffset)})`);
+      }
       if (!ids.has(p.correct)) errs.push(`correct "${p.correct}" is not an existing option id`);
       break;
     }

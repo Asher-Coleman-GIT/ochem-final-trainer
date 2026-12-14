@@ -102,3 +102,52 @@ describe('validateBank', () => {
     expect(validateBank(rd, [demo()])).toEqual([]);
   });
 });
+
+// M1: extra content guards.
+describe('validator guards (M1)', () => {
+  const base = { exam: 3, topic: ['t'], points: 1, source: 'generated', explanation: 'x', difficulty: 1, prompt: 'p' };
+  const errsOf = async (p: object) => validateProblem(await getRDKit(), p as Problem);
+  const pick = (opts: { id: string; smiles?: string; text?: string }[]) =>
+    ({ ...base, id: 'pp', type: 'pick_product', reactant: 'C=C', reagents: 'HBr', options: opts, correct: 'a' });
+
+  it('rejects duplicate pick options (same canonical SMILES or same text)', async () => {
+    const ok = pick([{ id: 'a', smiles: 'CCBr' }, { id: 'b', smiles: 'CC' }, { id: 'c', smiles: 'CCO' }, { id: 'd', smiles: 'BrCCBr' }]);
+    expect(await errsOf(ok)).toEqual([]);
+    const dupSmiles = pick([{ id: 'a', smiles: 'CCBr' }, { id: 'b', smiles: 'BrCC' }, { id: 'c', smiles: 'CCO' }, { id: 'd', smiles: 'CC' }]);
+    expect((await errsOf(dupSmiles)).some((e) => /duplicate option/.test(e) && /"a"/.test(e) && /"b"/.test(e))).toBe(true);
+    const dupText = pick([{ id: 'a', text: 'SN2' }, { id: 'b', text: ' sn2 ' }, { id: 'c', text: 'E2' }, { id: 'd', text: 'E1' }]);
+    expect((await errsOf(dupText)).some((e) => /duplicate option/.test(e))).toBe(true);
+    // same structure with different text labels is fine (e.g. reaction options told apart by conditions)
+    const sameSmilesDiffText = pick([{ id: 'a', smiles: 'CCBr', text: 'in DMSO' }, { id: 'b', smiles: 'CCBr', text: 'in water' }, { id: 'c', smiles: 'CC' }, { id: 'd', smiles: 'CCO' }]);
+    expect(await errsOf(sameSmilesDiffText)).toEqual([]);
+  });
+
+  it('checks equilibrium correctSide / correctLogK against pKaRight − pKaLeft', async () => {
+    const eq = (o: object) => ({ ...base, id: 'eq', type: 'equilibrium', reaction: 'CC(=O)O.[OH-]>>CC(=O)[O-].O', pKaLeft: 4.8, pKaRight: 15.7, correctSide: 'right', correctLogK: 10.9, ...o });
+    expect(await errsOf(eq({}))).toEqual([]);
+    expect((await errsOf(eq({ correctSide: 'left' }))).some((e) => /correctSide/.test(e))).toBe(true);
+    expect((await errsOf(eq({ correctLogK: -10.9 }))).some((e) => /correctLogK/.test(e))).toBe(true);
+    expect(await errsOf(eq({ correctLogK: 11 }))).toEqual([]); // key rounding within 0.5 is allowed
+  });
+
+  it('click_atom.mode must be any or all', async () => {
+    const c = (mode: string) => ({ ...base, id: 'ca', type: 'click_atom', smiles: '[CH3:1][OH:2]', correct: [2], mode });
+    expect(await errsOf(c('any'))).toEqual([]);
+    expect((await errsOf(c('some'))).some((e) => /mode/.test(e))).toBe(true);
+  });
+
+  it('newman dihedralOffset must be 0 or 60', async () => {
+    const n = (d: number) => ({ ...base, id: 'nw', type: 'newman', correct: 'a', options: [
+      { id: 'a', front: ['H', 'H', 'H'], back: ['H', 'H', 'H'], dihedralOffset: 60 },
+      { id: 'b', front: ['H', 'H', 'H'], back: ['H', 'H', 'CH3'], dihedralOffset: d },
+    ] });
+    expect(await errsOf(n(0))).toEqual([]);
+    expect((await errsOf(n(30))).some((e) => /dihedralOffset/.test(e))).toBe(true);
+  });
+
+  it('classify item ids must be unique', async () => {
+    const c = (ids: string[]) => ({ ...base, id: 'cl', type: 'classify', items: ids.map((id) => ({ id, label: id, choices: ['R', 'S'], correct: 'R' })) });
+    expect(await errsOf(c(['x', 'y']))).toEqual([]);
+    expect((await errsOf(c(['x', 'x']))).some((e) => /duplicate item id/.test(e))).toBe(true);
+  });
+});
