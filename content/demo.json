@@ -1,0 +1,25 @@
+[
+  {
+    "id": "demo-sn2-ch3br-oh",
+    "exam": 3,
+    "topic": ["sn2"],
+    "points": 4,
+    "source": "generated",
+    "explanation": "Hydroxide attacks the backside of the methyl carbon while bromide leaves in one concerted step.",
+    "difficulty": 1,
+    "prompt": "Push arrows for the SN2 reaction of hydroxide with bromomethane.",
+    "type": "mechanism",
+    "steps": [
+      {
+        "smiles": "[OH-:1].[CH3:3][Br:4]",
+        "arrows": [
+          { "from": { "kind": "lone_pair", "atom": 1 }, "to": { "kind": "new_bond", "atoms": [1, 3] } },
+          { "from": { "kind": "bond", "atoms": [3, 4] }, "to": { "kind": "atom", "atom": 4 } }
+        ],
+        "label": "SN2 displacement"
+      },
+      { "smiles": "[OH:1][CH3:3].[Br-:4]", "arrows": [] }
+    ],
+    "product": "CO"
+  }
+]
