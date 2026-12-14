@@ -331,6 +331,7 @@
   {
     "type": "mechanism",
     "source": "generated",
+    "family": "gen:2,2-dimethyloxirane + MeOH/H+",
     "points": 6,
     "id": "gen-mechanisms-epoxide-acid-meoh",
     "exam": "final",
@@ -454,6 +455,7 @@
   {
     "type": "mechanism",
     "source": "generated",
+    "family": "gen:2,2-dimethyloxirane + MeO-",
     "points": 4,
     "id": "gen-mechanisms-epoxide-base-meo",
     "exam": "final",

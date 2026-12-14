@@ -12,7 +12,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p9 H2SO4/H2O acid epoxide opening (more substituted C)",
-    "group": "ALL_REACTIONS_ANSWERS p9 epoxide H2SO4 H2O",
+    "family": "rxn:p9 epoxide H2SO4 H2O",
     "difficulty": 2,
     "prompt": "(R)-2,2-Dimethyl-3-propyloxirane is treated with H2SO4 in H2O. Push arrows for the acid-catalyzed ring opening. (H–A = the acid; A⁻ = its conjugate base.)",
     "steps": [
@@ -136,7 +136,7 @@
       "stereochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p9 H2SO4/H2O acid epoxide opening (more substituted C)",
-    "group": "ALL_REACTIONS_ANSWERS p9 epoxide H2SO4 H2O",
+    "family": "rxn:p9 epoxide H2SO4 H2O",
     "difficulty": 2,
     "prompt": "Choose the product of (R)-2,2-dimethyl-3-propyloxirane with H2SO4, H2O.",
     "reactant": "CCC[C@H]1OC1(C)C",
@@ -179,7 +179,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p9 TsOH/EtOH acid epoxide opening (more substituted C)",
-    "group": "ALL_REACTIONS_ANSWERS p9 epoxide TsOH EtOH",
+    "family": "rxn:p9 epoxide TsOH EtOH",
     "difficulty": 2,
     "prompt": "(R)-2,2-Dimethyl-3-propyloxirane is treated with TsOH in EtOH. Push arrows for the acid-catalyzed ring opening. (H–A = TsOH; A⁻ = TsO⁻.)",
     "steps": [
@@ -302,7 +302,7 @@
       "regiochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p9 TsOH/EtOH acid epoxide opening (more substituted C)",
-    "group": "ALL_REACTIONS_ANSWERS p9 epoxide TsOH EtOH",
+    "family": "rxn:p9 epoxide TsOH EtOH",
     "difficulty": 2,
     "prompt": "Choose the product of (R)-2,2-dimethyl-3-propyloxirane with TsOH, EtOH.",
     "reactant": "CCC[C@H]1OC1(C)C",
@@ -346,7 +346,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p9 propynyllithium epoxide opening (less hindered C)",
-    "group": "ALL_REACTIONS_ANSWERS p9 epoxide acetylide",
+    "family": "rxn:p9 epoxide acetylide",
     "difficulty": 2,
     "prompt": "(R)-2-Methyl-2-propyloxirane is treated with prop-1-ynyllithium (Me–C≡C–Li) in THF, then H2O workup. Push arrows for the ring opening and the workup. (The organolithium is drawn with a covalent C–Li bond.)",
     "steps": [
@@ -439,7 +439,7 @@
       "regiochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p9 propynyllithium epoxide opening (less hindered C)",
-    "group": "ALL_REACTIONS_ANSWERS p9 epoxide acetylide",
+    "family": "rxn:p9 epoxide acetylide",
     "difficulty": 2,
     "prompt": "Choose the product of (R)-2-methyl-2-propyloxirane with 1. Me–C≡C–Li, THF; 2. H2O.",
     "reactant": "CCC[C@]1(C)CO1",
@@ -483,7 +483,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p9 propylamine epoxide opening (less hindered C)",
-    "group": "ALL_REACTIONS_ANSWERS p9 epoxide amine",
+    "family": "rxn:p9 epoxide amine",
     "difficulty": 2,
     "prompt": "(R)-2-Methyl-2-propyloxirane is heated with propan-1-amine in THF. Push arrows for the ring opening and the proton transfer.",
     "steps": [
@@ -573,7 +573,7 @@
       "regiochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p9 propylamine epoxide opening (less hindered C)",
-    "group": "ALL_REACTIONS_ANSWERS p9 epoxide amine",
+    "family": "rxn:p9 epoxide amine",
     "difficulty": 2,
     "prompt": "Choose the product of (R)-2-methyl-2-propyloxirane with propan-1-amine (THF, heat).",
     "reactant": "CCC[C@]1(C)CO1",
@@ -615,7 +615,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p10 NaBH4/MeOH ketone reduction",
-    "group": "ALL_REACTIONS_ANSWERS p10 NaBH4 ketone",
+    "family": "rxn:p10 NaBH4 ketone",
     "difficulty": 1,
     "prompt": "2-Methylpentan-3-one is treated with NaBH4 in MeOH. Push arrows for the reduction.",
     "steps": [
@@ -708,7 +708,7 @@
       "stereochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p10 NaBH4/MeOH ketone reduction",
-    "group": "ALL_REACTIONS_ANSWERS p10 NaBH4 ketone",
+    "family": "rxn:p10 NaBH4 ketone",
     "difficulty": 1,
     "prompt": "Choose the product of 2-methylpentan-3-one with NaBH4, MeOH.",
     "reactant": "CCC(=O)C(C)C",
@@ -750,7 +750,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p10 NaBH4/MeOH aldehyde reduction",
-    "group": "ALL_REACTIONS_ANSWERS p10 NaBH4 aldehyde",
+    "family": "rxn:p10 NaBH4 aldehyde",
     "difficulty": 1,
     "prompt": "2-Methylpropanal is treated with NaBH4 in MeOH. Push arrows for the reduction.",
     "steps": [
@@ -842,7 +842,7 @@
       "nabh4"
     ],
     "source": "ALL_REACTIONS_ANSWERS p10 NaBH4/MeOH aldehyde reduction",
-    "group": "ALL_REACTIONS_ANSWERS p10 NaBH4 aldehyde",
+    "family": "rxn:p10 NaBH4 aldehyde",
     "difficulty": 1,
     "prompt": "Choose the product of 2-methylpropanal with NaBH4, MeOH.",
     "reactant": "CC(C)C=O",
@@ -885,7 +885,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p10 LiAlH4 ester reduction",
-    "group": "ALL_REACTIONS_ANSWERS p10 LiAlH4 ester",
+    "family": "rxn:p10 LiAlH4 ester",
     "difficulty": 2,
     "prompt": "Ethyl 2-methylpropanoate is treated with LiAlH4 in Et2O, then H2O workup. Push arrows for both hydride additions, the loss of ethoxide, and the workup. (Each AlH4⁻ delivers one H⁻ here; Li⁺ is omitted.)",
     "steps": [
@@ -1073,7 +1073,7 @@
       "esters"
     ],
     "source": "ALL_REACTIONS_ANSWERS p10 LiAlH4 ester reduction",
-    "group": "ALL_REACTIONS_ANSWERS p10 LiAlH4 ester",
+    "family": "rxn:p10 LiAlH4 ester",
     "difficulty": 2,
     "prompt": "Ethyl 2-methylpropanoate is treated with LiAlH4 in Et2O, then H2O workup, giving 2-methylpropan-1-ol (and ethanol). Describe the mechanism and explain why the aldehyde intermediate cannot be isolated. Why does NaBH4 not do this reaction?",
     "keyAnswer": "(1) H⁻ from AlH4⁻ adds to the ester C=O, giving a tetrahedral alkoxide. (2) The C=O re-forms and ethoxide (EtO⁻) is expelled, giving 2-methylpropanal. (3) The aldehyde is more electrophilic than the starting ester (no O lone-pair donation into C=O), so it is reduced by a second H⁻ faster than the ester reacts; it never accumulates. (4) Aqueous workup protonates the alkoxide to give the primary alcohol. NaBH4 is a weak hydride donor that reduces only aldehydes and ketones; LiAlH4 is strong enough to reduce esters (and acids, amides).",
@@ -1098,7 +1098,7 @@
       "esters"
     ],
     "source": "ALL_REACTIONS_ANSWERS p10 LiAlH4 ester reduction",
-    "group": "ALL_REACTIONS_ANSWERS p10 LiAlH4 ester",
+    "family": "rxn:p10 LiAlH4 ester",
     "difficulty": 1,
     "prompt": "Choose the organic product (other than ethanol) of ethyl 2-methylpropanoate with 1. LiAlH4, Et2O; 2. H2O.",
     "reactant": "CCOC(=O)C(C)C",
@@ -1141,7 +1141,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p10 LiAlH4 lactone reduction",
-    "group": "ALL_REACTIONS_ANSWERS p10 LiAlH4 lactone",
+    "family": "rxn:p10 LiAlH4 lactone",
     "difficulty": 3,
     "prompt": "3-Methyltetrahydro-2H-pyran-2-one (a six-membered lactone) is treated with LiAlH4 in Et2O, then H2O workup. Push arrows for both hydride additions, the ring opening, and the workup. (Each AlH4⁻ delivers one H⁻ here; Li⁺ is omitted.)",
     "steps": [
@@ -1329,7 +1329,7 @@
       "lactone"
     ],
     "source": "ALL_REACTIONS_ANSWERS p10 LiAlH4 lactone reduction",
-    "group": "ALL_REACTIONS_ANSWERS p10 LiAlH4 lactone",
+    "family": "rxn:p10 LiAlH4 lactone",
     "difficulty": 2,
     "prompt": "3-Methyltetrahydro-2H-pyran-2-one (a six-membered lactone) is treated with LiAlH4 in Et2O, then H2O workup. Explain why the product is 2-methylpentane-1,5-diol.",
     "keyAnswer": "A lactone is a cyclic ester, so LiAlH4 reduces it like any ester. The first hydride adds to the C=O; the tetrahedral intermediate collapses and the ring O leaves, but because it is part of the ring it stays attached as an alkoxide at the other end of the chain (ring opening). The resulting aldehyde is reduced by a second hydride. The dianion (two alkoxides, shown in brackets on the sheet) is protonated twice on workup, giving a diol with CH2OH at both ends: 2-methylpentane-1,5-diol.",
@@ -1353,7 +1353,7 @@
       "lactone"
     ],
     "source": "ALL_REACTIONS_ANSWERS p10 LiAlH4 lactone reduction",
-    "group": "ALL_REACTIONS_ANSWERS p10 LiAlH4 lactone",
+    "family": "rxn:p10 LiAlH4 lactone",
     "difficulty": 2,
     "prompt": "Choose the product of 3-methyltetrahydro-2H-pyran-2-one with 1. LiAlH4, Et2O; 2. H2O.",
     "reactant": "CC1CCCOC1=O",
@@ -1395,7 +1395,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p11 MeMgBr addition to ketone",
-    "group": "ALL_REACTIONS_ANSWERS p11 MeMgBr ketone",
+    "family": "rxn:p11 MeMgBr ketone",
     "difficulty": 1,
     "prompt": "Cyclohexanone is treated with MeMgBr in THF, then H2O. Push arrows for the addition and the workup. (The Grignard reagent is drawn with a covalent C–Mg bond.)",
     "steps": [
@@ -1486,7 +1486,7 @@
       "grignard"
     ],
     "source": "ALL_REACTIONS_ANSWERS p11 MeMgBr addition to ketone",
-    "group": "ALL_REACTIONS_ANSWERS p11 MeMgBr ketone",
+    "family": "rxn:p11 MeMgBr ketone",
     "difficulty": 1,
     "prompt": "Choose the product of cyclohexanone with 1. MeMgBr, THF; 2. H2O.",
     "reactant": "O=C1CCCCC1",
@@ -1528,7 +1528,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p11 PhMgBr addition to aldehyde",
-    "group": "ALL_REACTIONS_ANSWERS p11 PhMgBr aldehyde",
+    "family": "rxn:p11 PhMgBr aldehyde",
     "difficulty": 1,
     "prompt": "Butanal is treated with PhMgBr in THF, then H2O. Push arrows for the addition and the workup.",
     "steps": [
@@ -1619,7 +1619,7 @@
       "grignard"
     ],
     "source": "ALL_REACTIONS_ANSWERS p11 PhMgBr addition to aldehyde",
-    "group": "ALL_REACTIONS_ANSWERS p11 PhMgBr aldehyde",
+    "family": "rxn:p11 PhMgBr aldehyde",
     "difficulty": 1,
     "prompt": "Choose the product of butanal with 1. PhMgBr, THF; 2. H2O.",
     "reactant": "CCCC=O",
@@ -1662,7 +1662,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p11 excess MeMgBr double addition to ester",
-    "group": "ALL_REACTIONS_ANSWERS p11 excess MeMgBr ester",
+    "family": "rxn:p11 excess MeMgBr ester",
     "difficulty": 2,
     "prompt": "Ethyl butanoate is treated with excess MeMgBr in THF, then H2O. Push arrows for both additions, the loss of ethoxide, and the workup.",
     "steps": [
@@ -1824,7 +1824,7 @@
       "double-addition"
     ],
     "source": "ALL_REACTIONS_ANSWERS p11 excess MeMgBr double addition to ester",
-    "group": "ALL_REACTIONS_ANSWERS p11 excess MeMgBr ester",
+    "family": "rxn:p11 excess MeMgBr ester",
     "difficulty": 2,
     "prompt": "Choose the product of ethyl butanoate with 1. excess MeMgBr, THF; 2. H2O.",
     "reactant": "CCCC(=O)OCC",
@@ -1866,7 +1866,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p11 lithium acetylide addition to ketone",
-    "group": "ALL_REACTIONS_ANSWERS p11 lithium acetylide ketone",
+    "family": "rxn:p11 lithium acetylide ketone",
     "difficulty": 1,
     "prompt": "Cyclohexanone is treated with lithium acetylide (H–C≡C–Li) in THF, then H2O. Push arrows for the addition and the workup. (The C–Li bond is drawn as covalent.)",
     "steps": [
@@ -1957,7 +1957,7 @@
       "acetylide"
     ],
     "source": "ALL_REACTIONS_ANSWERS p11 lithium acetylide addition to ketone",
-    "group": "ALL_REACTIONS_ANSWERS p11 lithium acetylide ketone",
+    "family": "rxn:p11 lithium acetylide ketone",
     "difficulty": 1,
     "prompt": "Choose the product of cyclohexanone with 1. HC≡CLi, THF; 2. H2O.",
     "reactant": "O=C1CCCCC1",
@@ -1999,7 +1999,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p11 lithium phenylacetylide addition to aldehyde",
-    "group": "ALL_REACTIONS_ANSWERS p11 phenylacetylide aldehyde",
+    "family": "rxn:p11 phenylacetylide aldehyde",
     "difficulty": 1,
     "prompt": "Butanal is treated with lithium phenylacetylide (Ph–C≡C–Li) in THF, then H2O. Push arrows for the addition and the workup.",
     "steps": [
@@ -2090,7 +2090,7 @@
       "acetylide"
     ],
     "source": "ALL_REACTIONS_ANSWERS p11 lithium phenylacetylide addition to aldehyde",
-    "group": "ALL_REACTIONS_ANSWERS p11 phenylacetylide aldehyde",
+    "family": "rxn:p11 phenylacetylide aldehyde",
     "difficulty": 1,
     "prompt": "Choose the product of butanal with 1. Ph–C≡C–Li, THF; 2. H2O.",
     "reactant": "CCCC=O",

@@ -116,3 +116,61 @@ describe('buildExam on the real content bank', () => {
     }
   });
 });
+
+describe('buildExam families (I2)', () => {
+  it('never selects two items of the same family', () => {
+    const pool: Problem[] = [];
+    for (let i = 0; i < 12; i++) {
+      pool.push(mk(`f${i}-mech`, 'mechanism', 12, { family: `F${i}` }));
+      pool.push(mk(`f${i}-pick`, 'pick_product', 6, { family: `F${i}` }));
+      pool.push(mk(`f${i}-explain`, 'explain', 6, { family: `F${i}` }));
+    }
+    for (let i = 0; i < 10; i++) pool.push(mk(`x${i}`, 'pick_faster', 20));
+    for (let seed = 1; seed <= 30; seed++) {
+      const ex = buildExam(pool, mulberry(seed), {});
+      const fams = ex.problems.map((p) => p.family).filter(Boolean);
+      expect(new Set(fams).size).toBe(fams.length);
+      expect(ex.notice).toBeUndefined();
+    }
+  });
+  it('real bank: no family appears twice in an exam', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const dir = path.resolve(__dirname, '../../content');
+    const bank = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
+      .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Problem[]);
+    expect(bank.some((p) => p.group?.startsWith('ALL_REACTIONS_ANSWERS'))).toBe(false);
+    for (let seed = 1; seed <= 20; seed++) {
+      const fams = buildExam(bank, mulberry(seed), {}).problems.map((p) => p.family).filter(Boolean);
+      expect(new Set(fams).size).toBe(fams.length);
+    }
+  });
+});
+
+describe('part order within a group (I3)', () => {
+  it('orders parts by page then question part parsed from source, not by bank order', () => {
+    const pool: Problem[] = [
+      mk('q3b', 'mechanism', 15, { group: 'Q3', source: 'Quiz_3_Key p3 Q3b' }),
+      mk('q3a', 'pick_product', 5, { group: 'Q3', source: 'Quiz_3_Key p3 Q3a' }),
+      mk('q5c', 'mechanism', 10, { group: 'Q5', source: 'Quizzaam_3_Practice p8 Q5c' }),
+      mk('q5a', 'mechanism', 10, { group: 'Q5', source: 'Quizzaam_3_Practice p6 Q5a' }),
+      mk('q5b', 'spectro', 10, { group: 'Q5', source: 'Quizzaam_3_Practice p7-8 Q5b' }),
+      mk('q1why', 'explain', 3, { group: 'Q1', source: 'Quiz_2_KEY p4 Q1a (why)' }),
+      mk('q1c', 'classify', 3, { group: 'Q1', source: 'Quiz_2_KEY p4 Q1c' }),
+      mk('q1a', 'classify', 3, { group: 'Q1', source: 'Quiz_2_KEY p4 Q1a' }),
+      mk('q1b', 'classify', 3, { group: 'Q1', source: 'Quiz_2_KEY p4 Q1b' }),
+      mk('q6x', 'mechanism', 3, { group: 'Q6', source: 'Quizzaam_3_Practice p9 Q6 step 2' }),
+      mk('q6w', 'mechanism', 3, { group: 'Q6', source: 'Quizzaam_3_Practice p9 Q6 step 1' }),
+      mk('q9z', 'explain', 3, { group: 'Q9', source: 'whatever', part: 2 }),
+      mk('q9y', 'explain', 3, { group: 'Q9', source: 'whatever', part: 1 }),
+    ];
+    const ex = buildExam(pool, mulberry(1), {});
+    const ids = ex.problems.map((p) => p.id);
+    const sub = (g: string[]) => ids.filter((x) => g.includes(x));
+    expect(sub(['q3a', 'q3b'])).toEqual(['q3a', 'q3b']);
+    expect(sub(['q5a', 'q5b', 'q5c'])).toEqual(['q5a', 'q5b', 'q5c']);
+    expect(sub(['q1a', 'q1why', 'q1b', 'q1c'])).toEqual(['q1a', 'q1why', 'q1b', 'q1c']);
+    expect(sub(['q6w', 'q6x'])).toEqual(['q6w', 'q6x']);
+    expect(sub(['q9y', 'q9z'])).toEqual(['q9y', 'q9z']);
+  });
+});

@@ -11,7 +11,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p6 TsCl/pyridine tosylation",
-    "group": "ALL_REACTIONS_ANSWERS p6 TsCl pyridine",
+    "family": "rxn:p6 TsCl pyridine",
     "difficulty": 1,
     "prompt": "Cyclohexylmethanol is treated with TsCl in pyridine. Push arrows for formation of the tosylate (pyridine is the base).",
     "steps": [
@@ -99,7 +99,7 @@
       "tosylate"
     ],
     "source": "ALL_REACTIONS_ANSWERS p6 TsCl/pyridine tosylation",
-    "group": "ALL_REACTIONS_ANSWERS p6 TsCl pyridine",
+    "family": "rxn:p6 TsCl pyridine",
     "difficulty": 1,
     "prompt": "Choose the product of cyclohexylmethanol with TsCl, pyridine.",
     "reactant": "OCC1CCCCC1",
@@ -142,7 +142,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p6 KOtBu E2 (cyclohexylmethyl tosylate)",
-    "group": "ALL_REACTIONS_ANSWERS p6 KOtBu E2 primary tosylate",
+    "family": "rxn:p6 KOtBu E2 primary tosylate",
     "difficulty": 1,
     "prompt": "Cyclohexylmethyl tosylate is treated with KOtBu in tBuOH. Push arrows for the E2 elimination.",
     "steps": [
@@ -215,7 +215,7 @@
       "bulky-base"
     ],
     "source": "ALL_REACTIONS_ANSWERS p6 KOtBu E2 (cyclohexylmethyl tosylate)",
-    "group": "ALL_REACTIONS_ANSWERS p6 KOtBu E2 primary tosylate",
+    "family": "rxn:p6 KOtBu E2 primary tosylate",
     "difficulty": 1,
     "prompt": "Choose the major product of cyclohexylmethyl tosylate with KOtBu, tBuOH.",
     "reactant": "Cc1ccc(cc1)S(=O)(=O)OCC1CCCCC1",
@@ -257,7 +257,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p6 PBr3 (primary alcohol to bromide)",
-    "group": "ALL_REACTIONS_ANSWERS p6 PBr3",
+    "family": "rxn:p6 PBr3",
     "difficulty": 1,
     "prompt": "Cyclohexylmethanol is treated with PBr3 in CH2Cl2. Push arrows for the conversion to the alkyl bromide.",
     "steps": [
@@ -346,7 +346,7 @@
       "sn2"
     ],
     "source": "ALL_REACTIONS_ANSWERS p6 PBr3 (primary alcohol to bromide)",
-    "group": "ALL_REACTIONS_ANSWERS p6 PBr3",
+    "family": "rxn:p6 PBr3",
     "difficulty": 1,
     "prompt": "Choose the product of cyclohexylmethanol with PBr3, CH2Cl2.",
     "reactant": "OCC1CCCCC1",
@@ -390,7 +390,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p6 KOtBu E2 Hofmann",
-    "group": "ALL_REACTIONS_ANSWERS p6 E2 Hofmann KOtBu",
+    "family": "rxn:p6 E2 Hofmann KOtBu",
     "difficulty": 2,
     "prompt": "(2R,3S)-3-Phenylbutan-2-yl tosylate is treated with KOtBu in tBuOH. Push arrows for the E2 elimination that gives the major (Hofmann) product.",
     "steps": [
@@ -464,7 +464,7 @@
       "stereochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p6 KOtBu E2 Hofmann",
-    "group": "ALL_REACTIONS_ANSWERS p6 E2 Hofmann KOtBu",
+    "family": "rxn:p6 E2 Hofmann KOtBu",
     "difficulty": 2,
     "prompt": "Choose the major product of (2R,3S)-3-phenylbutan-2-yl tosylate with KOtBu, tBuOH.",
     "reactant": "C[C@@H](OS(=O)(=O)c1ccc(C)cc1)[C@@H](C)c1ccccc1",
@@ -508,7 +508,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p6 NaOH E2 Zaitsev (anti-periplanar)",
-    "group": "ALL_REACTIONS_ANSWERS p6 E2 Zaitsev NaOH",
+    "family": "rxn:p6 E2 Zaitsev NaOH",
     "difficulty": 3,
     "prompt": "(2R,3S)-3-Phenylbutan-2-yl tosylate is treated with NaOH in H2O. Push arrows for the E2 elimination that gives the major (Zaitsev) product, from the conformer in which the H and OTs are anti-periplanar.",
     "steps": [
@@ -582,7 +582,7 @@
       "stereochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p6 NaOH E2 Zaitsev (anti-periplanar)",
-    "group": "ALL_REACTIONS_ANSWERS p6 E2 Zaitsev NaOH",
+    "family": "rxn:p6 E2 Zaitsev NaOH",
     "difficulty": 3,
     "prompt": "Choose the major product of (2R,3S)-3-phenylbutan-2-yl tosylate with NaOH, H2O (E2).",
     "reactant": "C[C@@H](OS(=O)(=O)c1ccc(C)cc1)[C@@H](C)c1ccccc1",
@@ -626,7 +626,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p7 H2SO4/H2O E1 dehydration (Zaitsev)",
-    "group": "ALL_REACTIONS_ANSWERS p7 E1 dehydration",
+    "family": "rxn:p7 E1 dehydration",
     "difficulty": 1,
     "prompt": "1-Methylcyclohexan-1-ol is treated with H2SO4 (H2O). Push arrows for the E1 dehydration. (H–A = the acid; the water that leaves serves as the base.)",
     "steps": [
@@ -739,7 +739,7 @@
       "zaitsev"
     ],
     "source": "ALL_REACTIONS_ANSWERS p7 H2SO4/H2O E1 dehydration (Zaitsev)",
-    "group": "ALL_REACTIONS_ANSWERS p7 E1 dehydration",
+    "family": "rxn:p7 E1 dehydration",
     "difficulty": 1,
     "prompt": "Choose the major product of 1-methylcyclohexan-1-ol with H2SO4 (heat, H2O).",
     "reactant": "CC1(O)CCCCC1",
@@ -783,7 +783,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p7 H2SO4/H2O 1,2-alkyl shift (Meerwein) E1",
-    "group": "ALL_REACTIONS_ANSWERS p7 Meerwein shift E1",
+    "family": "rxn:p7 Meerwein shift E1",
     "difficulty": 3,
     "prompt": "1-Cyclobutylethan-1-ol is treated with H2SO4 (H2O). Push arrows for the formation of 1-methylcyclopentene. (H–A = the acid; the water that leaves serves as the base.)",
     "steps": [
@@ -919,7 +919,7 @@
       "ring-expansion"
     ],
     "source": "ALL_REACTIONS_ANSWERS p7 H2SO4/H2O 1,2-alkyl shift (Meerwein) E1",
-    "group": "ALL_REACTIONS_ANSWERS p7 Meerwein shift E1",
+    "family": "rxn:p7 Meerwein shift E1",
     "difficulty": 2,
     "prompt": "Choose the major product of 1-cyclobutylethan-1-ol with H2SO4, H2O.",
     "reactant": "CC(O)C1CCC1",
@@ -963,7 +963,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p7 HBr SN1 with 1,2-hydride shift",
-    "group": "ALL_REACTIONS_ANSWERS p7 SN1 hydride shift",
+    "family": "rxn:p7 SN1 hydride shift",
     "difficulty": 2,
     "prompt": "2-Methylcyclohexan-1-ol is treated with HBr. Push arrows for the formation of 1-bromo-1-methylcyclohexane.",
     "steps": [
@@ -1083,7 +1083,7 @@
       "hydride-shift"
     ],
     "source": "ALL_REACTIONS_ANSWERS p7 HBr SN1 with 1,2-hydride shift",
-    "group": "ALL_REACTIONS_ANSWERS p7 SN1 hydride shift",
+    "family": "rxn:p7 SN1 hydride shift",
     "difficulty": 2,
     "prompt": "Choose the major product of 2-methylcyclohexan-1-ol with HBr.",
     "reactant": "CC1CCCCC1O",
@@ -1128,7 +1128,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p7 HBr SN1 with 1,2-alkyl shift",
-    "group": "ALL_REACTIONS_ANSWERS p7 SN1 alkyl shift",
+    "family": "rxn:p7 SN1 alkyl shift",
     "difficulty": 3,
     "needs_review": true,
     "prompt": "1-Cyclobutylethan-1-ol is treated with HBr. Push arrows for the formation of 1-bromo-2-methylcyclopentane.",
@@ -1249,7 +1249,7 @@
       "ring-expansion"
     ],
     "source": "ALL_REACTIONS_ANSWERS p7 HBr SN1 with 1,2-alkyl shift",
-    "group": "ALL_REACTIONS_ANSWERS p7 SN1 alkyl shift",
+    "family": "rxn:p7 SN1 alkyl shift",
     "difficulty": 2,
     "needs_review": true,
     "prompt": "Choose the product shown on the reaction sheet for 1-cyclobutylethan-1-ol with HBr.",
@@ -1292,7 +1292,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p8 Swern oxidation (1° alcohol to aldehyde)",
-    "group": "ALL_REACTIONS_ANSWERS p8 Swern primary",
+    "family": "rxn:p8 Swern primary",
     "difficulty": 3,
     "prompt": "Cyclohexylmethanol is oxidized under Swern conditions: 1. DMSO, (COCl)2; 2. Et3N. Starting from the active oxidant (chlorodimethylsulfonium ion, Me2S⁺–Cl), push arrows for the oxidation. (B: = Et3N.)",
     "steps": [
@@ -1463,7 +1463,7 @@
       "swern"
     ],
     "source": "ALL_REACTIONS_ANSWERS p8 Swern oxidation (1° alcohol to aldehyde)",
-    "group": "ALL_REACTIONS_ANSWERS p8 Swern primary",
+    "family": "rxn:p8 Swern primary",
     "difficulty": 1,
     "prompt": "Choose the product of cyclohexylmethanol with 1. DMSO, (COCl)2; 2. Et3N.",
     "reactant": "OCC1CCCCC1",
@@ -1505,7 +1505,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p8 Swern oxidation (2° alcohol to ketone)",
-    "group": "ALL_REACTIONS_ANSWERS p8 Swern secondary",
+    "family": "rxn:p8 2° alcohol to ketone (Swern / Jones)",
     "difficulty": 3,
     "prompt": "Cyclohexanol is oxidized under Swern conditions: 1. DMSO, (COCl)2; 2. Et3N. Starting from the active oxidant (chlorodimethylsulfonium ion, Me2S⁺–Cl), push arrows for the oxidation. (B: = Et3N.)",
     "steps": [
@@ -1676,7 +1676,7 @@
       "swern"
     ],
     "source": "ALL_REACTIONS_ANSWERS p8 Swern oxidation (2° alcohol to ketone)",
-    "group": "ALL_REACTIONS_ANSWERS p8 Swern secondary",
+    "family": "rxn:p8 2° alcohol to ketone (Swern / Jones)",
     "difficulty": 1,
     "prompt": "Choose the product of cyclohexanol with 1. DMSO, (COCl)2; 2. Et3N.",
     "reactant": "OC1CCCCC1",
@@ -1720,7 +1720,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p8 Jones' oxidation (1° alcohol to acid via hydrate)",
-    "group": "ALL_REACTIONS_ANSWERS p8 Jones primary",
+    "family": "rxn:p8 Jones primary",
     "difficulty": 2,
     "prompt": "In Jones' oxidation (CrO3, H2SO4, H2O/acetone) of cyclohexylmethanol, the first-formed aldehyde reacts with water to form a hydrate, which is oxidized again to the carboxylic acid. Push arrows for the acid-catalyzed formation of the hydrate from the aldehyde. (H–A = the acid; A⁻ = its conjugate base.)",
     "steps": [
@@ -1843,7 +1843,7 @@
       "hydrate"
     ],
     "source": "ALL_REACTIONS_ANSWERS p8 Jones' oxidation (1° alcohol to acid via hydrate)",
-    "group": "ALL_REACTIONS_ANSWERS p8 Jones primary",
+    "family": "rxn:p8 Jones primary",
     "difficulty": 1,
     "prompt": "Choose the product of cyclohexylmethanol with CrO3, H2SO4, acetone (Jones reagent, aqueous).",
     "reactant": "OCC1CCCCC1",
@@ -1886,7 +1886,7 @@
       "hydrate"
     ],
     "source": "ALL_REACTIONS_ANSWERS p8 Jones' oxidation (1° alcohol to acid via hydrate)",
-    "group": "ALL_REACTIONS_ANSWERS p8 Jones primary",
+    "family": "rxn:p8 Jones primary",
     "difficulty": 2,
     "prompt": "Cyclohexylmethanol gives the aldehyde with Swern conditions (DMSO, (COCl)2; Et3N) but the carboxylic acid with Jones reagent (CrO3, H2SO4, acetone/H2O). Explain the difference.",
     "keyAnswer": "Both reagents oxidize an alcohol carbon that carries an α-H to a C=O. Jones is run in aqueous acid: the aldehyde formed first adds water to give a hydrate (gem-diol). The hydrate has an O–H and an α-C–H on the same carbon, just like an alcohol, so it is oxidized again to the carboxylic acid. Swern conditions contain no water, so no hydrate forms and the aldehyde (which itself has no OH to react with the oxidant) is not oxidized further. Swern stops at the aldehyde; Jones goes to the acid.",
@@ -1910,7 +1910,7 @@
       "hydrate"
     ],
     "source": "ALL_REACTIONS_ANSWERS p8 Jones' oxidation (2° alcohol to ketone)",
-    "group": "ALL_REACTIONS_ANSWERS p8 Jones secondary",
+    "family": "rxn:p8 2° alcohol to ketone (Swern / Jones)",
     "difficulty": 2,
     "prompt": "Cyclohexanol with Jones reagent (CrO3, H2SO4, acetone/H2O) stops at cyclohexanone, even though water is present and the ketone can form a hydrate. Why is the ketone not oxidized further?",
     "keyAnswer": "Chromic-acid oxidation removes the H on the carbon bearing the O (the α-C–H) as the C=O forms. The ketone hydrate (cyclohexane-1,1-diol) has two OH groups but no H on that carbon (the carbon is bonded to two ring carbons and two O), so it cannot be oxidized; oxidizing further would require breaking a C–C bond. Hence secondary alcohols stop at the ketone with both Jones and Swern.",
@@ -1933,7 +1933,7 @@
       "jones"
     ],
     "source": "ALL_REACTIONS_ANSWERS p8 Jones' oxidation (2° alcohol to ketone)",
-    "group": "ALL_REACTIONS_ANSWERS p8 Jones secondary",
+    "family": "rxn:p8 2° alcohol to ketone (Swern / Jones)",
     "difficulty": 1,
     "prompt": "Choose the product of cyclohexanol with CrO3, H2SO4, acetone (Jones reagent).",
     "reactant": "OC1CCCCC1",

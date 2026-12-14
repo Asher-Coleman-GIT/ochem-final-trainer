@@ -5,6 +5,8 @@ export interface ProblemBase {
   explanation: string; difficulty: 1 | 2 | 3;
   prompt: string;            // question text shown to the user (markdown-lite)
   group?: string;            // parts of one multi-part source question share a group id
+  part?: number;             // optional explicit order of this part within its group (else parsed from `source`)
+  family?: string;           // items that would give each other's answer away (same reaction/substrate); an exam holds at most one
   needs_review?: boolean;
 }
 // Arrow model: verbatim from CLAUDE.md §4

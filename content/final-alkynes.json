@@ -13,7 +13,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p5 H2SO4/H2O alkyne hydration (Markovnikov, enol to ketone)",
-    "group": "ALL_REACTIONS_ANSWERS p5 alkyne hydration",
+    "family": "rxn:p5 alkyne hydration",
     "difficulty": 2,
     "prompt": "Pent-1-yne is treated with H2SO4 in H2O. Push arrows for the Markovnikov addition of water to give the enol, and for the acid-catalyzed tautomerization of the enol to the ketone. (H–A = the acid; A⁻ = its conjugate base.)",
     "steps": [
@@ -208,7 +208,7 @@
       "tautomerization"
     ],
     "source": "ALL_REACTIONS_ANSWERS p5 H2SO4/H2O alkyne hydration (Markovnikov, enol to ketone)",
-    "group": "ALL_REACTIONS_ANSWERS p5 alkyne hydration",
+    "family": "rxn:p5 alkyne hydration",
     "difficulty": 1,
     "prompt": "Choose the isolated product of pent-1-yne with H2SO4, H2O.",
     "reactant": "CCCC#C",
@@ -252,7 +252,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p5 BH3; H2O2/NaOH alkyne hydroboration (anti-Markovnikov, enol to aldehyde)",
-    "group": "ALL_REACTIONS_ANSWERS p5 alkyne hydroboration",
+    "family": "rxn:p5 alkyne hydroboration",
     "difficulty": 3,
     "prompt": "Pent-1-yne is treated with 1. BH3, then 2. H2O2, NaOH. Push arrows for hydroboration, oxidation of the vinylborane, and conversion of the enolate/enol to the aldehyde. (HOO⁻ and HO⁻ come from H2O2 + NaOH.)",
     "steps": [
@@ -460,7 +460,7 @@
       "tautomerization"
     ],
     "source": "ALL_REACTIONS_ANSWERS p5 BH3; H2O2/NaOH alkyne hydroboration (anti-Markovnikov, enol to aldehyde)",
-    "group": "ALL_REACTIONS_ANSWERS p5 alkyne hydroboration",
+    "family": "rxn:p5 alkyne hydroboration",
     "difficulty": 1,
     "prompt": "Choose the isolated product of pent-1-yne with 1. BH3; 2. H2O2, NaOH.",
     "reactant": "CCCC#C",
@@ -508,7 +508,7 @@
       "mechanism"
     ],
     "source": "ALL_REACTIONS_ANSWERS p5 BuLi then MeI alkyne deprotonation/alkylation",
-    "group": "ALL_REACTIONS_ANSWERS p5 alkyne alkylation",
+    "family": "rxn:p5 alkyne alkylation",
     "difficulty": 1,
     "prompt": "Pent-1-yne (terminal C–H pKa ≈ 25) is treated with 1. n-BuLi, THF; 2. MeI. Push arrows for both steps. (n-BuLi is drawn with a covalent C–Li bond.)",
     "steps": [
@@ -600,7 +600,7 @@
       "sn2"
     ],
     "source": "ALL_REACTIONS_ANSWERS p5 BuLi then MeI alkyne deprotonation/alkylation",
-    "group": "ALL_REACTIONS_ANSWERS p5 alkyne alkylation",
+    "family": "rxn:p5 alkyne alkylation",
     "difficulty": 1,
     "prompt": "Choose the product of pent-1-yne treated with 1. n-BuLi, THF; 2. MeI.",
     "reactant": "CCCC#C",
@@ -640,7 +640,7 @@
       "hydrogenation"
     ],
     "source": "ALL_REACTIONS_ANSWERS p5 H2 Pd/C saturation of alkyne",
-    "group": "ALL_REACTIONS_ANSWERS p5 alkyne H2 Pd/C",
+    "family": "rxn:p5 alkyne H2 Pd/C",
     "difficulty": 1,
     "prompt": "Choose the product of prop-1-ynylcyclohexane with excess H2, Pd/C.",
     "reactant": "CC#CC1CCCCC1",
@@ -683,7 +683,7 @@
       "stereochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p5 H2 Lindlar's catalyst partial reduction to cis-alkene",
-    "group": "ALL_REACTIONS_ANSWERS p5 alkyne Lindlar",
+    "family": "rxn:p5 alkyne Lindlar",
     "difficulty": 2,
     "prompt": "Prop-1-ynylcyclohexane with H2 and Lindlar's catalyst (Pd/C, BaSO4, poisoned) gives (Z)-prop-1-enylcyclohexane, while H2 with ordinary Pd/C gives propylcyclohexane. Explain both the cis geometry and why the Lindlar reaction stops at the alkene.",
     "keyAnswer": "H2 is adsorbed on the metal surface as metal-bound H atoms, and the alkyne binds the surface through one face of a π bond. Both H atoms are delivered from the surface to the same face of the triple bond (syn addition), so the two new H atoms are cis and the alkene is (Z). Lindlar's catalyst is deliberately poisoned (deactivated, e.g. BaSO4/lead/quinoline), so it is active enough to reduce the more reactive alkyne but not the alkene; the cis alkene leaves the surface and is not reduced further. Ordinary Pd/C is not poisoned and keeps going to the alkane.",
@@ -707,7 +707,7 @@
       "stereochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p5 H2 Lindlar's catalyst partial reduction to cis-alkene",
-    "group": "ALL_REACTIONS_ANSWERS p5 alkyne Lindlar",
+    "family": "rxn:p5 alkyne Lindlar",
     "difficulty": 1,
     "prompt": "Choose the product of prop-1-ynylcyclohexane with H2, Lindlar's catalyst.",
     "reactant": "CC#CC1CCCCC1",
@@ -749,9 +749,9 @@
       "stereochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p5 Na/NH3 partial reduction to trans-alkene",
-    "group": "ALL_REACTIONS_ANSWERS p5 alkyne Na/NH3",
+    "family": "rxn:p5 alkyne Na/NH3",
     "difficulty": 3,
-    "prompt": "Prop-1-ynylcyclohexane is reduced with Na in liquid NH3 to (E)-prop-1-enylcyclohexane (trans). Outline the mechanism and explain why the trans alkene forms.",
+    "prompt": "Prop-1-ynylcyclohexane is treated with Na in liquid NH3. Outline the mechanism, state the alkene geometry of the product, and explain why that isomer forms.",
     "keyAnswer": "Dissolving-metal reduction. (1) Na gives one electron to the alkyne π* orbital, forming a radical anion. (2) The radical anion (a strong base) takes H⁺ from NH3, giving a vinyl radical. (3) A second Na gives an electron, forming a vinyl anion. (4) The vinyl anion takes H⁺ from NH3. The vinyl radical/anion can invert quickly, and the substituents prefer to be as far apart as possible (trans), so the H atoms are added anti and the trans (E) alkene forms. The alkene is not reduced further under these conditions.",
     "rubric": [
       "Single-electron transfer from Na to the alkyne (radical anion); fishhook arrows",
@@ -773,7 +773,7 @@
       "stereochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p5 Na/NH3 partial reduction to trans-alkene",
-    "group": "ALL_REACTIONS_ANSWERS p5 alkyne Na/NH3",
+    "family": "rxn:p5 alkyne Na/NH3",
     "difficulty": 1,
     "prompt": "Choose the product of prop-1-ynylcyclohexane with Na, NH3 (l).",
     "reactant": "CC#CC1CCCCC1",
