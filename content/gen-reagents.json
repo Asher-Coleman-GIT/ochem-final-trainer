@@ -1,0 +1,578 @@
+[
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 2,
+    "id": "gen-reagents-alkene-antimarkovnikov-oh",
+    "topic": [
+      "alkenes",
+      "hydroboration-oxidation",
+      "anti-markovnikov",
+      "syn-addition",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert 1-methylcyclohexene into trans-2-methylcyclohexan-1-ol (racemic; one enantiomer shown).",
+    "start": "CC1=CCCCC1",
+    "target": "C[C@H]1CCCC[C@@H]1O",
+    "options": [
+      {
+        "id": "bh3",
+        "text": "1. BH3; 2. H2O2, NaOH"
+      },
+      {
+        "id": "h3o",
+        "text": "H2SO4, H2O"
+      },
+      {
+        "id": "oso4",
+        "text": "OsO4 (cat.), NMO, H2O"
+      },
+      {
+        "id": "hbr",
+        "text": "HBr, H2O2, Et2O"
+      },
+      {
+        "id": "o3",
+        "text": "1. O3, MeOH; 2. Me2S"
+      }
+    ],
+    "correct": "bh3",
+    "explanation": "Hydroboration–oxidation adds H and OH anti-Markovnikov (OH on the less substituted carbon) and syn (same face); after oxidation with retention, the H on C1 and the OH on C2 are cis, which makes the CH3 and OH trans. H2SO4/H2O gives the Markovnikov tertiary alcohol; OsO4 gives a diol; HBr/peroxide gives a bromide; ozonolysis cleaves the ring."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 1,
+    "id": "gen-reagents-alkene-markovnikov-oh",
+    "topic": [
+      "alkenes",
+      "acid-catalyzed-hydration",
+      "markovnikov",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert 1-methylcyclohexene into 1-methylcyclohexan-1-ol.",
+    "start": "CC1=CCCCC1",
+    "target": "CC1(O)CCCCC1",
+    "options": [
+      {
+        "id": "h3o",
+        "text": "H2SO4, H2O"
+      },
+      {
+        "id": "bh3",
+        "text": "1. BH3; 2. H2O2, NaOH"
+      },
+      {
+        "id": "mcpba",
+        "text": "mCPBA, CH2Cl2"
+      },
+      {
+        "id": "nabh4",
+        "text": "NaBH4, MeOH"
+      }
+    ],
+    "correct": "h3o",
+    "explanation": "Acid-catalyzed hydration goes through the tertiary carbocation, so OH ends up on the more substituted carbon (Markovnikov). Hydroboration–oxidation puts OH on the less substituted carbon; mCPBA gives the epoxide; NaBH4 does not react with alkenes."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 1,
+    "id": "gen-reagents-alkene-anti-markovnikov-br",
+    "topic": [
+      "alkenes",
+      "hbr-addition",
+      "anti-markovnikov",
+      "radical",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert 1-methylcyclohexene into 1-bromo-2-methylcyclohexane (Br on the less substituted carbon).",
+    "start": "CC1=CCCCC1",
+    "target": "CC1CCCCC1Br",
+    "options": [
+      {
+        "id": "roor",
+        "text": "HBr, H2O2, Et2O"
+      },
+      {
+        "id": "hbr",
+        "text": "HBr, Et2O"
+      },
+      {
+        "id": "br2",
+        "text": "Br2, CH2Cl2"
+      },
+      {
+        "id": "pbr3",
+        "text": "PBr3, CH2Cl2"
+      }
+    ],
+    "correct": "roor",
+    "explanation": "With peroxide, HBr adds by a radical chain: Br· adds to the less substituted carbon to give the tertiary radical, so Br ends up anti-Markovnikov. HBr alone gives the tertiary (Markovnikov) bromide; Br2 gives the 1,2-dibromide; PBr3 converts alcohols, not alkenes."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 2,
+    "id": "gen-reagents-alkene-cis-diol",
+    "topic": [
+      "alkenes",
+      "dihydroxylation",
+      "oso4",
+      "syn-addition",
+      "stereochemistry",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert cyclohexene into cis-cyclohexane-1,2-diol (meso).",
+    "start": "C1=CCCCC1",
+    "target": "O[C@@H]1CCCC[C@@H]1O",
+    "options": [
+      {
+        "id": "oso4",
+        "text": "OsO4 (cat.), NMO, H2O"
+      },
+      {
+        "id": "epox",
+        "text": "1. mCPBA, CH2Cl2; 2. H3O⁺"
+      },
+      {
+        "id": "o3",
+        "text": "1. O3, MeOH; 2. Me2S"
+      },
+      {
+        "id": "brh2o",
+        "text": "Br2, H2O"
+      },
+      {
+        "id": "h3o",
+        "text": "H2SO4, H2O"
+      }
+    ],
+    "correct": "oso4",
+    "explanation": "OsO4 adds both oxygens to the same face through a cyclic osmate ester (syn dihydroxylation), giving the cis diol. Epoxidation then acid opening gives the trans diol (anti); ozonolysis cleaves the C=C; Br2/H2O gives a bromohydrin; H2SO4/H2O gives cyclohexanol."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 1,
+    "id": "gen-reagents-alkyne-cis-alkene",
+    "topic": [
+      "alkynes",
+      "hydrogenation",
+      "lindlar",
+      "stereochemistry",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert hex-3-yne into (Z)-hex-3-ene.",
+    "start": "CCC#CCC",
+    "target": "CC/C=C\\CC",
+    "options": [
+      {
+        "id": "lindlar",
+        "text": "H2, Pd/C, BaSO4 (Lindlar's catalyst)"
+      },
+      {
+        "id": "na",
+        "text": "Na, NH3 (l)"
+      },
+      {
+        "id": "pd",
+        "text": "H2 (excess), Pd/C"
+      },
+      {
+        "id": "bh3",
+        "text": "1. BH3; 2. H2O2, NaOH"
+      }
+    ],
+    "correct": "lindlar",
+    "explanation": "Lindlar's (poisoned) catalyst adds one equivalent of H2 syn and stops at the alkene, giving the cis (Z) alkene. Na/NH3 gives the trans (E) alkene; H2 with ordinary Pd/C reduces all the way to hexane; hydroboration–oxidation gives a ketone (hexan-3-one)."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 1,
+    "id": "gen-reagents-alkyne-trans-alkene",
+    "topic": [
+      "alkynes",
+      "dissolving-metal-reduction",
+      "stereochemistry",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert hex-3-yne into (E)-hex-3-ene.",
+    "start": "CCC#CCC",
+    "target": "CC/C=C/CC",
+    "options": [
+      {
+        "id": "na",
+        "text": "Na, NH3 (l)"
+      },
+      {
+        "id": "lindlar",
+        "text": "H2, Pd/C, BaSO4 (Lindlar's catalyst)"
+      },
+      {
+        "id": "pd",
+        "text": "H2 (excess), Pd/C"
+      },
+      {
+        "id": "h3o",
+        "text": "H2SO4, H2O"
+      }
+    ],
+    "correct": "na",
+    "explanation": "Dissolving-metal reduction (Na in liquid NH3) goes through a vinyl radical/anion that adopts the less hindered trans geometry, giving the (E) alkene. Lindlar gives the (Z) alkene; H2/Pd-C gives the alkane; H2SO4/H2O hydrates the alkyne to hexan-3-one."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 1,
+    "id": "gen-reagents-alkyne-aldehyde",
+    "topic": [
+      "alkynes",
+      "hydroboration-oxidation",
+      "anti-markovnikov",
+      "tautomerization",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert hex-1-yne into hexanal.",
+    "start": "CCCCC#C",
+    "target": "CCCCCC=O",
+    "options": [
+      {
+        "id": "bh3",
+        "text": "1. BH3; 2. H2O2, NaOH"
+      },
+      {
+        "id": "h3o",
+        "text": "H2SO4, H2O"
+      },
+      {
+        "id": "lindlar",
+        "text": "H2, Pd/C, BaSO4 (Lindlar's catalyst)"
+      },
+      {
+        "id": "o3",
+        "text": "1. O3, MeOH; 2. Me2S"
+      }
+    ],
+    "correct": "bh3",
+    "explanation": "Hydroboration of a terminal alkyne puts B (then OH) on the terminal carbon (anti-Markovnikov); the enol tautomerizes to the aldehyde. Acid-catalyzed hydration is Markovnikov and gives the methyl ketone (hexan-2-one); Lindlar gives hex-1-ene."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 1,
+    "id": "gen-reagents-alkyne-methyl-ketone",
+    "topic": [
+      "alkynes",
+      "alkyne-hydration",
+      "markovnikov",
+      "tautomerization",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert hex-1-yne into hexan-2-one.",
+    "start": "CCCCC#C",
+    "target": "CCCCC(C)=O",
+    "options": [
+      {
+        "id": "h3o",
+        "text": "H2SO4, H2O"
+      },
+      {
+        "id": "bh3",
+        "text": "1. BH3; 2. H2O2, NaOH"
+      },
+      {
+        "id": "na",
+        "text": "Na, NH3 (l)"
+      },
+      {
+        "id": "swern",
+        "text": "1. DMSO, (COCl)2; 2. Et3N"
+      }
+    ],
+    "correct": "h3o",
+    "explanation": "Acid-catalyzed hydration of the alkyne is Markovnikov: OH goes on the internal carbon, and the enol tautomerizes to the methyl ketone. Hydroboration–oxidation gives hexanal; Na/NH3 reduces internal alkynes to trans alkenes; Swern oxidizes alcohols, not alkynes."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 2,
+    "id": "gen-reagents-alkyne-alkylation",
+    "topic": [
+      "alkynes",
+      "acetylide",
+      "acid-base",
+      "sn2",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert hex-1-yne into hept-2-yne.",
+    "start": "CCCCC#C",
+    "target": "CCCCC#CC",
+    "options": [
+      {
+        "id": "nanh2",
+        "text": "1. NaNH2, NH3; 2. CH3I"
+      },
+      {
+        "id": "naoh",
+        "text": "1. NaOH, H2O; 2. CH3I"
+      },
+      {
+        "id": "mei",
+        "text": "CH3I, CH2Cl2"
+      },
+      {
+        "id": "grig",
+        "text": "1. CH3MgBr, THF; 2. H2O"
+      }
+    ],
+    "correct": "nanh2",
+    "explanation": "The terminal alkyne C–H (pKa ≈ 25) must be deprotonated by a base whose conjugate acid is weaker: NH2⁻ (NH3 pKa ≈ 38) works. The acetylide then does SN2 on CH3I. Hydroxide is too weak (H2O pKa ≈ 14–16 < 25, so the equilibrium lies on the alkyne side). The neutral alkyne does not attack CH3I. CH3MgBr only deprotonates the alkyne (making methane), and the H2O workup gives back hex-1-yne."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 1,
+    "id": "gen-reagents-alcohol-aldehyde",
+    "topic": [
+      "alcohols",
+      "oxidation",
+      "swern",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert butan-1-ol into butanal (stopping at the aldehyde).",
+    "start": "CCCCO",
+    "target": "CCCC=O",
+    "options": [
+      {
+        "id": "swern",
+        "text": "1. DMSO, (COCl)2; 2. Et3N"
+      },
+      {
+        "id": "jones",
+        "text": "CrO3, H2SO4, acetone (H2O)"
+      },
+      {
+        "id": "nabh4",
+        "text": "NaBH4, MeOH"
+      },
+      {
+        "id": "pbr3",
+        "text": "PBr3, CH2Cl2"
+      }
+    ],
+    "correct": "swern",
+    "explanation": "Swern oxidation is done without water, so the aldehyde cannot form a hydrate and is not oxidized further. Jones conditions (aqueous acid) turn the aldehyde into its hydrate, which is oxidized again to butanoic acid. NaBH4 is a reducing agent; PBr3 gives 1-bromobutane."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 1,
+    "id": "gen-reagents-alcohol-acid",
+    "topic": [
+      "alcohols",
+      "oxidation",
+      "jones",
+      "hydrate",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert butan-1-ol into butanoic acid.",
+    "start": "CCCCO",
+    "target": "CCCC(=O)O",
+    "options": [
+      {
+        "id": "jones",
+        "text": "CrO3, H2SO4, acetone (H2O)"
+      },
+      {
+        "id": "swern",
+        "text": "1. DMSO, (COCl)2; 2. Et3N"
+      },
+      {
+        "id": "lialh4",
+        "text": "1. LiAlH4, Et2O; 2. H2O"
+      },
+      {
+        "id": "tscl",
+        "text": "TsCl, pyridine"
+      }
+    ],
+    "correct": "jones",
+    "explanation": "Jones reagent (CrO3, H2SO4, water) oxidizes the primary alcohol to the aldehyde, which in water forms a hydrate (gem-diol) that is oxidized again to the carboxylic acid. Swern stops at the aldehyde; LiAlH4 is a reductant; TsCl makes the tosylate."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 2,
+    "id": "gen-reagents-ester-tertiary-alcohol",
+    "topic": [
+      "carbonyls",
+      "grignard",
+      "esters",
+      "double-addition",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert ethyl benzoate into 2-phenylpropan-2-ol.",
+    "start": "CCOC(=O)c1ccccc1",
+    "target": "CC(C)(O)c1ccccc1",
+    "options": [
+      {
+        "id": "grig",
+        "text": "1. excess MeMgBr, THF; 2. H2O"
+      },
+      {
+        "id": "lialh4",
+        "text": "1. LiAlH4, Et2O; 2. H2O"
+      },
+      {
+        "id": "nabh4",
+        "text": "NaBH4, MeOH"
+      },
+      {
+        "id": "meli",
+        "text": "1. HC≡CLi, THF; 2. H2O"
+      }
+    ],
+    "correct": "grig",
+    "explanation": "A Grignard reagent adds to the ester, ethoxide is expelled to give acetophenone, and the ketone (more reactive than the ester) adds a second MeMgBr. Workup gives the tertiary alcohol with two new methyl groups. LiAlH4 gives benzyl alcohol (two hydrides); NaBH4 does not reduce esters; the acetylide would add alkynyl groups, not methyls."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 2,
+    "id": "gen-reagents-ketone-secondary-alcohol",
+    "topic": [
+      "carbonyls",
+      "reduction",
+      "nabh4",
+      "chemoselectivity",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagent that converts methyl 4-acetylbenzoate into methyl 4-(1-hydroxyethyl)benzoate (reduce the ketone, keep the ester).",
+    "start": "COC(=O)c1ccc(C(C)=O)cc1",
+    "target": "COC(=O)c1ccc(C(C)O)cc1",
+    "options": [
+      {
+        "id": "nabh4",
+        "text": "NaBH4, MeOH"
+      },
+      {
+        "id": "lialh4",
+        "text": "1. LiAlH4, Et2O; 2. H2O"
+      },
+      {
+        "id": "grig",
+        "text": "1. MeMgBr, THF; 2. H2O"
+      },
+      {
+        "id": "jones",
+        "text": "CrO3, H2SO4, acetone (H2O)"
+      }
+    ],
+    "correct": "nabh4",
+    "explanation": "NaBH4 is mild: it reduces aldehydes and ketones but not esters, so only the ketone becomes an alcohol (racemic). LiAlH4 also reduces the ester (to a diol); MeMgBr adds carbon (and attacks the ester); Jones is an oxidant."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 1,
+    "id": "gen-reagents-epoxide-acid-regio",
+    "topic": [
+      "epoxides",
+      "epoxide-opening",
+      "acid-catalyzed",
+      "regiochemistry",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert 2,2-dimethyloxirane into 2-methoxy-2-methylpropan-1-ol (OMe on the tertiary carbon).",
+    "start": "CC1(C)CO1",
+    "target": "COC(C)(C)CO",
+    "options": [
+      {
+        "id": "acid",
+        "text": "CH3OH, H2SO4 (cat.)"
+      },
+      {
+        "id": "base",
+        "text": "NaOMe, CH3OH"
+      },
+      {
+        "id": "water",
+        "text": "H2SO4, H2O"
+      },
+      {
+        "id": "nabh4",
+        "text": "NaBH4, MeOH"
+      }
+    ],
+    "correct": "acid",
+    "explanation": "Under acid the protonated epoxide is opened at the more substituted carbon (it carries more δ+), so methanol ends up on the tertiary carbon. NaOMe opens by SN2 at the less hindered CH2 (giving 1-methoxy-2-methylpropan-2-ol); H2SO4/H2O gives the diol; NaBH4 does not open epoxides under these conditions."
+  },
+  {
+    "type": "pick_reagents",
+    "exam": "final",
+    "source": "generated",
+    "points": 3,
+    "difficulty": 1,
+    "id": "gen-reagents-epoxide-base-regio",
+    "topic": [
+      "epoxides",
+      "epoxide-opening",
+      "sn2",
+      "regiochemistry",
+      "synthesis"
+    ],
+    "prompt": "Choose the reagents that convert 2,2-dimethyloxirane into 1-methoxy-2-methylpropan-2-ol (OMe on the CH2).",
+    "start": "CC1(C)CO1",
+    "target": "COCC(C)(C)O",
+    "options": [
+      {
+        "id": "base",
+        "text": "NaOMe, CH3OH"
+      },
+      {
+        "id": "acid",
+        "text": "CH3OH, H2SO4 (cat.)"
+      },
+      {
+        "id": "water",
+        "text": "NaOH, H2O"
+      },
+      {
+        "id": "jones",
+        "text": "CrO3, H2SO4, acetone (H2O)"
+      }
+    ],
+    "correct": "base",
+    "explanation": "Methoxide is a strong nucleophile and opens the epoxide by SN2 at the less hindered carbon (the CH2), leaving OH on the tertiary carbon. Acidic methanol attacks the tertiary carbon instead; NaOH/H2O gives the diol; Jones is an oxidant."
+  }
+]
