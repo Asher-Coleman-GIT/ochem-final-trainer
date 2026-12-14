@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Option } from '../../engine/types';
 import { shuffleRank } from '../../engine/shuffle';
 import SmilesView, { btn } from './SmilesView';
@@ -20,7 +20,22 @@ export default function Rank({
     if (j < 0 || j >= o.length) return o;
     const n = o.slice(); [n[i], n[j]] = [n[j], n[i]]; return n;
   });
-  const dragMove = (id: string, clientY: number) => {
+  // Window-level listeners during a drag: robust to React moving the dragged node (which drops pointer capture).
+  useEffect(() => {
+    if (dragId === null) return;
+    const id = dragId;
+    const onMove = (e: PointerEvent) => dragMove(id, e.clientY);
+    const end = () => setDragId(null);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+    };
+  }, [dragId]);
+  function dragMove(id: string, clientY: number) {
     setOrder((o) => {
       // Target index = number of other rows whose vertical midpoint is above the pointer.
       const others = o.filter((x) => x !== id);
@@ -32,7 +47,7 @@ export default function Rank({
       if (o.indexOf(id) === target) return o;
       const n = others.slice(); n.splice(target, 0, id); return n;
     });
-  };
+  }
   return (
     <div>
       <p style={{ color: '#555', margin: '4px 0' }}>Drag the handle (or use the arrows) to order the items: <strong>{direction}</strong> at the top.</p>
@@ -42,14 +57,11 @@ export default function Rank({
           return (
             <li key={id} data-rank-item={id} ref={(el) => { if (el) rows.current.set(id, el); else rows.current.delete(id); }}
               style={{ display: 'flex', alignItems: 'center', gap: 8, border: dragId === id ? '2px solid #2563eb' : '1px solid #aaa', borderRadius: 8, padding: 4, background: dragId === id ? '#eff6ff' : '#fff' }}>
-              <span
-                data-drag-handle={id} role="img" aria-label={`Drag ${id}`}
-                style={{ width: 36, minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', touchAction: 'none', cursor: locked ? 'default' : 'grab', userSelect: 'none', fontSize: 20 }}
-                onPointerDown={(e) => { if (locked) return; e.currentTarget.setPointerCapture(e.pointerId); setDragId(id); }}
-                onPointerMove={(e) => { if (dragId === id) dragMove(id, e.clientY); }}
-                onPointerUp={() => setDragId(null)}
-                onPointerCancel={() => setDragId(null)}
-              >{'☰'}</span>
+              <button
+                type="button" data-drag-handle={id} aria-label={`Drag ${id} to reorder`} disabled={locked}
+                style={{ ...btn, width: 44, padding: 0, touchAction: 'none', cursor: locked ? 'default' : 'grab', userSelect: 'none', fontSize: 20 }}
+                onPointerDown={(e) => { if (locked) return; e.preventDefault(); setDragId(id); }}
+              >{'\u2630'}</button>
               <span style={{ width: 20, textAlign: 'center', fontWeight: 600 }}>{i + 1}</span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 {o.smiles && <SmilesView smiles={o.smiles} width={220} height={110} />}
