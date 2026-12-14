@@ -47,7 +47,7 @@ export function grade(p: Problem, a: Answer): GradeResult {
     case 'pick_product':
     case 'pick_reagents': {
       if (a.type !== 'pick') throw mismatch();
-      return a.optionId === p.correct ? result(1, ['Correct.']) : result(0, [`Incorrect; the answer is ${p.correct}.`]);
+      return a.optionId === p.correct ? result(1, ['Correct.']) : result(0, ['Incorrect.']);
     }
     case 'click_atom': {
       if (a.type !== 'click') throw mismatch();

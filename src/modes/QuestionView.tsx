@@ -36,17 +36,17 @@ export default function QuestionView({ problem, onGraded, showFeedback }: Questi
       body = <MechanismPlayer problem={problem} immediateFeedback={showFeedback} onDone={(score) => submit({ type: 'mechanism', score })} />;
       break;
     case 'pick_faster':
-      body = <PickOptions key={problem.id} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })} />;
+      body = <PickOptions key={problem.id} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })} />;
       break;
     case 'pick_product':
       body = (
-        <PickOptions key={problem.id} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })}
+        <PickOptions key={problem.id} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })}
           header={<div><SmilesView smiles={problem.reactant} width={300} height={170} /><p style={{ textAlign: 'center' }}>{'↓'} {problem.reagents}</p></div>} />
       );
       break;
     case 'pick_reagents':
       body = (
-        <PickOptions key={problem.id} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })}
+        <PickOptions key={problem.id} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })}
           header={<div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
             <div style={{ flex: '1 1 140px' }}><SmilesView smiles={problem.start} width={300} height={170} /></div>
             <span style={{ fontSize: 24 }}>{'→'}</span>
@@ -58,7 +58,7 @@ export default function QuestionView({ problem, onGraded, showFeedback }: Questi
       body = <ClickAtom key={problem.id} smiles={problem.smiles} mode={problem.mode} locked={locked} correct={locked && showFeedback ? problem.correct : undefined} onSubmit={(maps) => submit({ type: 'click', maps })} />;
       break;
     case 'rank':
-      body = <Rank key={problem.id} items={problem.items} direction={problem.direction} locked={locked} onSubmit={(order) => submit({ type: 'rank', order })} />;
+      body = <Rank key={problem.id} seed={problem.id} correctOrder={problem.correctOrder} items={problem.items} direction={problem.direction} locked={locked} onSubmit={(order) => submit({ type: 'rank', order })} />;
       break;
     case 'classify':
       body = <Classify key={problem.id} problem={problem} locked={locked} onSubmit={(choices) => submit({ type: 'classify', choices })} />;

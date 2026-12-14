@@ -11,6 +11,7 @@ describe('grade', () => {
     const r = grade(p, { type: 'pick', optionId: 'A' });
     expect(r.score).toBe(0);
     expect(r.correct).toBe(false);
+    expect(r.feedback.join(' ')).not.toMatch(/\bB\b/);
     const q: Problem = { ...base, type: 'pick_product', reactant: 'C', reagents: 'x', options: [{ id: 'a', text: '1' }, { id: 'b', text: '2' }], correct: 'a' };
     expect(grade(q, { type: 'pick', optionId: 'a' }).correct).toBe(true);
     const s: Problem = { ...base, type: 'pick_reagents', start: 'C', target: 'CC', options: [{ id: 'a', text: '1' }, { id: 'b', text: '2' }], correct: 'b' };
