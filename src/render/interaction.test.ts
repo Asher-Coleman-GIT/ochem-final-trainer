@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, hitArrow, type AtomPos } from './interaction';
+import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, hitArrow, flipPivot, type AtomPos } from './interaction';
+import type { MolGraph } from '../engine/molgraph';
 import { arrowKey } from '../engine/grade-mechanism';
 import type { Arrow } from '../engine/types';
 
@@ -60,6 +61,40 @@ describe('arrowFromTap (controller sink rules)', () => {
     const a2 = arrowFromTap(bd, { kind: 'atom', map: 4 }, atoms);
     expect(arrowKey(a1 as never)).toBe('lp:1>new_bond:1,3');
     expect(arrowKey(a2 as never)).toBe('bond:3,4>atom:4');
+  });
+});
+
+// Key arrows bond(A,B) -> new_bond(P,C) must be drawable: the default pivot P follows chemistry, not just distance.
+describe('arrowFromTap pivot choice for bond -> outside atom', () => {
+  const graph = (atoms: [number, string][], bonds: [number, number, number][]): MolGraph => ({
+    atoms: new Map(atoms.map(([m, symbol]) => [m, { map: m, symbol, charge: 0, implicitH: 0 }])),
+    bonds: new Map(bonds.map(([a, b, o]) => [a < b ? `${a}-${b}` : `${b}-${a}`, o])),
+  });
+  const P = (map: number, x: number, y: number): AtomPos => ({ map, x, y, lonePairs: 0 });
+  it('1,2-shift: the end already bonded to the target is not the pivot (H migrates even though C2 is nearer)', () => {
+    const g = graph([[1, 'C'], [2, 'C'], [10, 'H']], [[1, 2, 1], [2, 10, 1]]);
+    const pos = [P(1, 0, 0), P(2, 50, 0), P(10, 80, 40)];
+    expect(arrowFromTap({ kind: 'bond', atoms: [2, 10] }, { kind: 'atom', map: 1 }, pos, g))
+      .toEqual({ from: { kind: 'bond', atoms: [2, 10] }, to: { kind: 'new_bond', atoms: [10, 1] } });
+  });
+  it('organometallic / hydride reagent: electrons go with C or H, never with the metal', () => {
+    const g = graph([[4, 'C'], [20, 'C'], [21, 'Mg'], [30, 'H'], [31, 'Al']], [[20, 21, 1], [30, 31, 1]]);
+    const pos = [P(4, 0, 0), P(20, 100, 0), P(21, 40, 0), P(30, 100, 50), P(31, 30, 50)];
+    expect(arrowFromTap({ kind: 'bond', atoms: [20, 21] }, { kind: 'atom', map: 4 }, pos, g))
+      .toEqual({ from: { kind: 'bond', atoms: [20, 21] }, to: { kind: 'new_bond', atoms: [20, 4] } });
+    expect(arrowFromTap({ kind: 'bond', atoms: [31, 30] }, { kind: 'atom', map: 4 }, pos, g))
+      .toEqual({ from: { kind: 'bond', atoms: [31, 30] }, to: { kind: 'new_bond', atoms: [30, 4] } });
+  });
+  it('same element, neither bonded to the target: the nearer end (flipPivot switches ends)', () => {
+    const g = graph([[1, 'C'], [2, 'C'], [9, 'H']], [[1, 2, 2]]);
+    const pos = [P(1, 0, 0), P(2, 50, 0), P(9, 90, 0)];
+    const a = arrowFromTap({ kind: 'bond', atoms: [1, 2] }, { kind: 'atom', map: 9 }, pos, g);
+    expect(a).toEqual({ from: { kind: 'bond', atoms: [1, 2] }, to: { kind: 'new_bond', atoms: [2, 9] } });
+    expect(flipPivot(a as never)).toEqual({ from: { kind: 'bond', atoms: [1, 2] }, to: { kind: 'new_bond', atoms: [1, 9] } });
+  });
+  it('flipPivot leaves other arrow shapes alone', () => {
+    const lpA = { from: { kind: 'lone_pair', atom: 1 }, to: { kind: 'new_bond', atoms: [1, 3] } } as const;
+    expect(flipPivot(lpA as never)).toBeNull();
   });
 });
 

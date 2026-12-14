@@ -3,7 +3,7 @@ import type { Arrow, ElectronSource, MechanismProblem } from '../engine/types';
 import { getRDKit, type RDKitModule } from '../engine/rdkit';
 import { gradeStep, nextHint, scoreMechanism, arrowKey } from '../engine/grade-mechanism';
 import { renderMol, type RenderedMol } from '../render/molsvg';
-import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, hitArrow } from '../render/interaction';
+import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, hitArrow, flipPivot } from '../render/interaction';
 import { shouldReportDone, partialMechanismScore } from './player-state';
 import { useDraft } from './questions/useDraft';
 import MoleculeView from '../render/MoleculeView';
@@ -104,7 +104,7 @@ export default function MechanismPlayer({
       return;
     }
     if (!target) { setSelected(null); return; }
-    const a = arrowFromTap(selected, target, mol.atoms);
+    const a = arrowFromTap(selected, target, mol.atoms, mol.graph);
     setSelected(null);
     if (a === 'cancel') return;
     if (drawn.some((d) => arrowKey(d.arrow) === arrowKey(a))) return; // ignore exact duplicates
@@ -146,6 +146,14 @@ export default function MechanismPlayer({
     setFeedback(step.hint ? [step.hint] : []);
   };
 
+  // A bond → new-bond arrow can start from either end of the bond; let the user switch the last one.
+  const last = drawn[drawn.length - 1];
+  const flipped = last && last.tone === 'user' ? flipPivot(last.arrow) : null;
+  const flip = () => {
+    if (!flipped || drawn.some((d) => arrowKey(d.arrow) === arrowKey(flipped))) return;
+    setDrawn([...drawn.slice(0, -1), { arrow: flipped, tone: 'user' }]);
+  };
+
   const undo = () => {
     if (selected) { setSelected(null); return; }
     setDrawn(drawn.slice(0, -1));
@@ -183,6 +191,9 @@ export default function MechanismPlayer({
                 {immediateFeedback && <button style={btn} onClick={hint}>Show next arrow</button>}
                 {immediateFeedback && <button style={btn} onClick={reveal}>Reveal step</button>}
                 <button style={btn} onClick={undo} disabled={!selected && drawn.length === 0}>Undo</button>
+                {flipped && !selected && (
+                  <button style={btn} onClick={flip} title="Make the new bond from the other atom of the bond you started at">Other end of bond</button>
+                )}
               </>
             ) : (
               <button

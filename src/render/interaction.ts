@@ -1,5 +1,9 @@
 import type { Arrow, ElectronSource } from '../engine/types';
 import { hitTest } from './molsvg';
+import { bondKey, type MolGraph } from '../engine/molgraph';
+
+/** Electropositive elements (metals and boron): a bond to one of these never "keeps" the electrons. */
+const ELECTROPOSITIVE = new Set(['Li', 'Na', 'K', 'Mg', 'Al', 'B', 'Cr', 'Zn', 'Cu', 'Pd', 'Os', 'Fe']);
 
 export interface Pt { x: number; y: number }
 export interface AtomPos extends Pt { map: number; lonePairs: number; lpPos?: Pt[] }
@@ -50,9 +54,10 @@ export function sourceFromTap(t: TapTarget): ElectronSource {
 /**
  * Second tap: resolve the sink. Returns 'cancel' when the source itself is tapped again.
  *  - lone pair on A: atom C≠A → new_bond [A,C]; bond → bond sink.
- *  - bond A–B: A or B → atom sink (heterolysis); C ∉ {A,B} → new_bond from the nearer of A/B; bond → bond sink.
+ *  - bond A–B: A or B → atom sink (heterolysis); C ∉ {A,B} → new_bond from a pivot P ∈ {A,B} (see
+ *    choosePivot; flipPivot gives the other end); bond → bond sink.
  */
-export function arrowFromTap(src: ElectronSource, t: TapTarget, atoms: AtomPos[]): Arrow | 'cancel' {
+export function arrowFromTap(src: ElectronSource, t: TapTarget, atoms: AtomPos[], graph?: MolGraph): Arrow | 'cancel' {
   if (src.kind === 'lone_pair') {
     if (t.kind === 'atom') {
       if (t.map === src.atom) return 'cancel';
@@ -66,11 +71,39 @@ export function arrowFromTap(src: ElectronSource, t: TapTarget, atoms: AtomPos[]
   }
   const [a, b] = src.atoms;
   if (t.map === a || t.map === b) return { from: src, to: { kind: 'atom', atom: t.map } };
+  return { from: src, to: { kind: 'new_bond', atoms: [choosePivot(a, b, t.map, atoms, graph), t.map] } };
+}
+
+/**
+ * Which end of bond A–B forms the new bond to C:
+ *  1. not an end that is already bonded to C (1,2-shifts: the migrating H/C is the pivot);
+ *  2. not a metal/boron end (C–MgBr, H–AlH3⁻, C–BR2: electrons go with C or H);
+ *  3. otherwise the end drawn nearer to C. The user can switch ends with flipPivot ("other end" button).
+ */
+function choosePivot(a: number, b: number, c: number, atoms: AtomPos[], graph?: MolGraph): number {
+  if (graph) {
+    const bonded = (x: number) => (graph.bonds.get(bondKey(x, c)) ?? 0) > 0;
+    if (bonded(a) !== bonded(b)) return bonded(a) ? b : a;
+    const ep = (x: number) => ELECTROPOSITIVE.has(graph.atoms.get(x)?.symbol ?? '');
+    if (ep(a) !== ep(b)) return ep(a) ? b : a;
+  }
   const p = (m: number) => atoms.find((x) => x.map === m)!;
-  const c = p(t.map);
-  const da = Math.hypot(p(a).x - c.x, p(a).y - c.y);
-  const db = Math.hypot(p(b).x - c.x, p(b).y - c.y);
-  return { from: src, to: { kind: 'new_bond', atoms: [da <= db ? a : b, t.map] } };
+  const pc = p(c);
+  const da = Math.hypot(p(a).x - pc.x, p(a).y - pc.y);
+  const db = Math.hypot(p(b).x - pc.x, p(b).y - pc.y);
+  return da <= db ? a : b;
+}
+
+/** The same bond → new_bond arrow with the other end of the source bond as the pivot; null for other shapes. */
+export function flipPivot(arrow: Arrow): Arrow | null {
+  if (arrow.from.kind !== 'bond' || arrow.to.kind !== 'new_bond') return null;
+  const [s1, s2] = arrow.from.atoms;
+  const [t1, t2] = arrow.to.atoms;
+  const pivot = [t1, t2].find((x) => x === s1 || x === s2);
+  if (pivot === undefined) return null;
+  const c = pivot === t1 ? t2 : t1;
+  if (c === s1 || c === s2) return null;
+  return { from: arrow.from, to: { kind: 'new_bond', atoms: [pivot === s1 ? s2 : s1, c] } };
 }
 
 const mid = (p: Pt, q: Pt): Pt => ({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
