@@ -462,7 +462,7 @@
       },
       {
         "id": "diol",
-        "smiles": "CCC[C@](C)(O)CO",
+        "smiles": "CCC[C@@](C)(O)CO",
         "text": "(R)-2-methylpentane-1,2-diol"
       }
     ],
@@ -873,6 +873,195 @@
     "explanation": "NaBH4 adds H⁻ to the aldehyde carbon; protonation gives the primary alcohol. It is a reducing agent (not an oxidant, not a carbon nucleophile)."
   },
   {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 8,
+    "id": "final-epoxides-carbonyls-lialh4-ester-mech",
+    "topic": [
+      "carbonyls",
+      "reduction",
+      "lialh4",
+      "esters",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p10 LiAlH4 ester reduction",
+    "group": "ALL_REACTIONS_ANSWERS p10 LiAlH4 ester",
+    "difficulty": 2,
+    "prompt": "Ethyl 2-methylpropanoate is treated with LiAlH4 in Et2O, then H2O workup. Push arrows for both hydride additions, the loss of ethoxide, and the workup. (Each AlH4⁻ delivers one H⁻ here; Li⁺ is omitted.)",
+    "steps": [
+      {
+        "smiles": "[CH3:5][CH:4]([CH3:6])[C:3](=[O:7])[O:8][CH2:9][CH3:10].[H:20][AlH3-:21].[H:22][AlH3-:23].[OH:30][H:31].[OH:32][H:33]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                21,
+                20
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                3,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "first hydride adds to the ester C=O",
+        "hint": "The Al–H bond delivers H⁻ to the carbonyl carbon; the π electrons go onto O (tetrahedral intermediate)."
+      },
+      {
+        "smiles": "[CH3:5][CH:4]([CH3:6])[C:3]([H:20])([O-:7])[O:8][CH2:9][CH3:10].[AlH3:21].[H:22][AlH3-:23].[OH:30][H:31].[OH:32][H:33]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                7,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                3,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "collapse: ethoxide leaves",
+        "hint": "The O⁻ re-forms C=O and EtO⁻ is expelled, giving the aldehyde."
+      },
+      {
+        "smiles": "[CH3:5][CH:4]([CH3:6])[C:3]([H:20])=[O:7].[O-:8][CH2:9][CH3:10].[AlH3:21].[H:22][AlH3-:23].[OH:30][H:31].[OH:32][H:33]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                23,
+                22
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                22,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                3,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "second hydride adds to the aldehyde",
+        "hint": "The aldehyde is more electrophilic than the ester, so it is reduced at once."
+      },
+      {
+        "smiles": "[CH3:5][CH:4]([CH3:6])[C:3]([H:20])([H:22])[O-:7].[O-:8][CH2:9][CH3:10].[AlH3:21].[AlH3:23].[OH:30][H:31].[OH:32][H:33]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                7,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          },
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                33
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                32,
+                33
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 32
+            }
+          }
+        ],
+        "label": "workup: protonation of both alkoxides",
+        "hint": "H2O protonates the product alkoxide and the ethoxide."
+      },
+      {
+        "smiles": "[CH3:5][CH:4]([CH3:6])[C:3]([H:20])([H:22])[O:7][H:31].[H:33][O:8][CH2:9][CH3:10].[AlH3:21].[AlH3:23].[OH-:30].[OH-:32]",
+        "arrows": []
+      }
+    ],
+    "product": "CC(C)CO",
+    "explanation": "Sheet (bracketed mechanism): H⁻ from LiAlH4 adds to the ester carbonyl; the tetrahedral intermediate collapses and expels EtO⁻, giving 2-methylpropanal (\"aldehyde is more electrophilic\"), which takes a second H⁻ immediately. H2O workup protonates the alkoxide (and ethoxide), giving 2-methylpropan-1-ol plus ethanol. NaBH4 is too weak a hydride donor to reduce esters."
+  },
+  {
     "id": "final-epoxides-carbonyls-lialh4-ester-explain",
     "exam": "final",
     "type": "explain",
@@ -895,7 +1084,7 @@
       "Workup (H2O) protonates the alkoxide → primary alcohol (plus EtOH)",
       "NaBH4 is too weak to reduce esters; LiAlH4 is strong enough"
     ],
-    "explanation": "Sheet: LiAlH4 is a strong hydride nucleophile that reduces any carbonyl; the bracketed mechanism shows hydride addition, loss of EtO⁻, \"aldehyde is more electrophilic\", second hydride addition, then workup. The arrow engine has no aluminum, so this reaction is an explain item instead of a mechanism."
+    "explanation": "Sheet: LiAlH4 is a strong hydride nucleophile that reduces any carbonyl; the bracketed mechanism shows hydride addition, loss of EtO⁻, \"aldehyde is more electrophilic\", second hydride addition, then workup. This explain item supplements the mechanism (final-epoxides-carbonyls-lialh4-ester-mech)."
   },
   {
     "exam": "final",
@@ -940,6 +1129,195 @@
     "explanation": "LiAlH4 delivers two hydrides to an ester: the first gives the aldehyde (after loss of EtO⁻), which is more electrophilic than the ester and is reduced again at once. Workup gives the primary alcohol; the aldehyde cannot be isolated."
   },
   {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 8,
+    "id": "final-epoxides-carbonyls-lialh4-lactone-mech",
+    "topic": [
+      "carbonyls",
+      "reduction",
+      "lialh4",
+      "lactone",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p10 LiAlH4 lactone reduction",
+    "group": "ALL_REACTIONS_ANSWERS p10 LiAlH4 lactone",
+    "difficulty": 3,
+    "prompt": "3-Methyltetrahydro-2H-pyran-2-one (a six-membered lactone) is treated with LiAlH4 in Et2O, then H2O workup. Push arrows for both hydride additions, the ring opening, and the workup. (Each AlH4⁻ delivers one H⁻ here; Li⁺ is omitted.)",
+    "steps": [
+      {
+        "smiles": "[CH3:7][CH:2]1[CH2:3][CH2:4][CH2:5][O:6][C:1]1=[O:8].[H:20][AlH3-:21].[H:22][AlH3-:23].[OH:30][H:31].[OH:32][H:33]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                21,
+                20
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "first hydride adds to the lactone C=O",
+        "hint": "H⁻ adds to the carbonyl carbon; the π electrons go onto O."
+      },
+      {
+        "smiles": "[CH3:7][CH:2]1[CH2:3][CH2:4][CH2:5][O:6][C:1]1([H:20])[O-:8].[AlH3:21].[H:22][AlH3-:23].[OH:30][H:31].[OH:32][H:33]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                8,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                6
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 6
+            }
+          }
+        ],
+        "label": "collapse: ring opening",
+        "hint": "C=O re-forms and the ring oxygen leaves; it stays on the chain as an alkoxide."
+      },
+      {
+        "smiles": "[CH3:7][CH:2]([C:1]([H:20])=[O:8])[CH2:3][CH2:4][CH2:5][O-:6].[AlH3:21].[H:22][AlH3-:23].[OH:30][H:31].[OH:32][H:33]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                23,
+                22
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                22,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "second hydride adds to the aldehyde",
+        "hint": "The aldehyde formed by ring opening is reduced at once."
+      },
+      {
+        "smiles": "[CH3:7][CH:2]([C:1]([H:20])([H:22])[O-:8])[CH2:3][CH2:4][CH2:5][O-:6].[AlH3:21].[AlH3:23].[OH:30][H:31].[OH:32][H:33]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          },
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 6
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                6,
+                33
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                32,
+                33
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 32
+            }
+          }
+        ],
+        "label": "workup: protonation of both alkoxides",
+        "hint": "H2O protonates the dialkoxide (bracketed on the sheet)."
+      },
+      {
+        "smiles": "[CH3:7][CH:2]([C:1]([H:20])([H:22])[O:8][H:31])[CH2:3][CH2:4][CH2:5][O:6][H:33].[AlH3:21].[AlH3:23].[OH-:30].[OH-:32]",
+        "arrows": []
+      }
+    ],
+    "product": "CC(CO)CCCO",
+    "explanation": "Sheet: the lactone is a cyclic ester. H⁻ adds to C=O; the tetrahedral intermediate collapses by breaking the C–O(ring) bond, opening the ring to an aldehyde plus an alkoxide on the other chain end; a second H⁻ reduces the aldehyde. The dialkoxide (bracketed on the sheet) is protonated twice on workup to 2-methylpentane-1,5-diol. No stereochemistry is drawn (racemic substrate and product)."
+  },
+  {
     "id": "final-epoxides-carbonyls-lialh4-lactone-explain",
     "exam": "final",
     "type": "explain",
@@ -961,7 +1339,7 @@
       "The aldehyde formed is reduced by a second hydride",
       "Workup protonates both alkoxides → diol (CH2OH at C1 and C5)"
     ],
-    "explanation": "Sheet: LiAlH4 reduces the lactone through a bracketed dialkoxide; H2O workup gives the diol. The arrow engine has no aluminum, so this reaction is an explain item instead of a mechanism. The sheet draws no stereochemistry (racemic substrate and product)."
+    "explanation": "Sheet: LiAlH4 reduces the lactone through a bracketed dialkoxide; H2O workup gives the diol. This explain item supplements the mechanism. The sheet draws no stereochemistry (racemic substrate and product)."
   },
   {
     "exam": "final",

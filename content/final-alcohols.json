@@ -604,13 +604,13 @@
         "text": "(R)-3-phenylbut-1-ene"
       },
       {
-        "id": "ol",
-        "smiles": "CC(O)C(C)c1ccccc1",
-        "text": "3-phenylbutan-2-ol"
+        "id": "allyl",
+        "smiles": "C/C=C/Cc1ccccc1",
+        "text": "(E)-1-phenylbut-2-ene"
       }
     ],
     "correct": "z",
-    "explanation": "With a small base the E2 is Zaitsev (more substituted, conjugated alkene). The H and OTs must be anti-periplanar; in that conformation the Ph and the C2 methyl are on the same side, so only the (Z) alkene forms (stereospecific). The sheet treats this as E2 rather than substitution."
+    "explanation": "With a small base the E2 is Zaitsev (more substituted, conjugated alkene). The H and OTs must be anti-periplanar; in that conformation the Ph and the C2 methyl are on the same side, so only the (Z) alkene forms (stereospecific). 1-Phenylbut-2-ene would need the carbon skeleton to change (Ph moved to the end carbon), which E2 cannot do."
   },
   {
     "exam": "final",

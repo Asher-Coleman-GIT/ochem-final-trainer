@@ -410,7 +410,7 @@
         "hint": "The π bond attacks empty-p-orbital boron at the less substituted carbon while B–H delivers H to the other carbon, all in one four-centered step."
       },
       {
-        "smiles": "[CH3:7][C:1]([H:20])1[CH:2]([BH2:21])[CH2:3][CH2:4][CH2:5][CH2:6]1.[O-:22][OH:23].[OH:25][H:26]",
+        "smiles": "[CH3:7][C@@:1]([H:20])1[C@@H:2]([BH2:21])[CH2:3][CH2:4][CH2:5][CH2:6]1.[O-:22][OH:23].[OH:25][H:26]",
         "arrows": [
           {
             "from": {
@@ -430,7 +430,7 @@
         "hint": "HOO⁻ (from H2O2 + NaOH) adds to the empty p orbital on boron."
       },
       {
-        "smiles": "[CH3:7][C:1]([H:20])1[CH:2]([BH2-:21][O:22][OH:23])[CH2:3][CH2:4][CH2:5][CH2:6]1.[OH:25][H:26]",
+        "smiles": "[CH3:7][C@@:1]([H:20])1[C@@H:2]([BH2-:21][O:22][OH:23])[CH2:3][CH2:4][CH2:5][CH2:6]1.[OH:25][H:26]",
         "arrows": [
           {
             "from": {
@@ -466,7 +466,7 @@
         "hint": "The C–B bond migrates to the neighboring O as the weak O–O bond breaks (configuration kept)."
       },
       {
-        "smiles": "[CH3:7][C:1]([H:20])1[CH:2]([O:22][BH2:21])[CH2:3][CH2:4][CH2:5][CH2:6]1.[OH-:23].[OH:25][H:26]",
+        "smiles": "[CH3:7][C@@:1]([H:20])1[C@@H:2]([O:22][BH2:21])[CH2:3][CH2:4][CH2:5][CH2:6]1.[OH-:23].[OH:25][H:26]",
         "arrows": [
           {
             "from": {
@@ -486,7 +486,7 @@
         "hint": "HO⁻ adds to boron to start cleaving the B–O bond."
       },
       {
-        "smiles": "[CH3:7][C:1]([H:20])1[CH:2]([O:22][BH2-:21][OH:23])[CH2:3][CH2:4][CH2:5][CH2:6]1.[OH:25][H:26]",
+        "smiles": "[CH3:7][C@@:1]([H:20])1[C@@H:2]([O:22][BH2-:21][OH:23])[CH2:3][CH2:4][CH2:5][CH2:6]1.[OH:25][H:26]",
         "arrows": [
           {
             "from": {
@@ -506,7 +506,7 @@
         "hint": "The B–O bond breaks with the electrons going to the alkoxide oxygen."
       },
       {
-        "smiles": "[CH3:7][C:1]([H:20])1[CH:2]([O-:22])[CH2:3][CH2:4][CH2:5][CH2:6]1.[BH2:21][OH:23].[OH:25][H:26]",
+        "smiles": "[CH3:7][C@@:1]([H:20])1[C@@H:2]([O-:22])[CH2:3][CH2:4][CH2:5][CH2:6]1.[BH2:21][OH:23].[OH:25][H:26]",
         "arrows": [
           {
             "from": {
@@ -936,7 +936,7 @@
         "hint": "The π bond attacks one Br, that Br uses a lone pair to bridge to the other carbon, and Br⁻ leaves."
       },
       {
-        "smiles": "[CH3:1][CH:2]1[CH:3]([Br+:10]1)[CH2:4][CH3:5].[Br-:11]",
+        "smiles": "[CH3:1][C@@H:2]1[C@@H:3]([Br+:10]1)[CH2:4][CH3:5].[Br-:11]",
         "arrows": [
           {
             "from": {
@@ -1132,7 +1132,7 @@
         "hint": "The π bond attacks one Br, that Br uses a lone pair to bridge to the other carbon, and Br⁻ leaves."
       },
       {
-        "smiles": "[CH3:1][CH:2]1[CH:3]([Br+:10]1)[CH2:4][CH3:5].[Br-:11]",
+        "smiles": "[CH3:1][C@@H:2]1[C@H:3]([Br+:10]1)[CH2:4][CH3:5].[Br-:11]",
         "arrows": [
           {
             "from": {
@@ -1329,7 +1329,7 @@
         "hint": "The π bond attacks Br2; the attached Br bridges both carbons and Br⁻ leaves."
       },
       {
-        "smiles": "[CH3:1][CH:2]1[CH:3]([Br+:10]1)[CH2:4][CH3:5].[Br-:11].[O:30]([H:31])[H:33].[OH2:32].[O-:40][C:41]([CH3:42])([CH3:43])[CH3:44]",
+        "smiles": "[CH3:1][C@@H:2]1[C@@H:3]([Br+:10]1)[CH2:4][CH3:5].[Br-:11].[O:30]([H:31])[H:33].[OH2:32].[O-:40][C:41]([CH3:42])([CH3:43])[CH3:44]",
         "arrows": [
           {
             "from": {
@@ -1625,7 +1625,7 @@
         "hint": "The π bond attacks Br2; the attached Br bridges both carbons and Br⁻ leaves."
       },
       {
-        "smiles": "[CH3:1][CH:2]1[CH:3]([Br+:10]1)[CH2:4][CH3:5].[Br-:11].[O:30]([H:31])[H:33].[OH2:32].[O-:40][C:41]([CH3:42])([CH3:43])[CH3:44]",
+        "smiles": "[CH3:1][C@@H:2]1[C@H:3]([Br+:10]1)[CH2:4][CH3:5].[Br-:11].[O:30]([H:31])[H:33].[OH2:32].[O-:40][C:41]([CH3:42])([CH3:43])[CH3:44]",
         "arrows": [
           {
             "from": {
@@ -2087,7 +2087,7 @@
   {
     "exam": "final",
     "type": "mechanism",
-    "points": 10,
+    "points": 6,
     "id": "final-alkenes-ozonolysis-cyclohexene-mech",
     "topic": [
       "alkenes",
@@ -2099,10 +2099,10 @@
     "group": "ALL_REACTIONS_ANSWERS p3 ozonolysis cyclohexene",
     "difficulty": 3,
     "needs_review": true,
-    "prompt": "Cyclohexene is treated with 1. O3, MeOH; 2. Me2S. Push arrows for formation of the molozonide, its fragmentation, recombination to the ozonide, and the Me2S reduction.",
+    "prompt": "Cyclohexene is treated with 1. O3, MeOH; 2. Me2S. Push arrows for formation of the molozonide, its fragmentation, and recombination to the ozonide (as Klein depicts it). Me2S then reduces the ozonide to the carbonyl products; that step is not drawn.",
     "steps": [
       {
-        "smiles": "[CH:1]1=[CH:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[O:20]=[O+:21][O-:22].[CH3:30][S:31][CH3:32]",
+        "smiles": "[CH:1]1=[CH:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[O:20]=[O+:21][O-:22]",
         "arrows": [
           {
             "from": {
@@ -2151,7 +2151,7 @@
         "hint": "Ozone adds across the C=C in one step: the O⁻ end bonds to one carbon, the π bond bonds the other carbon to the far O, and the O=O⁺ π bond moves onto the central O."
       },
       {
-        "smiles": "[CH:1]12[O:20][O:21][O:22][CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6]2.[CH3:30][S:31][CH3:32]",
+        "smiles": "[CH:1]12[O:20][O:21][O:22][CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6]2",
         "arrows": [
           {
             "from": {
@@ -2200,7 +2200,7 @@
         "hint": "The unstable molozonide falls apart into a C=O and a carbonyl oxide (C=O⁺–O⁻)."
       },
       {
-        "smiles": "[CH:1](=[O:20])[CH2:6][CH2:5][CH2:4][CH2:3][CH:2]=[O+:22][O-:21].[CH3:30][S:31][CH3:32]",
+        "smiles": "[CH:1](=[O:20])[CH2:6][CH2:5][CH2:4][CH2:3][CH:2]=[O+:22][O-:21]",
         "arrows": [
           {
             "from": {
@@ -2249,94 +2249,12 @@
         "hint": "The carbonyl oxide adds back across the C=O the other way round to give the more stable ozonide."
       },
       {
-        "smiles": "[CH:1]12[O:20][CH:2]([O:22][O:21]1)[CH2:3][CH2:4][CH2:5][CH2:6]2.[CH3:30][S:31][CH3:32]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "lone_pair",
-              "atom": 31
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                31,
-                22
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                22,
-                21
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 21
-            }
-          }
-        ],
-        "label": "Me2S attacks the peroxide O",
-        "hint": "Sulfur is a soft nucleophile; it attacks the weak O–O bond."
-      },
-      {
-        "smiles": "[CH:1]2([O-:21])[O:20][CH:2]([O:22][S+:31]([CH3:30])[CH3:32])[CH2:3][CH2:4][CH2:5][CH2:6]2",
-        "arrows": [
-          {
-            "from": {
-              "kind": "lone_pair",
-              "atom": 21
-            },
-            "to": {
-              "kind": "bond",
-              "atoms": [
-                21,
-                1
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                1,
-                20
-              ]
-            },
-            "to": {
-              "kind": "bond",
-              "atoms": [
-                20,
-                2
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                2,
-                22
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 22
-            }
-          }
-        ],
-        "label": "fragmentation to two C=O + DMSO",
-        "hint": "The alkoxide re-forms C=O, the ring C–O bond becomes the second C=O, and DMSO leaves."
-      },
-      {
-        "smiles": "[CH:1](=[O:21])[CH2:6][CH2:5][CH2:4][CH2:3][CH:2]=[O:20].[O-:22][S+:31]([CH3:30])[CH3:32]",
+        "smiles": "[CH:1]12[O:20][CH:2]([O:22][O:21]1)[CH2:3][CH2:4][CH2:5][CH2:6]2",
         "arrows": []
       }
     ],
-    "product": "O=CCCCCC=O",
-    "explanation": "Sheet: ozonolysis cuts the C=C; in a ring the two new C=O stay in one molecule, giving hexanedial. O3 adds across the alkene (molozonide), which fragments to a carbonyl and a carbonyl oxide that recombine to the ozonide. Me2S (reductive workup) reduces the ozonide to the two aldehydes and is oxidized to DMSO, so aldehyde C–H bonds survive (no carboxylic acid). NEEDS REVIEW: Klein shows the ozonolysis steps only in outline; the arrow depiction of the Me2S reduction (S attacks a peroxide O, then the zwitterion fragments to two C=O and DMSO) is the standard textbook picture but is not drawn on the sheet."
+    "product": "C1CCC2OOC(C1)O2",
+    "explanation": "Sheet: ozonolysis cuts the C=C; in a ring the two new C=O stay in one molecule, giving hexanedial after the Me2S workup. O3 adds across the alkene (molozonide), which fragments to an aldehyde and a carbonyl oxide that recombine (the other way round) to the ozonide, the graded end point here. The reductive Me2S workup keeps the aldehyde C–H bonds (no carboxylic acid). The mechanism ends at the ozonide (the steps Klein draws); Me2S then reduces the ozonide to the two C=O groups and is itself oxidized to DMSO. NEEDS REVIEW: confirm the course expects the molozonide → carbonyl oxide → ozonide arrows."
   },
   {
     "exam": "final",
@@ -2387,7 +2305,7 @@
   {
     "exam": "final",
     "type": "mechanism",
-    "points": 10,
+    "points": 6,
     "id": "final-alkenes-ozonolysis-pentene-mech",
     "topic": [
       "alkenes",
@@ -2399,10 +2317,10 @@
     "group": "ALL_REACTIONS_ANSWERS p3 ozonolysis cis-2-pentene",
     "difficulty": 3,
     "needs_review": true,
-    "prompt": "(Z)-Pent-2-ene is treated with 1. O3, MeOH; 2. Me2S. Push arrows for formation of the molozonide, its fragmentation, recombination to the ozonide, and the Me2S reduction.",
+    "prompt": "(Z)-Pent-2-ene is treated with 1. O3, MeOH; 2. Me2S. Push arrows for formation of the molozonide, its fragmentation, and recombination to the ozonide (as Klein depicts it). Me2S then reduces the ozonide to the carbonyl products; that step is not drawn.",
     "steps": [
       {
-        "smiles": "[CH3:1]/[CH:2]=[CH:3]\\[CH2:4][CH3:5].[O:20]=[O+:21][O-:22].[CH3:30][S:31][CH3:32]",
+        "smiles": "[CH3:1]/[CH:2]=[CH:3]\\[CH2:4][CH3:5].[O:20]=[O+:21][O-:22]",
         "arrows": [
           {
             "from": {
@@ -2451,7 +2369,7 @@
         "hint": "Ozone adds across the C=C in one step."
       },
       {
-        "smiles": "[CH3:1][CH:2]1[O:20][O:21][O:22][CH:3]1[CH2:4][CH3:5].[CH3:30][S:31][CH3:32]",
+        "smiles": "[CH3:1][CH:2]1[O:20][O:21][O:22][CH:3]1[CH2:4][CH3:5]",
         "arrows": [
           {
             "from": {
@@ -2500,7 +2418,7 @@
         "hint": "The molozonide splits into acetaldehyde and a carbonyl oxide."
       },
       {
-        "smiles": "[CH3:1][CH:2]=[O:20].[CH3:5][CH2:4][CH:3]=[O+:22][O-:21].[CH3:30][S:31][CH3:32]",
+        "smiles": "[CH3:1][CH:2]=[O:20].[CH3:5][CH2:4][CH:3]=[O+:22][O-:21]",
         "arrows": [
           {
             "from": {
@@ -2549,94 +2467,12 @@
         "hint": "The carbonyl oxide adds back across the aldehyde C=O to give the ozonide."
       },
       {
-        "smiles": "[CH3:1][CH:2]1[O:20][CH:3]([CH2:4][CH3:5])[O:22][O:21]1.[CH3:30][S:31][CH3:32]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "lone_pair",
-              "atom": 31
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                31,
-                22
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                22,
-                21
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 21
-            }
-          }
-        ],
-        "label": "Me2S attacks the peroxide O",
-        "hint": "Sulfur attacks the weak O–O bond."
-      },
-      {
-        "smiles": "[CH3:1][CH:2]([O-:21])[O:20][CH:3]([CH2:4][CH3:5])[O:22][S+:31]([CH3:30])[CH3:32]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "lone_pair",
-              "atom": 21
-            },
-            "to": {
-              "kind": "bond",
-              "atoms": [
-                21,
-                2
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                2,
-                20
-              ]
-            },
-            "to": {
-              "kind": "bond",
-              "atoms": [
-                20,
-                3
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                3,
-                22
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 22
-            }
-          }
-        ],
-        "label": "fragmentation to two C=O + DMSO",
-        "hint": "The alkoxide re-forms C=O, the C–O–C bond becomes the second C=O, and DMSO leaves."
-      },
-      {
-        "smiles": "[CH3:1][CH:2]=[O:21].[CH3:5][CH2:4][CH:3]=[O:20].[O-:22][S+:31]([CH3:30])[CH3:32]",
+        "smiles": "[CH3:1][CH:2]1[O:20][CH:3]([CH2:4][CH3:5])[O:22][O:21]1",
         "arrows": []
       }
     ],
-    "product": "CCC=O",
-    "explanation": "Sheet: the C=C is cut into acetaldehyde (from C1–C2) and propanal (from C3–C5); propanal is given as the \"product\" for grading, acetaldehyde is the other fragment. O3 cycloaddition → molozonide → carbonyl + carbonyl oxide → ozonide; Me2S reduces the ozonide to the two aldehydes and becomes DMSO. The cis/trans geometry of the alkene is lost (both carbons become sp2 C=O). NEEDS REVIEW: Klein shows the ozonolysis steps only in outline; the arrow depiction of the Me2S reduction (S attacks a peroxide O, then the zwitterion fragments to two C=O and DMSO) is the standard textbook picture but is not drawn on the sheet."
+    "product": "CCC1OOC(C)O1",
+    "explanation": "Sheet: the C=C is cut into acetaldehyde (from C1–C2) and propanal (from C3–C5). O3 cycloaddition → molozonide → acetaldehyde + carbonyl oxide → ozonide (the graded end point; no stereochemistry is assigned to it). Me2S then reduces the ozonide to the two aldehydes and becomes DMSO. The cis/trans geometry of the alkene is lost. The mechanism ends at the ozonide (the steps Klein draws); Me2S then reduces the ozonide to the two C=O groups and is itself oxidized to DMSO. NEEDS REVIEW: confirm the course expects the molozonide → carbonyl oxide → ozonide arrows."
   },
   {
     "exam": "final",
@@ -2682,7 +2518,7 @@
   {
     "exam": "final",
     "type": "mechanism",
-    "points": 10,
+    "points": 2,
     "id": "final-alkenes-oso4-cis-mech",
     "topic": [
       "alkenes",
@@ -2694,12 +2530,11 @@
     ],
     "source": "ALL_REACTIONS_ANSWERS p3 OsO4/NMO syn dihydroxylation (cis-2-pentene)",
     "group": "ALL_REACTIONS_ANSWERS p3 OsO4 cis-2-pentene",
-    "difficulty": 3,
-    "needs_review": true,
-    "prompt": "(Z)-Pent-2-ene (cis) is treated with OsO4 (catalytic), NMO, H2O. Push arrows for formation of the osmate ester and its hydrolysis to the diol.",
+    "difficulty": 2,
+    "prompt": "(Z)-Pent-2-ene (cis) is treated with OsO4 (catalytic), NMO, H2O. Push arrows for the concerted formation of the cyclic osmate ester (the step that sets the stereochemistry).",
     "steps": [
       {
-        "smiles": "[CH3:1]/[CH:2]=[CH:3]\\[CH2:4][CH3:5].[O:20]=[Os:21](=[O:22])(=[O:23])=[O:24].[O:30]([H:31])[H:32].[O:33]([H:34])[H:35]",
+        "smiles": "[CH3:1]/[CH:2]=[CH:3]\\[CH2:4][CH3:5].[O:20]=[Os:21](=[O:22])(=[O:23])=[O:24]",
         "arrows": [
           {
             "from": {
@@ -2751,144 +2586,12 @@
         "hint": "The π bond attacks one Os=O oxygen, that Os=O π bond moves onto Os, and a second Os=O π bond forms the other C–O bond. Both C–O bonds form on the same face."
       },
       {
-        "smiles": "[CH3:1][CH:2]1[O:20][Os:21](=[O:23])(=[O:24])[O:22][CH:3]1[CH2:4][CH3:5].[O:30]([H:31])[H:32].[O:33]([H:34])[H:35]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "lone_pair",
-              "atom": 30
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                30,
-                21
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                21,
-                20
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 20
-            }
-          }
-        ],
-        "label": "hydrolysis: water attacks Os, first O–Os breaks",
-        "hint": "Water adds to osmium and the Os–O bond to C2's oxygen breaks."
-      },
-      {
-        "smiles": "[CH3:1][CH:2]([O-:20])[CH:3]([CH2:4][CH3:5])[O:22][Os:21](=[O:23])(=[O:24])[O+:30]([H:31])[H:32].[O:33]([H:34])[H:35]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "lone_pair",
-              "atom": 20
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                20,
-                31
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                30,
-                31
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 30
-            }
-          }
-        ],
-        "label": "proton transfer",
-        "hint": "The alkoxide takes a proton from the Os-bound water."
-      },
-      {
-        "smiles": "[CH3:1][CH:2]([O:20][H:31])[CH:3]([CH2:4][CH3:5])[O:22][Os:21](=[O:23])(=[O:24])[O:30][H:32].[O:33]([H:34])[H:35]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "lone_pair",
-              "atom": 33
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                33,
-                21
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                21,
-                22
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 22
-            }
-          }
-        ],
-        "label": "hydrolysis of the second O–Os bond",
-        "hint": "A second water adds to Os and the other Os–O bond breaks."
-      },
-      {
-        "smiles": "[CH3:1][CH:2]([O:20][H:31])[CH:3]([CH2:4][CH3:5])[O-:22].[Os:21](=[O:23])(=[O:24])([O:30][H:32])[O+:33]([H:34])[H:35]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "lone_pair",
-              "atom": 22
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                22,
-                34
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                33,
-                34
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 33
-            }
-          }
-        ],
-        "label": "proton transfer",
-        "hint": "The second alkoxide is protonated."
-      },
-      {
-        "smiles": "[CH3:1][C@@H:2]([O:20][H:31])[C@H:3]([CH2:4][CH3:5])[O:22][H:34].[Os:21](=[O:23])(=[O:24])([O:30][H:32])[O:33][H:35]",
+        "smiles": "[CH3:1][C@@H:2]1[O:20][Os:21](=[O:23])(=[O:24])[O:22][C@@H:3]1[CH2:4][CH3:5]",
         "arrows": []
       }
     ],
-    "product": "CC[C@H](O)[C@@H](C)O",
-    "explanation": "Sheet: \"anti-1,2-diol\" (OH groups on opposite sides of the zigzag), i.e. (2R,3S)/(2S,3R). OsO4 adds both oxygens to the same face of the alkene in one concerted step (cyclic osmate ester), so the addition is syn. Hydrolysis cuts the two O–Os bonds without touching the C–O bonds, so the syn relationship is kept. Syn addition to the cis alkene gives the (2R,3S)/(2S,3R) (erythro) diol, racemic; one enantiomer is shown. NEEDS REVIEW: Klein draws only the concerted osmate-ester formation; the hydrolysis of the osmate ester is shown here as two water-addition / proton-transfer pairs (a simplified depiction). NMO re-oxidizes the Os(VI) back to OsO4 so that OsO4 is catalytic."
+    "product": "CC[C@H]1[O][Os](=[O])(=[O])[O][C@H]1C",
+    "explanation": "Sheet: \"anti-1,2-diol\" (OH groups on opposite sides of the zigzag), i.e. (2R,3S)/(2S,3R). OsO4 adds both oxygens to the same face of the alkene in one concerted step (cyclic osmate ester), so the addition is syn. In the osmate ester the Me and Et groups are cis on the five-membered ring. Hydrolysis cuts the two O–Os bonds without touching the C–O bonds, so the syn relationship is kept: the cis alkene gives the (2R,3S)/(2S,3R) (erythro) diol, racemic. One enantiomer of the osmate ester is shown. The mechanism stops at the cyclic osmate ester, the step Klein draws; hydrolysis of the ester (water, NMO) then releases the diol without breaking either C–O bond, and NMO re-oxidizes Os(VI) to OsO4 so that OsO4 is catalytic. The diol itself is tested in the pick_product."
   },
   {
     "exam": "final",
@@ -2936,7 +2639,7 @@
   {
     "exam": "final",
     "type": "mechanism",
-    "points": 10,
+    "points": 2,
     "id": "final-alkenes-oso4-trans-mech",
     "topic": [
       "alkenes",
@@ -2948,12 +2651,11 @@
     ],
     "source": "ALL_REACTIONS_ANSWERS p3 OsO4/NMO syn dihydroxylation (trans-2-pentene)",
     "group": "ALL_REACTIONS_ANSWERS p3 OsO4 trans-2-pentene",
-    "difficulty": 3,
-    "needs_review": true,
-    "prompt": "(E)-Pent-2-ene (trans) is treated with OsO4 (catalytic), NMO, H2O. Push arrows for formation of the osmate ester and its hydrolysis to the diol.",
+    "difficulty": 2,
+    "prompt": "(E)-Pent-2-ene (trans) is treated with OsO4 (catalytic), NMO, H2O. Push arrows for the concerted formation of the cyclic osmate ester (the step that sets the stereochemistry).",
     "steps": [
       {
-        "smiles": "[CH3:1]/[CH:2]=[CH:3]/[CH2:4][CH3:5].[O:20]=[Os:21](=[O:22])(=[O:23])=[O:24].[O:30]([H:31])[H:32].[O:33]([H:34])[H:35]",
+        "smiles": "[CH3:1]/[CH:2]=[CH:3]/[CH2:4][CH3:5].[O:20]=[Os:21](=[O:22])(=[O:23])=[O:24]",
         "arrows": [
           {
             "from": {
@@ -3005,144 +2707,12 @@
         "hint": "The π bond attacks one Os=O oxygen, that Os=O π bond moves onto Os, and a second Os=O π bond forms the other C–O bond. Both C–O bonds form on the same face."
       },
       {
-        "smiles": "[CH3:1][CH:2]1[O:20][Os:21](=[O:23])(=[O:24])[O:22][CH:3]1[CH2:4][CH3:5].[O:30]([H:31])[H:32].[O:33]([H:34])[H:35]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "lone_pair",
-              "atom": 30
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                30,
-                21
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                21,
-                20
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 20
-            }
-          }
-        ],
-        "label": "hydrolysis: water attacks Os, first O–Os breaks",
-        "hint": "Water adds to osmium and the Os–O bond to C2's oxygen breaks."
-      },
-      {
-        "smiles": "[CH3:1][CH:2]([O-:20])[CH:3]([CH2:4][CH3:5])[O:22][Os:21](=[O:23])(=[O:24])[O+:30]([H:31])[H:32].[O:33]([H:34])[H:35]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "lone_pair",
-              "atom": 20
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                20,
-                31
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                30,
-                31
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 30
-            }
-          }
-        ],
-        "label": "proton transfer",
-        "hint": "The alkoxide takes a proton from the Os-bound water."
-      },
-      {
-        "smiles": "[CH3:1][CH:2]([O:20][H:31])[CH:3]([CH2:4][CH3:5])[O:22][Os:21](=[O:23])(=[O:24])[O:30][H:32].[O:33]([H:34])[H:35]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "lone_pair",
-              "atom": 33
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                33,
-                21
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                21,
-                22
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 22
-            }
-          }
-        ],
-        "label": "hydrolysis of the second O–Os bond",
-        "hint": "A second water adds to Os and the other Os–O bond breaks."
-      },
-      {
-        "smiles": "[CH3:1][CH:2]([O:20][H:31])[CH:3]([CH2:4][CH3:5])[O-:22].[Os:21](=[O:23])(=[O:24])([O:30][H:32])[O+:33]([H:34])[H:35]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "lone_pair",
-              "atom": 22
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                22,
-                34
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                33,
-                34
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 33
-            }
-          }
-        ],
-        "label": "proton transfer",
-        "hint": "The second alkoxide is protonated."
-      },
-      {
-        "smiles": "[CH3:1][C@@H:2]([O:20][H:31])[C@@H:3]([CH2:4][CH3:5])[O:22][H:34].[Os:21](=[O:23])(=[O:24])([O:30][H:32])[O:33][H:35]",
+        "smiles": "[CH3:1][C@@H:2]1[O:20][Os:21](=[O:23])(=[O:24])[O:22][C@H:3]1[CH2:4][CH3:5]",
         "arrows": []
       }
     ],
-    "product": "CC[C@@H](O)[C@@H](C)O",
-    "explanation": "Sheet: \"syn-1,2-diol\" (both OH on the same side of the zigzag), i.e. (2R,3R)/(2S,3S). OsO4 adds both oxygens to the same face of the alkene in one concerted step (cyclic osmate ester), so the addition is syn. Hydrolysis cuts the two O–Os bonds without touching the C–O bonds, so the syn relationship is kept. Syn addition to the trans alkene gives the (2R,3R)/(2S,3S) (threo) diol, racemic; one enantiomer is shown. NEEDS REVIEW: Klein draws only the concerted osmate-ester formation; the hydrolysis of the osmate ester is shown here as two water-addition / proton-transfer pairs (a simplified depiction). NMO re-oxidizes the Os(VI) back to OsO4 so that OsO4 is catalytic."
+    "product": "CC[C@@H]1[O][Os](=[O])(=[O])[O][C@H]1C",
+    "explanation": "Sheet: \"syn-1,2-diol\" (both OH on the same side of the zigzag), i.e. (2R,3R)/(2S,3S). OsO4 adds both oxygens to the same face of the alkene in one concerted step (cyclic osmate ester), so the addition is syn. In the osmate ester the Me and Et groups are trans on the five-membered ring. Hydrolysis cuts the two O–Os bonds without touching the C–O bonds, so the syn relationship is kept: the trans alkene gives the (2R,3R)/(2S,3S) (threo) diol, racemic. One enantiomer of the osmate ester is shown. The mechanism stops at the cyclic osmate ester, the step Klein draws; hydrolysis of the ester (water, NMO) then releases the diol without breaking either C–O bond, and NMO re-oxidizes Os(VI) to OsO4 so that OsO4 is catalytic. The diol itself is tested in the pick_product."
   },
   {
     "exam": "final",
@@ -3189,106 +2759,6 @@
   },
   {
     "exam": "final",
-    "type": "mechanism",
-    "points": 4,
-    "id": "final-alkenes-h2-cyclohexene-mech",
-    "topic": [
-      "alkenes",
-      "hydrogenation",
-      "syn-addition",
-      "mechanism"
-    ],
-    "source": "ALL_REACTIONS_ANSWERS p4 H2 Pd/C syn addition (cyclohexene)",
-    "group": "ALL_REACTIONS_ANSWERS p4 H2 Pd/C cyclohexene",
-    "difficulty": 1,
-    "needs_review": true,
-    "prompt": "Cyclohexene is hydrogenated with H2, Pd/C. Push arrows for the delivery of the two H atoms from the metal surface (modeled as H–Pd–H).",
-    "steps": [
-      {
-        "smiles": "[CH:1]1=[CH:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[H:20][Pd:22][H:21]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                1,
-                2
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                2,
-                22
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                22,
-                20
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                20,
-                1
-              ]
-            }
-          }
-        ],
-        "label": "first H transferred (alkene inserts into Pd–H)",
-        "hint": "The alkene binds the H-covered metal surface; one H is delivered to one carbon while the other carbon bonds to Pd."
-      },
-      {
-        "smiles": "[CH:1]1([H:20])[CH:2]([Pd:22][H:21])[CH2:3][CH2:4][CH2:5][CH2:6]1",
-        "arrows": [
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                22,
-                2
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                2,
-                21
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                21,
-                22
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 22
-            }
-          }
-        ],
-        "label": "second H transferred (from the same face)",
-        "hint": "The second surface H joins the carbon bonded to Pd; the alkane leaves the surface."
-      },
-      {
-        "smiles": "[CH:1]1([H:20])[CH:2]([H:21])[CH2:3][CH2:4][CH2:5][CH2:6]1.[Pd:22]",
-        "arrows": []
-      }
-    ],
-    "product": "C1CCCCC1",
-    "explanation": "Sheet: syn-addition of H2 to give cyclohexane (the two new H are drawn on the same face). H2 is adsorbed on the Pd surface; the alkene binds the surface and both H atoms are added from that face. NEEDS REVIEW: Klein shows catalytic hydrogenation as a picture of H atoms on the metal surface, not with curved arrows. Here the surface is modeled as a Pd–H2 unit: the alkene inserts into a Pd–H bond (4-centered, like hydroboration), then the C–Pd and Pd–H bonds give the second C–H bond (reductive elimination). Both H come from the same (metal) face: syn addition."
-  },
-  {
-    "exam": "final",
     "type": "pick_product",
     "points": 3,
     "id": "final-alkenes-h2-cyclohexene-pick",
@@ -3326,106 +2796,6 @@
     ],
     "correct": "ane",
     "explanation": "H2 with Pd/C adds two H atoms across the C=C (reduction), giving cyclohexane."
-  },
-  {
-    "exam": "final",
-    "type": "mechanism",
-    "points": 4,
-    "id": "final-alkenes-h2-pentene-mech",
-    "topic": [
-      "alkenes",
-      "hydrogenation",
-      "syn-addition",
-      "mechanism"
-    ],
-    "source": "ALL_REACTIONS_ANSWERS p4 H2 Pd/C syn addition (cis-2-pentene)",
-    "group": "ALL_REACTIONS_ANSWERS p4 H2 Pd/C cis-2-pentene",
-    "difficulty": 1,
-    "needs_review": true,
-    "prompt": "(Z)-Pent-2-ene is hydrogenated with H2, Pd/C. Push arrows for the delivery of the two H atoms from the metal surface (modeled as H–Pd–H).",
-    "steps": [
-      {
-        "smiles": "[CH3:1]/[CH:2]=[CH:3]\\[CH2:4][CH3:5].[H:20][Pd:22][H:21]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                2,
-                3
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                3,
-                22
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                22,
-                20
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                20,
-                2
-              ]
-            }
-          }
-        ],
-        "label": "first H transferred (alkene inserts into Pd–H)",
-        "hint": "The alkene binds the H-covered metal surface; one H is delivered to one carbon while the other carbon bonds to Pd."
-      },
-      {
-        "smiles": "[CH3:1][CH:2]([H:20])[CH:3]([Pd:22][H:21])[CH2:4][CH3:5]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                22,
-                3
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                3,
-                21
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                21,
-                22
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 22
-            }
-          }
-        ],
-        "label": "second H transferred (from the same face)",
-        "hint": "The second surface H joins the carbon bonded to Pd; the alkane leaves the surface."
-      },
-      {
-        "smiles": "[CH3:1][CH:2]([H:20])[CH:3]([H:21])[CH2:4][CH3:5].[Pd:22]",
-        "arrows": []
-      }
-    ],
-    "product": "CCCCC",
-    "explanation": "Sheet: syn-addition (both new H drawn on the same face) to give pentane. No stereocenter results, so the syn stereochemistry is not visible in the product. NEEDS REVIEW: Klein shows catalytic hydrogenation as a picture of H atoms on the metal surface, not with curved arrows. Here the surface is modeled as a Pd–H2 unit: the alkene inserts into a Pd–H bond (4-centered, like hydroboration), then the C–Pd and Pd–H bonds give the second C–H bond (reductive elimination). Both H come from the same (metal) face: syn addition."
   },
   {
     "exam": "final",
@@ -3468,105 +2838,28 @@
     "explanation": "H2/Pd/C fully reduces the C=C to the alkane, pentane."
   },
   {
+    "id": "final-alkenes-h2-pd-explain",
     "exam": "final",
-    "type": "mechanism",
+    "type": "explain",
     "points": 4,
-    "id": "final-alkenes-h2-tetrasub-mech",
     "topic": [
       "alkenes",
       "hydrogenation",
       "syn-addition",
-      "stereochemistry",
-      "mechanism"
+      "stereochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p4 H2 Pd/C syn addition (1-ethyl-2-methylcyclohexene)",
     "group": "ALL_REACTIONS_ANSWERS p4 H2 Pd/C 1-ethyl-2-methylcyclohexene",
     "difficulty": 2,
-    "needs_review": true,
-    "prompt": "1-Ethyl-2-methylcyclohexene is hydrogenated with H2, Pd/C. Push arrows for the delivery of the two H atoms from the metal surface (modeled as H–Pd–H).",
-    "steps": [
-      {
-        "smiles": "[CH3:7][C:1]1=[C:2]([CH2:8][CH3:9])[CH2:3][CH2:4][CH2:5][CH2:6]1.[H:20][Pd:22][H:21]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                1,
-                2
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                2,
-                22
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                22,
-                20
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                20,
-                1
-              ]
-            }
-          }
-        ],
-        "label": "first H transferred (alkene inserts into Pd–H)",
-        "hint": "The alkene binds the H-covered metal surface; one H is delivered to one carbon while the other carbon bonds to Pd."
-      },
-      {
-        "smiles": "[CH3:7][C:1]1([H:20])[C:2]([Pd:22][H:21])([CH2:8][CH3:9])[CH2:3][CH2:4][CH2:5][CH2:6]1",
-        "arrows": [
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                22,
-                2
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                2,
-                21
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                21,
-                22
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 22
-            }
-          }
-        ],
-        "label": "second H transferred (from the same face)",
-        "hint": "The second surface H joins the carbon bonded to Pd; the alkane leaves the surface."
-      },
-      {
-        "smiles": "[CH3:7][C@:1]1([H:20])[C@:2]([H:21])([CH2:8][CH3:9])[CH2:3][CH2:4][CH2:5][CH2:6]1.[Pd:22]",
-        "arrows": []
-      }
+    "prompt": "1-Ethyl-2-methylcyclohexene is hydrogenated with H2, Pd/C and gives only cis-1-ethyl-2-methylcyclohexane (racemic). Explain how catalytic hydrogenation works and why the product is cis.",
+    "keyAnswer": "H2 is adsorbed on the surface of the Pd metal, where the H–H bond is weakened/broken into metal-bound H atoms. The alkene also binds to the metal surface through one face of its π bond. The H atoms are then transferred one after the other from the surface to the two alkene carbons, both from that same (metal-facing) face: syn addition. The alkane then leaves the surface. For 1-ethyl-2-methylcyclohexene both new H atoms end up on the same face of the ring, so the methyl and ethyl groups are pushed together to the other face: cis-1-ethyl-2-methylcyclohexane. Either face of the alkene can bind the catalyst, so both enantiomers form equally (racemic).",
+    "rubric": [
+      "H2 adsorbs on the Pd surface (metal-bound H atoms)",
+      "The alkene binds the metal surface on one face of the π bond",
+      "Both H atoms are delivered from the same (metal) face: syn addition",
+      "Applied to the sheet example: both H on one face → Me and Et cis; racemic because either face can bind"
     ],
-    "product": "CC[C@@H]1CCCC[C@@H]1C",
-    "explanation": "Sheet: syn-addition; both new H on the same face, so Me and Et end up on the same face: cis-1-ethyl-2-methylcyclohexane (racemic, (1R,2S)/(1S,2R); one enantiomer shown). NEEDS REVIEW: Klein shows catalytic hydrogenation as a picture of H atoms on the metal surface, not with curved arrows. Here the surface is modeled as a Pd–H2 unit: the alkene inserts into a Pd–H bond (4-centered, like hydroboration), then the C–Pd and Pd–H bonds give the second C–H bond (reductive elimination). Both H come from the same (metal) face: syn addition."
+    "explanation": "Sheet: H2, Pd/C, syn-addition (three examples on p4). Klein depicts this reaction as H atoms delivered from the catalyst surface, not with curved arrows, so it is an explain item rather than a mechanism (the three pick_products test the products)."
   },
   {
     "exam": "final",

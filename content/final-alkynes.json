@@ -632,181 +632,6 @@
   },
   {
     "exam": "final",
-    "type": "mechanism",
-    "points": 8,
-    "id": "final-alkynes-h2-full-mech",
-    "topic": [
-      "alkynes",
-      "hydrogenation",
-      "syn-addition",
-      "mechanism"
-    ],
-    "source": "ALL_REACTIONS_ANSWERS p5 H2 Pd/C saturation of alkyne",
-    "group": "ALL_REACTIONS_ANSWERS p5 alkyne H2 Pd/C",
-    "difficulty": 2,
-    "needs_review": true,
-    "prompt": "Prop-1-ynylcyclohexane is treated with H2 (2 equiv), Pd/C. Push arrows for the delivery of the four H atoms from the metal surface (each H–Pd–H unit models one H2 on the surface).",
-    "steps": [
-      {
-        "smiles": "[CH3:1][C:2]#[C:3][CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[H:20][Pd:22][H:21].[H:23][Pd:25][H:24]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                2,
-                3
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                3,
-                22
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                22,
-                20
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                20,
-                2
-              ]
-            }
-          }
-        ],
-        "label": "first H delivered (alkyne inserts into Pd–H)",
-        "hint": "One surface H goes to C2 while C3 bonds to Pd."
-      },
-      {
-        "smiles": "[CH3:1][C:2]([H:20])=[C:3]([Pd:22][H:21])[CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[H:23][Pd:25][H:24]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                22,
-                3
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                3,
-                21
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                21,
-                22
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 22
-            }
-          }
-        ],
-        "label": "second H delivered from the same face",
-        "hint": "The second H joins C3 on the same side as the first: cis alkene."
-      },
-      {
-        "smiles": "[H:20]/[C:2]([CH3:1])=[C:3](\\[H:21])[CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[Pd:22].[H:23][Pd:25][H:24]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                2,
-                3
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                3,
-                25
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                25,
-                23
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                23,
-                2
-              ]
-            }
-          }
-        ],
-        "label": "third H delivered (alkene inserts into Pd–H)",
-        "hint": "Pd/C does not stop at the alkene: the cis alkene binds the surface again."
-      },
-      {
-        "smiles": "[CH3:1][C:2]([H:20])([H:23])[C:3]([H:21])([Pd:25][H:24])[CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[Pd:22]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                25,
-                3
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                3,
-                24
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                24,
-                25
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 25
-            }
-          }
-        ],
-        "label": "fourth H delivered",
-        "hint": "The last H gives the alkane."
-      },
-      {
-        "smiles": "[CH3:1][C:2]([H:20])([H:23])[C:3]([H:21])([H:24])[CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[Pd:22].[Pd:25]",
-        "arrows": []
-      }
-    ],
-    "product": "CCCC1CCCCC1",
-    "explanation": "Sheet: saturation of the alkyne: H2 (excess) with Pd/C adds two equivalents of H2 to give propylcyclohexane. The first equivalent gives the cis alkene, which is not released selectively on an active Pd catalyst and is reduced further. NEEDS REVIEW: Klein shows catalytic hydrogenation as H atoms on the metal surface, not with curved arrows. The surface is modeled as an H–Pd–H unit: the π bond inserts into a Pd–H bond (one H delivered), then the second H is delivered from the same face (C–Pd + Pd–H → C–H). Both H come from the metal face: syn addition."
-  },
-  {
-    "exam": "final",
     "type": "pick_product",
     "points": 3,
     "id": "final-alkynes-h2-full-pick",
@@ -846,106 +671,29 @@
     "explanation": "Pd/C with H2 reduces the alkyne all the way to the alkane. Stopping at the cis alkene needs the poisoned Lindlar catalyst; the trans alkene needs Na/NH3."
   },
   {
+    "id": "final-alkynes-lindlar-explain",
     "exam": "final",
-    "type": "mechanism",
+    "type": "explain",
     "points": 4,
-    "id": "final-alkynes-lindlar-mech",
     "topic": [
       "alkynes",
       "hydrogenation",
       "lindlar",
       "syn-addition",
-      "stereochemistry",
-      "mechanism"
+      "stereochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p5 H2 Lindlar's catalyst partial reduction to cis-alkene",
     "group": "ALL_REACTIONS_ANSWERS p5 alkyne Lindlar",
     "difficulty": 2,
-    "needs_review": true,
-    "prompt": "Prop-1-ynylcyclohexane is treated with H2 and Lindlar's catalyst (Pd/C, BaSO4, poisoned). Push arrows for the delivery of the two H atoms from the metal surface (modeled as H–Pd–H).",
-    "steps": [
-      {
-        "smiles": "[CH3:1][C:2]#[C:3][CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[H:20][Pd:22][H:21]",
-        "arrows": [
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                2,
-                3
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                3,
-                22
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                22,
-                20
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                20,
-                2
-              ]
-            }
-          }
-        ],
-        "label": "first H delivered (alkyne inserts into Pd–H)",
-        "hint": "One surface H goes to C2 while C3 bonds to Pd."
-      },
-      {
-        "smiles": "[CH3:1][C:2]([H:20])=[C:3]([Pd:22][H:21])[CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1",
-        "arrows": [
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                22,
-                3
-              ]
-            },
-            "to": {
-              "kind": "new_bond",
-              "atoms": [
-                3,
-                21
-              ]
-            }
-          },
-          {
-            "from": {
-              "kind": "bond",
-              "atoms": [
-                21,
-                22
-              ]
-            },
-            "to": {
-              "kind": "atom",
-              "atom": 22
-            }
-          }
-        ],
-        "label": "second H delivered from the same face",
-        "hint": "The second H joins C3 on the same side as the first: cis alkene."
-      },
-      {
-        "smiles": "[H:20]/[C:2]([CH3:1])=[C:3](\\[H:21])[CH:4]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[Pd:22]",
-        "arrows": []
-      }
+    "prompt": "Prop-1-ynylcyclohexane with H2 and Lindlar's catalyst (Pd/C, BaSO4, poisoned) gives (Z)-prop-1-enylcyclohexane, while H2 with ordinary Pd/C gives propylcyclohexane. Explain both the cis geometry and why the Lindlar reaction stops at the alkene.",
+    "keyAnswer": "H2 is adsorbed on the metal surface as metal-bound H atoms, and the alkyne binds the surface through one face of a π bond. Both H atoms are delivered from the surface to the same face of the triple bond (syn addition), so the two new H atoms are cis and the alkene is (Z). Lindlar's catalyst is deliberately poisoned (deactivated, e.g. BaSO4/lead/quinoline), so it is active enough to reduce the more reactive alkyne but not the alkene; the cis alkene leaves the surface and is not reduced further. Ordinary Pd/C is not poisoned and keeps going to the alkane.",
+    "rubric": [
+      "H2 adsorbs on the metal; the alkyne binds the surface on one face",
+      "Both H delivered to the same face: syn addition → cis (Z) alkene",
+      "The poisoned catalyst reduces alkynes but not alkenes, so the reaction stops after one equivalent of H2",
+      "Unpoisoned Pd/C continues to the alkane"
     ],
-    "product": "C/C=C\\C1CCCCC1",
-    "explanation": "Sheet: partial reduction to the cis-alkene. Both H atoms are delivered from the catalyst surface to the same face of the triple bond (syn addition), so the two new H atoms are cis and the alkene is (Z). The poisoned (deactivated) Lindlar catalyst reduces alkynes but not the alkene product, so the reaction stops after one equivalent of H2. NEEDS REVIEW: Klein shows catalytic hydrogenation as H atoms on the metal surface, not with curved arrows. The surface is modeled as an H–Pd–H unit: the π bond inserts into a Pd–H bond (one H delivered), then the second H is delivered from the same face (C–Pd + Pd–H → C–H). Both H come from the metal face: syn addition."
+    "explanation": "Sheet: partial reduction to the cis-alkene with Lindlar's catalyst. Klein depicts catalytic hydrogenation as surface H delivery, not with curved arrows, so this is an explain item rather than a mechanism."
   },
   {
     "exam": "final",
