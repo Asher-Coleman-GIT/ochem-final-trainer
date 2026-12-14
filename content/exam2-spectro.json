@@ -1,0 +1,283 @@
+[
+  {
+    "exam": 2,
+    "id": "q2key-p5-q4a",
+    "topic": [
+      "nmr",
+      "splitting",
+      "coupling-constants"
+    ],
+    "points": 5,
+    "source": "Quiz_2_KEY p5 Q4A",
+    "group": "Quiz_2_KEY Q4 splitting",
+    "difficulty": 1,
+    "type": "classify",
+    "prompt": "In the fragment Hb–C–C(Ha)–C–Hc (one Hb and one Hc on the neighboring carbons), what splitting pattern do you expect for Ha in the ¹H NMR if Jab = Jac = 7 Hz? (Sketch the splitting tree on paper.)",
+    "items": [
+      {
+        "id": "pattern",
+        "label": "Pattern for Ha",
+        "choices": [
+          "Singlet",
+          "Doublet",
+          "Triplet",
+          "Quartet",
+          "Doublet of doublets"
+        ],
+        "correct": "Triplet"
+      },
+      {
+        "id": "lines",
+        "label": "Number of lines observed",
+        "choices": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": "3"
+      }
+    ],
+    "explanation": "Key tree: split by Hb (7 Hz) into a doublet, then each line split by Hc (7 Hz). The two middle lines overlap, giving a 1:2:1 triplet. Equal J values behave like n + 1 with n = 2. Sketch converted to dropdowns."
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p5-q4b",
+    "topic": [
+      "nmr",
+      "splitting",
+      "coupling-constants"
+    ],
+    "points": 5,
+    "source": "Quiz_2_KEY p5 Q4B",
+    "group": "Quiz_2_KEY Q4 splitting",
+    "difficulty": 2,
+    "type": "classify",
+    "prompt": "Same fragment Hb–C–C(Ha)–C–Hc. What splitting pattern do you expect for Ha if Jab = 10 Hz and Jac = 2 Hz? (Sketch the splitting tree on paper.)",
+    "items": [
+      {
+        "id": "pattern",
+        "label": "Pattern for Ha",
+        "choices": [
+          "Singlet",
+          "Doublet",
+          "Triplet",
+          "Quartet",
+          "Doublet of doublets"
+        ],
+        "correct": "Doublet of doublets"
+      },
+      {
+        "id": "lines",
+        "label": "Number of lines observed",
+        "choices": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": "4"
+      }
+    ],
+    "explanation": "Key tree: the large 10 Hz coupling to Hb gives a doublet, and each line is split again by Hc (2 Hz). The lines do not overlap, so Ha is a doublet of doublets (4 lines). Sketch converted to dropdowns."
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p6-q5",
+    "topic": [
+      "spectroscopy",
+      "nmr",
+      "mass-spec",
+      "ir",
+      "structure-determination"
+    ],
+    "points": 20,
+    "source": "Quiz_2_KEY p6-7 Q5",
+    "group": "Quiz_2_KEY Q5 spectro",
+    "difficulty": 2,
+    "type": "spectro",
+    "prompt": "Provide a structure and assign the ¹H NMR signals. IR: aromatic sp2 C–H (just above 3000 cm⁻¹) and sp3 C–H (just below 3000); no O–H, no C=O; strong C–O (~1250 cm⁻¹) and C–Cl bands.",
+    "formula": "C8H9ClO",
+    "ms": "m/z 156.03 (100%), 157.04 (8.8%), 158.03 (32.0%), 159.03 (2.8%)",
+    "c13": [
+      "~157",
+      "~130 (tall, 2 C)",
+      "~126",
+      "~117 (tall, 2 C)",
+      "~64",
+      "~15"
+    ],
+    "h1": [
+      {
+        "shift": "7.35",
+        "mult": "d",
+        "integ": "2H"
+      },
+      {
+        "shift": "7.05",
+        "mult": "d",
+        "integ": "2H"
+      },
+      {
+        "shift": "4.05",
+        "mult": "q",
+        "integ": "2H"
+      },
+      {
+        "shift": "1.30",
+        "mult": "t",
+        "integ": "3H"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "para",
+        "smiles": "CCOc1ccc(Cl)cc1",
+        "text": "1-chloro-4-ethoxybenzene. Ha: CH3 of ethyl; Hb: O–CH2; Hc: ring H ortho to OEt; Hd: ring H ortho to Cl"
+      },
+      {
+        "id": "ortho",
+        "smiles": "CCOc1ccccc1Cl",
+        "text": "1-chloro-2-ethoxybenzene. Ha: CH3 of ethyl; Hb: O–CH2; Hc: ring H3 and H5; Hd: ring H4 and H6"
+      },
+      {
+        "id": "bnCl",
+        "smiles": "COc1ccc(CCl)cc1",
+        "text": "4-methoxybenzyl chloride. Ha: O–CH3; Hb: CH2–Cl; Hc: ring H ortho to OMe; Hd: ring H ortho to CH2Cl"
+      },
+      {
+        "id": "bnOMe",
+        "smiles": "COCc1ccc(Cl)cc1",
+        "text": "4-chlorobenzyl methyl ether. Ha: O–CH3; Hb: Ar–CH2–O; Hc: ring H ortho to CH2OMe; Hd: ring H ortho to Cl"
+      }
+    ],
+    "correct": "para",
+    "hLabels": [
+      "Ha",
+      "Hb",
+      "Hc",
+      "Hd"
+    ],
+    "signalToLabel": [
+      "Hd",
+      "Hc",
+      "Hb",
+      "Ha"
+    ],
+    "explanation": "Key: M:M+2 = 100:32 ≈ 3:1, so one Cl. M:M+1 = 8.8/1.1 ≈ 8 C, giving C8H9ClO. IR: no OH, no C=O, C–O present. ¹H: two 2H doublets = para-disubstituted ring; 4.05 q (2H) + 1.30 t (3H) = O–CH2CH3. Structure: 1-chloro-4-ethoxybenzene. Assignments: 7.35 = Hd (ortho to Cl), 7.05 = Hc (ortho to the donating OEt, shielded), 4.05 = Hb (OCH2), 1.30 = Ha (CH3). The original gives MS/IR/spectra and asks for the formula too; the formula is supplied here. ¹³C values read from the plotted spectrum."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p6-q5ab",
+    "topic": [
+      "spectroscopy",
+      "nmr",
+      "ir",
+      "structure-determination"
+    ],
+    "points": 14,
+    "source": "Practice_Quiz_2 p6-7 Q5a-b",
+    "group": "Practice_Quiz_2 Q5 spectro",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "spectro",
+    "prompt": "Provide a structure and assign the ¹H NMR signals. IR: very strong C=O near 1770 cm⁻¹ (≈5.65 µm), sp3 C–H just below 3000 cm⁻¹, no O–H. MS: weak M⁺ at 114, prominent m/z 99, base peak 55.",
+    "formula": "C6H10O2",
+    "ms": "m/z 114.07 (3.3%), 115.07 (0.22%); fragments 99, 70, 55 (base)",
+    "c13": [
+      "~176",
+      "~66",
+      "~48",
+      "~33",
+      "~24 (tall, 2 C)"
+    ],
+    "h1": [
+      {
+        "shift": "4.35",
+        "mult": "t",
+        "integ": "2H"
+      },
+      {
+        "shift": "1.98",
+        "mult": "t",
+        "integ": "2H"
+      },
+      {
+        "shift": "1.50",
+        "mult": "s",
+        "integ": "6H"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "aa",
+        "smiles": "CC1(C)CCOC1=O",
+        "text": "3,3-dimethyl-γ-butyrolactone. Ha: the two CH3 on C3; Hb: ring CH2 at C4; Hc: O–CH2 at C5"
+      },
+      {
+        "id": "gg",
+        "smiles": "CC1(C)CCC(=O)O1",
+        "text": "5,5-dimethyl-γ-butyrolactone. Ha: the two CH3 on C5; Hb: ring CH2 at C4; Hc: CH2 next to C=O (C3)"
+      },
+      {
+        "id": "bb",
+        "smiles": "CC1(C)COC(=O)C1",
+        "text": "4,4-dimethyl-γ-butyrolactone. Ha: the two CH3 on C4; Hb: CH2 next to C=O (C3); Hc: O–CH2 (C5)"
+      },
+      {
+        "id": "meth",
+        "smiles": "C=C(C)C(=O)OCC",
+        "text": "ethyl methacrylate. Ha: CH3 of the ethyl group; Hb: CH3 on the C=C; Hc: O–CH2"
+      }
+    ],
+    "correct": "aa",
+    "hLabels": [
+      "Ha",
+      "Hb",
+      "Hc"
+    ],
+    "signalToLabel": [
+      "Hc",
+      "Hb",
+      "Ha"
+    ],
+    "explanation": "No key on the practice quiz; worked answer. IHD = 2 (C=O + ring); the ~1770 cm⁻¹ C=O and ~176 ppm ¹³C point to a γ-lactone ester. The 6H singlet = gem-dimethyl on a quaternary C. The O–CH2 triplet (4.35) is coupled only to a CH2 triplet (1.98), so the order is O–CH2–CH2–C(CH3)2–C(=O). Structure: 3,3-dimethyldihydrofuran-2(3H)-one. Assignments: 4.35 = Hc (OCH2), 1.98 = Hb (C4 H2), 1.50 = Ha (2 × CH3). Note: the printed table says 1.50 for the singlet, but the plotted spectrum shows it near 1.3. ¹³C values read from the plot."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p7-q5c",
+    "topic": [
+      "mass-spec",
+      "fragmentation"
+    ],
+    "points": 6,
+    "source": "Practice_Quiz_2 p7 Q5c",
+    "group": "Practice_Quiz_2 Q5 spectro",
+    "difficulty": 2,
+    "needs_review": true,
+    "type": "pick_product",
+    "prompt": "The mass spectrum of the C6H10O2 lactone (M⁺ = 114) shows a peak at m/z = 99. Which ion could account for this mass?",
+    "reactant": "CC1(C)CCOC1=O",
+    "reagents": "EI-MS fragmentation (M⁺• = 114)",
+    "options": [
+      {
+        "id": "a",
+        "smiles": "C[C+]1CCOC1=O"
+      },
+      {
+        "id": "b",
+        "smiles": "CC[C+](C)C"
+      },
+      {
+        "id": "c",
+        "smiles": "C[C+](C)C(=O)O"
+      },
+      {
+        "id": "d",
+        "smiles": "C=C(C)[CH2+]"
+      }
+    ],
+    "correct": "a",
+    "explanation": "No key on the practice quiz; worked answer. 114 − 99 = 15 = loss of CH3• from one of the gem-dimethyl groups, giving C5H7O2⁺ (m/z 99). Only option a has mass 99. The distractors are C5H11⁺ (71), C4H7O2⁺ (87) and C4H7⁺ (55, the base peak). \"Draw the ion\" converted to MC."
+  }
+]

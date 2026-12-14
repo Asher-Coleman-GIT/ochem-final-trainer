@@ -1,0 +1,505 @@
+[
+  {
+    "exam": 2,
+    "id": "q2key-p4-q1a",
+    "topic": [
+      "conformation",
+      "anomeric-effect",
+      "chair"
+    ],
+    "points": 5,
+    "source": "Quiz_2_KEY p4 Q1a",
+    "group": "Quiz_2_KEY Q2 anomers",
+    "difficulty": 2,
+    "type": "classify",
+    "prompt": "Treating cis-2-methoxy-5-methyltetrahydropyran (shown) with H+/MeOH equilibrates C1 (the acetal carbon), giving a mixture of four chairs A–D. Which one is favored?",
+    "smiles": [
+      "CO[C@@H]1CC[C@H](C)CO1"
+    ],
+    "items": [
+      {
+        "id": "fav",
+        "label": "Favored structure",
+        "choices": [
+          "A: OMe axial, Me equatorial",
+          "B: OMe equatorial, Me axial (ring flip of A)",
+          "C: OMe equatorial, Me equatorial (C1 epimer)",
+          "D: OMe axial, Me axial (ring flip of C)"
+        ],
+        "correct": "A: OMe axial, Me equatorial"
+      }
+    ],
+    "explanation": "Key: A is favored for two reasons. (1) The Me is equatorial, avoiding 1,3-diaxial strain. (2) The axial C1–OMe bond gets anomeric stabilization, n(ring O) → σ*(C–OMe). Chairs described in words because SMILES cannot show conformations. (Printed as Q1 on page 4; it is Q2 on the cover sheet.)"
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p4-q1a-why",
+    "topic": [
+      "conformation",
+      "anomeric-effect",
+      "hyperconjugation"
+    ],
+    "points": 5,
+    "source": "Quiz_2_KEY p4 Q1a (why)",
+    "group": "Quiz_2_KEY Q2 anomers",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "explain",
+    "prompt": "Why is chair A (C1–OMe axial, C5–Me equatorial) the favored structure in the 2-methoxy-5-methyltetrahydropyran equilibrium?",
+    "keyAnswer": "Two reasons. (1) The methyl group is equatorial in A, so it avoids 1,3-diaxial interactions; B and D have an axial Me. (2) The axial C1–OMe bond enjoys anomeric stabilization. A ring-oxygen lone pair is antiperiplanar to the axial C–O bond and donates into its σ* orbital (n → σ* hyperconjugation). An equatorial OMe (B, C) is not aligned for this donation.",
+    "rubric": [
+      "Methyl is equatorial in A (no 1,3-diaxial strain); B and D put Me axial",
+      "OMe axial at the anomeric carbon = anomeric effect",
+      "Ring-O lone pair donates into σ* of the axial C–OMe bond (n → σ*)",
+      "Equatorial OMe (C) lacks the antiperiplanar overlap, so it loses that stabilization"
+    ],
+    "explanation": "Flagged: the key's red text labels reason 1 \"Me group is axial\", but its own drawing of A (and the chemistry) has the Me equatorial. The answer here uses equatorial; please confirm."
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p4-q2a",
+    "topic": [
+      "conformation",
+      "newman",
+      "anomeric-effect",
+      "gauche"
+    ],
+    "points": 5,
+    "source": "Quiz_2_KEY p4 Q2a",
+    "group": "Quiz_2_KEY Q3 exo-anomeric",
+    "difficulty": 3,
+    "type": "newman",
+    "prompt": "For the axial conformer A of 2-methoxy-5-methyltetrahydropyran (OMe axial), rotation about the exocyclic C1–O bond gives conformers Aa, Ab and Ac. Looking down the O–C1 bond (exocyclic O in front, carrying CH3 and two lone pairs \"lp\"; C1 in back, carrying the ring O, the ring CH2 (C2) and H), pick the Newman projection of the favored conformer Ac, in which the methyl is gauche to the ring C–O bond.",
+    "options": [
+      {
+        "id": "aa",
+        "front": [
+          "lp",
+          "lp",
+          "CH3"
+        ],
+        "back": [
+          "H",
+          "ring O",
+          "ring C"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "ab",
+        "front": [
+          "CH3",
+          "lp",
+          "lp"
+        ],
+        "back": [
+          "H",
+          "ring O",
+          "ring C"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "ac",
+        "front": [
+          "lp",
+          "CH3",
+          "lp"
+        ],
+        "back": [
+          "H",
+          "ring O",
+          "ring C"
+        ],
+        "dihedralOffset": 60
+      }
+    ],
+    "correct": "ac",
+    "explanation": "Key Newman projections (rotated 60° to fit the app template): Aa has CH3 anti to H (gauche to both ring O and ring C). Ab has CH3 anti to ring O (gauche to ring C and H). Ac has CH3 anti to the ring C2 and gauche only to the ring O: one C/O gauche interaction and no C/C gauche, plus n(O) → σ*(C1–O ring) donation (the exo-anomeric effect). \"Draw the three Newman projections\" converted to picking the favored one."
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p4-q2b",
+    "topic": [
+      "conformation",
+      "anomeric-effect",
+      "gauche",
+      "hyperconjugation"
+    ],
+    "points": 5,
+    "source": "Quiz_2_KEY p4 Q2b",
+    "group": "Quiz_2_KEY Q3 exo-anomeric",
+    "difficulty": 3,
+    "type": "explain",
+    "prompt": "Conformer Ac (methyl gauche to the ring C–O bond, anti to ring C2) is favored among Aa–Ac. Propose a possible reason.",
+    "keyAnswer": "Ac has only one C/O gauche interaction (CH3 gauche to the ring O), which is better than the one or two C/C gauche interactions in the other conformers. In addition, a lone pair on the exocyclic oxygen is antiperiplanar to the ring C1–O bond and donates into its σ* orbital (n → σ* hyperconjugation, the exo-anomeric effect).",
+    "rubric": [
+      "CH3 is anti to the ring carbon (C2) in Ac",
+      "Only one gauche interaction, and it is C/O (smaller) rather than C/C",
+      "Exocyclic O lone pair antiperiplanar to the ring C–O bond",
+      "n → σ*(C–O ring) donation (exo-anomeric hyperconjugation) stabilizes Ac"
+    ],
+    "explanation": "Key (typed red text): one C/O gauche interaction is better than one or two C/C gauche interactions, plus lone-pair → σ* hyperconjugation into the ring C–O bond. (Printed as Q2 on page 4; it is Q3 on the cover sheet.)"
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p8-q6a",
+    "topic": [
+      "stability",
+      "heat-of-combustion",
+      "ring-strain"
+    ],
+    "points": 7,
+    "source": "Quiz_2_KEY p8 Q6a",
+    "group": "Quiz_2_KEY Q6 structural analysis",
+    "difficulty": 2,
+    "type": "rank",
+    "prompt": "Rank these C5H10 isomers by heat of combustion (highest heat of combustion = least stable first).",
+    "items": [
+      {
+        "id": "cis",
+        "smiles": "C[C@H]1C[C@H]1C",
+        "text": "cis-1,2-dimethylcyclopropane"
+      },
+      {
+        "id": "cp",
+        "smiles": "C1CCCC1",
+        "text": "cyclopentane"
+      },
+      {
+        "id": "trans",
+        "smiles": "C[C@H]1C[C@@H]1C",
+        "text": "trans-1,2-dimethylcyclopropane"
+      },
+      {
+        "id": "mcb",
+        "smiles": "CC1CCC1",
+        "text": "methylcyclobutane"
+      }
+    ],
+    "correctOrder": [
+      "cis",
+      "trans",
+      "mcb",
+      "cp"
+    ],
+    "direction": "highest heat of combustion (least stable) first",
+    "explanation": "Key ranks (4 = highest): cis-1,2-dimethylcyclopropane 4, trans 3, methylcyclobutane 2, cyclopentane 1. Cyclopropanes have the most ring strain, and cis is worse than trans because of the eclipsed Me/Me steric clash. Cyclobutane is less strained, and cyclopentane is nearly strain-free. Same formula, so higher heat of combustion = less stable."
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p8-q6b",
+    "topic": [
+      "conformation",
+      "chair",
+      "a-values"
+    ],
+    "points": 7,
+    "source": "Quiz_2_KEY p8 Q6b",
+    "group": "Quiz_2_KEY Q6 structural analysis",
+    "difficulty": 2,
+    "type": "chair",
+    "prompt": "Draw both chair conformers of the compound shown (menthyl chloride skeleton: CH3 and Cl cis-1,3, both on the up face; isopropyl on the carbon next to C–Cl, trans to Cl, on the down face) and pick the more stable one. Number the template ring so that CH3 is on C2, Cl on C4 and isopropyl (iPr) on C5 (C1 = right-hand tip of chair A, numbered clockwise). Hydrogens are implied.",
+    "smiles": "CC(C)[C@@H]1CC[C@@H](C)C[C@H]1Cl",
+    "substituents": [
+      "CH3",
+      "Cl",
+      "iPr"
+    ],
+    "chairA": {
+      "2eq": "CH3",
+      "4eq": "Cl",
+      "5eq": "iPr"
+    },
+    "chairB": {
+      "2ax": "CH3",
+      "4ax": "Cl",
+      "5ax": "iPr"
+    },
+    "moreStable": "A",
+    "explanation": "Key: the circled (more stable) chair has all three groups equatorial; the ring flip puts all three axial. Me and Cl are cis-1,3 (both up), and iPr is trans-1,2 to Cl (down), so all-equatorial is possible. Faces: in chair A, 2eq and 4eq are on the up face (equatorial on down carbons) and 5eq is on the down face."
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p8-q6c",
+    "topic": [
+      "conformation",
+      "newman",
+      "gauche"
+    ],
+    "points": 6,
+    "source": "Quiz_2_KEY p8 Q6c",
+    "group": "Quiz_2_KEY Q6 structural analysis",
+    "difficulty": 2,
+    "type": "newman",
+    "prompt": "For 1-phenylpropan-1-ol, Ph–C1H(OH)–C2H2–CH3, pick the most stable conformer looking down the C1–C2 bond (C1 in front, carrying Ph, OH and H; C2 in back, carrying CH3 and two H).",
+    "options": [
+      {
+        "id": "g1",
+        "front": [
+          "Ph",
+          "H",
+          "HO"
+        ],
+        "back": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "anti",
+        "front": [
+          "Ph",
+          "H",
+          "HO"
+        ],
+        "back": [
+          "H",
+          "CH3",
+          "H"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "g2",
+        "front": [
+          "Ph",
+          "H",
+          "HO"
+        ],
+        "back": [
+          "H",
+          "H",
+          "CH3"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "ecl",
+        "front": [
+          "Ph",
+          "H",
+          "HO"
+        ],
+        "back": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "dihedralOffset": 0
+      }
+    ],
+    "correct": "anti",
+    "explanation": "Key: the most stable staggered conformer has CH3 anti to Ph (the two largest groups). Its only gauche interaction is the smaller CH3/OH one (\"better gauche interaction\"). The other two staggered conformers have CH3 gauche to Ph. The eclipsed option (CH3 eclipsing Ph) was added as a distractor."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p2-q1a",
+    "topic": [
+      "stereochemistry",
+      "stereo-relationships",
+      "cis-trans"
+    ],
+    "points": 6,
+    "source": "Practice_Quiz_2 p2 Q1a",
+    "group": "Practice_Quiz_2 Q1 anomeric chloride",
+    "difficulty": 2,
+    "needs_review": true,
+    "type": "classify",
+    "prompt": "Heating hemiacetal A (2-hydroxy-4,6-dimethyltetrahydropyran; both methyls dashed, OH wedged at C1) with SnCl4 in ether gives a 90:10 mixture of B and B′, which are diastereomers at C1 (2-chloro-4,6-dimethyltetrahydropyran). The two C1 diastereomers are shown as the first and second structure (the app may draw them from the opposite face). Classify them.",
+    "smiles": [
+      "C[C@@H]1C[C@H](C)O[C@@H](Cl)C1",
+      "C[C@H]1C[C@@H](Cl)O[C@@H](C)C1"
+    ],
+    "items": [
+      {
+        "id": "rel",
+        "label": "Relationship between the two",
+        "choices": [
+          "Identical",
+          "Conformers",
+          "Enantiomers",
+          "Diastereomers",
+          "Constitutional isomers"
+        ],
+        "correct": "Diastereomers"
+      },
+      {
+        "id": "first",
+        "label": "First structure: Cl relative to the two CH3 groups",
+        "choices": [
+          "cis (same face)",
+          "trans (opposite face)"
+        ],
+        "correct": "trans (opposite face)"
+      },
+      {
+        "id": "second",
+        "label": "Second structure: Cl relative to the two CH3 groups",
+        "choices": [
+          "cis (same face)",
+          "trans (opposite face)"
+        ],
+        "correct": "cis (same face)"
+      }
+    ],
+    "explanation": "No key on the practice quiz; worked answer. The methyl stereocenters (C4, C6) are untouched, and only C1 (the acetal carbon) changes. The two C1 configurations (Cl on the face opposite the methyls, or on the same face) are the two diastereomers; on the quiz drawing (methyls dashed) the trans isomer has Cl wedged. \"Draw a 2-D representation\" converted to classifying the two drawn diastereomers."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p2-q1b",
+    "topic": [
+      "conformation",
+      "chair",
+      "anomeric-effect"
+    ],
+    "points": 7,
+    "source": "Practice_Quiz_2 p2 Q1b",
+    "group": "Practice_Quiz_2 Q1 anomeric chloride",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "classify",
+    "prompt": "Draw both C1 diastereomers of 2-chloro-4,6-dimethyltetrahydropyran (methyls cis, both dashed) in their lowest-energy chair. Give the position of each group in that chair.",
+    "smiles": [
+      "C[C@@H]1C[C@H](C)O[C@@H](Cl)C1",
+      "C[C@H]1C[C@@H](Cl)O[C@@H](C)C1"
+    ],
+    "items": [
+      {
+        "id": "tcl",
+        "label": "First structure (Cl trans to the CH3 groups): Cl",
+        "choices": [
+          "Axial",
+          "Equatorial"
+        ],
+        "correct": "Axial"
+      },
+      {
+        "id": "tme",
+        "label": "First structure (Cl trans): both CH3",
+        "choices": [
+          "Both axial",
+          "Both equatorial",
+          "One axial, one equatorial"
+        ],
+        "correct": "Both equatorial"
+      },
+      {
+        "id": "ccl",
+        "label": "Second structure (Cl cis to the CH3 groups): Cl",
+        "choices": [
+          "Axial",
+          "Equatorial"
+        ],
+        "correct": "Equatorial"
+      },
+      {
+        "id": "cme",
+        "label": "Second structure (Cl cis): both CH3",
+        "choices": [
+          "Both axial",
+          "Both equatorial",
+          "One axial, one equatorial"
+        ],
+        "correct": "Both equatorial"
+      }
+    ],
+    "explanation": "No key on the practice quiz; worked answer. C2 (C–Cl), C4 and C6 are mutually 1,3, and cis-1,3 groups are both equatorial or both axial. The cis-dimethyls sit equatorial in the low-energy chair of each isomer. Trans: Cl is then axial, which the anomeric effect also favors. Cis: all three equatorial (the other chair would put two CH3 and Cl axial, with a severe Me/Me 1,3-diaxial clash). The ring O cannot be shown on the app's cyclohexane chair template, so the chair question is converted to dropdowns."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p2-q1c",
+    "topic": [
+      "conformation",
+      "anomeric-effect",
+      "thermodynamics"
+    ],
+    "points": 3,
+    "source": "Practice_Quiz_2 p2 Q1c",
+    "group": "Practice_Quiz_2 Q1 anomeric chloride",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "classify",
+    "prompt": "Which diastereomer of 2-chloro-4,6-dimethyltetrahydropyran is favored (90% of the mixture)?",
+    "smiles": [
+      "C[C@@H]1C[C@H](C)O[C@@H](Cl)C1",
+      "C[C@H]1C[C@@H](Cl)O[C@@H](C)C1"
+    ],
+    "items": [
+      {
+        "id": "major",
+        "label": "Major (90%) diastereomer",
+        "choices": [
+          "First structure (Cl trans to CH3; Cl axial, both CH3 equatorial)",
+          "Second structure (Cl cis to CH3; all equatorial)"
+        ],
+        "correct": "First structure (Cl trans to CH3; Cl axial, both CH3 equatorial)"
+      }
+    ],
+    "explanation": "No key on the practice quiz; worked answer. SnCl4 ionizes C1 to an oxocarbenium ion, so the C1 epimers equilibrate. The major isomer puts Cl axial at the anomeric carbon (anomeric effect: n(O) → σ*(C–Cl), plus a smaller dipole), with both CH3 still equatorial. This mirrors Quiz 2 Q2 (axial OMe favored)."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p2-q1c-why",
+    "topic": [
+      "conformation",
+      "anomeric-effect",
+      "hyperconjugation"
+    ],
+    "points": 4,
+    "source": "Practice_Quiz_2 p2 Q1c (why)",
+    "group": "Practice_Quiz_2 Q1 anomeric chloride",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "explain",
+    "prompt": "Explain why the Cl-axial diastereomer of 2-chloro-4,6-dimethyltetrahydropyran is 90% of the equilibrium mixture.",
+    "keyAnswer": "Under SnCl4 the C1–Cl (or C1–OH) bond ionizes to a ring oxocarbenium ion, so C1 equilibrates and the ratio reflects stability. In both isomers the two cis CH3 groups are equatorial, so they cost nothing. The difference is at C1. An axial C–Cl bond is antiperiplanar to a ring-oxygen lone pair, which donates into σ*(C–Cl) (anomeric effect, n → σ* hyperconjugation), and the C–O and C–Cl dipoles are less aligned. That outweighs the small steric cost of an axial Cl, so the trans (Cl-axial) isomer dominates.",
+    "rubric": [
+      "Both CH3 groups equatorial in both isomers, so the difference is at C1",
+      "Axial Cl at the anomeric carbon is favored: anomeric effect",
+      "Ring-O lone pair antiperiplanar to axial C–Cl donates into σ*(C–Cl)",
+      "Equilibration through an oxocarbenium ion (thermodynamic ratio)"
+    ],
+    "explanation": "No key on the practice quiz; worked answer."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p4-q3a",
+    "topic": [
+      "conformation",
+      "chair",
+      "myo-inositol"
+    ],
+    "points": 10,
+    "source": "Practice_Quiz_2 p4 Q3a",
+    "group": "Practice_Quiz_2 Q3 myo-inositol",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "chair",
+    "prompt": "Klein 4.58: draw both chairs of myo-inositol and pick the more stable. Use the quiz drawing's numbering on the template (C1 = right-hand tip of chair A, clockwise). On the quiz drawing (viewed from the top face): OH up (wedge) on C1, C3, C4, C5; OH down (dash) on C2 and C6. The app's 2-D rendering may be drawn from the other face.",
+    "smiles": "O[C@H]1[C@H](O)[C@@H](O)[C@H](O)[C@@H](O)[C@H]1O",
+    "substituents": [
+      "OH"
+    ],
+    "chairA": {
+      "1ax": "OH",
+      "2ax": "OH",
+      "3ax": "OH",
+      "4eq": "OH",
+      "5ax": "OH",
+      "6ax": "OH"
+    },
+    "chairB": {
+      "1eq": "OH",
+      "2eq": "OH",
+      "3eq": "OH",
+      "4ax": "OH",
+      "5eq": "OH",
+      "6eq": "OH"
+    },
+    "moreStable": "B",
+    "explanation": "No key on the practice quiz; worked answer. Faces check: chair A has up carbons C1, C3, C5. Up OH: 1ax, 3ax, 5ax (axial on up C) and 4eq (equatorial on down C). Down OH: 2ax, 6ax (axial on down C). Chair B (ring flip) is 1eq, 2eq, 3eq, 5eq, 6eq plus 4ax: five OH equatorial and one axial, the most stable chair of myo-inositol. The original asks only for the most stable chair; converted to the both-chairs template."
+  }
+]

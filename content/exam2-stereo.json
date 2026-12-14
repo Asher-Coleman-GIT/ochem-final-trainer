@@ -1,0 +1,663 @@
+[
+  {
+    "exam": 2,
+    "id": "q2key-p2-q1a",
+    "topic": [
+      "stereochemistry",
+      "racemic",
+      "optical-activity"
+    ],
+    "points": 2,
+    "source": "Quiz_2_KEY p2 Q1a",
+    "group": "Quiz_2_KEY Q1 warfarin",
+    "difficulty": 1,
+    "type": "classify",
+    "prompt": "Warfarin (rat poison; blood thinner) is prescribed as a racemic mixture. What does racemic mean?",
+    "smiles": [
+      "CC(=O)CC(c1ccccc1)c1c(O)c2ccccc2oc1=O"
+    ],
+    "items": [
+      {
+        "id": "racemic",
+        "label": "A racemic mixture is…",
+        "choices": [
+          "A 50:50 mixture of the R and S enantiomers",
+          "A single enantiomer that rotates light to the right",
+          "A 50:50 mixture of two diastereomers",
+          "A meso compound"
+        ],
+        "correct": "A 50:50 mixture of the R and S enantiomers"
+      }
+    ],
+    "explanation": "Key: \"50/50 mixture R & S\". A racemate contains equal amounts of both enantiomers, so it shows no net optical rotation. Free response converted to a dropdown."
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p2-q1bc",
+    "topic": [
+      "stereochemistry",
+      "r-s",
+      "optical-activity"
+    ],
+    "points": 6,
+    "source": "Quiz_2_KEY p2 Q1b-c",
+    "group": "Quiz_2_KEY Q1 warfarin",
+    "difficulty": 2,
+    "type": "classify",
+    "prompt": "The R- and S-enantiomers of warfarin have different activities. R-(d)-warfarin and S-(l)-warfarin both inhibit vitamin K oxidase; S-(l)-warfarin is 2–5 times more potent than R-(d)-warfarin. The two enantiomers are shown (first structure, second structure). (b) Which is the more potent compound? (c) Which rotates plane-polarized light to the right?",
+    "smiles": [
+      "CC(=O)C[C@@H](c1ccccc1)c1c(O)c2ccccc2oc1=O",
+      "CC(=O)C[C@H](c1ccccc1)c1c(O)c2ccccc2oc1=O"
+    ],
+    "items": [
+      {
+        "id": "cfg1",
+        "label": "Configuration of the stereocenter in the first structure",
+        "choices": [
+          "R",
+          "S"
+        ],
+        "correct": "S"
+      },
+      {
+        "id": "potent",
+        "label": "(b) More potent compound",
+        "choices": [
+          "First structure",
+          "Second structure"
+        ],
+        "correct": "First structure"
+      },
+      {
+        "id": "dextro",
+        "label": "(c) Rotates plane-polarized light to the right (d, +)",
+        "choices": [
+          "First structure",
+          "Second structure"
+        ],
+        "correct": "Second structure"
+      }
+    ],
+    "explanation": "Key: the left structure is labeled S (circled, more potent) and the right one R (check-marked, rotates right). At the stereocenter: coumarin C3 (C,C,C; its neighbors carry O) > phenyl (C,C,C) > CH2 > H. S = levorotatory (l) and more potent; R = dextrorotatory (d), i.e. rotates light to the right. The d/l sign is given in the question, not predicted from R/S. Circle/check-mark converted to dropdowns; the R/S item was added to make the reasoning explicit."
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p2-q1d",
+    "topic": [
+      "stereochemistry",
+      "r-s",
+      "cip"
+    ],
+    "points": 3,
+    "source": "Quiz_2_KEY p2 Q1d",
+    "group": "Quiz_2_KEY Q1 warfarin",
+    "difficulty": 2,
+    "type": "classify",
+    "prompt": "In the liver, R-(d)-warfarin is metabolized by cytochrome P450 enzymes to 10-hydroxywarfarin (S-warfarin is instead oxidized to 7-hydroxywarfarin). The R-warfarin metabolite is shown. Indicate the stereochemistry at C10 (the new CH–OH carbon, between the benzylic CH and the ketone C=O).",
+    "smiles": [
+      "CC(=O)[C@H](O)[C@H](c1ccccc1)c1c(O)c2ccccc2oc1=O"
+    ],
+    "items": [
+      {
+        "id": "c10",
+        "label": "Configuration at C10",
+        "choices": [
+          "R",
+          "S"
+        ],
+        "correct": "R"
+      }
+    ],
+    "explanation": "Key: R. At C10 the priorities are OH > C(=O)CH3 (O,O,C) > C9 (C,C,H) > H. With H pointing back, OH → C=O → C9 runs clockwise, so C10 is R. (C9 keeps the configuration of R-warfarin; it is also R in the metabolite.)"
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p3-q1-acidh",
+    "topic": [
+      "acid-base",
+      "acidity",
+      "resonance"
+    ],
+    "points": 3,
+    "source": "Quiz_2_KEY p3 Q1 (b, 2nd page: most acidic H)",
+    "group": "Quiz_2_KEY Q1 warfarin",
+    "difficulty": 2,
+    "type": "click_atom",
+    "prompt": "Warfarin is poorly water-soluble (17 mg/L) but has an acidic proton (pKa = 5.86), so it is formulated as warfarin sodium (666 g/L). Tap the most acidic proton in warfarin (labeled Ha–He on the quiz: Ha = CH3, Hb = CH2, Hc = O–H, Hd = benzylic C–H, He = aromatic C–H).",
+    "smiles": "[H:31][CH2:1][C:2](=[O:3])[CH:4]([H:32])[C:5]([H:33])([c:6]1[cH:7][cH:8][cH:9][cH:10][cH:11]1)[c:12]1[c:13]([O:14][H:34])[c:15]2[cH:16][cH:17][cH:18][c:19]([H:35])[c:20]2[o:21][c:22]1=[O:23]",
+    "correct": [
+      34,
+      14
+    ],
+    "mode": "any",
+    "explanation": "Key circles Hc, the enol O–H of the 4-hydroxycoumarin. Its conjugate base is an oxygen anion delocalized through the C=C into the lactone C=O (a vinylogous carboxylic acid), which is why the pKa (5.86) is close to a carboxylic acid. Converted from \"circle\" to tapping the H (or its O)."
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p3-q1-acidwhy",
+    "topic": [
+      "acid-base",
+      "acidity",
+      "resonance"
+    ],
+    "points": 3,
+    "source": "Quiz_2_KEY p3 Q1 (b, 2nd page: explain)",
+    "group": "Quiz_2_KEY Q1 warfarin",
+    "difficulty": 2,
+    "type": "explain",
+    "prompt": "Explain why the enol O–H proton (Hc) of warfarin is so acidic (pKa 5.86).",
+    "keyAnswer": "Removing Hc puts the negative charge on oxygen, an electronegative atom, and that oxygen is sp2 and conjugated with the ring C=C. The anion is resonance stabilized: the charge moves from the enolate O through C3 (carbanion form) onto the lactone carbonyl oxygen. This makes it a vinylogous carboxylic acid, so its pKa (5.86) is near that of a carboxylic acid. (Key notes: resonance stabilized; oxygen; sp2.)",
+    "rubric": [
+      "Identifies Hc, the enol O–H on the coumarin ring",
+      "Negative charge of the conjugate base sits on an electronegative O",
+      "Draws or describes resonance delocalization of the charge onto C3 and the lactone C=O oxygen",
+      "Mentions the sp2 O / conjugation (vinylogous acid, pKa close to a carboxylic acid)"
+    ],
+    "explanation": "Key (handwritten): three resonance structures of the conjugate base, plus \"resonance stabilized – oxygen – sp2\"."
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p3-q1-fg",
+    "topic": [
+      "functional-groups"
+    ],
+    "points": 3,
+    "source": "Quiz_2_KEY p3 Q1 (functional groups)",
+    "group": "Quiz_2_KEY Q1 warfarin",
+    "difficulty": 1,
+    "type": "classify",
+    "prompt": "Identify the functional groups present in warfarin.",
+    "smiles": [
+      "CC(=O)CC(c1ccccc1)c1c(O)c2ccccc2oc1=O"
+    ],
+    "items": [
+      {
+        "id": "lactone",
+        "label": "The ring O–C(=O) fused to the benzene ring",
+        "choices": [
+          "Lactone (cyclic ester)",
+          "Lactam (cyclic amide)",
+          "Ketone",
+          "Anhydride"
+        ],
+        "correct": "Lactone (cyclic ester)"
+      },
+      {
+        "id": "ketone",
+        "label": "The side-chain CH2–C(=O)–CH3",
+        "choices": [
+          "Aldehyde",
+          "Ketone",
+          "Ester",
+          "Carboxylic acid"
+        ],
+        "correct": "Ketone"
+      },
+      {
+        "id": "oh",
+        "label": "The –OH on the ring C=C (not on the benzene ring)",
+        "choices": [
+          "Alcohol (enol)",
+          "Phenol",
+          "Ether",
+          "Carboxylic acid"
+        ],
+        "correct": "Alcohol (enol)"
+      },
+      {
+        "id": "ph",
+        "label": "The C6H5 ring on the side chain",
+        "choices": [
+          "Phenyl (aryl)",
+          "Cyclohexyl",
+          "Benzyl ether",
+          "Alkene"
+        ],
+        "correct": "Phenyl (aryl)"
+      }
+    ],
+    "explanation": "Key lists lactone (cyclic ester), phenyl/aryl, ketone and alcohol. The OH is on C4 of the coumarin C=C (an enol), not on the benzene ring, so \"phenol\" is not right. \"List three\" converted to dropdowns."
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p4-q1b",
+    "topic": [
+      "stereochemistry",
+      "stereo-relationships",
+      "anomeric-effect"
+    ],
+    "points": 5,
+    "source": "Quiz_2_KEY p4 Q1b",
+    "group": "Quiz_2_KEY Q2 anomers",
+    "difficulty": 2,
+    "type": "classify",
+    "prompt": "With H+ in MeOH, cis-2-methoxy-5-methyltetrahydropyran (shown) equilibrates at C1 (the acetal carbon) to give both configurations, a mixture of four chairs:\nA: C1–OMe axial, C5–Me equatorial\nB: ring flip of A (OMe equatorial, Me axial)\nC: C1 epimer; OMe equatorial, Me equatorial\nD: ring flip of C (OMe axial, Me axial)\nWhat is the relationship between A and C?",
+    "smiles": [
+      "CO[C@@H]1CC[C@H](C)CO1"
+    ],
+    "items": [
+      {
+        "id": "ac",
+        "label": "A and C are",
+        "choices": [
+          "Conformers",
+          "Constitutional isomers",
+          "Enantiomers",
+          "Diastereomers"
+        ],
+        "correct": "Diastereomers"
+      }
+    ],
+    "explanation": "Key: diastereomers. A (cis) and C (trans) differ in configuration at C1 only, not at every stereocenter, and are not mirror images. The A–D chairs are described in words because SMILES cannot show conformations. (Printed as Q1 on page 4; it is Q2 on the cover sheet.)"
+  },
+  {
+    "exam": 2,
+    "id": "q2key-p4-q1c",
+    "topic": [
+      "stereochemistry",
+      "stereo-relationships",
+      "conformation"
+    ],
+    "points": 5,
+    "source": "Quiz_2_KEY p4 Q1c",
+    "group": "Quiz_2_KEY Q2 anomers",
+    "difficulty": 1,
+    "type": "classify",
+    "prompt": "Same equilibrium mixture (A: OMe ax / Me eq; B: OMe eq / Me ax; C: OMe eq / Me eq; D: OMe ax / Me ax, where C and D are the C1 epimer of A/B). What is the relationship between C and D?",
+    "smiles": [
+      "CO[C@H]1CC[C@H](C)CO1"
+    ],
+    "items": [
+      {
+        "id": "cd",
+        "label": "C and D are",
+        "choices": [
+          "Conformers",
+          "Constitutional isomers",
+          "Enantiomers",
+          "Diastereomers"
+        ],
+        "correct": "Conformers"
+      }
+    ],
+    "explanation": "Key: conformers. D is the ring-flipped chair of C (same trans compound, shown). Chairs are described in words because SMILES cannot show conformations."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p3-q2a",
+    "topic": [
+      "stereochemistry",
+      "stereo-relationships",
+      "newman",
+      "physical-properties"
+    ],
+    "points": 5,
+    "source": "Practice_Quiz_2 p3 Q2a",
+    "group": "Practice_Quiz_2 Q2",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "classify",
+    "prompt": "Two Newman projections (each carbon carries Me/Et/Cl and Br/Me/Ph):\nLeft (staggered): front carbon Me (top), Et (lower left), Cl (lower right); back carbon Br (upper left), Me (upper right), Ph (bottom).\nRight (eclipsed): front carbon Ph (top), Me (lower left), Br (lower right); back carbon Et (upper left), Me (right), Cl (lower left).\nThe 2-D structures (from the projections) are shown as first and second structure. State their relationship. Would they have the same melting point?",
+    "smiles": [
+      "CC[C@@](C)(Cl)[C@](C)(Br)c1ccccc1",
+      "CC[C@](C)(Cl)[C@@](C)(Br)c1ccccc1"
+    ],
+    "items": [
+      {
+        "id": "rel",
+        "label": "Relationship",
+        "choices": [
+          "Identical",
+          "Conformers",
+          "Enantiomers",
+          "Diastereomers",
+          "Constitutional isomers"
+        ],
+        "correct": "Enantiomers"
+      },
+      {
+        "id": "mp",
+        "label": "Same melting point?",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "correct": "Yes"
+      }
+    ],
+    "explanation": "No key on the practice quiz; answer worked out and checked by building 3-D models of both projections in RDKit: left = (R,R), right = (S,S), so both stereocenters are inverted, which makes them enantiomers. Enantiomers have identical physical properties (mp, bp, solubility) except the sign of optical rotation, so yes, the same mp. Newman drawings described in words and also shown as 2-D structures."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p3-q2b",
+    "topic": [
+      "stereochemistry",
+      "stereo-relationships",
+      "optical-activity",
+      "meso",
+      "conformation"
+    ],
+    "points": 5,
+    "source": "Practice_Quiz_2 p3 Q2b",
+    "group": "Practice_Quiz_2 Q2",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "classify",
+    "prompt": "Two chair drawings of 2,6-difluorotetrahydropyran:\nLeft: both C–F bonds equatorial, both C–H bonds axial and pointing up (so both F are on the bottom face).\nRight: both C–F bonds axial and pointing up (both F on the top face), C–H equatorial.\nState their relationship. Would a 90:10 mixture of these rotate plane-polarized light?",
+    "items": [
+      {
+        "id": "rel",
+        "label": "Relationship",
+        "choices": [
+          "Identical",
+          "Conformers",
+          "Enantiomers",
+          "Diastereomers",
+          "Constitutional isomers"
+        ],
+        "correct": "Conformers"
+      },
+      {
+        "id": "rot",
+        "label": "Does a 90:10 mixture rotate plane-polarized light?",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "correct": "No"
+      }
+    ],
+    "explanation": "No key on the practice quiz; worked answer. In both drawings the two F atoms are on the same face (cis), so both are cis-2,6-difluorotetrahydropyran: the right chair is the ring flip of the left (diequatorial ⇄ diaxial). They are conformers of one compound. cis-2,6-Difluoro-THP is meso: a mirror plane passes through O and C4, so it is achiral and any mixture of its conformers is optically inactive."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p3-q2c",
+    "topic": [
+      "stereochemistry",
+      "stereo-relationships",
+      "physical-properties"
+    ],
+    "points": 5,
+    "source": "Practice_Quiz_2 p3 Q2c",
+    "group": "Practice_Quiz_2 Q2",
+    "difficulty": 2,
+    "needs_review": true,
+    "type": "classify",
+    "prompt": "Two substituted tetrahydropyran chairs (2-D connectivity shown; ring stereochemistry omitted because it does not affect the answer):\nLeft: Cl (axial) on the C next to O, Br (equatorial) on the other C next to O, Me on C4.\nRight: Me and Br on the two carbons next to O, Cl on C4.\nState their relationship. Would they have the same boiling point?",
+    "smiles": [
+      "CC1CC(Br)OC(Cl)C1",
+      "CC1CC(Cl)CC(Br)O1"
+    ],
+    "items": [
+      {
+        "id": "rel",
+        "label": "Relationship",
+        "choices": [
+          "Identical",
+          "Conformers",
+          "Enantiomers",
+          "Diastereomers",
+          "Constitutional isomers"
+        ],
+        "correct": "Constitutional isomers"
+      },
+      {
+        "id": "bp",
+        "label": "Same boiling point?",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "correct": "No"
+      }
+    ],
+    "explanation": "No key on the practice quiz; worked answer. Left = 2-bromo-6-chloro-4-methyltetrahydropyran; right = 2-bromo-4-chloro-6-methyltetrahydropyran. Same formula, different connectivity, so they are constitutional isomers, which in general have different physical properties (different bp)."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p3-q2d",
+    "topic": [
+      "stereochemistry",
+      "stereo-relationships",
+      "optical-activity"
+    ],
+    "points": 5,
+    "source": "Practice_Quiz_2 p3 Q2d",
+    "group": "Practice_Quiz_2 Q2",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "classify",
+    "prompt": "Two stereoisomers of 2,3,4-trimethylpentan-1-ol (first and second structure). State their relationship. Would a 70:30 mixture of these compounds rotate plane-polarized light?",
+    "smiles": [
+      "CC(C)[C@@H](C)[C@@H](C)CO",
+      "CC(C)[C@@H](C)[C@H](C)CO"
+    ],
+    "items": [
+      {
+        "id": "rel",
+        "label": "Relationship",
+        "choices": [
+          "Identical",
+          "Conformers",
+          "Enantiomers",
+          "Diastereomers",
+          "Constitutional isomers"
+        ],
+        "correct": "Diastereomers"
+      },
+      {
+        "id": "rot",
+        "label": "Does a 70:30 mixture rotate plane-polarized light?",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "correct": "Yes"
+      }
+    ],
+    "explanation": "No key on the practice quiz; worked answer checked in RDKit from the drawn wedges. First = (2R,3R), second = (2S,3R): one of two stereocenters differs, so they are diastereomers. Both are chiral, and diastereomers have unrelated rotations that do not cancel, so the mixture rotates light. (Even 50:50 would.)"
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p4-q3b",
+    "topic": [
+      "stereochemistry",
+      "chirality",
+      "meso"
+    ],
+    "points": 5,
+    "source": "Practice_Quiz_2 p4 Q3b",
+    "group": "Practice_Quiz_2 Q3 myo-inositol",
+    "difficulty": 2,
+    "needs_review": true,
+    "type": "classify",
+    "prompt": "Klein 4.58: myo-inositol is a secondary signaling molecule in eukaryotic cells. Is myo-inositol chiral?",
+    "smiles": [
+      "O[C@H]1[C@H](O)[C@@H](O)[C@H](O)[C@@H](O)[C@H]1O"
+    ],
+    "items": [
+      {
+        "id": "chiral",
+        "label": "Is myo-inositol chiral?",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "correct": "No"
+      }
+    ],
+    "explanation": "No key on the practice quiz; worked answer, confirmed in RDKit (the mirror image gives the same canonical SMILES). As drawn, C2/C6 are both OH-down and C3/C5 both OH-up, so a mirror plane passes through C1 and C4. myo-Inositol is meso: it has stereocenters but is achiral."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p4-q3c",
+    "topic": [
+      "stereochemistry",
+      "chirality",
+      "meso"
+    ],
+    "points": 5,
+    "source": "Practice_Quiz_2 p4 Q3c",
+    "group": "Practice_Quiz_2 Q3 myo-inositol",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "classify",
+    "prompt": "In cells, myo-inositol is converted to myo-inositol-bis-phosphate (phosphates on the C2 and C5 oxygens of the drawing). Is myo-inositol-bis-phosphate chiral?",
+    "smiles": [
+      "[O-]P(=O)([O-])O[C@H]1[C@H](O)[C@@H](O)[C@H](OP(=O)([O-])[O-])[C@@H](O)[C@H]1O"
+    ],
+    "items": [
+      {
+        "id": "chiral",
+        "label": "Is myo-inositol-bis-phosphate chiral?",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "correct": "Yes"
+      }
+    ],
+    "explanation": "No key on the practice quiz; worked answer, confirmed in RDKit (the mirror image is a different canonical SMILES). The parent mirror plane through C1/C4 would swap C2 (OPO3²⁻) with C6 (OH), so it is lost; no other mirror plane or inversion center exists. The bis-phosphate is chiral."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p5-q4ab",
+    "topic": [
+      "stereochemistry",
+      "r-s",
+      "optical-activity"
+    ],
+    "points": 6,
+    "source": "Practice_Quiz_2 p5 Q4a-b",
+    "group": "Practice_Quiz_2 Q4 amphetamine",
+    "difficulty": 2,
+    "needs_review": true,
+    "type": "classify",
+    "prompt": "Adderall is racemic amphetamine (50% R, 50% S). The R enantiomer is levoamphetamine, L-(−)-amphetamine; the S enantiomer is dextroamphetamine, D-(+)-amphetamine. The two enantiomers are shown (first and second structure). (a) Which rotates plane-polarized light to the LEFT? (b) Which rotates it to the RIGHT?",
+    "smiles": [
+      "C[C@H](N)Cc1ccccc1",
+      "C[C@@H](N)Cc1ccccc1"
+    ],
+    "items": [
+      {
+        "id": "cfg1",
+        "label": "Configuration of the first structure",
+        "choices": [
+          "R",
+          "S"
+        ],
+        "correct": "S"
+      },
+      {
+        "id": "left",
+        "label": "(a) Rotates light to the LEFT (levo, −)",
+        "choices": [
+          "First structure",
+          "Second structure"
+        ],
+        "correct": "Second structure"
+      },
+      {
+        "id": "right",
+        "label": "(b) Rotates light to the RIGHT (dextro, +)",
+        "choices": [
+          "First structure",
+          "Second structure"
+        ],
+        "correct": "First structure"
+      }
+    ],
+    "explanation": "No key on the practice quiz; worked answer, CIP checked in RDKit. Priorities: NH2 > CH2Ph > CH3 > H. On the quiz, the CH3-wedge drawing is S = dextro (+), so it gets the square; the CH3-dash drawing is R = levo (−), so it gets the circle. Circle/square converted to dropdowns."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p5-q4c",
+    "topic": [
+      "stereochemistry",
+      "r-s",
+      "draw-stereoisomer"
+    ],
+    "points": 8,
+    "source": "Practice_Quiz_2 p5 Q4c",
+    "group": "Practice_Quiz_2 Q4 amphetamine",
+    "difficulty": 3,
+    "needs_review": true,
+    "type": "pick_product",
+    "prompt": "Amphetamine is metabolized: the aromatic ring is oxidized (para-OH), then the benzylic position C1, giving p-hydroxynorephedrine, HO–C6H4–CH(OH)(C1)–CH(NH2)(C2)–CH3. Pick the actual structure, including stereochemistry, of (1R,2S)-p-hydroxynorephedrine.",
+    "reactant": "CC(N)C(O)c1ccc(O)cc1",
+    "reagents": "Which stereoisomer is (1R,2S)?",
+    "options": [
+      {
+        "id": "a",
+        "smiles": "C[C@H](N)[C@H](O)c1ccc(O)cc1"
+      },
+      {
+        "id": "b",
+        "smiles": "C[C@@H](N)[C@@H](O)c1ccc(O)cc1"
+      },
+      {
+        "id": "c",
+        "smiles": "C[C@@H](N)[C@H](O)c1ccc(O)cc1"
+      },
+      {
+        "id": "d",
+        "smiles": "C[C@H](N)[C@@H](O)c1ccc(O)cc1"
+      }
+    ],
+    "correct": "a",
+    "explanation": "No key on the practice quiz; worked answer. All four stereoisomers are offered, and each label was verified with RDKit's CIP labeler. C1 (benzylic): OH > C2 (N,C,H) > aryl (C,C,C) > H. C2: NH2 > C1 (O,C,H) > CH3 > H. The (1R,2S) isomer (the natural norephedrine configuration) is C[C@H](N)[C@H](O)c1ccc(O)cc1. \"Draw\" converted to picking among the correct isomer, its enantiomer (1S,2R) and the two diastereomers."
+  },
+  {
+    "exam": 2,
+    "id": "pq2-p5-q4d",
+    "topic": [
+      "functional-groups"
+    ],
+    "points": 6,
+    "source": "Practice_Quiz_2 p5 Q4d",
+    "group": "Practice_Quiz_2 Q4 amphetamine",
+    "difficulty": 1,
+    "needs_review": true,
+    "type": "classify",
+    "prompt": "Identify the functional groups in (1R,2S)-p-hydroxynorephedrine.",
+    "smiles": [
+      "C[C@H](N)[C@H](O)c1ccc(O)cc1"
+    ],
+    "items": [
+      {
+        "id": "phenol",
+        "label": "–OH on the benzene ring",
+        "choices": [
+          "Phenol",
+          "Alcohol",
+          "Ether",
+          "Carboxylic acid"
+        ],
+        "correct": "Phenol"
+      },
+      {
+        "id": "alc",
+        "label": "–OH on C1 (the benzylic CH)",
+        "choices": [
+          "Primary (1°) alcohol",
+          "Secondary (2°) alcohol",
+          "Tertiary (3°) alcohol",
+          "Phenol"
+        ],
+        "correct": "Secondary (2°) alcohol"
+      },
+      {
+        "id": "amine",
+        "label": "–NH2 on C2",
+        "choices": [
+          "Primary (1°) amine",
+          "Secondary (2°) amine",
+          "Amide",
+          "Imine"
+        ],
+        "correct": "Primary (1°) amine"
+      }
+    ],
+    "explanation": "No key on the practice quiz; worked answer: phenol, secondary (benzylic) alcohol, primary amine (the aromatic ring also counts). \"List 3\" converted to dropdowns."
+  }
+]
