@@ -199,7 +199,7 @@
     "group": "Quiz_2_KEY Q6 structural analysis",
     "difficulty": 2,
     "type": "chair",
-    "prompt": "Draw both chair conformers of the compound shown (menthyl chloride skeleton: CH3 and Cl cis-1,3, both on the up face; isopropyl on the carbon next to C–Cl, trans to Cl, on the down face) and pick the more stable one. Number the template ring so that CH3 is on C2, Cl on C4 and isopropyl (iPr) on C5 (C1 = right-hand tip of chair A, numbered clockwise). Hydrogens are implied.",
+    "prompt": "Draw both chair conformers of the compound shown (menthyl chloride skeleton: CH3 and Cl cis-1,3, both on the up face; isopropyl on the carbon next to C–Cl, trans to Cl, on the down face) and pick the more stable one. Number the template ring so that CH3 is on C2, Cl on C4 and isopropyl (iPr) on C5 (C1 = right-hand tip of chair A, numbered clockwise). Hydrogens are implied. The app’s 2-D drawing may be drawn from the other face (wedges and dashes swapped); use the faces stated here.",
     "smiles": "CC(C)[C@@H]1CC[C@@H](C)C[C@H]1Cl",
     "substituents": [
       "CH3",

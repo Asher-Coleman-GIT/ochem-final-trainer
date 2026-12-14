@@ -206,7 +206,7 @@
       }
     ],
     "product": "CCCCCC1=CC(=C2[C@@H]3CC(=CC[C@H]3C(OC2=C1)(C)C)C)O",
-    "explanation": "Key: H⁺ adds to C10 of the Δ9 alkene to give the tertiary C9 carbocation; a base (B:) then removes a proton from C8 (E1), giving the Δ8 double bond. Δ8-THC is the more stable isomer (the alkene is no longer strained by / conjugated toward the ring fusion), so under acid the isomerization cannot be avoided."
+    "explanation": "Key: H⁺ adds to C10 of the Δ9 alkene to give the tertiary C9 carbocation; a base (B:) then removes a proton from C8 (E1), giving the Δ8 double bond. Δ8 is the thermodynamically more stable isomer (less strain next to the C10a ring fusion/aryl group), so under equilibrating acid conditions Δ9 drains to Δ8."
   },
   {
     "id": "q3key-p3-q3b",

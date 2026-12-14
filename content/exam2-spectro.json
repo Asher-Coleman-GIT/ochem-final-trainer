@@ -138,7 +138,7 @@
       {
         "id": "ortho",
         "smiles": "CCOc1ccccc1Cl",
-        "text": "1-chloro-2-ethoxybenzene. Ha: CH3 of ethyl; Hb: O–CH2; Hc: ring H3 and H5; Hd: ring H4 and H6"
+        "text": "1-chloro-2-ethoxybenzene. Ha: CH3 of ethyl; Hb: O–CH2; Hc/Hd: two of the four distinct ring Hs"
       },
       {
         "id": "bnCl",
