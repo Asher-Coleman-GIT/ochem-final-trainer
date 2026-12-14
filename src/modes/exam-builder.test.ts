@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildExam } from './exam-builder';
+import { buildExam, comparePartOrder } from './exam-builder';
 import type { Problem } from '../engine/types';
 
 function mulberry(seed: number) {
@@ -161,6 +161,8 @@ describe('part order within a group (I3)', () => {
       mk('q1b', 'classify', 3, { group: 'Q1', source: 'Quiz_2_KEY p4 Q1b' }),
       mk('q6x', 'mechanism', 3, { group: 'Q6', source: 'Quizzaam_3_Practice p9 Q6 step 2' }),
       mk('q6w', 'mechanism', 3, { group: 'Q6', source: 'Quizzaam_3_Practice p9 Q6 step 1' }),
+      mk('w1', 'click_atom', 3, { group: 'W', source: 'Quiz_2_KEY p3 Q1 (b, 2nd page: most acidic H)' }),
+      mk('w2', 'explain', 3, { group: 'W', source: 'Quiz_2_KEY p3 Q1 (b, 2nd page: explain)' }),
       mk('q9z', 'explain', 3, { group: 'Q9', source: 'whatever', part: 2 }),
       mk('q9y', 'explain', 3, { group: 'Q9', source: 'whatever', part: 1 }),
     ];
@@ -172,5 +174,25 @@ describe('part order within a group (I3)', () => {
     expect(sub(['q1a', 'q1why', 'q1b', 'q1c'])).toEqual(['q1a', 'q1why', 'q1b', 'q1c']);
     expect(sub(['q6w', 'q6x'])).toEqual(['q6w', 'q6x']);
     expect(sub(['q9y', 'q9z'])).toEqual(['q9y', 'q9z']);
+    expect(sub(['w1', 'w2'])).toEqual(['w1', 'w2']); // free-text annotations keep bank order
+  });
+});
+
+describe('comparePartOrder', () => {
+  it('sorts by page / Q / letter / numbered sub-part and keeps bank order for free-text annotations', () => {
+    const src = (id: string, source: string, extra: Partial<Problem> = {}) => mk(id, 'explain', 1, { source, ...extra });
+    const list = [
+      src('acidh', 'Quiz_2_KEY p3 Q1 (b, 2nd page: most acidic H)'),
+      src('acidwhy', 'Quiz_2_KEY p3 Q1 (b, 2nd page: explain)'),
+      src('q1bc', 'Quiz_2_KEY p2 Q1b-c'),
+      src('q1a', 'Quiz_2_KEY p2 Q1a'),
+      src('s2', 'Quizzaam_3_Practice p9 Q6 step 2'),
+      src('s10', 'Quizzaam_3_Practice p9 Q6 step 10'),
+      src('s1', 'Quizzaam_3_Practice p9 Q6 step 1'),
+      src('why', 'Quiz_2_KEY p4 Q1a (why)'),
+      src('plain', 'Quiz_2_KEY p4 Q1a'),
+    ];
+    expect([...list].sort(comparePartOrder).map((p) => p.id))
+      .toEqual(['q1a', 'q1bc', 'acidh', 'acidwhy', 'plain', 'why', 's1', 's2', 's10']);
   });
 });

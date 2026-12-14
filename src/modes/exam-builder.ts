@@ -27,7 +27,13 @@ export function comparePartOrder(a: Problem, b: Problem): number {
   if (x.page !== y.page) return x.page < y.page ? -1 : 1;
   if (x.q !== y.q) return x.q < y.q ? -1 : 1;
   if (x.letter !== y.letter) return x.letter < y.letter ? -1 : 1;
-  if (x.rest !== y.rest) return x.rest === '' ? -1 : y.rest === '' ? 1 : x.rest.localeCompare(y.rest, undefined, { numeric: true });
+  if (x.rest !== y.rest) {
+    if (x.rest === '' || y.rest === '') return x.rest === '' ? -1 : 1;
+    // "step 1" / "series 2": numbered sub-parts; any other annotation keeps bank order.
+    const nx = /(\d+)\s*$/.exec(x.rest);
+    const ny = /(\d+)\s*$/.exec(y.rest);
+    if (nx && ny) return Number(nx[1]) - Number(ny[1]);
+  }
   return 0;
 }
 
