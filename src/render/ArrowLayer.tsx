@@ -20,7 +20,8 @@ export default function ArrowLayer({
   arrows: { arrow: Arrow; tone: ArrowTone }[];
   selected: ElectronSource | null;
   /** Omit for a read-only (non-interactive) overlay, e.g. the Audit key view. */
-  onTap?: (x: number, y: number) => void;
+  /** x, y in drawing (viewBox) px; scale = drawing px per on-screen CSS px. */
+  onTap?: (x: number, y: number, scale: number) => void;
 }) {
   // Marker ids must be unique per instance: several layers can share one page (Audit, Exam).
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
@@ -28,7 +29,7 @@ export default function ArrowLayer({
   const handle = (e: PointerEvent<SVGSVGElement>) => {
     if (!onTap) return;
     const r = e.currentTarget.getBoundingClientRect();
-    onTap(((e.clientX - r.left) * mol.width) / r.width, ((e.clientY - r.top) * mol.height) / r.height);
+    onTap(((e.clientX - r.left) * mol.width) / r.width, ((e.clientY - r.top) * mol.height) / r.height, mol.width / r.width);
   };
   const atom = (m: number) => mol.atoms.find((a) => a.map === m);
 

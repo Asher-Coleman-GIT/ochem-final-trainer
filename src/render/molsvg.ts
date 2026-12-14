@@ -1,5 +1,6 @@
 import type { RDKitModule } from '../engine/rdkit';
 import { parseMapped, lonePairCount, type MolGraph } from '../engine/molgraph';
+import { closestNonBonded, relieveClashes, separateFragments, CLASH_GAP, FRAG_GAP, type P } from './layout';
 
 export interface RenderedAtom {
   map: number;
@@ -13,9 +14,23 @@ export interface RenderedAtom {
   lpPos: { x: number; y: number }[];
 }
 export interface RenderedBond { a: number; b: number; x: number; y: number; order: number }
-export interface RenderedMol { svg: string; atoms: RenderedAtom[]; bonds: RenderedBond[]; graph: MolGraph; width: number; height: number }
+export interface RenderedMol {
+  svg: string; atoms: RenderedAtom[]; bonds: RenderedBond[]; graph: MolGraph; width: number; height: number;
+  /** false when the clash-relieved layout would have changed perceived stereo and RDKit's own layout was kept. */
+  stereoKept: boolean;
+}
 
-export interface RenderOpts { width: number; height: number; lonePairs: boolean; bondLength?: number }
+export interface RenderOpts {
+  width: number; height: number; lonePairs: boolean; bondLength?: number;
+  /**
+   * Grow the canvas (up to MAX_AUTO_W wide) when the molecule would otherwise be drawn with bonds shorter
+   * than MIN_AUTO_BOND px; width/height are then minimums. The view scales it to the screen, and tap
+   * targets scale with it (pickTarget's `scale`).
+   */
+  autoSize?: boolean;
+}
+const MIN_AUTO_BOND = 34;
+const MAX_AUTO_W = 620;
 
 const DEFAULT_BOND_PX = 50;
 
@@ -36,6 +51,75 @@ function stripMaps(mb: string[]): string {
     if (line.length >= 63) out[4 + i] = line.slice(0, 60) + '  0' + line.slice(63);
   }
   return out.join('\n');
+}
+
+function molblockGeometry(mb: string[]): { pos: P[]; bonds: [number, number][] } {
+  const n = parseInt(mb[3].slice(0, 3), 10);
+  const nb = parseInt(mb[3].slice(3, 6), 10);
+  const pos: P[] = [];
+  for (let i = 0; i < n; i++) pos.push({ x: parseFloat(mb[4 + i].slice(0, 10)), y: parseFloat(mb[4 + i].slice(10, 20)) });
+  const bonds: [number, number][] = [];
+  for (let j = 0; j < nb; j++) {
+    const l = mb[4 + n + j];
+    bonds.push([parseInt(l.slice(0, 3), 10) - 1, parseInt(l.slice(3, 6), 10) - 1]);
+  }
+  return { pos, bonds };
+}
+
+function withCoords(mb: string[], pos: P[]): string[] {
+  const out = mb.slice();
+  pos.forEach((p, i) => {
+    const l = out[4 + i];
+    out[4 + i] = p.x.toFixed(4).padStart(10) + p.y.toFixed(4).padStart(10) + l.slice(20);
+  });
+  return out;
+}
+
+const isoSmiles = (rd: RDKitModule, mb: string): string | null => {
+  const m = rd.get_mol(mb, JSON.stringify({ removeHs: false }));
+  if (!m) return null;
+  try { return m.is_valid() ? m.get_smiles() : null; } finally { m.delete(); }
+};
+
+type Laid = { mb: string[]; stereoKept: boolean; size: { w: number; h: number; L: number }; score: number };
+
+/**
+ * Relieve RDKit's depiction clashes (fragments packed ~1 bond apart, substituent labels on top of each
+ * other; see layout.ts). A relieved layout is used only if the stereo perceived from the moved
+ * coordinates (wedges are re-read with them) is unchanged; otherwise fragment separation alone
+ * (a translation, stereo-safe), else RDKit's layout. `alt` (lazily computed CoordGen layout) is tried
+ * when RDKit's layout still has a bad contact (bridged rings) and used only if clearly better.
+ */
+function relayout(rd: RDKitModule, mb: string[], alt: () => string[] | null): Laid {
+  const ref = isoSmiles(rd, mb.join('\n'));
+  const best = (m: string[]): Laid | null => {
+    const { pos, bonds } = molblockGeometry(m);
+    const size = (p: P[]) => {
+      const xs = p.map((q) => q.x);
+      const ys = p.map((q) => q.y);
+      const L = bonds.length ? bonds.reduce((s, [a, b]) => s + Math.hypot(p[a].x - p[b].x, p[a].y - p[b].y), 0) / bonds.length : 1.5;
+      return { w: (Math.max(...xs) - Math.min(...xs)) / L, h: (Math.max(...ys) - Math.min(...ys)) / L, L };
+    };
+    const score = (p: P[]) => { const c = closestNonBonded(p, bonds); return Math.min(c.intra, c.inter * (CLASH_GAP / FRAG_GAP)); };
+    const sep = separateFragments(pos, bonds);
+    const full = separateFragments(relieveClashes(sep, bonds), bonds);
+    for (const cand of [full, sep]) {
+      const out = withCoords(m, cand);
+      if (ref !== null && isoSmiles(rd, out.join('\n')) === ref) return { mb: out, stereoKept: true, size: size(cand), score: score(cand) };
+    }
+    return null;
+  };
+  const main = best(mb);
+  if (main && main.score >= 0.8) return main;
+  const a = alt();
+  const other = a ? best(a) : null;
+  if (other && (!main || other.score > main.score + 0.15)) return other;
+  if (main) return main;
+  const { pos, bonds } = molblockGeometry(mb);
+  const c = closestNonBonded(pos, bonds);
+  const xs = pos.map((q) => q.x);
+  const ys = pos.map((q) => q.y);
+  return { mb, stereoKept: false, size: { w: (Math.max(...xs) - Math.min(...xs)) / 1.5, h: (Math.max(...ys) - Math.min(...ys)) / 1.5, L: 1.5 }, score: Math.min(c.intra, c.inter) };
 }
 
 const TAU = Math.PI * 2;
@@ -110,13 +194,26 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
     throw new Error(`invalid SMILES: ${smiles}`);
   }
   let mb: string[];
+  let coordgen: string[] | null = null;
   try {
     mb = src.get_molblock().split('\n');
+    try { coordgen = src.get_new_coords(true).split('\n'); } catch { coordgen = null; }
   } finally {
     src.delete();
   }
   const maps = molblockMaps(mb);
-  const drawMol = rd.get_mol(stripMaps(mb), JSON.stringify({ removeHs: false }));
+  const cg = coordgen;
+  const laid = relayout(rd, stripMaps(mb).split('\n'), () => (cg && molblockMaps(cg).join() === maps.join() ? stripMaps(cg).split('\n') : null));
+  let width = opts.width;
+  let height = opts.height;
+  if (opts.autoSize) {
+    // Padding of ~1.6 bond lengths around the drawing (RDKit's margins + labels).
+    const needW = MIN_AUTO_BOND * (laid.size.w + 1.6);
+    width = Math.round(Math.min(MAX_AUTO_W, Math.max(opts.width, needW)));
+    const bond = Math.min(bondPx, width / (laid.size.w + 1.6));
+    height = Math.round(Math.min(width * 1.3, Math.max(opts.height, bond * (laid.size.h + 1.6))));
+  }
+  const drawMol = rd.get_mol(laid.mb.join('\n'), JSON.stringify({ removeHs: false }));
   if (!drawMol || !drawMol.is_valid()) {
     drawMol?.delete();
     throw new Error(`could not re-read molblock for ${smiles}`);
@@ -131,8 +228,8 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
     });
     raw = drawMol.get_svg_with_highlights(
       JSON.stringify({
-        width: opts.width,
-        height: opts.height,
+        width,
+        height,
         atoms: Array.from({ length: n }, (_, i) => i),
         bonds: [],
         atomHighlightsAreCircles: true,
@@ -185,7 +282,7 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
     atoms.push({ map: m, x: p.x, y: p.y, symbol, lonePairs: lp, charge: g.charge, lpPos });
   }
   if (dots) svg = svg.replace(/<\/svg>\s*$/, `<g class='lone-pairs'>${dots}</g></svg>`);
-  return { svg, atoms, bonds: bondList, graph, width: opts.width, height: opts.height };
+  return { svg, atoms, bonds: bondList, graph, width, height, stereoKept: laid.stereoKept };
 }
 
 /**

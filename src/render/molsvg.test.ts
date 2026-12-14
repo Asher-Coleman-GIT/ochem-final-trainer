@@ -80,3 +80,45 @@ describe('hitTest', () => {
     expect(hitTest(far, 0, 30)).toBe(1); // still within max(18, 50)
   });
 });
+
+describe('renderMol layout (I6: crowded mechanisms on phones)', () => {
+  const CBD = '[CH3:1][CH2:2][CH2:3][CH2:4][CH2:5][c:6]1[cH:7][c:8]([OH:23])[c:10]([C@@H:13]2[CH:14]=[C:15]([CH3:16])[CH2:17][CH2:18][C@H:19]2[C:20](=[CH2:21])[CH3:22])[c:11]([O:24][H:41])[cH:12]1.[H:901][*:902]';
+  const closest = (r: Awaited<ReturnType<typeof renderMol>>) => {
+    const bonded = new Set(r.bonds.flatMap((b) => [`${b.a},${b.b}`, `${b.b},${b.a}`]));
+    const L = r.bonds.reduce((s, b) => {
+      const p = r.atoms.find((a) => a.map === b.a)!;
+      const q = r.atoms.find((a) => a.map === b.b)!;
+      return s + Math.hypot(p.x - q.x, p.y - q.y);
+    }, 0) / r.bonds.length;
+    let min = Infinity;
+    for (const a of r.atoms) for (const b of r.atoms) {
+      if (a.map >= b.map || bonded.has(`${a.map},${b.map}`)) continue;
+      min = Math.min(min, Math.hypot(a.x - b.x, a.y - b.y) / L);
+    }
+    return { min, L };
+  };
+  it('CBD: no two unbonded atoms drawn closer than 0.9 bond lengths (was 0.58: CH3 on the phenol OH)', async () => {
+    const rd = await getRDKit();
+    const r = renderMol(rd, CBD, { width: 360, height: 260, lonePairs: true });
+    expect(closest(r).min).toBeGreaterThanOrEqual(0.9);
+  });
+  it('reagent fragments are not packed against the substrate', async () => {
+    const rd = await getRDKit();
+    const r = renderMol(rd, '[CH3:1]/[CH:2]=[CH:3]\\[CH2:4][CH3:5].[Br:10][Br:11]', { width: 360, height: 260, lonePairs: true });
+    expect(closest(r).min).toBeGreaterThanOrEqual(1.4);
+  });
+  it('keeps the stereo of the input (wedges re-perceived from the new coordinates)', async () => {
+    const rd = await getRDKit();
+    const r = renderMol(rd, CBD, { width: 360, height: 260, lonePairs: false });
+    expect(r.stereoKept).toBe(true);
+  });
+  it('autoSize grows the canvas for a large molecule so bonds are not shrunk below ~30 px', async () => {
+    const rd = await getRDKit();
+    const r = renderMol(rd, CBD, { width: 360, height: 260, lonePairs: false, autoSize: true });
+    expect(r.width).toBeGreaterThan(360);
+    expect(closest(r).L).toBeGreaterThanOrEqual(30);
+    const small = renderMol(rd, '[OH-:1].[CH3:2][Br:3]', { width: 360, height: 260, lonePairs: false, autoSize: true });
+    expect(small.width).toBe(360);
+    expect(small.height).toBe(260);
+  });
+});

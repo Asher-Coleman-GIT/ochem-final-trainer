@@ -64,7 +64,7 @@ export default function MechanismPlayer({
   const mol = useMemo<RenderedMol | string | null>(() => {
     if (!rd) return null;
     try {
-      return renderMol(rd, step.smiles, { width: VIEW_W, height: VIEW_H, lonePairs: true });
+      return renderMol(rd, step.smiles, { width: VIEW_W, height: VIEW_H, lonePairs: true, autoSize: true });
     } catch (e) {
       return `Could not render this step: ${(e as Error).message}`;
     }
@@ -86,14 +86,15 @@ export default function MechanismPlayer({
   const locked = status !== 'drawing';
   const userArrows = drawn.map((d) => d.arrow);
 
-  const onTap = (x: number, y: number) => {
+  // scale = drawing px per on-screen px: tap targets stay >= 36 CSS px however small the drawing is shown.
+  const onTap = (x: number, y: number, scale: number) => {
     if (locked || finished) return;
-    const target = pickTarget(mol.atoms, mol.bonds, x, y);
+    const target = pickTarget(mol.atoms, mol.bonds, x, y, scale);
     if (!selected) {
       const geoms = drawn.flatMap((d, i) => {
         try { return [{ i, g: arrowGeometry(d.arrow, mol.atoms) }]; } catch { return []; }
       });
-      const hit = hitArrow(geoms.map((x) => x.g), x, y, 10);
+      const hit = hitArrow(geoms.map((x) => x.g), x, y, 10 * Math.max(1, scale));
       if (hit !== null) {
         const remove = geoms[hit].i;
         setDrawn(drawn.filter((_, i) => i !== remove));
@@ -117,7 +118,8 @@ export default function MechanismPlayer({
   };
 
   const check = () => {
-    const g = gradeStep(userArrows, step, mol.graph);
+    // The next step's species lets the grader accept symmetry-equivalent / mirror-image depictions.
+    const g = gradeStep(userArrows, step, mol.graph, rd ? { rd, next: problem.steps[idx + 1].smiles } : undefined);
     if (!immediateFeedback) {
       advance({ correct: g.correct, hintsUsed: 0, revealed: false });
       return;
@@ -161,9 +163,9 @@ export default function MechanismPlayer({
         <ArrowLayer mol={mol} arrows={drawn} selected={selected} onTap={onTap} />
       </MoleculeView>
       {finished ? (
+        // Score and explanation are shown once, by QuestionView's feedback, and only when feedback is on (not in Exam).
         <div role="status">
-          <p><strong>Mechanism complete.</strong> Score: {Math.round(score * 100)}%</p>
-          {problem.explanation && <p>{problem.explanation}</p>}
+          <p><strong>{immediateFeedback ? 'Mechanism complete.' : 'Mechanism submitted.'}</strong></p>
         </div>
       ) : (
         <>

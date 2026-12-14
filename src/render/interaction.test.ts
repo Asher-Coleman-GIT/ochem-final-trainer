@@ -21,6 +21,15 @@ describe('pickTarget', () => {
     expect(pickTarget(atoms, bonds, 148, 2)).toEqual({ kind: 'atom', map: 4 });
     expect(pickTarget(atoms, bonds, 50, 100)).toBeNull();
   });
+  it('scales the atom tap radius to the on-screen size (scale = viewBox px per CSS px)', () => {
+    const lone: AtomPos[] = [{ map: 1, x: 0, y: 0, lonePairs: 3 }];
+    // 30 viewBox px away: outside the 18 px minimum at scale 1, inside it when the drawing is shown at half size.
+    expect(pickTarget(lone, [], 30, 0)).toBeNull();
+    expect(pickTarget(lone, [], 30, 0, 1)).toBeNull();
+    expect(pickTarget(lone, [], 30, 0, 2)).toEqual({ kind: 'atom', map: 1 });
+    // never shrinks below the unscaled minimum when the drawing is enlarged
+    expect(pickTarget(lone, [], 17, 0, 0.5)).toEqual({ kind: 'atom', map: 1 });
+  });
 });
 
 describe('arrowFromTap (controller sink rules)', () => {

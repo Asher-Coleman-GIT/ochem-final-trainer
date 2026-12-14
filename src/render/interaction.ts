@@ -9,12 +9,18 @@ export type TapTarget = { kind: 'atom'; map: number } | { kind: 'bond'; atoms: [
 /** Maximum bond-midpoint tap radius (px); scaled down to 0.3 × the bond's drawn length for short bonds. */
 export const BOND_TAP_RADIUS = 14;
 
+/** Minimum atom tap radius in CSS px: an 18 px radius is a 36 px target on screen (CLAUDE.md §7). */
+export const ATOM_TAP_RADIUS = 18;
+
 /**
- * Nearest tap target. Atoms use hitTest's radius rule; a bond midpoint is a candidate within
- * min(14, 0.3 × bond length) and wins only when it is strictly closer than the hit atom center.
+ * Nearest tap target. Atoms use hitTest's radius rule with a minimum radius of 18 on-screen px; a bond
+ * midpoint is a candidate within min(14 on-screen px, 0.3 × bond length) and wins only when it is
+ * strictly closer than the hit atom center. `scale` = drawing (viewBox) px per on-screen CSS px, so the
+ * targets stay finger-sized when the drawing is shrunk to fit a phone (never smaller than at scale 1).
  */
-export function pickTarget(atoms: AtomPos[], bonds: BondPos[], x: number, y: number): TapTarget | null {
-  const atomMap = hitTest(atoms, x, y);
+export function pickTarget(atoms: AtomPos[], bonds: BondPos[], x: number, y: number, scale = 1): TapTarget | null {
+  const k = Math.max(1, scale);
+  const atomMap = hitTest(atoms, x, y, ATOM_TAP_RADIUS * k);
   const atomD = atomMap === null ? Infinity : (() => {
     const a = atoms.find((q) => q.map === atomMap)!;
     return Math.hypot(a.x - x, a.y - y);
@@ -25,7 +31,7 @@ export function pickTarget(atoms: AtomPos[], bonds: BondPos[], x: number, y: num
     const pa = atoms.find((q) => q.map === b.a);
     const pb = atoms.find((q) => q.map === b.b);
     const len = pa && pb ? Math.hypot(pa.x - pb.x, pa.y - pb.y) : BOND_TAP_RADIUS / 0.3;
-    const r = Math.min(BOND_TAP_RADIUS, 0.3 * len);
+    const r = Math.min(BOND_TAP_RADIUS * k, 0.3 * len);
     const d = Math.hypot(b.x - x, b.y - y);
     if (d <= r && d < bestD) { best = b; bestD = d; }
   }
