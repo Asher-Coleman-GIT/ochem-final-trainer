@@ -61,3 +61,18 @@ describe('lonePairCount', () => {
     expect(await lp('[*:900]', 900)).toBe(0);
   });
 });
+
+describe('aluminum and chromium reagents', () => {
+  it('parses LiAlH4-style hydride donor; Al has no lone pairs', async () => {
+    const g = parseMapped(await getRDKit(), '[H:1][AlH3-:2]');
+    expect(g.atoms.get(2)).toMatchObject({ symbol: 'Al', charge: -1, implicitH: 3 });
+    expect(lonePairCount(g, 2)).toBe(0);
+  });
+  it('parses neutral AlH3 and CrO3', async () => {
+    const rd = await getRDKit();
+    expect(parseMapped(rd, '[AlH3:1]').atoms.get(1)?.symbol).toBe('Al');
+    const cr = parseMapped(rd, '[O:1]=[Cr:2](=[O:3])=[O:4]');
+    expect(cr.atoms.get(2)?.symbol).toBe('Cr');
+    expect(lonePairCount(cr, 2)).toBe(0);
+  });
+});

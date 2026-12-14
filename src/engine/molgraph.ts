@@ -16,8 +16,8 @@ export interface MolGraph {
 }
 
 const SYMBOLS: Record<number, string> = {
-  0: '*', 1: 'H', 3: 'Li', 5: 'B', 6: 'C', 7: 'N', 8: 'O', 9: 'F', 11: 'Na', 12: 'Mg',
-  14: 'Si', 15: 'P', 16: 'S', 17: 'Cl', 19: 'K', 26: 'Fe', 29: 'Cu', 30: 'Zn', 35: 'Br',
+  0: '*', 1: 'H', 3: 'Li', 5: 'B', 6: 'C', 7: 'N', 8: 'O', 9: 'F', 11: 'Na', 12: 'Mg', 13: 'Al',
+  14: 'Si', 15: 'P', 16: 'S', 17: 'Cl', 19: 'K', 24: 'Cr', 26: 'Fe', 29: 'Cu', 30: 'Zn', 35: 'Br',
   46: 'Pd', 53: 'I', 76: 'Os',
 };
 
@@ -125,7 +125,7 @@ export function diffGraphs(a: MolGraph, b: MolGraph): string[] {
 }
 
 const VALENCE_E: Record<string, number> = {
-  H: 1, Li: 1, Na: 1, K: 1, Mg: 2, B: 3, C: 4, Si: 4, N: 5, P: 5, O: 6, S: 6, F: 7, Cl: 7, Br: 7, I: 7,
+  H: 1, Li: 1, Na: 1, K: 1, Mg: 2, B: 3, Al: 3, Cr: 6, C: 4, Si: 4, N: 5, P: 5, O: 6, S: 6, F: 7, Cl: 7, Br: 7, I: 7,
 };
 
 /** Lone pairs on an atom: (valence e- − bond orders − charge − implicit H) / 2, floored at 0. */
