@@ -1,0 +1,1745 @@
+[
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 6,
+    "id": "final-epoxides-carbonyls-epoxide-acid-water-mech",
+    "topic": [
+      "epoxides",
+      "epoxide-opening",
+      "acid-catalyzed",
+      "regiochemistry",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p9 H2SO4/H2O acid epoxide opening (more substituted C)",
+    "group": "ALL_REACTIONS_ANSWERS p9 epoxide H2SO4 H2O",
+    "difficulty": 2,
+    "prompt": "(R)-2,2-Dimethyl-3-propyloxirane is treated with H2SO4 in H2O. Push arrows for the acid-catalyzed ring opening. (H–A = the acid; A⁻ = its conjugate base.)",
+    "steps": [
+      {
+        "smiles": "[CH3:6][C:1]1([CH3:7])[O:8][C@@H:2]1[CH2:3][CH2:4][CH3:5].[H:901][*:902].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                901
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                901,
+                902
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 902
+            }
+          }
+        ],
+        "label": "protonation of the epoxide O",
+        "hint": "Acid turns the epoxide O into a good leaving group (and makes the carbons more δ+)."
+      },
+      {
+        "smiles": "[CH3:6][C:1]1([CH3:7])[O+:8]([H:901])[C@@H:2]1[CH2:3][CH2:4][CH3:5].[*-:902].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 30
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                30,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "nucleophile attacks the more substituted C",
+        "hint": "The C–O bond to the tertiary carbon is the weaker one and that carbon carries more δ+; the nucleophile attacks it from the back side."
+      },
+      {
+        "smiles": "[CH3:6][C:1]([CH3:7])([OH+:30][H:31])[C@H:2]([O:8][H:901])[CH2:3][CH2:4][CH3:5].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 902
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                902,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "deprotonation",
+        "hint": "Remove H⁺ from the oxonium ion."
+      },
+      {
+        "smiles": "[CH3:6][C:1]([CH3:7])([OH:30])[C@H:2]([O:8][H:901])[CH2:3][CH2:4][CH3:5].[H:31][*:902]",
+        "arrows": []
+      }
+    ],
+    "product": "CCC[C@@H](O)C(C)(C)O",
+    "explanation": "Sheet: \"in acid, epoxides are protonated and attacked at the more substituted C that can better hold the charge.\" The protonated epoxide has δ+ mostly on the tertiary carbon (CMe2), and water attacks there (backside); deprotonation gives (R)-2-methylhexane-2,3-diol. The stereocenter (C3, bearing the propyl group) is not attacked, so its configuration is kept; the attacked carbon carries two methyls and is not a stereocenter."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-epoxides-carbonyls-epoxide-acid-water-pick",
+    "topic": [
+      "epoxides",
+      "epoxide-opening",
+      "acid-catalyzed",
+      "regiochemistry",
+      "stereochemistry"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p9 H2SO4/H2O acid epoxide opening (more substituted C)",
+    "group": "ALL_REACTIONS_ANSWERS p9 epoxide H2SO4 H2O",
+    "difficulty": 2,
+    "prompt": "Choose the product of (R)-2,2-dimethyl-3-propyloxirane with H2SO4, H2O.",
+    "reactant": "CCC[C@H]1OC1(C)C",
+    "reagents": "H2SO4, H2O",
+    "options": [
+      {
+        "id": "r",
+        "smiles": "CCC[C@@H](O)C(C)(C)O",
+        "text": "(R)-2-methylhexane-2,3-diol"
+      },
+      {
+        "id": "s",
+        "smiles": "CCC[C@H](O)C(C)(C)O",
+        "text": "(S)-2-methylhexane-2,3-diol"
+      },
+      {
+        "id": "red",
+        "smiles": "CCCC(O)C(C)C",
+        "text": "2-methylhexan-3-ol"
+      },
+      {
+        "id": "nr",
+        "smiles": "CCC[C@H]1OC1(C)C",
+        "text": "no reaction (epoxide recovered)"
+      }
+    ],
+    "correct": "r",
+    "explanation": "Water attacks the protonated epoxide at the tertiary carbon, which is not a stereocenter, so the CH(propyl) stereocenter keeps its configuration: (R) diol. The (S) diol would require attack with inversion at the CH carbon (the less substituted carbon), which is not the acid-catalyzed regiochemistry."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 6,
+    "id": "final-epoxides-carbonyls-epoxide-acid-ethanol-mech",
+    "topic": [
+      "epoxides",
+      "epoxide-opening",
+      "acid-catalyzed",
+      "regiochemistry",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p9 TsOH/EtOH acid epoxide opening (more substituted C)",
+    "group": "ALL_REACTIONS_ANSWERS p9 epoxide TsOH EtOH",
+    "difficulty": 2,
+    "prompt": "(R)-2,2-Dimethyl-3-propyloxirane is treated with TsOH in EtOH. Push arrows for the acid-catalyzed ring opening. (H–A = TsOH; A⁻ = TsO⁻.)",
+    "steps": [
+      {
+        "smiles": "[CH3:6][C:1]1([CH3:7])[O:8][C@@H:2]1[CH2:3][CH2:4][CH3:5].[H:901][*:902].[CH3:33][CH2:32][O:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                901
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                901,
+                902
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 902
+            }
+          }
+        ],
+        "label": "protonation of the epoxide O",
+        "hint": "Acid turns the epoxide O into a good leaving group (and makes the carbons more δ+)."
+      },
+      {
+        "smiles": "[CH3:6][C:1]1([CH3:7])[O+:8]([H:901])[C@@H:2]1[CH2:3][CH2:4][CH3:5].[*-:902].[CH3:33][CH2:32][O:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 30
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                30,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "nucleophile attacks the more substituted C",
+        "hint": "The C–O bond to the tertiary carbon is the weaker one and that carbon carries more δ+; the nucleophile attacks it from the back side."
+      },
+      {
+        "smiles": "[CH3:6][C:1]([CH3:7])([O+:30]([H:31])[CH2:32][CH3:33])[C@H:2]([O:8][H:901])[CH2:3][CH2:4][CH3:5].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 902
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                902,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "deprotonation",
+        "hint": "Remove H⁺ from the oxonium ion."
+      },
+      {
+        "smiles": "[CH3:6][C:1]([CH3:7])([O:30][CH2:32][CH3:33])[C@H:2]([O:8][H:901])[CH2:3][CH2:4][CH3:5].[H:31][*:902]",
+        "arrows": []
+      }
+    ],
+    "product": "CCC[C@@H](O)C(C)(C)OCC",
+    "explanation": "Sheet: under acid, ethanol attacks the protonated epoxide at the more substituted (tertiary) carbon, which better holds the partial positive charge; deprotonation gives the ethyl ether on the CMe2 carbon and the OH on the CH carbon, whose (R) configuration is unchanged."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-epoxides-carbonyls-epoxide-acid-ethanol-pick",
+    "topic": [
+      "epoxides",
+      "epoxide-opening",
+      "acid-catalyzed",
+      "regiochemistry"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p9 TsOH/EtOH acid epoxide opening (more substituted C)",
+    "group": "ALL_REACTIONS_ANSWERS p9 epoxide TsOH EtOH",
+    "difficulty": 2,
+    "prompt": "Choose the product of (R)-2,2-dimethyl-3-propyloxirane with TsOH, EtOH.",
+    "reactant": "CCC[C@H]1OC1(C)C",
+    "reagents": "TsOH (cat.), EtOH",
+    "options": [
+      {
+        "id": "tert",
+        "smiles": "CCC[C@@H](O)C(C)(C)OCC",
+        "text": "(R)-2-ethoxy-2-methylhexan-3-ol (OEt on the CMe2 carbon)"
+      },
+      {
+        "id": "sec",
+        "smiles": "CCCC(OCC)C(C)(C)O",
+        "text": "3-ethoxy-2-methylhexan-2-ol (OEt on the CH carbon)"
+      },
+      {
+        "id": "ots",
+        "smiles": "CCC[C@@H](O)C(C)(C)OS(=O)(=O)c1ccc(C)cc1",
+        "text": "tosylate on the CMe2 carbon"
+      },
+      {
+        "id": "diol",
+        "smiles": "CCC[C@@H](O)C(C)(C)O",
+        "text": "(R)-2-methylhexane-2,3-diol"
+      }
+    ],
+    "correct": "tert",
+    "explanation": "Acid-catalyzed opening: the nucleophile (EtOH, the solvent) attacks the more substituted carbon of the protonated epoxide. TsOH is only a catalyst (TsO⁻ is a very poor nucleophile), and no water is present."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 4,
+    "id": "final-epoxides-carbonyls-epoxide-acetylide-mech",
+    "topic": [
+      "epoxides",
+      "epoxide-opening",
+      "acetylide",
+      "sn2",
+      "regiochemistry",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p9 propynyllithium epoxide opening (less hindered C)",
+    "group": "ALL_REACTIONS_ANSWERS p9 epoxide acetylide",
+    "difficulty": 2,
+    "prompt": "(R)-2-Methyl-2-propyloxirane is treated with prop-1-ynyllithium (Me–C≡C–Li) in THF, then H2O workup. Push arrows for the ring opening and the workup. (The organolithium is drawn with a covalent C–Li bond.)",
+    "steps": [
+      {
+        "smiles": "[CH3:4][CH2:5][CH2:6][C@:1]1([CH3:7])[CH2:2][O:3]1.[CH3:20][C:21]#[C:22][Li:23].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                22,
+                23
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                22,
+                2
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                3
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 3
+            }
+          }
+        ],
+        "label": "SN2 at the less hindered CH2",
+        "hint": "The acetylide carbon (C–Li bond electrons) attacks the unhindered CH2 of the epoxide from the back side; the C–O bond breaks."
+      },
+      {
+        "smiles": "[CH3:4][CH2:5][CH2:6][C@:1]([O-:3])([CH3:7])[CH2:2][C:22]#[C:21][CH3:20].[Li+:23].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 3
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                3,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "workup: protonation of the alkoxide",
+        "hint": "Water protonates the alkoxide."
+      },
+      {
+        "smiles": "[CH3:4][CH2:5][CH2:6][C@:1]([O:3][H:31])([CH3:7])[CH2:2][C:22]#[C:21][CH3:20].[Li+:23].[OH-:30]",
+        "arrows": []
+      }
+    ],
+    "product": "CC#CC[C@](C)(O)CCC",
+    "explanation": "Sheet: \"anionic or neutral nucleophiles open epoxides in an SN2 fashion at the most accessible C (σ*C–O).\" The acetylide attacks the CH2 carbon, not the fully substituted carbon. The alkoxide (in brackets on the sheet) is protonated on workup. The stereocenter is not attacked, so its configuration is kept ((R) in both)."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-epoxides-carbonyls-epoxide-acetylide-pick",
+    "topic": [
+      "epoxides",
+      "epoxide-opening",
+      "acetylide",
+      "regiochemistry"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p9 propynyllithium epoxide opening (less hindered C)",
+    "group": "ALL_REACTIONS_ANSWERS p9 epoxide acetylide",
+    "difficulty": 2,
+    "prompt": "Choose the product of (R)-2-methyl-2-propyloxirane with 1. Me–C≡C–Li, THF; 2. H2O.",
+    "reactant": "CCC[C@]1(C)CO1",
+    "reagents": "1. MeC≡CLi, THF; 2. H2O",
+    "options": [
+      {
+        "id": "r",
+        "smiles": "CC#CC[C@](C)(O)CCC",
+        "text": "(R)-4-methyloct-6-yn-4-ol (attack at CH2)"
+      },
+      {
+        "id": "s",
+        "smiles": "CC#CC[C@@](C)(O)CCC",
+        "text": "(S)-4-methyloct-6-yn-4-ol"
+      },
+      {
+        "id": "tert",
+        "smiles": "CC#CC(C)(CO)CCC",
+        "text": "2-methyl-2-(prop-1-ynyl)pentan-1-ol (attack at the quaternary C)"
+      },
+      {
+        "id": "diol",
+        "smiles": "CCC[C@](C)(O)CO",
+        "text": "(R)-2-methylpentane-1,2-diol"
+      }
+    ],
+    "correct": "r",
+    "explanation": "A strong, anionic nucleophile opens the epoxide by SN2 at the less hindered CH2. The stereocenter is not touched, so it stays (R). Attack at the quaternary carbon is the acid-catalyzed regiochemistry, not the basic one."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 4,
+    "id": "final-epoxides-carbonyls-epoxide-amine-mech",
+    "topic": [
+      "epoxides",
+      "epoxide-opening",
+      "amine",
+      "sn2",
+      "regiochemistry",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p9 propylamine epoxide opening (less hindered C)",
+    "group": "ALL_REACTIONS_ANSWERS p9 epoxide amine",
+    "difficulty": 2,
+    "prompt": "(R)-2-Methyl-2-propyloxirane is heated with propan-1-amine in THF. Push arrows for the ring opening and the proton transfer.",
+    "steps": [
+      {
+        "smiles": "[CH3:4][CH2:5][CH2:6][C@:1]1([CH3:7])[CH2:2][O:3]1.[CH3:20][CH2:21][CH2:22][NH:23][H:24]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 23
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                23,
+                2
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                3
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 3
+            }
+          }
+        ],
+        "label": "SN2 at the less hindered CH2",
+        "hint": "The neutral amine N lone pair attacks the unhindered CH2; the ring C–O bond breaks."
+      },
+      {
+        "smiles": "[CH3:4][CH2:5][CH2:6][C@:1]([O-:3])([CH3:7])[CH2:2][NH+:23]([H:24])[CH2:22][CH2:21][CH3:20]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 3
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                3,
+                24
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                23,
+                24
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 23
+            }
+          }
+        ],
+        "label": "proton transfer N–H → O⁻",
+        "hint": "The alkoxide takes the proton from the ammonium N–H."
+      },
+      {
+        "smiles": "[CH3:4][CH2:5][CH2:6][C@:1]([O:3][H:24])([CH3:7])[CH2:2][NH:23][CH2:22][CH2:21][CH3:20]",
+        "arrows": []
+      }
+    ],
+    "product": "CCCNC[C@](C)(O)CCC",
+    "explanation": "Sheet: the neutral amine nucleophile opens the epoxide by SN2 at the most accessible carbon (CH2); heat is needed because a neutral amine is a weaker nucleophile and there is no acid to activate the epoxide. A proton transfer from N⁺–H to O⁻ gives the amino alcohol. The stereocenter is not attacked: configuration kept."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-epoxides-carbonyls-epoxide-amine-pick",
+    "topic": [
+      "epoxides",
+      "epoxide-opening",
+      "amine",
+      "regiochemistry"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p9 propylamine epoxide opening (less hindered C)",
+    "group": "ALL_REACTIONS_ANSWERS p9 epoxide amine",
+    "difficulty": 2,
+    "prompt": "Choose the product of (R)-2-methyl-2-propyloxirane with propan-1-amine (THF, heat).",
+    "reactant": "CCC[C@]1(C)CO1",
+    "reagents": "CH3CH2CH2NH2, THF, heat",
+    "options": [
+      {
+        "id": "r",
+        "smiles": "CCCNC[C@](C)(O)CCC",
+        "text": "(R)-2-methyl-1-(propylamino)pentan-2-ol (N on CH2)"
+      },
+      {
+        "id": "s",
+        "smiles": "CCCNC[C@@](C)(O)CCC",
+        "text": "(S)-2-methyl-1-(propylamino)pentan-2-ol"
+      },
+      {
+        "id": "tert",
+        "smiles": "CCCNC(C)(CO)CCC",
+        "text": "2-methyl-2-(propylamino)pentan-1-ol (N on the quaternary C)"
+      },
+      {
+        "id": "amide",
+        "smiles": "CCCNC(=O)C(C)(O)CCC",
+        "text": "N-propyl-2-hydroxy-2-methylpentanamide"
+      }
+    ],
+    "correct": "r",
+    "explanation": "Neutral (basic) nucleophiles attack the less hindered epoxide carbon by SN2; the quaternary stereocenter is not involved and stays (R). Attack at the quaternary carbon would require acid catalysis."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 4,
+    "id": "final-epoxides-carbonyls-nabh4-ketone-mech",
+    "topic": [
+      "carbonyls",
+      "reduction",
+      "nabh4",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p10 NaBH4/MeOH ketone reduction",
+    "group": "ALL_REACTIONS_ANSWERS p10 NaBH4 ketone",
+    "difficulty": 1,
+    "prompt": "2-Methylpentan-3-one is treated with NaBH4 in MeOH. Push arrows for the reduction.",
+    "steps": [
+      {
+        "smiles": "[CH3:1][CH2:2][C:3](=[O:7])[CH:4]([CH3:5])[CH3:6].[H:20][BH3-:21].[CH3:41][O:40][H:42]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                21,
+                20
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                3,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "hydride adds to C=O",
+        "hint": "The B–H bond delivers H⁻ to the carbonyl carbon; the π electrons go onto O."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][C:3]([H:20])([O-:7])[CH:4]([CH3:5])[CH3:6].[BH3:21].[CH3:41][O:40][H:42]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                7,
+                42
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                40,
+                42
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 40
+            }
+          }
+        ],
+        "label": "protonation by MeOH",
+        "hint": "The alkoxide takes H⁺ from the solvent."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][C@:3]([H:20])([O:7][H:42])[CH:4]([CH3:5])[CH3:6].[BH3:21].[CH3:41][O-:40]",
+        "arrows": []
+      }
+    ],
+    "product": "CC[C@H](O)C(C)C",
+    "explanation": "Sheet: NaBH4 is a weak hydride nucleophile that reduces only aldehydes and ketones. H⁻ from BH4⁻ adds to the carbonyl carbon, and the alkoxide is protonated by MeOH, giving 2-methylpentan-3-ol. Hydride adds equally to either face of the planar C=O, so the product is racemic; the sheet draws one enantiomer, which is shown here."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-epoxides-carbonyls-nabh4-ketone-pick",
+    "topic": [
+      "carbonyls",
+      "reduction",
+      "nabh4",
+      "stereochemistry"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p10 NaBH4/MeOH ketone reduction",
+    "group": "ALL_REACTIONS_ANSWERS p10 NaBH4 ketone",
+    "difficulty": 1,
+    "prompt": "Choose the product of 2-methylpentan-3-one with NaBH4, MeOH.",
+    "reactant": "CCC(=O)C(C)C",
+    "reagents": "NaBH4, MeOH",
+    "options": [
+      {
+        "id": "rac",
+        "smiles": "CC[C@H](O)C(C)C.CC[C@@H](O)C(C)C",
+        "text": "racemic 2-methylpentan-3-ol"
+      },
+      {
+        "id": "one",
+        "smiles": "CC[C@H](O)C(C)C",
+        "text": "a single enantiomer of 2-methylpentan-3-ol"
+      },
+      {
+        "id": "ane",
+        "smiles": "CCCC(C)C",
+        "text": "2-methylpentane"
+      },
+      {
+        "id": "ether",
+        "smiles": "CCC(OC)C(C)C",
+        "text": "3-methoxy-2-methylpentane"
+      }
+    ],
+    "correct": "rac",
+    "explanation": "NaBH4 reduces the ketone to the secondary alcohol. The achiral hydride attacks both faces of the planar carbonyl equally, so a racemic mixture forms. NaBH4 does not remove the oxygen."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 4,
+    "id": "final-epoxides-carbonyls-nabh4-aldehyde-mech",
+    "topic": [
+      "carbonyls",
+      "reduction",
+      "nabh4",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p10 NaBH4/MeOH aldehyde reduction",
+    "group": "ALL_REACTIONS_ANSWERS p10 NaBH4 aldehyde",
+    "difficulty": 1,
+    "prompt": "2-Methylpropanal is treated with NaBH4 in MeOH. Push arrows for the reduction.",
+    "steps": [
+      {
+        "smiles": "[CH3:5][CH:4]([CH3:6])[CH:3]=[O:7].[H:20][BH3-:21].[CH3:41][O:40][H:42]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                21,
+                20
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                3,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "hydride adds to C=O",
+        "hint": "H⁻ from BH4⁻ adds to the carbonyl carbon."
+      },
+      {
+        "smiles": "[CH3:5][CH:4]([CH3:6])[CH:3]([H:20])[O-:7].[BH3:21].[CH3:41][O:40][H:42]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                7,
+                42
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                40,
+                42
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 40
+            }
+          }
+        ],
+        "label": "protonation by MeOH",
+        "hint": "The alkoxide takes H⁺ from the solvent."
+      },
+      {
+        "smiles": "[CH3:5][CH:4]([CH3:6])[CH:3]([H:20])[O:7][H:42].[BH3:21].[CH3:41][O-:40]",
+        "arrows": []
+      }
+    ],
+    "product": "CC(C)CO",
+    "explanation": "Sheet: NaBH4 reduces the aldehyde to the primary alcohol, 2-methylpropan-1-ol. Hydride adds to the carbonyl carbon and MeOH protonates the alkoxide."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-epoxides-carbonyls-nabh4-aldehyde-pick",
+    "topic": [
+      "carbonyls",
+      "reduction",
+      "nabh4"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p10 NaBH4/MeOH aldehyde reduction",
+    "group": "ALL_REACTIONS_ANSWERS p10 NaBH4 aldehyde",
+    "difficulty": 1,
+    "prompt": "Choose the product of 2-methylpropanal with NaBH4, MeOH.",
+    "reactant": "CC(C)C=O",
+    "reagents": "NaBH4, MeOH",
+    "options": [
+      {
+        "id": "ol",
+        "smiles": "CC(C)CO",
+        "text": "2-methylpropan-1-ol"
+      },
+      {
+        "id": "acid",
+        "smiles": "CC(C)C(=O)O",
+        "text": "2-methylpropanoic acid"
+      },
+      {
+        "id": "ane",
+        "smiles": "CC(C)C",
+        "text": "2-methylpropane"
+      },
+      {
+        "id": "meadd",
+        "smiles": "CC(C)C(C)O",
+        "text": "3-methylbutan-2-ol"
+      }
+    ],
+    "correct": "ol",
+    "explanation": "NaBH4 adds H⁻ to the aldehyde carbon; protonation gives the primary alcohol. It is a reducing agent (not an oxidant, not a carbon nucleophile)."
+  },
+  {
+    "id": "final-epoxides-carbonyls-lialh4-ester-explain",
+    "exam": "final",
+    "type": "explain",
+    "points": 4,
+    "topic": [
+      "carbonyls",
+      "reduction",
+      "lialh4",
+      "esters"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p10 LiAlH4 ester reduction",
+    "group": "ALL_REACTIONS_ANSWERS p10 LiAlH4 ester",
+    "difficulty": 2,
+    "prompt": "Ethyl 2-methylpropanoate is treated with LiAlH4 in Et2O, then H2O workup, giving 2-methylpropan-1-ol (and ethanol). Describe the mechanism and explain why the aldehyde intermediate cannot be isolated. Why does NaBH4 not do this reaction?",
+    "keyAnswer": "(1) H⁻ from AlH4⁻ adds to the ester C=O, giving a tetrahedral alkoxide. (2) The C=O re-forms and ethoxide (EtO⁻) is expelled, giving 2-methylpropanal. (3) The aldehyde is more electrophilic than the starting ester (no O lone-pair donation into C=O), so it is reduced by a second H⁻ faster than the ester reacts; it never accumulates. (4) Aqueous workup protonates the alkoxide to give the primary alcohol. NaBH4 is a weak hydride donor that reduces only aldehydes and ketones; LiAlH4 is strong enough to reduce esters (and acids, amides).",
+    "rubric": [
+      "First hydride adds to the ester carbonyl → tetrahedral intermediate",
+      "Tetrahedral intermediate collapses, expelling EtO⁻ → aldehyde",
+      "Aldehyde is more electrophilic than the ester, so it is reduced again immediately (two hydrides used)",
+      "Workup (H2O) protonates the alkoxide → primary alcohol (plus EtOH)",
+      "NaBH4 is too weak to reduce esters; LiAlH4 is strong enough"
+    ],
+    "explanation": "Sheet: LiAlH4 is a strong hydride nucleophile that reduces any carbonyl; the bracketed mechanism shows hydride addition, loss of EtO⁻, \"aldehyde is more electrophilic\", second hydride addition, then workup. The arrow engine has no aluminum, so this reaction is an explain item instead of a mechanism."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-epoxides-carbonyls-lialh4-ester-pick",
+    "topic": [
+      "carbonyls",
+      "reduction",
+      "lialh4",
+      "esters"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p10 LiAlH4 ester reduction",
+    "group": "ALL_REACTIONS_ANSWERS p10 LiAlH4 ester",
+    "difficulty": 1,
+    "prompt": "Choose the organic product (other than ethanol) of ethyl 2-methylpropanoate with 1. LiAlH4, Et2O; 2. H2O.",
+    "reactant": "CCOC(=O)C(C)C",
+    "reagents": "1. LiAlH4, Et2O; 2. H2O",
+    "options": [
+      {
+        "id": "ol",
+        "smiles": "CC(C)CO",
+        "text": "2-methylpropan-1-ol"
+      },
+      {
+        "id": "ald",
+        "smiles": "CC(C)C=O",
+        "text": "2-methylpropanal"
+      },
+      {
+        "id": "acid",
+        "smiles": "CC(C)C(=O)O",
+        "text": "2-methylpropanoic acid"
+      },
+      {
+        "id": "ether",
+        "smiles": "CCOCC(C)C",
+        "text": "ethyl isobutyl ether"
+      }
+    ],
+    "correct": "ol",
+    "explanation": "LiAlH4 delivers two hydrides to an ester: the first gives the aldehyde (after loss of EtO⁻), which is more electrophilic than the ester and is reduced again at once. Workup gives the primary alcohol; the aldehyde cannot be isolated."
+  },
+  {
+    "id": "final-epoxides-carbonyls-lialh4-lactone-explain",
+    "exam": "final",
+    "type": "explain",
+    "points": 4,
+    "topic": [
+      "carbonyls",
+      "reduction",
+      "lialh4",
+      "lactone"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p10 LiAlH4 lactone reduction",
+    "group": "ALL_REACTIONS_ANSWERS p10 LiAlH4 lactone",
+    "difficulty": 2,
+    "prompt": "3-Methyltetrahydro-2H-pyran-2-one (a six-membered lactone) is treated with LiAlH4 in Et2O, then H2O workup. Explain why the product is 2-methylpentane-1,5-diol.",
+    "keyAnswer": "A lactone is a cyclic ester, so LiAlH4 reduces it like any ester. The first hydride adds to the C=O; the tetrahedral intermediate collapses and the ring O leaves, but because it is part of the ring it stays attached as an alkoxide at the other end of the chain (ring opening). The resulting aldehyde is reduced by a second hydride. The dianion (two alkoxides, shown in brackets on the sheet) is protonated twice on workup, giving a diol with CH2OH at both ends: 2-methylpentane-1,5-diol.",
+    "rubric": [
+      "Recognizes the lactone as a cyclic ester that LiAlH4 (not NaBH4) reduces",
+      "Hydride addition then collapse breaks the C–O(ring) bond, opening the ring; the leaving O stays on the chain as an alkoxide",
+      "The aldehyde formed is reduced by a second hydride",
+      "Workup protonates both alkoxides → diol (CH2OH at C1 and C5)"
+    ],
+    "explanation": "Sheet: LiAlH4 reduces the lactone through a bracketed dialkoxide; H2O workup gives the diol. The arrow engine has no aluminum, so this reaction is an explain item instead of a mechanism. The sheet draws no stereochemistry (racemic substrate and product)."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-epoxides-carbonyls-lialh4-lactone-pick",
+    "topic": [
+      "carbonyls",
+      "reduction",
+      "lialh4",
+      "lactone"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p10 LiAlH4 lactone reduction",
+    "group": "ALL_REACTIONS_ANSWERS p10 LiAlH4 lactone",
+    "difficulty": 2,
+    "prompt": "Choose the product of 3-methyltetrahydro-2H-pyran-2-one with 1. LiAlH4, Et2O; 2. H2O.",
+    "reactant": "CC1CCCOC1=O",
+    "reagents": "1. LiAlH4, Et2O; 2. H2O",
+    "options": [
+      {
+        "id": "diol",
+        "smiles": "CC(CO)CCCO",
+        "text": "2-methylpentane-1,5-diol"
+      },
+      {
+        "id": "lactol",
+        "smiles": "CC1CCCOC1O",
+        "text": "3-methyltetrahydro-2H-pyran-2-ol (lactol)"
+      },
+      {
+        "id": "hydald",
+        "smiles": "CC(C=O)CCCO",
+        "text": "5-hydroxy-2-methylpentanal"
+      },
+      {
+        "id": "thp",
+        "smiles": "CC1CCCOC1",
+        "text": "3-methyltetrahydro-2H-pyran"
+      }
+    ],
+    "correct": "diol",
+    "explanation": "LiAlH4 reduces the cyclic ester completely: ring opening gives an aldehyde (reduced again) and an alkoxide on the former ring O. Workup gives the diol. The lactol and hydroxy-aldehyde are not isolated because the aldehyde is reduced faster than the lactone; the C–O bond is not removed."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 4,
+    "id": "final-epoxides-carbonyls-grignard-ketone-mech",
+    "topic": [
+      "carbonyls",
+      "grignard",
+      "nucleophilic-addition",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p11 MeMgBr addition to ketone",
+    "group": "ALL_REACTIONS_ANSWERS p11 MeMgBr ketone",
+    "difficulty": 1,
+    "prompt": "Cyclohexanone is treated with MeMgBr in THF, then H2O. Push arrows for the addition and the workup. (The Grignard reagent is drawn with a covalent C–Mg bond.)",
+    "steps": [
+      {
+        "smiles": "[O:7]=[C:1]1[CH2:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[CH3:20][Mg:21][Br:22].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                20,
+                21
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "Grignard carbon adds to C=O",
+        "hint": "The C–Mg bond electrons (a carbanion) attack the carbonyl carbon; the π electrons go onto O."
+      },
+      {
+        "smiles": "[O-:7][C:1]1([CH3:20])[CH2:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[Mg+:21][Br:22].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                7,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "workup: protonation of the alkoxide",
+        "hint": "H2O protonates the alkoxide."
+      },
+      {
+        "smiles": "[H:31][O:7][C:1]1([CH3:20])[CH2:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[Mg+:21][Br:22].[OH-:30]",
+        "arrows": []
+      }
+    ],
+    "product": "CC1(O)CCCCC1",
+    "explanation": "Sheet: the methyl carbanion of MeMgBr adds to the ketone carbon, giving the magnesium alkoxide (in brackets); H2O workup protonates it to 1-methylcyclohexan-1-ol (a tertiary alcohol)."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-epoxides-carbonyls-grignard-ketone-pick",
+    "topic": [
+      "carbonyls",
+      "grignard"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p11 MeMgBr addition to ketone",
+    "group": "ALL_REACTIONS_ANSWERS p11 MeMgBr ketone",
+    "difficulty": 1,
+    "prompt": "Choose the product of cyclohexanone with 1. MeMgBr, THF; 2. H2O.",
+    "reactant": "O=C1CCCCC1",
+    "reagents": "1. MeMgBr, THF; 2. H2O",
+    "options": [
+      {
+        "id": "tert",
+        "smiles": "CC1(O)CCCCC1",
+        "text": "1-methylcyclohexan-1-ol"
+      },
+      {
+        "id": "red",
+        "smiles": "OC1CCCCC1",
+        "text": "cyclohexanol"
+      },
+      {
+        "id": "alk",
+        "smiles": "CC1CCCCC1=O",
+        "text": "2-methylcyclohexan-1-one"
+      },
+      {
+        "id": "ene",
+        "smiles": "CC1=CCCCC1",
+        "text": "1-methylcyclohexene"
+      }
+    ],
+    "correct": "tert",
+    "explanation": "The Grignard reagent adds CH3 to the carbonyl carbon; workup gives the tertiary alcohol. It does not deliver hydride, does not alkylate the α-carbon, and the mild workup does not dehydrate the alcohol."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 4,
+    "id": "final-epoxides-carbonyls-grignard-aldehyde-mech",
+    "topic": [
+      "carbonyls",
+      "grignard",
+      "nucleophilic-addition",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p11 PhMgBr addition to aldehyde",
+    "group": "ALL_REACTIONS_ANSWERS p11 PhMgBr aldehyde",
+    "difficulty": 1,
+    "prompt": "Butanal is treated with PhMgBr in THF, then H2O. Push arrows for the addition and the workup.",
+    "steps": [
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH:4]=[O:7].[c:20]1([Mg:26][Br:27])[cH:21][cH:22][cH:23][cH:24][cH:25]1.[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                20,
+                26
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                4
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                4,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "Grignard carbon adds to C=O",
+        "hint": "The phenyl carbanion attacks the aldehyde carbon."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH:4]([O-:7])[c:20]1[cH:21][cH:22][cH:23][cH:24][cH:25]1.[Mg+:26][Br:27].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                7,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "workup: protonation of the alkoxide",
+        "hint": "H2O protonates the alkoxide."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][C@@H:4]([O:7][H:31])[c:20]1[cH:21][cH:22][cH:23][cH:24][cH:25]1.[Mg+:26][Br:27].[OH-:30]",
+        "arrows": []
+      }
+    ],
+    "product": "CCC[C@@H](O)c1ccccc1",
+    "explanation": "Sheet: PhMgBr adds to butanal; workup gives 1-phenylbutan-1-ol, a secondary alcohol. Addition to either face of the aldehyde is equally likely, so the product is racemic (the sheet draws no stereochemistry; one enantiomer is shown)."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-epoxides-carbonyls-grignard-aldehyde-pick",
+    "topic": [
+      "carbonyls",
+      "grignard"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p11 PhMgBr addition to aldehyde",
+    "group": "ALL_REACTIONS_ANSWERS p11 PhMgBr aldehyde",
+    "difficulty": 1,
+    "prompt": "Choose the product of butanal with 1. PhMgBr, THF; 2. H2O.",
+    "reactant": "CCCC=O",
+    "reagents": "1. PhMgBr, THF; 2. H2O",
+    "options": [
+      {
+        "id": "rac",
+        "smiles": "CCC[C@@H](O)c1ccccc1.CCC[C@H](O)c1ccccc1",
+        "text": "racemic 1-phenylbutan-1-ol"
+      },
+      {
+        "id": "red",
+        "smiles": "CCCCO",
+        "text": "butan-1-ol"
+      },
+      {
+        "id": "ket",
+        "smiles": "CCCC(=O)c1ccccc1",
+        "text": "1-phenylbutan-1-one"
+      },
+      {
+        "id": "two",
+        "smiles": "CCCC(O)(c1ccccc1)c1ccccc1",
+        "text": "1,1-diphenylbutan-1-ol"
+      }
+    ],
+    "correct": "rac",
+    "explanation": "One phenyl adds to the aldehyde carbon, giving a secondary alcohol after workup, racemic because both faces react equally. An aldehyde has no leaving group, so a second Grignard cannot add; no oxidation to the ketone occurs."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 8,
+    "id": "final-epoxides-carbonyls-grignard-ester-mech",
+    "topic": [
+      "carbonyls",
+      "grignard",
+      "esters",
+      "double-addition",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p11 excess MeMgBr double addition to ester",
+    "group": "ALL_REACTIONS_ANSWERS p11 excess MeMgBr ester",
+    "difficulty": 2,
+    "prompt": "Ethyl butanoate is treated with excess MeMgBr in THF, then H2O. Push arrows for both additions, the loss of ethoxide, and the workup.",
+    "steps": [
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][C:4](=[O:7])[O:6][CH2:8][CH3:9].[CH3:20][Mg:21][Br:22].[CH3:23][Mg:24][Br:25].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                20,
+                21
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                4
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                4,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "first Grignard addition",
+        "hint": "CH3⁻ adds to the ester carbonyl carbon → tetrahedral alkoxide."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][C:4]([CH3:20])([O-:7])[O:6][CH2:8][CH3:9].[Mg+:21][Br:22].[CH3:23][Mg:24][Br:25].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                7,
+                4
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                4,
+                6
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 6
+            }
+          }
+        ],
+        "label": "collapse: loss of ethoxide",
+        "hint": "The O⁻ re-forms C=O and EtO⁻ leaves, giving a ketone."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][C:4]([CH3:20])=[O:7].[O-:6][CH2:8][CH3:9].[Mg+:21][Br:22].[CH3:23][Mg:24][Br:25].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                23,
+                24
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                23,
+                4
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                4,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "second Grignard addition",
+        "hint": "The ketone is more reactive than the ester, so it takes a second CH3⁻."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][C:4]([CH3:20])([CH3:23])[O-:7].[O-:6][CH2:8][CH3:9].[Mg+:21][Br:22].[Mg+:24][Br:25].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                7,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "workup: protonation",
+        "hint": "H2O protonates the alkoxide."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][C:4]([CH3:20])([CH3:23])[O:7][H:31].[O-:6][CH2:8][CH3:9].[Mg+:21][Br:22].[Mg+:24][Br:25].[OH-:30]",
+        "arrows": []
+      }
+    ],
+    "product": "CCCC(C)(C)O",
+    "explanation": "Sheet: excess MeMgBr adds twice. The first addition gives a tetrahedral intermediate that expels EtO⁻ to form pentan-2-one; the ketone is more electrophilic than the ester, so it reacts with a second MeMgBr at once. Workup gives 2-methylpentan-2-ol, a tertiary alcohol with two identical methyl groups that both came from the Grignard."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-epoxides-carbonyls-grignard-ester-pick",
+    "topic": [
+      "carbonyls",
+      "grignard",
+      "esters",
+      "double-addition"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p11 excess MeMgBr double addition to ester",
+    "group": "ALL_REACTIONS_ANSWERS p11 excess MeMgBr ester",
+    "difficulty": 2,
+    "prompt": "Choose the product of ethyl butanoate with 1. excess MeMgBr, THF; 2. H2O.",
+    "reactant": "CCCC(=O)OCC",
+    "reagents": "1. excess MeMgBr, THF; 2. H2O",
+    "options": [
+      {
+        "id": "tert",
+        "smiles": "CCCC(C)(C)O",
+        "text": "2-methylpentan-2-ol"
+      },
+      {
+        "id": "ket",
+        "smiles": "CCCC(C)=O",
+        "text": "pentan-2-one"
+      },
+      {
+        "id": "hemi",
+        "smiles": "CCCC(C)(O)OCC",
+        "text": "2-ethoxypentan-2-ol (hemiketal)"
+      },
+      {
+        "id": "sec",
+        "smiles": "CCCC(C)O",
+        "text": "pentan-2-ol"
+      }
+    ],
+    "correct": "tert",
+    "explanation": "Esters react with two equivalents of Grignard: addition, loss of EtO⁻ to the ketone, then a second (faster) addition. The ketone cannot be isolated with excess reagent. Workup gives the tertiary alcohol."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 4,
+    "id": "final-epoxides-carbonyls-acetylide-ketone-mech",
+    "topic": [
+      "carbonyls",
+      "acetylide",
+      "nucleophilic-addition",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p11 lithium acetylide addition to ketone",
+    "group": "ALL_REACTIONS_ANSWERS p11 lithium acetylide ketone",
+    "difficulty": 1,
+    "prompt": "Cyclohexanone is treated with lithium acetylide (H–C≡C–Li) in THF, then H2O. Push arrows for the addition and the workup. (The C–Li bond is drawn as covalent.)",
+    "steps": [
+      {
+        "smiles": "[O:7]=[C:1]1[CH2:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[CH:22]#[C:21][Li:20].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                21,
+                20
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                21,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "acetylide adds to C=O",
+        "hint": "The acetylide carbon (C–Li bond electrons) attacks the carbonyl carbon."
+      },
+      {
+        "smiles": "[O-:7][C:1]1([C:21]#[CH:22])[CH2:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[Li+:20].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                7,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "workup: protonation of the alkoxide",
+        "hint": "H2O protonates the alkoxide."
+      },
+      {
+        "smiles": "[H:31][O:7][C:1]1([C:21]#[CH:22])[CH2:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[Li+:20].[OH-:30]",
+        "arrows": []
+      }
+    ],
+    "product": "C#CC1(O)CCCCC1",
+    "explanation": "Sheet: the acetylide anion adds to the ketone carbon like a Grignard; workup gives 1-ethynylcyclohexan-1-ol."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-epoxides-carbonyls-acetylide-ketone-pick",
+    "topic": [
+      "carbonyls",
+      "acetylide"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p11 lithium acetylide addition to ketone",
+    "group": "ALL_REACTIONS_ANSWERS p11 lithium acetylide ketone",
+    "difficulty": 1,
+    "prompt": "Choose the product of cyclohexanone with 1. HC≡CLi, THF; 2. H2O.",
+    "reactant": "O=C1CCCCC1",
+    "reagents": "1. HC≡CLi, THF; 2. H2O",
+    "options": [
+      {
+        "id": "yne",
+        "smiles": "C#CC1(O)CCCCC1",
+        "text": "1-ethynylcyclohexan-1-ol"
+      },
+      {
+        "id": "red",
+        "smiles": "OC1CCCCC1",
+        "text": "cyclohexanol"
+      },
+      {
+        "id": "vinyl",
+        "smiles": "C=CC1(O)CCCCC1",
+        "text": "1-vinylcyclohexan-1-ol"
+      },
+      {
+        "id": "enyne",
+        "smiles": "C#CC1=CCCCC1",
+        "text": "1-ethynylcyclohexene"
+      }
+    ],
+    "correct": "yne",
+    "explanation": "The acetylide adds its carbon to the carbonyl carbon; workup gives the tertiary propargylic alcohol. The triple bond is untouched and no dehydration occurs."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 4,
+    "id": "final-epoxides-carbonyls-acetylide-aldehyde-mech",
+    "topic": [
+      "carbonyls",
+      "acetylide",
+      "nucleophilic-addition",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p11 lithium phenylacetylide addition to aldehyde",
+    "group": "ALL_REACTIONS_ANSWERS p11 phenylacetylide aldehyde",
+    "difficulty": 1,
+    "prompt": "Butanal is treated with lithium phenylacetylide (Ph–C≡C–Li) in THF, then H2O. Push arrows for the addition and the workup.",
+    "steps": [
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH:4]=[O:7].[Li:20][C:21]#[C:22][c:40]1[cH:41][cH:42][cH:43][cH:44][cH:45]1.[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                21,
+                20
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                21,
+                4
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                4,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "acetylide adds to C=O",
+        "hint": "The acetylide carbon attacks the aldehyde carbon."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][CH:4]([O-:7])[C:21]#[C:22][c:40]1[cH:41][cH:42][cH:43][cH:44][cH:45]1.[Li+:20].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                7,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "workup: protonation of the alkoxide",
+        "hint": "H2O protonates the alkoxide."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH2:3][C@@H:4]([O:7][H:31])[C:21]#[C:22][c:40]1[cH:41][cH:42][cH:43][cH:44][cH:45]1.[Li+:20].[OH-:30]",
+        "arrows": []
+      }
+    ],
+    "product": "CCC[C@@H](O)C#Cc1ccccc1",
+    "explanation": "Sheet: the phenylacetylide adds to butanal; workup gives 1-phenylhex-1-yn-3-ol (a secondary propargylic alcohol). Racemic (attack on either face); the sheet draws no stereochemistry and one enantiomer is shown."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-epoxides-carbonyls-acetylide-aldehyde-pick",
+    "topic": [
+      "carbonyls",
+      "acetylide"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p11 lithium phenylacetylide addition to aldehyde",
+    "group": "ALL_REACTIONS_ANSWERS p11 phenylacetylide aldehyde",
+    "difficulty": 1,
+    "prompt": "Choose the product of butanal with 1. Ph–C≡C–Li, THF; 2. H2O.",
+    "reactant": "CCCC=O",
+    "reagents": "1. PhC≡CLi, THF; 2. H2O",
+    "options": [
+      {
+        "id": "rac",
+        "smiles": "CCC[C@@H](O)C#Cc1ccccc1.CCC[C@H](O)C#Cc1ccccc1",
+        "text": "racemic 1-phenylhex-1-yn-3-ol"
+      },
+      {
+        "id": "one",
+        "smiles": "CCC[C@@H](O)C#Cc1ccccc1",
+        "text": "a single enantiomer of 1-phenylhex-1-yn-3-ol"
+      },
+      {
+        "id": "ynone",
+        "smiles": "CCCC(=O)C#Cc1ccccc1",
+        "text": "1-phenylhex-1-yn-3-one"
+      },
+      {
+        "id": "red",
+        "smiles": "CCCCO",
+        "text": "butan-1-ol"
+      }
+    ],
+    "correct": "rac",
+    "explanation": "The acetylide adds to the aldehyde carbon; workup gives the secondary alcohol. An achiral nucleophile attacks both faces of the planar aldehyde equally: racemic."
+  }
+]
