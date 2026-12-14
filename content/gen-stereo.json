@@ -1,0 +1,797 @@
+[
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-chair-cis-tbu-me",
+    "type": "chair",
+    "topic": [
+      "conformation",
+      "chair",
+      "a-values"
+    ],
+    "points": 6,
+    "difficulty": 1,
+    "chairB": {
+      "1eq": "tBu",
+      "4ax": "CH3"
+    },
+    "prompt": "cis-1-tert-Butyl-4-methylcyclohexane: place tBu on C1 (up face) and CH3 on C4 (up face, cis to tBu). Draw both chairs and pick the more stable one. Use the template numbering: C1 = right-hand tip of chair A, numbered clockwise; \"up\"/\"down\" are the faces of the ring. Hydrogens are implied. (The 2-D structure above may be drawn from the other face.)",
+    "smiles": "C1[C@@H](C(C)(C)C)CC[C@@H](C)C1",
+    "substituents": [
+      "tBu",
+      "CH3"
+    ],
+    "chairA": {
+      "1ax": "tBu",
+      "4eq": "CH3"
+    },
+    "moreStable": "B",
+    "explanation": "cis-1,4: one group axial and one equatorial in each chair. Chair A: tBu axial (C1 is an up carbon, so up = axial), CH3 equatorial (C4 is a down carbon, so up = equatorial). The ring flip (B) puts tBu equatorial and CH3 axial. tBu has a huge A-value (~4.9 kcal/mol) vs CH3 (~1.7), so B is much more stable; tBu effectively locks the ring."
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-chair-trans-2-me-ol",
+    "type": "chair",
+    "topic": [
+      "conformation",
+      "chair",
+      "a-values"
+    ],
+    "points": 6,
+    "difficulty": 2,
+    "chairB": {
+      "1eq": "CH3",
+      "2eq": "OH"
+    },
+    "prompt": "trans-2-Methylcyclohexan-1-ol: place CH3 on C1 (up face) and OH on C2 (down face, trans to CH3). Draw both chairs and pick the more stable one. Use the template numbering: C1 = right-hand tip of chair A, numbered clockwise; \"up\"/\"down\" are the faces of the ring. Hydrogens are implied. (The 2-D structure above may be drawn from the other face.)",
+    "smiles": "C1[C@@H](C)[C@H](O)CCC1",
+    "substituents": [
+      "CH3",
+      "OH"
+    ],
+    "chairA": {
+      "1ax": "CH3",
+      "2ax": "OH"
+    },
+    "moreStable": "B",
+    "explanation": "trans-1,2: both axial or both equatorial. In chair A, C1 is an up carbon (up = axial) and C2 is a down carbon (down = axial), so both groups are axial. The ring flip (B) makes both equatorial, which avoids all 1,3-diaxial interactions: B is more stable (only a gauche CH3/OH interaction remains)."
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-chair-cis-3-me-ol",
+    "type": "chair",
+    "topic": [
+      "conformation",
+      "chair",
+      "a-values"
+    ],
+    "points": 6,
+    "difficulty": 2,
+    "chairB": {
+      "1eq": "OH",
+      "3eq": "CH3"
+    },
+    "prompt": "cis-3-Methylcyclohexan-1-ol: place OH on C1 (up face) and CH3 on C3 (up face, cis to OH). Draw both chairs and pick the more stable one. Use the template numbering: C1 = right-hand tip of chair A, numbered clockwise; \"up\"/\"down\" are the faces of the ring. Hydrogens are implied. (The 2-D structure above may be drawn from the other face.)",
+    "smiles": "C1[C@@H](O)C[C@@H](C)CC1",
+    "substituents": [
+      "OH",
+      "CH3"
+    ],
+    "chairA": {
+      "1ax": "OH",
+      "3ax": "CH3"
+    },
+    "moreStable": "B",
+    "explanation": "cis-1,3: both axial or both equatorial. C1 and C3 are both up carbons in chair A, so up = axial: both groups axial, and they also clash with each other (1,3-diaxial OH/CH3). Ring flip (B) puts both equatorial: B is clearly more stable."
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-chair-trans-13-dime",
+    "type": "chair",
+    "topic": [
+      "conformation",
+      "chair",
+      "a-values"
+    ],
+    "points": 6,
+    "difficulty": 2,
+    "chairB": {
+      "1eq": "CH3",
+      "3ax": "CH3"
+    },
+    "prompt": "trans-1,3-Dimethylcyclohexane: place one CH3 on C1 (up face) and the other on C3 (down face). Draw both chairs and pick the more stable one (or \"equal\"). Use the template numbering: C1 = right-hand tip of chair A, numbered clockwise; \"up\"/\"down\" are the faces of the ring. Hydrogens are implied. (The 2-D structure above may be drawn from the other face.)",
+    "smiles": "C1[C@@H](C)C[C@H](C)CC1",
+    "substituents": [
+      "CH3"
+    ],
+    "chairA": {
+      "1ax": "CH3",
+      "3eq": "CH3"
+    },
+    "moreStable": "equal",
+    "explanation": "trans-1,3: one axial and one equatorial. Chair A: C1 up = axial, C3 down = equatorial (C3 is an up carbon, so its equatorial position points down). The ring flip gives C1 equatorial and C3 axial: again one axial CH3. The two chairs have identical strain, so they are equal in energy."
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-chair-cis-ph-me",
+    "type": "chair",
+    "topic": [
+      "conformation",
+      "chair",
+      "a-values"
+    ],
+    "points": 6,
+    "difficulty": 2,
+    "chairB": {
+      "1eq": "Ph",
+      "4ax": "CH3"
+    },
+    "prompt": "cis-1-Methyl-4-phenylcyclohexane: place the phenyl (Ph) on C1 (up face) and CH3 on C4 (up face, cis to Ph). Draw both chairs and pick the more stable one. Use the template numbering: C1 = right-hand tip of chair A, numbered clockwise; \"up\"/\"down\" are the faces of the ring. Hydrogens are implied. (The 2-D structure above may be drawn from the other face.)",
+    "smiles": "C1[C@@H](c2ccccc2)CC[C@@H](C)C1",
+    "substituents": [
+      "Ph",
+      "CH3"
+    ],
+    "chairA": {
+      "1ax": "Ph",
+      "4eq": "CH3"
+    },
+    "moreStable": "B",
+    "explanation": "cis-1,4: one axial, one equatorial in each chair. Chair A has Ph axial and CH3 equatorial; chair B has Ph equatorial and CH3 axial. Ph has the larger A-value (~2.8 vs ~1.7 kcal/mol for CH3), so the chair with Ph equatorial (B) is more stable."
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-chair-menthol",
+    "type": "chair",
+    "topic": [
+      "conformation",
+      "chair",
+      "a-values"
+    ],
+    "points": 7,
+    "difficulty": 3,
+    "chairB": {
+      "1ax": "OH",
+      "2ax": "iPr",
+      "5ax": "CH3"
+    },
+    "prompt": "Menthol (2-isopropyl-5-methylcyclohexan-1-ol, the natural diastereomer): place OH on C1 (down face), isopropyl (iPr) on C2 (up face) and CH3 on C5 (down face). Draw both chairs and pick the more stable one. Use the template numbering: C1 = right-hand tip of chair A, numbered clockwise; \"up\"/\"down\" are the faces of the ring. Hydrogens are implied. (The 2-D structure above may be drawn from the other face.)",
+    "smiles": "C1[C@H](C)C[C@H](O)[C@@H](C(C)C)C1",
+    "substituents": [
+      "OH",
+      "iPr",
+      "CH3"
+    ],
+    "chairA": {
+      "1eq": "OH",
+      "2eq": "iPr",
+      "5eq": "CH3"
+    },
+    "moreStable": "A",
+    "explanation": "Faces in chair A: C1 and C5 are up carbons, so their down positions are equatorial; C2 is a down carbon, so its up position is equatorial. All three groups are equatorial in chair A, and all three are axial after the ring flip (B). A is far more stable. This is why menthol is the most stable of its stereoisomers (OH/iPr trans-1,2; OH/CH3 cis-1,3). The SMILES shown is (+)-menthol, which has the same relative configuration as natural (−)-menthol."
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-newman-butane-most",
+    "type": "newman",
+    "topic": [
+      "conformation",
+      "newman",
+      "gauche"
+    ],
+    "points": 4,
+    "difficulty": 1,
+    "prompt": "Butane, looking down the C2–C3 bond (C2 in front with CH3 and two H; C3 in back with CH3 and two H). Pick the MOST stable conformer.",
+    "options": [
+      {
+        "id": "anti",
+        "front": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "back": [
+          "H",
+          "CH3",
+          "H"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "gauche",
+        "front": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "back": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "ecl-me",
+        "front": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "back": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "dihedralOffset": 0
+      },
+      {
+        "id": "ecl-h",
+        "front": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "back": [
+          "H",
+          "CH3",
+          "H"
+        ],
+        "dihedralOffset": 0
+      }
+    ],
+    "correct": "anti",
+    "explanation": "Staggered beats eclipsed (no torsional strain). Among staggered conformers, anti (CH3 180° from CH3) avoids the ~0.9 kcal/mol gauche CH3/CH3 interaction, so it is the most stable."
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-newman-butane-least",
+    "type": "newman",
+    "topic": [
+      "conformation",
+      "newman",
+      "gauche"
+    ],
+    "points": 4,
+    "difficulty": 1,
+    "prompt": "Butane, looking down the C2–C3 bond. Pick the LEAST stable (highest-energy) conformer.",
+    "options": [
+      {
+        "id": "anti",
+        "front": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "back": [
+          "H",
+          "CH3",
+          "H"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "gauche",
+        "front": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "back": [
+          "H",
+          "H",
+          "CH3"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "ecl-me",
+        "front": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "back": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "dihedralOffset": 0
+      },
+      {
+        "id": "ecl-h",
+        "front": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "back": [
+          "H",
+          "H",
+          "CH3"
+        ],
+        "dihedralOffset": 0
+      }
+    ],
+    "correct": "ecl-me",
+    "explanation": "The highest-energy conformer is the totally eclipsed one, with CH3 eclipsing CH3 (torsional strain plus a severe steric clash, ~4–5 kcal/mol above anti). Eclipsing CH3 with H costs less; staggered conformers are lower still."
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-newman-2-mebutane-most",
+    "type": "newman",
+    "topic": [
+      "conformation",
+      "newman",
+      "gauche"
+    ],
+    "points": 4,
+    "difficulty": 2,
+    "prompt": "2-Methylbutane, looking down the C2–C3 bond (C2 in front with two CH3 and one H; C3 in back with one CH3 and two H). Pick the MOST stable conformer.",
+    "options": [
+      {
+        "id": "one-g",
+        "front": [
+          "CH3",
+          "CH3",
+          "H"
+        ],
+        "back": [
+          "H",
+          "CH3",
+          "H"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "two-g",
+        "front": [
+          "CH3",
+          "CH3",
+          "H"
+        ],
+        "back": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "ecl",
+        "front": [
+          "CH3",
+          "CH3",
+          "H"
+        ],
+        "back": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "dihedralOffset": 0
+      },
+      {
+        "id": "ecl2",
+        "front": [
+          "CH3",
+          "CH3",
+          "H"
+        ],
+        "back": [
+          "H",
+          "H",
+          "CH3"
+        ],
+        "dihedralOffset": 0
+      }
+    ],
+    "correct": "one-g",
+    "explanation": "In the staggered conformers the back CH3 is anti to either a front CH3 or the front H. Anti to a CH3 leaves only one gauche CH3/CH3 interaction; anti to H puts it gauche to both front methyls (two gauche interactions). The one-gauche staggered conformer is most stable; eclipsed conformers are higher."
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-newman-2-mebutane-worst-staggered",
+    "type": "newman",
+    "topic": [
+      "conformation",
+      "newman",
+      "gauche"
+    ],
+    "points": 4,
+    "difficulty": 2,
+    "prompt": "2-Methylbutane, looking down the C2–C3 bond (C2 in front with two CH3 and one H; C3 in back with one CH3 and two H). Of the STAGGERED conformers shown, pick the LEAST stable.",
+    "options": [
+      {
+        "id": "g-a",
+        "front": [
+          "CH3",
+          "CH3",
+          "H"
+        ],
+        "back": [
+          "H",
+          "CH3",
+          "H"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "g-b",
+        "front": [
+          "CH3",
+          "CH3",
+          "H"
+        ],
+        "back": [
+          "H",
+          "H",
+          "CH3"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "two-g",
+        "front": [
+          "CH3",
+          "CH3",
+          "H"
+        ],
+        "back": [
+          "CH3",
+          "H",
+          "H"
+        ],
+        "dihedralOffset": 60
+      }
+    ],
+    "correct": "two-g",
+    "explanation": "Count gauche CH3/CH3 interactions. When the back CH3 is anti to the front H, it sits between (gauche to) both front methyls: two gauche interactions (~1.8 kcal/mol). The other two staggered conformers have the back CH3 anti to one front CH3 and gauche to the other: one gauche interaction each (equal energy)."
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-newman-isobutyl-chloride",
+    "type": "newman",
+    "topic": [
+      "conformation",
+      "newman",
+      "gauche"
+    ],
+    "points": 4,
+    "difficulty": 2,
+    "prompt": "1-Chloro-2-methylpropane, looking down the C1–C2 bond (C1 in front with Cl and two H; C2 in back with two CH3 and one H). Pick the MOST stable conformer.",
+    "options": [
+      {
+        "id": "anti-me",
+        "front": [
+          "Cl",
+          "H",
+          "H"
+        ],
+        "back": [
+          "H",
+          "CH3",
+          "CH3"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "anti-h",
+        "front": [
+          "Cl",
+          "H",
+          "H"
+        ],
+        "back": [
+          "CH3",
+          "H",
+          "CH3"
+        ],
+        "dihedralOffset": 60
+      },
+      {
+        "id": "ecl",
+        "front": [
+          "Cl",
+          "H",
+          "H"
+        ],
+        "back": [
+          "CH3",
+          "CH3",
+          "H"
+        ],
+        "dihedralOffset": 0
+      },
+      {
+        "id": "ecl2",
+        "front": [
+          "Cl",
+          "H",
+          "H"
+        ],
+        "back": [
+          "H",
+          "CH3",
+          "CH3"
+        ],
+        "dihedralOffset": 0
+      }
+    ],
+    "correct": "anti-me",
+    "explanation": "Cl is the only large group in front. Staggered with Cl anti to a CH3 leaves Cl gauche to one CH3 (and one H); staggered with Cl anti to H puts Cl gauche to both methyls. The conformer with Cl anti to CH3 is most stable. (In \"anti-me\", back[1] = CH3 is anti to front[0] = Cl.) Eclipsed conformers are higher in energy."
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-classify-rs",
+    "type": "classify",
+    "topic": [
+      "stereochemistry",
+      "r-s",
+      "cip"
+    ],
+    "points": 4,
+    "difficulty": 2,
+    "prompt": "Assign R or S to the stereocenter of each structure (shown in order 1–4).",
+    "smiles": [
+      "CC[C@@H](C)Br",
+      "C[C@H](N)C(=O)O",
+      "CC(C)Cc1ccc(cc1)[C@H](C)C(=O)O",
+      "C[C@@H]1CCCC(=O)C1"
+    ],
+    "items": [
+      {
+        "id": "s1",
+        "label": "Structure 1 (2-bromobutane)",
+        "choices": [
+          "R",
+          "S"
+        ],
+        "correct": "R"
+      },
+      {
+        "id": "s2",
+        "label": "Structure 2 (alanine)",
+        "choices": [
+          "R",
+          "S"
+        ],
+        "correct": "S"
+      },
+      {
+        "id": "s3",
+        "label": "Structure 3 (ibuprofen)",
+        "choices": [
+          "R",
+          "S"
+        ],
+        "correct": "S"
+      },
+      {
+        "id": "s4",
+        "label": "Structure 4 (3-methylcyclohexanone)",
+        "choices": [
+          "R",
+          "S"
+        ],
+        "correct": "R"
+      }
+    ],
+    "explanation": "CIP: rank the four groups by atomic number at the first point of difference, put the lowest priority (H) in back, and trace 1→2→3. Answers: 2-bromobutane R; alanine S; ibuprofen S; 3-methylcyclohexanone R. (2-Bromobutane: Br > CH2CH3 > CH3 > H. Alanine: NH2 > COOH > CH3 > H. Ibuprofen: COOH > aryl > CH3 > H. 3-Methylcyclohexanone: the ring branch toward C2 (C–C=O) outranks the branch toward C4 (C–C–C), then CH3, then H.)"
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-classify-relationships",
+    "type": "classify",
+    "topic": [
+      "stereochemistry",
+      "stereo-relationships",
+      "meso"
+    ],
+    "points": 5,
+    "difficulty": 2,
+    "prompt": "Classify the relationship between the two compounds in each pair.",
+    "items": [
+      {
+        "id": "p1",
+        "label": "(2R,3R)- and (2S,3S)-2,3-dibromobutane",
+        "choices": [
+          "enantiomers",
+          "diastereomers",
+          "constitutional isomers",
+          "identical"
+        ],
+        "correct": "enantiomers"
+      },
+      {
+        "id": "p2",
+        "label": "(2R,3R)- and (2R,3S)-2,3-dibromobutane",
+        "choices": [
+          "enantiomers",
+          "diastereomers",
+          "constitutional isomers",
+          "identical"
+        ],
+        "correct": "diastereomers"
+      },
+      {
+        "id": "p3",
+        "label": "(2R,3S)- and (2S,3R)-2,3-dibromobutane",
+        "choices": [
+          "enantiomers",
+          "diastereomers",
+          "constitutional isomers",
+          "identical"
+        ],
+        "correct": "identical"
+      },
+      {
+        "id": "p4",
+        "label": "cis- and trans-1,2-dimethylcyclohexane",
+        "choices": [
+          "enantiomers",
+          "diastereomers",
+          "constitutional isomers",
+          "identical"
+        ],
+        "correct": "diastereomers"
+      },
+      {
+        "id": "p5",
+        "label": "butan-1-ol and diethyl ether",
+        "choices": [
+          "enantiomers",
+          "diastereomers",
+          "constitutional isomers",
+          "identical"
+        ],
+        "correct": "constitutional isomers"
+      }
+    ],
+    "explanation": "Same connectivity + nonsuperimposable mirror images = enantiomers (all stereocenters inverted, e.g. 2R,3R vs 2S,3S). Same connectivity, not mirror images = diastereomers (only some centers inverted; cis/trans ring isomers). (2R,3S)- and (2S,3R)-2,3-dibromobutane are the same meso compound (internal mirror plane), so they are identical. Same formula, different connectivity = constitutional isomers (C4H10O alcohol vs ether)."
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-classify-chirality",
+    "type": "classify",
+    "topic": [
+      "stereochemistry",
+      "chirality",
+      "meso"
+    ],
+    "points": 5,
+    "difficulty": 2,
+    "prompt": "Is each compound chiral or achiral?",
+    "items": [
+      {
+        "id": "c1",
+        "label": "meso-2,3-dibromobutane, (2R,3S)",
+        "choices": [
+          "chiral",
+          "achiral"
+        ],
+        "correct": "achiral"
+      },
+      {
+        "id": "c2",
+        "label": "(2R,3R)-2,3-dibromobutane",
+        "choices": [
+          "chiral",
+          "achiral"
+        ],
+        "correct": "chiral"
+      },
+      {
+        "id": "c3",
+        "label": "cis-1,2-dimethylcyclohexane",
+        "choices": [
+          "chiral",
+          "achiral"
+        ],
+        "correct": "achiral"
+      },
+      {
+        "id": "c4",
+        "label": "trans-1,2-dimethylcyclohexane",
+        "choices": [
+          "chiral",
+          "achiral"
+        ],
+        "correct": "chiral"
+      },
+      {
+        "id": "c5",
+        "label": "3-methylhexane",
+        "choices": [
+          "chiral",
+          "achiral"
+        ],
+        "correct": "chiral"
+      },
+      {
+        "id": "c6",
+        "label": "3-methylpentane",
+        "choices": [
+          "chiral",
+          "achiral"
+        ],
+        "correct": "achiral"
+      }
+    ],
+    "explanation": "A molecule with stereocenters is achiral if it has an internal mirror plane (meso): meso-2,3-dibromobutane and cis-1,2-dimethylcyclohexane (R,S). The (R,R) dibromide and trans-1,2-dimethylcyclohexane (R,R or S,S) have no mirror plane and are chiral. 3-Methylhexane C3 carries H, CH3, ethyl and propyl: a stereocenter, chiral. In 3-methylpentane C3 carries two ethyl groups, so it is not a stereocenter: achiral."
+  },
+  {
+    "exam": 2,
+    "source": "generated",
+    "id": "gen-stereo-classify-rotation",
+    "type": "classify",
+    "topic": [
+      "stereochemistry",
+      "optical-activity",
+      "racemic"
+    ],
+    "points": 4,
+    "difficulty": 2,
+    "prompt": "(S)-Butan-2-ol has a specific rotation [α]D = +13.5°. Predict the specific rotation of each sample (same conditions).",
+    "items": [
+      {
+        "id": "r",
+        "label": "pure (R)-butan-2-ol",
+        "choices": [
+          "−13.5°",
+          "0°",
+          "+13.5°",
+          "cannot be predicted"
+        ],
+        "correct": "−13.5°"
+      },
+      {
+        "id": "rac",
+        "label": "50:50 (R):(S) mixture",
+        "choices": [
+          "−13.5°",
+          "0°",
+          "+6.8°",
+          "+13.5°"
+        ],
+        "correct": "0°"
+      },
+      {
+        "id": "s75",
+        "label": "75:25 (S):(R) mixture",
+        "choices": [
+          "+3.4°",
+          "+6.8°",
+          "+10.1°",
+          "−6.8°"
+        ],
+        "correct": "+6.8°"
+      },
+      {
+        "id": "r90",
+        "label": "90:10 (R):(S) mixture",
+        "choices": [
+          "−12.2°",
+          "−10.8°",
+          "+10.8°",
+          "−1.4°"
+        ],
+        "correct": "−10.8°"
+      }
+    ],
+    "explanation": "Enantiomers rotate light by equal amounts in opposite directions, so (R) is −13.5°, and a racemate is 0°. Observed rotation = ee × [α] of the pure major enantiomer. 75:25 S:R → ee = 50% → +6.75° ≈ +6.8°. 90:10 R:S → ee = 80% → −10.8°."
+  }
+]
