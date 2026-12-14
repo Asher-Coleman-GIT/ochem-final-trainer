@@ -138,7 +138,7 @@
       {
         "id": "enolether",
         "smiles": "CC1=CCCCO1",
-        "text": "6-methyl-3,4-dihydro-2H-pyran + BH3·SMe2 → cis-(2-methyltetrahydropyran-3-yl)borane"
+        "text": "6-methyl-3,4-dihydro-2H-pyran + BH3·SMe2 → trans-(2-methyltetrahydropyran-3-yl)borane"
       },
       {
         "id": "alkene",
