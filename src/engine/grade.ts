@@ -7,7 +7,7 @@ export type Answer =
   | { type: 'classify'; choices: Record<string, string> }
   | { type: 'equilibrium'; side: 'left' | 'right'; logK: number }
   | { type: 'explain'; checked: boolean[] }
-  | { type: 'chair'; chairA: Partial<Record<ChairPos, string>>; chairB: Partial<Record<ChairPos, string>>; moreStable: 'A' | 'B' | 'equal' }
+  | { type: 'chair'; chairA: Partial<Record<ChairPos, string>>; chairB: Partial<Record<ChairPos, string>>; moreStable: 'A' | 'B' | 'equal' | null /* null: not chosen (exam draft) */ }
   | { type: 'newman'; optionId: string }
   | { type: 'spectro'; structureId: string; signalToLabel: string[] }
   | { type: 'mechanism'; score: number };

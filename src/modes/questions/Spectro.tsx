@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useDraft } from './useDraft';
 import type { SpectroProblem } from '../../engine/types';
 import { seededShuffle } from '../../engine/shuffle';
 import SmilesView, { btn } from './SmilesView';
@@ -13,10 +14,11 @@ const cell = { border: '1px solid #ccc', padding: '4px 8px', textAlign: 'left' }
  * `hLabels`, so labels on only the correct candidate cannot give the answer away.
  */
 export default function Spectro({
-  problem, onSubmit, locked, reveal,
-}: { problem: SpectroProblem; locked: boolean; reveal: boolean; onSubmit: (structureId: string, signalToLabel: string[]) => void }) {
+  problem, onSubmit, onDraft, locked, reveal,
+}: { problem: SpectroProblem; locked: boolean; reveal: boolean; onSubmit: (structureId: string, signalToLabel: string[]) => void; onDraft?: (structureId: string, signalToLabel: string[]) => void }) {
   const [sel, setSel] = useState<string | null>(null);
   const [map, setMap] = useState<string[]>(() => problem.h1.map(() => ''));
+  useDraft(sel !== null || map.some(Boolean), () => onDraft?.(sel ?? '', map), [sel, map]);
   const shown = useMemo(() => seededShuffle(problem.candidates, problem.id), [problem.candidates, problem.id]);
   const complete = sel !== null && map.every((m) => m);
   return (

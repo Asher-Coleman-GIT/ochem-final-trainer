@@ -4,7 +4,8 @@ import { getRDKit, type RDKitModule } from '../engine/rdkit';
 import { gradeStep, nextHint, scoreMechanism, arrowKey } from '../engine/grade-mechanism';
 import { renderMol, type RenderedMol } from '../render/molsvg';
 import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, hitArrow } from '../render/interaction';
-import { shouldReportDone } from './player-state';
+import { shouldReportDone, partialMechanismScore } from './player-state';
+import { useDraft } from './questions/useDraft';
 import MoleculeView from '../render/MoleculeView';
 import ArrowLayer, { type ArrowTone } from '../render/ArrowLayer';
 
@@ -22,10 +23,13 @@ const describeSource = (s: ElectronSource, mol: RenderedMol) => {
 export default function MechanismPlayer({
   problem,
   onDone,
+  onProgress,
   immediateFeedback,
 }: {
   problem: MechanismProblem;
   onDone: (score: number) => void;
+  /** Called after each completed step with the credit earned so far (remaining steps count 0). */
+  onProgress?: (score: number) => void;
   immediateFeedback: boolean;
 }) {
   const [rd, setRd] = useState<RDKitModule | null>(null);
@@ -67,6 +71,7 @@ export default function MechanismPlayer({
   }, [rd, step.smiles]);
 
   const score = finished ? scoreMechanism(results) : 0;
+  useDraft(fresh && results.length > 0, () => onProgress?.(partialMechanismScore(results, lastIdx)), [results]);
   useEffect(() => {
     if (shouldReportDone({ finished, runFor, problemId: problem.id, sentFor: sentFor.current })) {
       sentFor.current = problem.id;

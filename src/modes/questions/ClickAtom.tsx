@@ -1,13 +1,15 @@
 import { useState } from 'react';
+import { useDraft } from './useDraft';
 import { hitTest } from '../../render/molsvg';
 import SmilesView, { btn } from './SmilesView';
 
 const W = 360, H = 260;
 
 export default function ClickAtom({
-  smiles, mode, onSubmit, locked, correct,
-}: { smiles: string; mode: 'any' | 'all'; onSubmit: (maps: number[]) => void; locked: boolean; correct?: number[] }) {
+  smiles, mode, onSubmit, onDraft, locked, correct,
+}: { smiles: string; mode: 'any' | 'all'; onSubmit: (maps: number[]) => void; onDraft?: (maps: number[]) => void; locked: boolean; correct?: number[] }) {
   const [sel, setSel] = useState<number[]>([]);
+  useDraft(sel.length > 0, () => onDraft?.(sel), [sel]);
   const toggle = (m: number) => setSel((s) => (s.includes(m) ? s.filter((x) => x !== m) : mode === 'any' ? [m] : [...s, m]));
   return (
     <div>

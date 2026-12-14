@@ -17,10 +17,16 @@ export interface QuestionViewProps {
   problem: Problem;
   onGraded: (r: GradeResult, a: Answer) => void;
   showFeedback: boolean;
+  /**
+   * Exam mode: receives the current, not-yet-submitted answer whenever it changes (an option picked but
+   * not submitted, a partly finished mechanism's completed-step credit, …) so it can be graded at
+   * submit/timeout. Practice/Review leave it out.
+   */
+  onDraft?: (a: Answer) => void;
 }
 
 /** Renders any problem type, grades the submitted answer, and (if showFeedback) shows feedback + explanation. */
-export default function QuestionView({ problem, onGraded, showFeedback }: QuestionViewProps) {
+export default function QuestionView({ problem, onGraded, showFeedback, onDraft }: QuestionViewProps) {
   const [result, setResult] = useState<GradeResult | null>(null);
   const [forId, setForId] = useState(problem.id);
   if (forId !== problem.id) { setForId(problem.id); setResult(null); }
@@ -33,23 +39,26 @@ export default function QuestionView({ problem, onGraded, showFeedback }: Questi
     onGraded(r, a);
   };
 
+  const draft = (a: Answer) => { if (!locked) onDraft?.(a); };
+  const pickDraft = (optionId: string) => draft({ type: 'pick', optionId });
+
   let body: React.ReactNode;
   switch (problem.type) {
     case 'mechanism':
-      body = <MechanismPlayer problem={problem} immediateFeedback={showFeedback} onDone={(score) => submit({ type: 'mechanism', score })} />;
+      body = <MechanismPlayer problem={problem} immediateFeedback={showFeedback} onProgress={(score) => draft({ type: 'mechanism', score })} onDone={(score) => submit({ type: 'mechanism', score })} />;
       break;
     case 'pick_faster':
-      body = <PickOptions key={problem.id} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })} />;
+      body = <PickOptions key={problem.id} onDraft={pickDraft} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })} />;
       break;
     case 'pick_product':
       body = (
-        <PickOptions key={problem.id} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })}
+        <PickOptions key={problem.id} onDraft={pickDraft} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })}
           header={<div><SmilesView smiles={problem.reactant} width={300} height={170} /><p style={{ textAlign: 'center' }}>{'↓'} {problem.reagents}</p></div>} />
       );
       break;
     case 'pick_reagents':
       body = (
-        <PickOptions key={problem.id} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })}
+        <PickOptions key={problem.id} onDraft={pickDraft} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })}
           header={<div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
             <div style={{ flex: '1 1 140px' }}><SmilesView smiles={problem.start} width={300} height={170} /></div>
             <span style={{ fontSize: 24 }}>{'→'}</span>
@@ -58,28 +67,28 @@ export default function QuestionView({ problem, onGraded, showFeedback }: Questi
       );
       break;
     case 'click_atom':
-      body = <ClickAtom key={problem.id} smiles={problem.smiles} mode={problem.mode} locked={locked} correct={locked && showFeedback ? problem.correct : undefined} onSubmit={(maps) => submit({ type: 'click', maps })} />;
+      body = <ClickAtom key={problem.id} onDraft={(maps) => draft({ type: 'click', maps })} smiles={problem.smiles} mode={problem.mode} locked={locked} correct={locked && showFeedback ? problem.correct : undefined} onSubmit={(maps) => submit({ type: 'click', maps })} />;
       break;
     case 'rank':
-      body = <Rank key={problem.id} seed={problem.id} correctOrder={problem.correctOrder} items={problem.items} direction={problem.direction} locked={locked} onSubmit={(order) => submit({ type: 'rank', order })} />;
+      body = <Rank key={problem.id} onDraft={(order) => draft({ type: 'rank', order })} seed={problem.id} correctOrder={problem.correctOrder} items={problem.items} direction={problem.direction} locked={locked} onSubmit={(order) => submit({ type: 'rank', order })} />;
       break;
     case 'classify':
-      body = <Classify key={problem.id} problem={problem} locked={locked} onSubmit={(choices) => submit({ type: 'classify', choices })} />;
+      body = <Classify key={problem.id} onDraft={(choices) => draft({ type: 'classify', choices })} problem={problem} locked={locked} onSubmit={(choices) => submit({ type: 'classify', choices })} />;
       break;
     case 'equilibrium':
-      body = <Equilibrium key={problem.id} problem={problem} locked={locked} onSubmit={(side, logK) => submit({ type: 'equilibrium', side, logK })} />;
+      body = <Equilibrium key={problem.id} onDraft={(side, logK) => draft({ type: 'equilibrium', side, logK })} problem={problem} locked={locked} onSubmit={(side, logK) => submit({ type: 'equilibrium', side, logK })} />;
       break;
     case 'explain':
-      body = <Explain key={problem.id} problem={problem} locked={locked} onSubmit={(checked) => submit({ type: 'explain', checked })} />;
+      body = <Explain key={problem.id} onDraft={(checked) => draft({ type: 'explain', checked })} problem={problem} locked={locked} onSubmit={(checked) => submit({ type: 'explain', checked })} />;
       break;
     case 'chair':
-      body = <Chair key={problem.id} problem={problem} locked={locked} reveal={locked && showFeedback} onSubmit={(x) => submit({ type: 'chair', ...x })} />;
+      body = <Chair key={problem.id} onDraft={(x) => draft({ type: 'chair', ...x })} problem={problem} locked={locked} reveal={locked && showFeedback} onSubmit={(x) => submit({ type: 'chair', ...x })} />;
       break;
     case 'newman':
-      body = <Newman key={problem.id} problem={problem} locked={locked} correctId={locked && showFeedback ? problem.correct : undefined} onSubmit={(optionId) => submit({ type: 'newman', optionId })} />;
+      body = <Newman key={problem.id} onDraft={(optionId) => draft({ type: 'newman', optionId })} problem={problem} locked={locked} correctId={locked && showFeedback ? problem.correct : undefined} onSubmit={(optionId) => submit({ type: 'newman', optionId })} />;
       break;
     case 'spectro':
-      body = <Spectro key={problem.id} problem={problem} locked={locked} reveal={locked && showFeedback} onSubmit={(structureId, signalToLabel) => submit({ type: 'spectro', structureId, signalToLabel })} />;
+      body = <Spectro key={problem.id} onDraft={(structureId, signalToLabel) => draft({ type: 'spectro', structureId, signalToLabel })} problem={problem} locked={locked} reveal={locked && showFeedback} onSubmit={(structureId, signalToLabel) => submit({ type: 'spectro', structureId, signalToLabel })} />;
       break;
   }
 

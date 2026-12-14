@@ -37,6 +37,25 @@ describe('loadState', () => {
     mem.setItem(STORAGE_KEY, '{"version":1,"attempts":"x"}');
     expect(loadState()).toEqual(defaultState());
   });
+  it('drops malformed entries inside version-1 state so dueForReview / topicAccuracy cannot crash', () => {
+    mem.setItem(STORAGE_KEY, JSON.stringify({
+      version: 1,
+      attempts: [{ id: 'ok', score: 1, at: 5 }, null, { id: 3, score: 1, at: 1 }, { id: 'x', score: 'NaN', at: 1 }, { id: 'y', at: 1 }],
+      review: { a: null, b: { box: 1 }, c: { box: '1', due: 2 }, good: { box: 2, due: 10 } },
+      flags: { p: 'approved', q: 'maybe', r: null, s: 'flagged' },
+    }));
+    let s!: ReturnType<typeof loadState>;
+    expect(() => { s = loadState(); }).not.toThrow();
+    expect(s).toEqual({
+      version: 1,
+      attempts: [{ id: 'ok', score: 1, at: 5 }],
+      review: { good: { box: 2, due: 10 } },
+      flags: { p: 'approved', s: 'flagged' },
+    });
+    expect(() => dueForReview(s, 100)).not.toThrow();
+    expect(dueForReview(s, 100)).toEqual(['good']);
+    expect(JSON.parse(mem.getItem(STORAGE_KEY)!)).toEqual(s);   // cleaned state written back
+  });
   it('round-trips through saveState', () => {
     const s = recordAttempt(defaultState(), 'p1', 1, 1000);
     saveState({ ...s, flags: { p2: 'flagged' } });

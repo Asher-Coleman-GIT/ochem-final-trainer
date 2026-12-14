@@ -18,23 +18,43 @@ export const defaultState = (): AppState => ({ version: 1, attempts: [], review:
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 
-function valid(x: unknown): x is AppState {
-  return isObj(x) && x.version === 1 && Array.isArray(x.attempts) && isObj(x.review) && isObj(x.flags);
+const num = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
+
+/**
+ * Deep check of a parsed value: the top level must be a version-1 object with the right container types
+ * (otherwise null → reset). Individual malformed entries (e.g. review {"a": null}, an attempt without a
+ * numeric score, an unknown flag value) are dropped rather than trusted, so no consumer can crash on them.
+ */
+export function sanitizeState(x: unknown): AppState | null {
+  if (!isObj(x) || x.version !== 1 || !Array.isArray(x.attempts) || !isObj(x.review) || !isObj(x.flags)) return null;
+  const attempts = x.attempts.filter((a): a is AppState['attempts'][number] =>
+    isObj(a) && typeof a.id === 'string' && num(a.score) && num(a.at)).map((a) => ({ id: a.id, score: a.score, at: a.at }));
+  const review: AppState['review'] = {};
+  for (const [id, r] of Object.entries(x.review)) if (isObj(r) && num(r.box) && num(r.due)) review[id] = { box: r.box, due: r.due };
+  const flags: AppState['flags'] = {};
+  for (const [id, f] of Object.entries(x.flags)) if (f === 'approved' || f === 'flagged') flags[id] = f;
+  return { version: 1, attempts, review, flags };
 }
 
 function storage(): Storage | null {
   try { return (globalThis as { localStorage?: Storage }).localStorage ?? null; } catch { return null; }
 }
 
-/** Missing, unparseable, wrong-version or malformed state → default (written back). Never throws. */
+/**
+ * Missing, unparseable or wrong-version state → default (written back). Malformed entries inside valid
+ * version-1 state are dropped (and the cleaned state written back). Never throws.
+ */
 export function loadState(): AppState {
   const ls = storage();
   let raw: string | null = null;
   try { raw = ls?.getItem(STORAGE_KEY) ?? null; } catch { raw = null; }
   if (raw !== null) {
     try {
-      const parsed: unknown = JSON.parse(raw);
-      if (valid(parsed)) return parsed;
+      const clean = sanitizeState(JSON.parse(raw));
+      if (clean) {
+        if (JSON.stringify(clean) !== raw) saveState(clean);
+        return clean;
+      }
     } catch { /* fall through to reset */ }
   }
   const d = defaultState();

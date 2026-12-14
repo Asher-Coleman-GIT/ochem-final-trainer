@@ -3,6 +3,8 @@ import type { Problem } from '../engine/types';
 import type { Store } from '../App';
 import QuestionView from './QuestionView';
 import { buildExam } from './exam-builder';
+import { finalizeExamScores, type ScoreSource } from './exam-scoring';
+import type { Answer } from '../engine/grade';
 
 interface Built { problems: Problem[]; totalPoints: number; notice?: string }
 type Phase = 'setup' | 'taking' | 'results';
@@ -26,7 +28,10 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
   const [phase, setPhase] = useState<Phase>('setup');
   const [minutes, setMinutes] = useState('');
   const [exam, setExam] = useState<Built | null>(null);
-  const [scores, setScores] = useState<Record<string, number>>({});
+  // `checked`: results of an explicit Submit; `drafts`: current unsubmitted answers (see QuestionView onDraft).
+  const [checked, setChecked] = useState<Record<string, number>>({});
+  const [drafts, setDrafts] = useState<Record<string, Answer>>({});
+  const [final, setFinal] = useState<Record<string, { score: number; from: ScoreSource }>>({});
   const [deadline, setDeadline] = useState<number | null>(null);
   const [now, setNow] = useState(Date.now());
   const [examNo, setExamNo] = useState(0);
@@ -37,7 +42,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
   const start = () => {
     const built = buildExam(problems, Math.random, store.state.flags);
     setExam(built);
-    setScores({});
+    setChecked({}); setDrafts({}); setFinal({});
     submitted.current = false;
     const m = Number(minutes);
     setDeadline(minutes.trim() && m > 0 ? Date.now() + m * 60_000 : null);
@@ -50,8 +55,11 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
   const submit = () => {
     if (!exam || submitted.current) return;
     submitted.current = true;
-    // Unanswered parts count as 0 and go into the review queue.
-    for (const p of exam.problems) store.record(p.id, scores[p.id] ?? 0);
+    // Every part is graded from its current state: explicit submit, else the draft as it stands
+    // (picked-but-unsubmitted option, completed mechanism steps), else 0. All go to the review queue.
+    const f = finalizeExamScores(exam.problems, checked, drafts);
+    setFinal(f);
+    for (const p of exam.problems) store.record(p.id, f[p.id].score);
     setPhase('results');
     window.scrollTo(0, 0);
   };
@@ -80,8 +88,11 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
     );
   }
 
-  const answered = exam.problems.filter((p) => p.id in scores).length;
-  const earned = exam.problems.reduce((s, p) => s + (scores[p.id] ?? 0) * p.points, 0);
+  const answered = exam.problems.filter((p) => p.id in checked).length;
+  const drafted = exam.problems.filter((p) => !(p.id in checked) && p.id in drafts).length;
+  const blank = exam.problems.length - answered - drafted;
+  const score = (id: string) => final[id]?.score ?? 0;
+  const earned = exam.problems.reduce((s, p) => s + score(p.id) * p.points, 0);
 
   if (phase === 'results') {
     return (
@@ -95,7 +106,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
             <tbody>
               {questions.map((q, qi) => {
                 const pts = q.parts.reduce((s, p) => s + p.points, 0);
-                const got = q.parts.reduce((s, p) => s + (scores[p.id] ?? 0) * p.points, 0);
+                const got = q.parts.reduce((s, p) => s + score(p.id) * p.points, 0);
                 return <tr key={q.key}><td>Q{qi + 1}</td><td className="num">{pts ? Math.round((100 * got) / pts) : 0}%</td><td className="num">{round1(got)} / {pts}</td></tr>;
               })}
             </tbody>
@@ -106,7 +117,8 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
           <div className="card" key={q.key}>
             <h3 style={{ margin: '0 0 6px', fontSize: 17 }}>Question {qi + 1}</h3>
             {q.parts.map((p, i) => {
-              const s = scores[p.id];
+              const fin = final[p.id];
+              const s = fin && fin.from !== 'none' ? fin.score : undefined;
               const tone = s === undefined ? 'bad' : s === 1 ? 'ok' : s > 0 ? 'warn' : 'bad';
               return (
                 <div key={p.id} style={{ borderTop: i ? '1px solid #e5e7eb' : undefined, paddingTop: i ? 8 : 0, marginTop: i ? 8 : 0 }}>
@@ -114,6 +126,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
                     {partLabel(i, q.parts.length) && <strong>({partLabel(i, q.parts.length)})</strong>}
                     <span className={`badge ${tone}`}>{s === undefined ? 'unanswered' : `${Math.round(s * 100)}%`}</span>
                     <span>{round1((s ?? 0) * p.points)} / {p.points} pts</span>
+                    {fin?.from === 'draft' && <span className="badge" title="Not submitted; graded as it stood at the end (mechanisms: completed steps only).">graded unsubmitted</span>}
                   </div>
                   <p style={{ whiteSpace: 'pre-wrap', margin: '6px 0' }}>{p.prompt}</p>
                   <p style={{ margin: '6px 0', borderLeft: '4px solid #93c5fd', paddingLeft: 8 }}><strong>Explanation:</strong> {p.explanation}</p>
@@ -130,7 +143,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
     <div>
       <div className="card" style={{ position: 'sticky', top: 88, zIndex: 5 }}>
         <div className="row" style={{ justifyContent: 'space-between' }}>
-          <span>{exam.totalPoints} pts · {questions.length} questions · answered {answered}/{exam.problems.length}</span>
+          <span>{exam.totalPoints} pts · {questions.length} questions · submitted {answered}/{exam.problems.length}</span>
           {deadline !== null && <span className="timer" aria-live="off">{fmt(deadline - now)}</span>}
         </div>
       </div>
@@ -143,16 +156,21 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
               <div className="meta">
                 {partLabel(i, q.parts.length) && <strong>({partLabel(i, q.parts.length)})</strong>}
                 <span>{p.points} pts</span>
-                {p.id in scores && <span className="badge">answered</span>}
+                {p.id in checked ? <span className="badge">submitted</span> : p.id in drafts ? <span className="badge warn">in progress</span> : null}
               </div>
-              <QuestionView key={`${examNo}:${p.id}`} problem={p} showFeedback={false} onGraded={(r) => setScores((s) => ({ ...s, [p.id]: r.score }))} />
+              <QuestionView key={`${examNo}:${p.id}`} problem={p} showFeedback={false} onGraded={(r) => setChecked((s) => ({ ...s, [p.id]: r.score }))}
+                onDraft={(a) => setDrafts((d) => ({ ...d, [p.id]: a }))} />
             </div>
           ))}
         </div>
       ))}
       <div className="row">
         <button className="btn primary" onClick={() => {
-          if (answered < exam.problems.length && !window.confirm(`${exam.problems.length - answered} part(s) unanswered. Submit anyway?`)) return;
+          const warn = [
+            blank ? `${blank} part(s) have no answer and will score 0.` : '',
+            drafted ? `${drafted} part(s) were not submitted and will be graded as they stand (mechanisms: completed steps only).` : '',
+          ].filter(Boolean).join('\n');
+          if (warn && !window.confirm(`${warn}\nSubmit the exam?`)) return;
           submit();
         }}>Submit exam</button>
       </div>

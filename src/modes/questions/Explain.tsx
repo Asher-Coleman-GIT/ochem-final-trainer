@@ -1,12 +1,14 @@
 import { useState } from 'react';
+import { useDraft } from './useDraft';
 import type { ExplainProblem } from '../../engine/types';
 import { btn } from './SmilesView';
 
 /** Free-text answer, then reveal key + rubric checklist; the self-graded checklist is submitted. */
-export default function Explain({ problem, onSubmit, locked }: { problem: ExplainProblem; onSubmit: (checked: boolean[]) => void; locked: boolean }) {
+export default function Explain({ problem, onSubmit, onDraft, locked }: { problem: ExplainProblem; onSubmit: (checked: boolean[]) => void; onDraft?: (checked: boolean[]) => void; locked: boolean }) {
   const [text, setText] = useState('');
   const [revealed, setRevealed] = useState(false);
   const [checked, setChecked] = useState<boolean[]>(() => problem.rubric.map(() => false));
+  useDraft(revealed, () => onDraft?.(checked), [checked]);
   return (
     <div>
       <textarea

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDraft } from './useDraft';
 import type { ChairPos, ChairProblem } from '../../engine/types';
 import ChairSvg from '../../render/ChairSvg';
 import SmilesView, { btn } from './SmilesView';
@@ -12,15 +13,17 @@ type Placements = Partial<Record<ChairPos, string>>;
  * but swaps ax <-> eq. Then choose the more stable chair.
  */
 export default function Chair({
-  problem, onSubmit, locked, reveal,
+  problem, onSubmit, onDraft, locked, reveal,
 }: {
   problem: ChairProblem; locked: boolean; reveal: boolean;
   onSubmit: (a: { chairA: Placements; chairB: Placements; moreStable: 'A' | 'B' | 'equal' }) => void;
+  onDraft?: (a: { chairA: Placements; chairB: Placements; moreStable: 'A' | 'B' | 'equal' | null }) => void;
 }) {
   const [sel, setSel] = useState<string>(problem.substituents[0] ?? '');
   const [a, setA] = useState<Placements>({});
   const [b, setB] = useState<Placements>({});
   const [stable, setStable] = useState<'A' | 'B' | 'equal' | null>(null);
+  useDraft(Object.keys(a).length > 0 || Object.keys(b).length > 0 || stable !== null, () => onDraft?.({ chairA: a, chairB: b, moreStable: stable }), [a, b, stable]);
 
   const toggle = (cur: Placements, set: (p: Placements) => void) => (pos: ChairPos) => {
     if (locked) return;

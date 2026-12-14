@@ -1,14 +1,17 @@
 import { useState } from 'react';
+import { useDraft } from './useDraft';
 import type { EquilibriumProblem } from '../../engine/types';
 import { ReactionView, btn } from './SmilesView';
 
 export default function Equilibrium({
-  problem, onSubmit, locked,
-}: { problem: EquilibriumProblem; onSubmit: (side: 'left' | 'right', logK: number) => void; locked: boolean }) {
+  problem, onSubmit, onDraft, locked,
+}: { problem: EquilibriumProblem; onSubmit: (side: 'left' | 'right', logK: number) => void; onDraft?: (side: 'left' | 'right', logK: number) => void; locked: boolean }) {
   const [side, setSide] = useState<'left' | 'right' | null>(null);
   const [text, setText] = useState('');
   const logK = Number(text);
   const valid = text.trim() !== '' && Number.isFinite(logK);
+  // A side with no (or an unparseable) log K is drafted with NaN: side credit only.
+  useDraft(side !== null, () => onDraft?.(side!, valid ? logK : NaN), [side, text]);
   return (
     <div>
       <ReactionView reaction={problem.reaction} />

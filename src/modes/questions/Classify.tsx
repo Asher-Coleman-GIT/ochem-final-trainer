@@ -1,11 +1,13 @@
 import { useState } from 'react';
+import { useDraft } from './useDraft';
 import type { ClassifyProblem } from '../../engine/types';
 import SmilesView, { btn } from './SmilesView';
 
 export default function Classify({
-  problem, onSubmit, locked,
-}: { problem: ClassifyProblem; onSubmit: (choices: Record<string, string>) => void; locked: boolean }) {
+  problem, onSubmit, onDraft, locked,
+}: { problem: ClassifyProblem; onSubmit: (choices: Record<string, string>) => void; onDraft?: (choices: Record<string, string>) => void; locked: boolean }) {
   const [choices, setChoices] = useState<Record<string, string>>({});
+  useDraft(Object.keys(choices).length > 0, () => onDraft?.(choices), [choices]);
   const complete = problem.items.every((it) => choices[it.id]);
   return (
     <div>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDraft } from './useDraft';
 import type { Option } from '../../engine/types';
 import { shuffleRank } from '../../engine/shuffle';
 import SmilesView, { btn } from './SmilesView';
@@ -8,10 +9,12 @@ import SmilesView, { btn } from './SmilesView';
  * up/down buttons as a fallback. Starts in a seeded shuffle that is never the correct order.
  */
 export default function Rank({
-  items, direction, onSubmit, locked, correctOrder, seed,
-}: { items: Option[]; direction: string; onSubmit: (order: string[]) => void; locked: boolean; correctOrder: string[]; seed: string }) {
+  items, direction, onSubmit, onDraft, locked, correctOrder, seed,
+}: { items: Option[]; direction: string; onSubmit: (order: string[]) => void; onDraft?: (order: string[]) => void; locked: boolean; correctOrder: string[]; seed: string }) {
   const initial = useMemo(() => shuffleRank(items, correctOrder, seed).map((i) => i.id), [items, correctOrder, seed]);
   const [order, setOrder] = useState(initial);
+  // Only a reordering the student actually made counts as a draft (never the initial shuffle).
+  useDraft(order.join() !== initial.join(), () => onDraft?.(order), [order]);
   const [dragId, setDragId] = useState<string | null>(null);
   const rows = useRef<Map<string, HTMLLIElement>>(new Map());
   const byId = new Map(items.map((i) => [i.id, i]));

@@ -1,13 +1,15 @@
 import { useMemo, useState } from 'react';
+import { useDraft } from './useDraft';
 import type { Option } from '../../engine/types';
 import { seededShuffle } from '../../engine/shuffle';
 import SmilesView, { btn } from './SmilesView';
 
 /** Single-choice picker for pick_faster / pick_product / pick_reagents. Options show smiles and/or text. */
 export default function PickOptions({
-  options, onSubmit, locked, header, seed, correctId,
-}: { options: Option[]; onSubmit: (optionId: string) => void; locked: boolean; header?: React.ReactNode; seed: string; correctId?: string }) {
+  options, onSubmit, onDraft, locked, header, seed, correctId,
+}: { options: Option[]; onSubmit: (optionId: string) => void; onDraft?: (optionId: string) => void; locked: boolean; header?: React.ReactNode; seed: string; correctId?: string }) {
   const [sel, setSel] = useState<string | null>(null);
+  useDraft(sel !== null, () => onDraft?.(sel!), [sel]);
   // Deterministic shuffle so the key is not positionally predictable. Letters shown are display positions.
   const shown = useMemo(() => seededShuffle(options, seed), [options, seed]);
   return (
