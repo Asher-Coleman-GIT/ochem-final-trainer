@@ -1,0 +1,445 @@
+[
+  {
+    "exam": 2,
+    "type": "spectro",
+    "source": "generated",
+    "topic": [
+      "spectroscopy",
+      "nmr",
+      "structure-determination"
+    ],
+    "points": 8,
+    "difficulty": 1,
+    "id": "gen-spectro-ethyl-acetate",
+    "formula": "C4H8O2",
+    "prompt": "Identify the compound and assign the ¹H NMR signals. IR: strong C=O at 1740 cm⁻¹, strong C–O near 1240 cm⁻¹, no O–H.",
+    "c13": [
+      "171.0",
+      "60.4",
+      "21.0",
+      "14.2"
+    ],
+    "h1": [
+      {
+        "shift": "4.12",
+        "mult": "q",
+        "integ": "2H"
+      },
+      {
+        "shift": "2.05",
+        "mult": "s",
+        "integ": "3H"
+      },
+      {
+        "shift": "1.26",
+        "mult": "t",
+        "integ": "3H"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "etoac",
+        "smiles": "CCOC(C)=O",
+        "text": "ethyl acetate. Ha: CH3–C=O; Hb: O–CH2; Hc: CH3 of the ethyl group"
+      },
+      {
+        "id": "mepr",
+        "smiles": "CCC(=O)OC",
+        "text": "methyl propanoate. Ha: O–CH3; Hb: CH2–C=O; Hc: CH3 of the ethyl group"
+      },
+      {
+        "id": "buac",
+        "smiles": "CCCC(=O)O",
+        "text": "butanoic acid. Ha: CO2H; Hb: CH2–C=O; Hc: CH3 (plus a middle CH2)"
+      },
+      {
+        "id": "prform",
+        "smiles": "CCCOC=O",
+        "text": "propyl formate. Ha: H–C=O; Hb: O–CH2; Hc: CH3 (plus a middle CH2)"
+      }
+    ],
+    "correct": "etoac",
+    "hLabels": [
+      "Ha",
+      "Hb",
+      "Hc"
+    ],
+    "signalToLabel": [
+      "Hb",
+      "Ha",
+      "Hc"
+    ],
+    "explanation": "Degrees of unsaturation = (2·4 + 2 − 8)/2 = 1: the ester C=O (IR 1740, ¹³C 171). Three ¹H signals 2:3:3 = an ethyl group (q + t) plus an isolated CH3 singlet. The quartet at 4.12 means the CH2 is on O (O–CH2CH3), and the singlet at 2.05 is a CH3 next to C=O: ethyl acetate. In methyl propanoate the singlet (OCH3) would be near 3.7 and the quartet (CH2–C=O) near 2.3. Butanoic acid would show a broad O–H near 11–12 ppm; propyl formate a 1H singlet near 8.0."
+  },
+  {
+    "exam": 2,
+    "type": "spectro",
+    "source": "generated",
+    "topic": [
+      "spectroscopy",
+      "nmr",
+      "structure-determination"
+    ],
+    "points": 8,
+    "difficulty": 1,
+    "id": "gen-spectro-propanal",
+    "formula": "C3H6O",
+    "prompt": "Identify the compound and assign the ¹H NMR signals. IR: strong C=O at 1730 cm⁻¹ and two weak C–H bands at 2720 and 2820 cm⁻¹.",
+    "c13": [
+      "203.0",
+      "37.3",
+      "6.1"
+    ],
+    "h1": [
+      {
+        "shift": "9.79",
+        "mult": "t (J ≈ 1.4 Hz)",
+        "integ": "1H"
+      },
+      {
+        "shift": "2.46",
+        "mult": "qd",
+        "integ": "2H"
+      },
+      {
+        "shift": "1.13",
+        "mult": "t",
+        "integ": "3H"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "propanal",
+        "smiles": "CCC=O",
+        "text": "propanal. Ha: CH3; Hb: CH2; Hc: CHO"
+      },
+      {
+        "id": "acetone",
+        "smiles": "CC(C)=O",
+        "text": "acetone. Ha and Hb: the two equivalent CH3 groups (6H); Hc: none"
+      },
+      {
+        "id": "allyl",
+        "smiles": "C=CCO",
+        "text": "prop-2-en-1-ol. Ha: OH; Hb: O–CH2; Hc: vinyl H"
+      },
+      {
+        "id": "mve",
+        "smiles": "C=COC",
+        "text": "methyl vinyl ether. Ha: O–CH3; Hb: =CH2; Hc: =CH–O"
+      }
+    ],
+    "correct": "propanal",
+    "hLabels": [
+      "Ha",
+      "Hb",
+      "Hc"
+    ],
+    "signalToLabel": [
+      "Hc",
+      "Hb",
+      "Ha"
+    ],
+    "explanation": "DoU = 1. The 1H signal at 9.79 ppm (¹³C 203) is an aldehyde CHO; the IR C–H pair at 2720/2820 cm⁻¹ confirms an aldehyde. The CH2 (2H) is split by the CH3 (3H) into a quartet and again by the CHO into doublets (qd); the CH3 is a triplet. Acetone gives a single 6H singlet; the alcohol and vinyl ether show no C=O."
+  },
+  {
+    "exam": 2,
+    "type": "spectro",
+    "source": "generated",
+    "topic": [
+      "spectroscopy",
+      "nmr",
+      "structure-determination"
+    ],
+    "points": 10,
+    "difficulty": 2,
+    "id": "gen-spectro-1-phenylethanol",
+    "formula": "C8H10O",
+    "prompt": "Identify the compound and assign the ¹H NMR signals. IR: broad O–H near 3350 cm⁻¹, no C=O.",
+    "ms": "m/z 122 (M⁺), 107 (base peak, M − 15), 79, 77",
+    "c13": [
+      "145.8",
+      "128.5 (2 C)",
+      "127.4",
+      "125.4 (2 C)",
+      "70.4",
+      "25.2"
+    ],
+    "h1": [
+      {
+        "shift": "7.25–7.40",
+        "mult": "m",
+        "integ": "5H"
+      },
+      {
+        "shift": "4.87",
+        "mult": "q",
+        "integ": "1H"
+      },
+      {
+        "shift": "2.0",
+        "mult": "br s",
+        "integ": "1H"
+      },
+      {
+        "shift": "1.48",
+        "mult": "d",
+        "integ": "3H"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "pe1",
+        "smiles": "CC(O)c1ccccc1",
+        "text": "1-phenylethan-1-ol. Ha: CH3; Hb: CH–O; Hc: OH; Hd: five ring H"
+      },
+      {
+        "id": "pe2",
+        "smiles": "OCCc1ccccc1",
+        "text": "2-phenylethan-1-ol. Ha: Ar–CH2; Hb: CH2–O; Hc: OH; Hd: five ring H"
+      },
+      {
+        "id": "etph",
+        "smiles": "CCc1ccc(O)cc1",
+        "text": "4-ethylphenol. Ha: CH3; Hb: CH2; Hc: OH; Hd: ring H (two sets of 2H)"
+      },
+      {
+        "id": "bnome",
+        "smiles": "COCc1ccccc1",
+        "text": "benzyl methyl ether. Ha: O–CH3; Hb: Ar–CH2–O; Hc: none (no OH); Hd: five ring H"
+      }
+    ],
+    "correct": "pe1",
+    "hLabels": [
+      "Ha",
+      "Hb",
+      "Hc",
+      "Hd"
+    ],
+    "signalToLabel": [
+      "Hd",
+      "Hb",
+      "Hc",
+      "Ha"
+    ],
+    "explanation": "DoU = (2·8 + 2 − 10)/2 = 4: a benzene ring. A 5H multiplet = monosubstituted ring. IR O–H and the exchangeable broad 1H singlet = alcohol. A 1H quartet at 4.87 coupled to a 3H doublet at 1.48 = CH(O)–CH3. ¹³C 70.4 is the carbinol carbon. MS: loss of CH3 (m/z 107) gives a resonance-stabilized oxonium/benzylic cation. 2-Phenylethanol would show two 2H triplets; 4-ethylphenol a para pattern (two 2H doublets) plus q/t; benzyl methyl ether two singlets and no OH."
+  },
+  {
+    "exam": 2,
+    "type": "spectro",
+    "source": "generated",
+    "topic": [
+      "spectroscopy",
+      "nmr",
+      "structure-determination"
+    ],
+    "points": 8,
+    "difficulty": 1,
+    "id": "gen-spectro-pentan-3-one",
+    "formula": "C5H10O",
+    "prompt": "Identify the compound and assign the ¹H NMR signals. IR: strong C=O at 1715 cm⁻¹; no peaks near 2720 cm⁻¹.",
+    "c13": [
+      "211.9",
+      "35.5",
+      "7.9"
+    ],
+    "h1": [
+      {
+        "shift": "2.44",
+        "mult": "q",
+        "integ": "4H"
+      },
+      {
+        "shift": "1.06",
+        "mult": "t",
+        "integ": "6H"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "p3",
+        "smiles": "CCC(=O)CC",
+        "text": "pentan-3-one. Ha: the two CH3 groups; Hb: the two CH2 groups"
+      },
+      {
+        "id": "p2",
+        "smiles": "CCCC(C)=O",
+        "text": "pentan-2-one. Ha: CH3–C=O; Hb: CH2–C=O (plus a middle CH2 and a terminal CH3)"
+      },
+      {
+        "id": "mib",
+        "smiles": "CC(C)C(C)=O",
+        "text": "3-methylbutan-2-one. Ha: (CH3)2CH; Hb: CH (plus a CH3–C=O singlet)"
+      },
+      {
+        "id": "pal",
+        "smiles": "CCCCC=O",
+        "text": "pentanal. Ha: CH3; Hb: CH2–CHO (plus the CHO and two more CH2)"
+      }
+    ],
+    "correct": "p3",
+    "hLabels": [
+      "Ha",
+      "Hb"
+    ],
+    "signalToLabel": [
+      "Hb",
+      "Ha"
+    ],
+    "explanation": "DoU = 1 (C=O at 1715 cm⁻¹ and 212 ppm = ketone; no aldehyde C–H at 2720). Only three ¹³C signals for five carbons and only two ¹H signals (4H q, 6H t) means a symmetric molecule: two identical ethyl groups on a C=O. Pentan-3-one. Pentan-2-one would have 5 ¹³C signals and a 3H singlet at 2.1; 3-methylbutan-2-one a 6H doublet, a 1H septet and a 3H singlet."
+  },
+  {
+    "exam": 2,
+    "type": "spectro",
+    "source": "generated",
+    "topic": [
+      "spectroscopy",
+      "nmr",
+      "structure-determination"
+    ],
+    "points": 8,
+    "difficulty": 2,
+    "id": "gen-spectro-isobutyl-bromide",
+    "formula": "C4H9Br",
+    "prompt": "Identify the compound and assign the ¹H NMR signals.",
+    "ms": "m/z 136 and 138 (about 1:1, M⁺ and M+2), 57 (base peak)",
+    "c13": [
+      "41.9",
+      "30.8",
+      "21.0"
+    ],
+    "h1": [
+      {
+        "shift": "3.30",
+        "mult": "d",
+        "integ": "2H"
+      },
+      {
+        "shift": "1.98",
+        "mult": "m (9 lines)",
+        "integ": "1H"
+      },
+      {
+        "shift": "1.03",
+        "mult": "d",
+        "integ": "6H"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "ibu",
+        "smiles": "CC(C)CBr",
+        "text": "1-bromo-2-methylpropane. Ha: the two CH3 groups; Hb: CH; Hc: CH2Br"
+      },
+      {
+        "id": "nbu",
+        "smiles": "CCCCBr",
+        "text": "1-bromobutane. Ha: CH3; Hb: the two middle CH2 groups; Hc: CH2Br"
+      },
+      {
+        "id": "sbu",
+        "smiles": "CCC(C)Br",
+        "text": "2-bromobutane. Ha: the two different CH3 groups; Hb: CH2; Hc: CHBr"
+      },
+      {
+        "id": "tbu",
+        "smiles": "CC(C)(C)Br",
+        "text": "2-bromo-2-methylpropane. Ha: all nine CH3 H (one signal); Hb and Hc: none"
+      }
+    ],
+    "correct": "ibu",
+    "hLabels": [
+      "Ha",
+      "Hb",
+      "Hc"
+    ],
+    "signalToLabel": [
+      "Hc",
+      "Hb",
+      "Ha"
+    ],
+    "explanation": "M and M+2 in a 1:1 ratio = one Br. DoU = 0. Three ¹³C signals for four carbons = two equivalent CH3. ¹H: the 6H doublet is two CH3 on a CH; the 2H doublet at 3.30 is a CH2 next to Br and next to that CH; the CH is split by 6 + 2 = 8 neighbors into 9 lines (n + 1). Integration 2 + 1 + 6 = 9. 1-Bromobutane has 4 ¹³C signals and a triplet for CH2Br; 2-bromobutane has a 1H CHBr near 4.1; tert-butyl bromide is one 9H singlet. m/z 57 = the C4H9⁺ cation (loss of Br)."
+  },
+  {
+    "exam": 2,
+    "type": "spectro",
+    "source": "generated",
+    "topic": [
+      "spectroscopy",
+      "nmr",
+      "structure-determination"
+    ],
+    "points": 10,
+    "difficulty": 3,
+    "id": "gen-spectro-4-methoxyacetophenone",
+    "formula": "C9H10O2",
+    "prompt": "Identify the compound and assign the ¹H NMR signals. IR: strong C=O at 1675 cm⁻¹ (conjugated), C–O near 1255 cm⁻¹, no O–H.",
+    "c13": [
+      "196.8",
+      "163.5",
+      "130.6 (2 C)",
+      "130.3",
+      "113.7 (2 C)",
+      "55.5",
+      "26.3"
+    ],
+    "h1": [
+      {
+        "shift": "7.93",
+        "mult": "d",
+        "integ": "2H"
+      },
+      {
+        "shift": "6.93",
+        "mult": "d",
+        "integ": "2H"
+      },
+      {
+        "shift": "3.87",
+        "mult": "s",
+        "integ": "3H"
+      },
+      {
+        "shift": "2.55",
+        "mult": "s",
+        "integ": "3H"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "pmap",
+        "smiles": "COc1ccc(C(C)=O)cc1",
+        "text": "1-(4-methoxyphenyl)ethan-1-one. Ha: CH3–C=O; Hb: O–CH3; Hc: ring H ortho to C=O; Hd: ring H ortho to OCH3"
+      },
+      {
+        "id": "mtol",
+        "smiles": "COC(=O)c1ccc(C)cc1",
+        "text": "methyl 4-methylbenzoate. Ha: Ar–CH3; Hb: O–CH3; Hc: ring H ortho to CO2CH3; Hd: ring H ortho to CH3"
+      },
+      {
+        "id": "omap",
+        "smiles": "COc1ccccc1C(C)=O",
+        "text": "1-(2-methoxyphenyl)ethan-1-one. Ha: CH3–C=O; Hb: O–CH3; Hc and Hd: four different ring H (1H each)"
+      },
+      {
+        "id": "etbz",
+        "smiles": "CCOC(=O)c1ccccc1",
+        "text": "ethyl benzoate. Ha: CH3; Hb: O–CH2; Hc: ring H ortho to C=O; Hd: meta and para ring H"
+      }
+    ],
+    "correct": "pmap",
+    "hLabels": [
+      "Ha",
+      "Hb",
+      "Hc",
+      "Hd"
+    ],
+    "signalToLabel": [
+      "Hc",
+      "Hd",
+      "Hb",
+      "Ha"
+    ],
+    "explanation": "DoU = (2·9 + 2 − 10)/2 = 5: benzene ring (4) + C=O (1). Two 2H doublets = para-disubstituted ring. ¹³C 196.8 is a ketone C=O (an ester would be ~167), so this is not methyl 4-methylbenzoate. The 3H singlet at 3.87 (¹³C 55.5) is an aryl OCH3 and the 3H singlet at 2.55 (¹³C 26.3) a CH3 on C=O. Ring H ortho to the electron-withdrawing C=O are deshielded (7.93); those ortho to the donating OCH3 are shielded (6.93). The ortho isomer would show four separate aromatic signals; ethyl benzoate a 5H aromatic pattern and q/t."
+  }
+]
