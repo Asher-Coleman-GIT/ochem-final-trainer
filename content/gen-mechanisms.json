@@ -1,0 +1,1004 @@
+[
+  {
+    "type": "mechanism",
+    "source": "generated",
+    "points": 8,
+    "id": "gen-mechanisms-hydration-hydride-shift",
+    "exam": "final",
+    "difficulty": 2,
+    "topic": [
+      "alkenes",
+      "acid-catalyzed-hydration",
+      "markovnikov",
+      "carbocation-rearrangement",
+      "hydride-shift",
+      "mechanism"
+    ],
+    "prompt": "3-Methylbut-1-ene is treated with H2SO4 in H2O. The major product is 2-methylbutan-2-ol, not 3-methylbutan-2-ol. Push arrows for the mechanism. (H–A = the acid, A⁻ = its conjugate base.)",
+    "steps": [
+      {
+        "smiles": "[CH2:1]=[CH:2][C:3]([H:10])([CH3:4])[CH3:5].[H:901][*:902].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                1,
+                901
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                901,
+                902
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 902
+            }
+          }
+        ],
+        "label": "protonation (Markovnikov)",
+        "hint": "The π bond takes H⁺ at the CH2 end, giving the secondary carbocation on C2."
+      },
+      {
+        "smiles": "[CH2:1]([H:901])[CH+:2][C:3]([H:10])([CH3:4])[CH3:5].[*-:902].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                3,
+                10
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                10,
+                2
+              ]
+            }
+          }
+        ],
+        "label": "1,2-hydride shift",
+        "hint": "The C–H bond on the neighboring tertiary carbon moves (with its electrons) to the cationic carbon, making a more stable tertiary cation."
+      },
+      {
+        "smiles": "[CH2:1]([H:901])[CH:2]([H:10])[C+:3]([CH3:4])[CH3:5].[*-:902].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 30
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                30,
+                3
+              ]
+            }
+          }
+        ],
+        "label": "water attacks the carbocation",
+        "hint": "A lone pair on water bonds to the tertiary carbocation."
+      },
+      {
+        "smiles": "[CH2:1]([H:901])[CH:2]([H:10])[C:3]([OH+:30][H:31])([CH3:4])[CH3:5].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 902
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                902,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "deprotonation",
+        "hint": "A⁻ removes the extra H from the oxonium ion."
+      },
+      {
+        "smiles": "[CH2:1]([H:901])[CH:2]([H:10])[C:3]([OH:30])([CH3:4])[CH3:5].[H:31][*:902]",
+        "arrows": []
+      }
+    ],
+    "product": "CCC(C)(C)O",
+    "explanation": "Generated variant of acid-catalyzed hydration. Protonation of the terminal CH2 gives a secondary cation next to a tertiary C–H. A 1,2-hydride shift converts it into the more stable tertiary cation, which water traps. Deprotonation gives 2-methylbutan-2-ol (no stereocenter). Without the shift the product would be 3-methylbutan-2-ol."
+  },
+  {
+    "type": "mechanism",
+    "source": "generated",
+    "points": 8,
+    "id": "gen-mechanisms-hbr-methyl-shift",
+    "exam": "final",
+    "difficulty": 2,
+    "topic": [
+      "alcohols",
+      "sn1",
+      "hbr",
+      "carbocation-rearrangement",
+      "alkyl-shift",
+      "mechanism"
+    ],
+    "prompt": "3,3-Dimethylbutan-2-ol is treated with concentrated HBr. The major product is 2-bromo-2,3-dimethylbutane. Push arrows for the mechanism.",
+    "steps": [
+      {
+        "smiles": "[CH3:1][CH:2]([OH:7])[C:3]([CH3:4])([CH3:5])[CH3:6].[H:20][Br:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                7,
+                20
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                20,
+                21
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 21
+            }
+          }
+        ],
+        "label": "protonation of the OH",
+        "hint": "Turn OH (poor leaving group) into OH2⁺ (good leaving group)."
+      },
+      {
+        "smiles": "[CH3:1][CH:2]([OH+:7][H:20])[C:3]([CH3:4])([CH3:5])[CH3:6].[Br-:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "loss of water",
+        "hint": "The C–O bond breaks onto O; water leaves, giving a secondary carbocation."
+      },
+      {
+        "smiles": "[CH3:1][CH+:2][C:3]([CH3:4])([CH3:5])[CH3:6].[OH:7][H:20].[Br-:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                4,
+                2
+              ]
+            }
+          }
+        ],
+        "label": "1,2-methyl shift",
+        "hint": "A methyl group on the neighboring quaternary carbon migrates with its bonding electrons to C2, giving a tertiary carbocation."
+      },
+      {
+        "smiles": "[CH3:1][CH:2]([CH3:4])[C+:3]([CH3:5])[CH3:6].[OH:7][H:20].[Br-:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 21
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                21,
+                3
+              ]
+            }
+          }
+        ],
+        "label": "bromide captures the cation",
+        "hint": "Br⁻ bonds to the tertiary carbocation."
+      },
+      {
+        "smiles": "[CH3:1][CH:2]([CH3:4])[C:3]([Br:21])([CH3:5])[CH3:6].[OH:7][H:20]",
+        "arrows": []
+      }
+    ],
+    "product": "CC(C)C(C)(C)Br",
+    "explanation": "Generated variant of HBr SN1 with rearrangement. Protonation makes water the leaving group; ionization gives a secondary carbocation next to a quaternary carbon. There is no H on that carbon, so a methyl shifts (1,2-alkyl shift), giving the more stable tertiary cation. Br⁻ traps it: 2-bromo-2,3-dimethylbutane (no stereocenter)."
+  },
+  {
+    "type": "mechanism",
+    "source": "generated",
+    "points": 4,
+    "id": "gen-mechanisms-e2-zaitsev",
+    "exam": 3,
+    "difficulty": 1,
+    "topic": [
+      "mechanism",
+      "e2",
+      "zaitsev"
+    ],
+    "prompt": "2-Bromo-2-methylbutane is treated with NaOEt in EtOH. Push arrows for the E2 reaction that gives the major (Zaitsev) product.",
+    "steps": [
+      {
+        "smiles": "[CH3:1][C:2]([CH3:6])([Br:7])[CH:3]([H:10])[CH3:4].[O-:20][CH2:21][CH3:22]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 20
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                10
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                10,
+                3
+              ]
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                3,
+                2
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "concerted E2",
+        "hint": "Ethoxide removes an H from the CH2 carbon (the more substituted β-carbon); the C–H electrons form the π bond as Br⁻ leaves, all in one step."
+      },
+      {
+        "smiles": "[CH3:1][C:2]([CH3:6])=[CH:3][CH3:4].[Br-:7].[H:10][O:20][CH2:21][CH3:22]",
+        "arrows": []
+      }
+    ],
+    "product": "CC=C(C)C",
+    "explanation": "Generated variant of E2/Zaitsev. A small, strong base (EtO⁻) with a tertiary bromide gives E2. Removing H from the internal CH2 gives the trisubstituted alkene 2-methylbut-2-ene (Zaitsev, major); removing H from a CH3 gives the disubstituted 2-methylbut-1-ene (minor; it would be major with bulky KOtBu). One concerted step, three arrows."
+  },
+  {
+    "type": "mechanism",
+    "source": "generated",
+    "points": 6,
+    "id": "gen-mechanisms-epoxide-acid-meoh",
+    "exam": "final",
+    "difficulty": 2,
+    "topic": [
+      "epoxides",
+      "epoxide-opening",
+      "acid-catalyzed",
+      "regiochemistry",
+      "mechanism"
+    ],
+    "prompt": "2,2-Dimethyloxirane is treated with CH3OH and a catalytic amount of H2SO4. Push arrows for the ring opening. (H–A = the acid; A⁻ = its conjugate base.)",
+    "steps": [
+      {
+        "smiles": "[CH3:4][C:1]1([CH3:5])[CH2:2][O:3]1.[H:901][*:902].[CH3:21][O:20][H:22]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 3
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                3,
+                901
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                901,
+                902
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 902
+            }
+          }
+        ],
+        "label": "protonate the epoxide O",
+        "hint": "Under acid, the epoxide oxygen is protonated first."
+      },
+      {
+        "smiles": "[CH3:4][C:1]1([CH3:5])[CH2:2][O+:3]1[H:901].[*-:902].[CH3:21][O:20][H:22]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 20
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                3
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 3
+            }
+          }
+        ],
+        "label": "methanol opens at the more substituted C",
+        "hint": "The C–O bond to the tertiary carbon is weaker and carries more δ+ (cation-like transition state), so MeOH attacks there."
+      },
+      {
+        "smiles": "[CH3:4][C:1]([CH3:5])([O+:20]([CH3:21])[H:22])[CH2:2][O:3][H:901].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 902
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                902,
+                22
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                20,
+                22
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 20
+            }
+          }
+        ],
+        "label": "deprotonation",
+        "hint": "A⁻ removes H from the oxonium ion."
+      },
+      {
+        "smiles": "[CH3:4][C:1]([CH3:5])([O:20][CH3:21])[CH2:2][O:3][H:901].[H:22][*:902]",
+        "arrows": []
+      }
+    ],
+    "product": "COC(C)(C)CO",
+    "explanation": "Generated variant of acid-catalyzed epoxide opening. After protonation, the tertiary C–O bond is long and the tertiary carbon carries most of the positive charge, so the weak nucleophile MeOH attacks the MORE substituted carbon. Product: 2-methoxy-2-methylpropan-1-ol. Compare NaOMe/MeOH, which attacks the less hindered CH2."
+  },
+  {
+    "type": "mechanism",
+    "source": "generated",
+    "points": 4,
+    "id": "gen-mechanisms-epoxide-base-meo",
+    "exam": "final",
+    "difficulty": 1,
+    "topic": [
+      "epoxides",
+      "epoxide-opening",
+      "sn2",
+      "regiochemistry",
+      "mechanism"
+    ],
+    "prompt": "2,2-Dimethyloxirane is treated with NaOMe in CH3OH. Push arrows for the ring opening and the proton transfer.",
+    "steps": [
+      {
+        "smiles": "[CH3:4][C:1]1([CH3:5])[CH2:2][O:3]1.[CH3:21][O-:20].[CH3:41][O:40][H:42]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 20
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                2
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                3
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 3
+            }
+          }
+        ],
+        "label": "SN2 at the less hindered carbon",
+        "hint": "Methoxide is a strong nucleophile: it attacks the unhindered CH2 (backside), breaking the C–O bond."
+      },
+      {
+        "smiles": "[CH3:4][C:1]([CH3:5])([O-:3])[CH2:2][O:20][CH3:21].[CH3:41][O:40][H:42]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 3
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                3,
+                42
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                40,
+                42
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 40
+            }
+          }
+        ],
+        "label": "protonation by solvent",
+        "hint": "The alkoxide takes H⁺ from methanol, regenerating methoxide."
+      },
+      {
+        "smiles": "[CH3:4][C:1]([CH3:5])([O:3][H:42])[CH2:2][O:20][CH3:21].[CH3:41][O-:40]",
+        "arrows": []
+      }
+    ],
+    "product": "COCC(C)(C)O",
+    "explanation": "Generated variant of basic epoxide opening. A strong, negatively charged nucleophile opens the epoxide by SN2 at the less substituted (less hindered) carbon, so OMe goes on the CH2 and OH ends up on the tertiary carbon: 1-methoxy-2-methylpropan-2-ol. This is the opposite regiochemistry from MeOH/H2SO4."
+  },
+  {
+    "type": "mechanism",
+    "source": "generated",
+    "points": 4,
+    "id": "gen-mechanisms-grignard-propanal",
+    "exam": "final",
+    "difficulty": 1,
+    "topic": [
+      "carbonyls",
+      "grignard",
+      "nucleophilic-addition",
+      "mechanism"
+    ],
+    "prompt": "Propanal is treated with EtMgBr in THF, then H2O. Push arrows for the addition and the workup. (The Grignard reagent is drawn with a covalent C–Mg bond.)",
+    "steps": [
+      {
+        "smiles": "[CH3:1][CH2:2][CH:3]=[O:4].[CH3:21][CH2:20][Mg:22][Br:23].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                20,
+                22
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                20,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 4
+            }
+          }
+        ],
+        "label": "Grignard addition",
+        "hint": "The C–Mg bond is the nucleophile: its electrons form the new C–C bond to the carbonyl carbon as the π bond moves onto O."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH:3]([O-:4])[CH2:20][CH3:21].[Mg+:22][Br:23].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 4
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                4,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "aqueous workup",
+        "hint": "The alkoxide takes H⁺ from water."
+      },
+      {
+        "smiles": "[CH3:1][CH2:2][CH:3]([O:4][H:31])[CH2:20][CH3:21].[Mg+:22][Br:23].[OH-:30]",
+        "arrows": []
+      }
+    ],
+    "product": "CCC(O)CC",
+    "explanation": "Generated variant of Grignard addition. The ethyl carbanion equivalent adds to the aldehyde carbon, giving a magnesium alkoxide; water protonates it. Aldehyde + RMgBr gives a secondary alcohol: pentan-3-ol (achiral, two ethyl groups)."
+  },
+  {
+    "type": "mechanism",
+    "source": "generated",
+    "points": 4,
+    "id": "gen-mechanisms-nabh4-benzophenone",
+    "exam": "final",
+    "difficulty": 1,
+    "topic": [
+      "carbonyls",
+      "reduction",
+      "nabh4",
+      "mechanism"
+    ],
+    "prompt": "Benzophenone (Ph2C=O) is treated with NaBH4 in MeOH. Push arrows for the reduction.",
+    "steps": [
+      {
+        "smiles": "[O:7]=[C:1]([c:10]1[cH:11][cH:12][cH:13][cH:14][cH:15]1)[c:20]1[cH:21][cH:22][cH:23][cH:24][cH:25]1.[H:30][BH3-:31].[CH3:41][O:40][H:42]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                31,
+                30
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                30,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "hydride addition",
+        "hint": "A B–H bond delivers hydride to the carbonyl carbon; the π electrons move onto O."
+      },
+      {
+        "smiles": "[O-:7][C:1]([H:30])([c:10]1[cH:11][cH:12][cH:13][cH:14][cH:15]1)[c:20]1[cH:21][cH:22][cH:23][cH:24][cH:25]1.[BH3:31].[CH3:41][O:40][H:42]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                7,
+                42
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                40,
+                42
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 40
+            }
+          }
+        ],
+        "label": "protonation by MeOH",
+        "hint": "The alkoxide takes H⁺ from the solvent."
+      },
+      {
+        "smiles": "[H:42][O:7][C:1]([H:30])([c:10]1[cH:11][cH:12][cH:13][cH:14][cH:15]1)[c:20]1[cH:21][cH:22][cH:23][cH:24][cH:25]1.[BH3:31].[CH3:41][O-:40]",
+        "arrows": []
+      }
+    ],
+    "product": "OC(c1ccccc1)c1ccccc1",
+    "explanation": "Generated variant of NaBH4 reduction. Borohydride transfers H⁻ to the ketone carbon and methanol protonates the alkoxide, giving the secondary alcohol diphenylmethanol (not a stereocenter: two identical phenyls)."
+  },
+  {
+    "type": "mechanism",
+    "source": "generated",
+    "points": 4,
+    "id": "gen-mechanisms-acetylide-ethylation",
+    "exam": "final",
+    "difficulty": 1,
+    "topic": [
+      "alkynes",
+      "acetylide",
+      "acid-base",
+      "sn2",
+      "mechanism"
+    ],
+    "prompt": "Propyne (terminal C–H pKa ≈ 25) is treated with 1. NaNH2 (NH3 pKa ≈ 38), then 2. bromoethane. Push arrows for both steps.",
+    "steps": [
+      {
+        "smiles": "[CH3:1][C:2]#[C:3][H:4].[NH2-:10].[CH3:21][CH2:20][Br:22]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 10
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                10,
+                4
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 3
+            }
+          }
+        ],
+        "label": "deprotonation",
+        "hint": "Amide (conjugate base of NH3, pKa 38) removes the terminal alkyne H (pKa 25); the C–H electrons stay on the sp carbon."
+      },
+      {
+        "smiles": "[CH3:1][C:2]#[C-:3].[NH2:10][H:4].[CH3:21][CH2:20][Br:22]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 3
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                3,
+                20
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                20,
+                22
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 22
+            }
+          }
+        ],
+        "label": "SN2 alkylation",
+        "hint": "The acetylide lone pair attacks the CH2 of bromoethane from the back; Br⁻ leaves."
+      },
+      {
+        "smiles": "[CH3:1][C:2]#[C:3][CH2:20][CH3:21].[NH2:10][H:4].[Br-:22]",
+        "arrows": []
+      }
+    ],
+    "product": "CC#CCC",
+    "explanation": "Generated variant of acetylide alkylation. ΔpKa = 38 − 25 = 13, so deprotonation by NH2⁻ is essentially complete. The acetylide is a strong nucleophile and bromoethane is a primary halide, so SN2 gives pent-2-yne (secondary/tertiary halides would give E2 instead)."
+  },
+  {
+    "type": "mechanism",
+    "source": "generated",
+    "points": 6,
+    "id": "gen-mechanisms-halohydrin-mch",
+    "exam": "final",
+    "difficulty": 2,
+    "topic": [
+      "alkenes",
+      "halohydrin",
+      "bromonium",
+      "anti-addition",
+      "stereochemistry",
+      "mechanism"
+    ],
+    "prompt": "1-Methylcyclohexene is treated with Br2 in H2O. Push arrows for formation of the bromohydrin (water opens the bromonium ion anti to Br, at the carbon that bears the methyl), then for the deprotonation by a second water molecule.",
+    "steps": [
+      {
+        "smiles": "[CH3:7][C:1]1=[CH:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[Br:8][Br:9].[O:30]([H:31])[H:32].[OH2:33]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                2
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                2,
+                8
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                8,
+                9
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 9
+            }
+          }
+        ],
+        "alternates": [
+          [
+            {
+              "from": {
+                "kind": "bond",
+                "atoms": [
+                  1,
+                  2
+                ]
+              },
+              "to": {
+                "kind": "new_bond",
+                "atoms": [
+                  1,
+                  8
+                ]
+              }
+            },
+            {
+              "from": {
+                "kind": "lone_pair",
+                "atom": 8
+              },
+              "to": {
+                "kind": "new_bond",
+                "atoms": [
+                  8,
+                  2
+                ]
+              }
+            },
+            {
+              "from": {
+                "kind": "bond",
+                "atoms": [
+                  8,
+                  9
+                ]
+              },
+              "to": {
+                "kind": "atom",
+                "atom": 9
+              }
+            }
+          ]
+        ],
+        "label": "bromonium ion formation",
+        "hint": "The π bond attacks one Br while a Br lone pair bonds back to the other alkene carbon; the Br–Br bond breaks."
+      },
+      {
+        "smiles": "[CH3:7][C:1]12[CH:2]([Br+:8]2)[CH2:3][CH2:4][CH2:5][CH2:6]1.[Br-:9].[O:30]([H:31])[H:32].[OH2:33]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 30
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                30,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "water opens the bromonium (anti, at the tertiary C)",
+        "hint": "Water (in large excess, so it wins over Br⁻) attacks the more substituted carbon, which carries more δ+, from the face opposite Br."
+      },
+      {
+        "smiles": "[CH3:7][C@@:1]1([O+:30]([H:31])[H:32])[CH2:6][CH2:5][CH2:4][CH2:3][C@H:2]1[Br:8].[Br-:9].[OH2:33]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 33
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                33,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "deprotonation",
+        "hint": "A second water removes H⁺ from the oxonium ion."
+      },
+      {
+        "smiles": "[CH3:7][C@@:1]1([O:30][H:32])[CH2:6][CH2:5][CH2:4][CH2:3][C@H:2]1[Br:8].[Br-:9].[OH2+:33][H:31]",
+        "arrows": []
+      }
+    ],
+    "product": "C[C@@]1(O)CCCC[C@H]1Br",
+    "explanation": "Generated variant of halohydrin formation. Br2 forms a bridged bromonium ion; water (solvent) opens it at the more substituted carbon (Markovnikov-like: that C–Br bond is longer and more cation-like) from the back face, so OH and Br end up trans (anti addition). Product: trans-2-bromo-1-methylcyclohexan-1-ol, formed as a racemate; one enantiomer is drawn."
+  }
+]
