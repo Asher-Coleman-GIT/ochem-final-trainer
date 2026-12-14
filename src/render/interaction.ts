@@ -6,19 +6,31 @@ export interface AtomPos extends Pt { map: number; lonePairs: number; lpPos?: Pt
 export interface BondPos extends Pt { a: number; b: number }
 export type TapTarget = { kind: 'atom'; map: number } | { kind: 'bond'; atoms: [number, number] };
 
-/** Bond midpoints win within this radius (px); otherwise atoms use hitTest's radius rule. */
+/** Maximum bond-midpoint tap radius (px); scaled down to 0.3 × the bond's drawn length for short bonds. */
 export const BOND_TAP_RADIUS = 14;
 
+/**
+ * Nearest tap target. Atoms use hitTest's radius rule; a bond midpoint is a candidate within
+ * min(14, 0.3 × bond length) and wins only when it is strictly closer than the hit atom center.
+ */
 export function pickTarget(atoms: AtomPos[], bonds: BondPos[], x: number, y: number): TapTarget | null {
+  const atomMap = hitTest(atoms, x, y);
+  const atomD = atomMap === null ? Infinity : (() => {
+    const a = atoms.find((q) => q.map === atomMap)!;
+    return Math.hypot(a.x - x, a.y - y);
+  })();
   let best: BondPos | null = null;
   let bestD = Infinity;
   for (const b of bonds) {
+    const pa = atoms.find((q) => q.map === b.a);
+    const pb = atoms.find((q) => q.map === b.b);
+    const len = pa && pb ? Math.hypot(pa.x - pb.x, pa.y - pb.y) : BOND_TAP_RADIUS / 0.3;
+    const r = Math.min(BOND_TAP_RADIUS, 0.3 * len);
     const d = Math.hypot(b.x - x, b.y - y);
-    if (d <= BOND_TAP_RADIUS && d < bestD) { best = b; bestD = d; }
+    if (d <= r && d < bestD) { best = b; bestD = d; }
   }
-  if (best) return { kind: 'bond', atoms: [best.a, best.b] };
-  const m = hitTest(atoms, x, y);
-  return m === null ? null : { kind: 'atom', map: m };
+  if (best && bestD < atomD) return { kind: 'bond', atoms: [best.a, best.b] };
+  return atomMap === null ? null : { kind: 'atom', map: atomMap };
 }
 
 const samePair = (p: [number, number], q: [number, number]) =>

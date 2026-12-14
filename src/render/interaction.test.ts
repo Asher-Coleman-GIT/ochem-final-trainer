@@ -89,3 +89,20 @@ describe('SN2 demo solved by taps on the real render (Node smoke test of the pla
     for (const k of step.arrows) expect(arrowGeometry(k, mol.atoms).d).toMatch(/^M /);
   });
 });
+
+describe('pickTarget: atoms keep their nearest-center targets (review fix)', () => {
+  it('atoms 20 px apart: tap 4 px from A returns atom A, not the bond', () => {
+    const at: AtomPos[] = [{ map: 1, x: 100, y: 100, lonePairs: 0 }, { map: 2, x: 120, y: 100, lonePairs: 0 }];
+    const bd = [{ a: 1, b: 2, x: 110, y: 100 }];
+    expect(pickTarget(at, bd, 104, 100)).toEqual({ kind: 'atom', map: 1 });
+  });
+  const at50: AtomPos[] = [{ map: 1, x: 0, y: 0, lonePairs: 0 }, { map: 2, x: 50, y: 0, lonePairs: 0 }];
+  const bd50 = [{ a: 1, b: 2, x: 25, y: 0 }];
+  it('50 px bond: tap at the midpoint returns the bond', () => {
+    expect(pickTarget(at50, bd50, 25, 0)).toEqual({ kind: 'bond', atoms: [1, 2] });
+  });
+  it('50 px bond: tap 12 px from an atom along the bond returns the atom', () => {
+    expect(pickTarget(at50, bd50, 12, 0)).toEqual({ kind: 'atom', map: 1 });
+    expect(pickTarget(at50, bd50, 38, 0)).toEqual({ kind: 'atom', map: 2 });
+  });
+});

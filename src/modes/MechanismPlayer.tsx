@@ -4,6 +4,7 @@ import { getRDKit, type RDKitModule } from '../engine/rdkit';
 import { gradeStep, nextHint, scoreMechanism, arrowKey } from '../engine/grade-mechanism';
 import { renderMol, type RenderedMol } from '../render/molsvg';
 import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, hitArrow } from '../render/interaction';
+import { shouldReportDone } from './player-state';
 import MoleculeView from '../render/MoleculeView';
 import ArrowLayer, { type ArrowTone } from '../render/ArrowLayer';
 
@@ -36,21 +37,25 @@ export default function MechanismPlayer({
   const [status, setStatus] = useState<Status>('drawing');
   const [hints, setHints] = useState(0);
   const [results, setResults] = useState<StepResult[]>([]);
-  const doneSent = useRef(false);
+  // Which problem the step state above belongs to, and which problem onDone was last reported for.
+  const [runFor, setRunFor] = useState(problem.id);
+  const sentFor = useRef<string | null>(null);
 
   useEffect(() => {
     getRDKit().then(setRd, (e) => setLoadError(String(e)));
   }, []);
 
-  // Reset when a different problem is passed in.
-  useEffect(() => {
+  // Reset during render when a different problem is passed in (React discards this render and re-renders
+  // with the fresh state before committing, so no effect ever sees the old problem's step state).
+  const fresh = runFor === problem.id;
+  if (!fresh) {
+    setRunFor(problem.id);
     setIdx(0); setDrawn([]); setSelected(null); setFeedback([]); setStatus('drawing'); setHints(0); setResults([]);
-    doneSent.current = false;
-  }, [problem.id]);
+  }
 
   const lastIdx = problem.steps.length - 1;
-  const finished = idx >= lastIdx;
-  const step = problem.steps[Math.min(idx, lastIdx)];
+  const finished = fresh && idx >= lastIdx;
+  const step = problem.steps[Math.min(fresh ? idx : 0, lastIdx)];
 
   const mol = useMemo<RenderedMol | string | null>(() => {
     if (!rd) return null;
@@ -63,11 +68,11 @@ export default function MechanismPlayer({
 
   const score = finished ? scoreMechanism(results) : 0;
   useEffect(() => {
-    if (finished && !doneSent.current) {
-      doneSent.current = true;
+    if (shouldReportDone({ finished, runFor, problemId: problem.id, sentFor: sentFor.current })) {
+      sentFor.current = problem.id;
       onDone(score);
     }
-  }, [finished, score, onDone]);
+  }, [finished, score, onDone, runFor, problem.id]);
 
   if (loadError) return <p role="alert">RDKit failed to load: {loadError}</p>;
   if (!mol) return <p>Loading structure renderer…</p>;
