@@ -1,0 +1,606 @@
+[
+  {
+    "id": "q1key-p2-q1a",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "basicity",
+      "pka"
+    ],
+    "points": 4,
+    "source": "Quiz_1_KEY p2 Q1a",
+    "group": "Quiz_1_KEY Q1",
+    "difficulty": 1,
+    "type": "pick_product",
+    "prompt": "What is the strongest base that is present after methyllithium (CH3–Li) is treated with water?",
+    "reactant": "C[Li].O",
+    "reagents": "CH3Li + H2O; which species is the strongest base present afterward?",
+    "options": [
+      {
+        "id": "a",
+        "smiles": "[CH3-]",
+        "text": "methyl anion"
+      },
+      {
+        "id": "b",
+        "smiles": "O",
+        "text": "water"
+      },
+      {
+        "id": "c",
+        "smiles": "[OH-]",
+        "text": "hydroxide"
+      },
+      {
+        "id": "d",
+        "smiles": "C",
+        "text": "methane"
+      }
+    ],
+    "correct": "c",
+    "explanation": "Methyllithium behaves as a carbanion (CH3⁻ Li⁺). It deprotonates water (pKa 14) to give methane (pKa ~50) and LiOH. ΔpKa = 36, so Keq ~ +10^36: the reaction goes to completion and no CH3⁻ is left. Hydroxide is the strongest base remaining. (Klein 3.55, ACS-style MC.)"
+  },
+  {
+    "id": "q1key-p2-q1b",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "pka",
+      "resonance"
+    ],
+    "points": 4,
+    "source": "Quiz_1_KEY p2 Q1b",
+    "group": "Quiz_1_KEY Q1",
+    "difficulty": 2,
+    "type": "equilibrium",
+    "prompt": "Which side of the equilibrium is favored? (Diacetamide, an imide, + amide anion NH2⁻ ⇌ imide anion + NH3.) Pick the favored side and give log Keq (+ right / − left).",
+    "reaction": "CC(=O)NC(C)=O.[NH2-]>>CC(=O)[N-]C(C)=O.N",
+    "pKaLeft": 10,
+    "pKaRight": 35,
+    "correctSide": "right",
+    "correctLogK": 25,
+    "explanation": "Original is multiple choice (a: right side — the key's answer; b: left; c: depends on temperature; d: cannot determine); converted to the equilibrium type, with log Keq taken from the key's numbers (imide pKa ~9–10, ammonia pKa ~35, \"imide ~10^25 times more acidic than an sp3 amine\"). Equilibrium favors the weaker acid, NH3, so the right side is favored. Without the imide pKa you can still argue from anion stability: the imide anion is on an sp2 N, is delocalized by resonance onto both carbonyl O atoms, and is further stabilized inductively by the C–O bonds; NH2⁻ is a localized sp3 anion."
+  },
+  {
+    "id": "q1key-p3-q1c",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "acidity",
+      "pka"
+    ],
+    "points": 4,
+    "source": "Quiz_1_KEY p3 Q1c",
+    "group": "Quiz_1_KEY Q1",
+    "difficulty": 1,
+    "type": "click_atom",
+    "prompt": "All of the following are more acidic than water (H2O) EXCEPT one. Tap the acidic O–H (or S–H) proton of the compound that is LESS acidic than water. (H2S, acetic acid, tert-butanol, 4-hydroxyacetophenone.)",
+    "smiles": "[H:1][S:2][H:3].[CH3:4][C:5](=[O:6])[O:7][H:8].[CH3:9][C:10]([CH3:11])([CH3:12])[O:13][H:14].[H:15][O:16][c:17]1[cH:18][cH:19][c:20]([C:21](=[O:22])[CH3:23])[cH:24][cH:25]1",
+    "correct": [
+      14,
+      13
+    ],
+    "mode": "any",
+    "explanation": "pKa values from the key: H2S ~8, acetic acid 4.6, tert-butanol 19, 4-hydroxyacetophenone (a phenol with a para C=O) 10. Water is 14, so only tert-butanol (pKa > 14) is less acidic than water. Converted from circle-the-letter MC to tapping the compound's O–H."
+  },
+  {
+    "id": "q1key-p5-q3-s1",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "basicity",
+      "ario"
+    ],
+    "points": 3,
+    "source": "Quiz_1_KEY p5 Q3 series 1",
+    "group": "Quiz_1_KEY Q3 strongest base",
+    "difficulty": 1,
+    "type": "click_atom",
+    "prompt": "In the following series of compounds, choose the strongest base (series 1: pyridine, piperidine, aniline). Tap its basic atom.",
+    "smiles": "[cH:1]1[cH:2][cH:3][n:4][cH:5][cH:6]1.[CH2:7]1[CH2:8][CH2:9][NH:10][CH2:11][CH2:12]1.[cH:13]1[cH:14][cH:15][c:16]([NH2:19])[cH:17][cH:18]1",
+    "correct": [
+      10
+    ],
+    "mode": "any",
+    "explanation": "Compare conjugate acids: the most stable conjugate acid belongs to the strongest base. Piperidinium is an sp3 N cation (more p-character holds the + charge farther from the nucleus; neighboring C–C/C–H bonds donate inductively). Pyridinium is an sp2 N cation (more s-character holds + close to the nucleus = bad). Protonating aniline destroys the N lone pair's resonance with the ring. Piperidine is the strongest base. (Circle-the-compound converted to tapping its basic atom.)"
+  },
+  {
+    "id": "q1key-p5-q3-s2",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "basicity",
+      "ario"
+    ],
+    "points": 3,
+    "source": "Quiz_1_KEY p5 Q3 series 2",
+    "group": "Quiz_1_KEY Q3 strongest base",
+    "difficulty": 1,
+    "type": "click_atom",
+    "prompt": "In the following series of compounds, choose the strongest base (series 2: hydroxide, ethoxide, tert-butoxide). Tap its basic atom.",
+    "smiles": "[OH-:1].[CH3:2][CH2:3][O-:4].[CH3:5][C:6]([CH3:7])([CH3:8])[O-:9]",
+    "correct": [
+      9
+    ],
+    "mode": "any",
+    "explanation": "Strongest base = \"angriest\" (least stabilized) anion. All three are sp3 O anions with no resonance, so A, R, O in ARIO are the same; only I (induction) differs. The three C–C bonds of tert-butoxide release electron density toward O⁻, destabilizing it, so tert-butoxide is the strongest base. (Circle-the-compound converted to tapping its basic atom.)"
+  },
+  {
+    "id": "q1key-p5-q3-s3",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "basicity",
+      "ario"
+    ],
+    "points": 3,
+    "source": "Quiz_1_KEY p5 Q3 series 3",
+    "group": "Quiz_1_KEY Q3 strongest base",
+    "difficulty": 2,
+    "type": "click_atom",
+    "prompt": "In the following series of compounds, choose the strongest base (series 3: phenoxide, thiophenoxide, 4-cyanothiophenoxide). Tap its basic atom.",
+    "smiles": "[O-:1][c:2]1[cH:3][cH:4][cH:5][cH:6][cH:7]1.[S-:8][c:9]1[cH:10][cH:11][cH:12][cH:13][cH:14]1.[S-:15][c:16]1[cH:17][cH:18][c:19]([C:22]#[N:23])[cH:20][cH:21]1",
+    "correct": [
+      1
+    ],
+    "mode": "any",
+    "explanation": "A in ARIO: the larger S atom spreads charge over a larger volume, so S⁻ anions are happier than O⁻ (phenol pKa 10 vs thiophenol 6.6). 4-Cyanothiophenol (pKa 5.05) is even more acidic because the anion is delocalized by resonance onto the nitrile N. Weakest acid (phenol) = strongest base: phenoxide. (Circle-the-compound converted to tapping its basic atom.)"
+  },
+  {
+    "id": "q1key-p5-q3-s4",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "basicity",
+      "ario"
+    ],
+    "points": 3,
+    "source": "Quiz_1_KEY p5 Q3 series 4",
+    "group": "Quiz_1_KEY Q3 strongest base",
+    "difficulty": 2,
+    "type": "click_atom",
+    "prompt": "In the following series of compounds, choose the strongest base (series 4: 2,2,6,6-tetramethylpiperidide, amide (NH2⁻), diisopropylamide). Tap its basic atom.",
+    "smiles": "[CH3:1][C:2]1([CH3:3])[CH2:4][CH2:5][CH2:6][C:7]([CH3:8])([CH3:9])[N-:10]1.[NH2-:11].[CH3:12][CH:13]([CH3:14])[N-:15][CH:16]([CH3:17])[CH3:18]",
+    "correct": [
+      10
+    ],
+    "mode": "any",
+    "explanation": "All are sp3 N anions with no resonance, so only induction differs. The tetramethylpiperidide anion has the most C–C bonds flanking N (four methyls on the two α-carbons), releasing the most electron density toward the anion and making it the least stable, strongest base. (Circle-the-compound converted to tapping its basic atom.)"
+  },
+  {
+    "id": "q1key-p6-q5a",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "basicity",
+      "protonation-site",
+      "hybridization"
+    ],
+    "points": 4,
+    "source": "Quiz_1_KEY p6 Q5 (top)",
+    "group": "Quiz_1_KEY Q5 mono-protonation",
+    "difficulty": 2,
+    "type": "click_atom",
+    "prompt": "This compound (DBU) can be protonated in strong acid. With 1 equiv. H⁺, which atom is protonated to give the MONO-PROTONATED molecule? Tap it.",
+    "smiles": "[CH2:1]1[CH2:2][CH2:3][C:4]2=[N:5][CH2:6][CH2:7][CH2:8][N:9]2[CH2:10][CH2:11]1",
+    "correct": [
+      5
+    ],
+    "mode": "any",
+    "explanation": "The imine (sp2) N is protonated. Its lone pair sits in an sp2 orbital perpendicular to the conjugated π system, so protonating it does not disturb resonance; the resulting amidinium is stabilized by donation from the other N. The amine-type N lone pair is in conjugation (resonance) with C=N; protonating it would make it sp3 and destroy that resonance (disfavored). Converted from \"draw the mono-protonated molecule\" to tapping the protonation site."
+  },
+  {
+    "id": "q1key-p6-q5b",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "basicity",
+      "protonation-site",
+      "hybridization"
+    ],
+    "points": 4,
+    "source": "Quiz_1_KEY p6 Q5 (bottom)",
+    "group": "Quiz_1_KEY Q5 mono-protonation",
+    "difficulty": 2,
+    "type": "click_atom",
+    "prompt": "This keto-ether can be protonated in strong acid. With 1 equiv. H⁺, which oxygen is protonated to give the MONO-PROTONATED molecule? Tap it.",
+    "smiles": "[CH3:1][CH2:2][C:3](=[O:4])[CH2:5][CH2:6][O:7][CH2:8][CH2:9][CH3:10]",
+    "correct": [
+      7
+    ],
+    "mode": "any",
+    "explanation": "Per the key, the sp3 ether oxygen is protonated (favored): more p-character holds the positive charge farther from the nucleus. Protonating the sp2 carbonyl O puts + on an O with more s-character (charge closer to the nucleus = bad). pKa cheat sheet: protonated ether ~ −2 vs protonated ketone ~ −7. Converted from \"draw the mono-protonated molecule\" to tapping the protonation site."
+  },
+  {
+    "id": "q1key-p9-q7a",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "acidity",
+      "resonance"
+    ],
+    "points": 7,
+    "source": "Quiz_1_KEY p9 Q7A",
+    "group": "Quiz_1_KEY Q7 protocatechualdehyde",
+    "difficulty": 2,
+    "type": "click_atom",
+    "prompt": "3,4-Dihydroxybenzaldehyde (protocatechualdehyde, pKa 7.46). Which proton is removed to give the most stable conjugate base? Tap it.",
+    "smiles": "[H:12][C:7](=[O:8])[c:1]1[cH:2][c:3]([O:9][H:10])[c:4]([O:11][H:13])[cH:5][cH:6]1",
+    "correct": [
+      13,
+      11
+    ],
+    "mode": "any",
+    "explanation": "Deprotonating the para (4-) OH gives a phenoxide delocalized into the ring AND onto the aldehyde oxygen: more resonance, more delocalization, more stable. The 3-OH phenoxide is delocalized only into the ring (not onto the C=O). The aldehyde C–H is an sp2 C–H σ bond (pKa > 42) whose carbanion is not in resonance. Converted from \"draw the most stable conjugate base\" to tapping the proton removed."
+  },
+  {
+    "id": "q1key-p9-q7b",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "pka"
+    ],
+    "points": 6,
+    "source": "Quiz_1_KEY p9 Q7B",
+    "group": "Quiz_1_KEY Q7 protocatechualdehyde",
+    "difficulty": 1,
+    "type": "equilibrium",
+    "prompt": "Give the approximate equilibrium constant for protocatechualdehyde (pKa 7.46, key rounds to 7.5) + sodium hydroxide. Use (−) if the left side is favored and (+) if the right side is favored.",
+    "reaction": "O=Cc1ccc(O)c(O)c1.[OH-]>>O=Cc1ccc([O-])c(O)c1.O",
+    "pKaLeft": 7.5,
+    "pKaRight": 14,
+    "correctSide": "right",
+    "correctLogK": 6.5,
+    "explanation": "Water (pKa 14, the course value) is the weaker acid, so the equilibrium lies to the right (+). ΔpKa = 14 − 7.5 = 6.5, so Keq ~ +10^6.5."
+  },
+  {
+    "id": "q1key-p9-q7c",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "resonance"
+    ],
+    "points": 7,
+    "source": "Quiz_1_KEY p9 Q7C",
+    "group": "Quiz_1_KEY Q7 protocatechualdehyde",
+    "difficulty": 3,
+    "type": "explain",
+    "prompt": "Using detailed resonance structures, justify your choice of the more stable conjugate base of protocatechualdehyde (3,4-dihydroxybenzaldehyde). Sketch the resonance structures on paper, then summarize in words.",
+    "keyAnswer": "Deprotonating either phenol O–H gives an sp2-hybridized, O-centered anion delocalized by resonance into the aromatic ring (charge on the ortho and para ring carbons). For the 3-OH (meta to CHO) anion, the charge reaches ring carbons but never the aldehyde. For the 4-OH (para to CHO) anion, the ring carbanion para to O is the carbon bearing the CHO, so the charge also delocalizes onto the aldehyde oxygen (C=C–O⁻ enolate-like form). More resonance structures, including one with the charge on an electronegative O, means more delocalization and a more stable anion. The hybrid shows δ− on the 4-O, ring carbons, and the carbonyl O. The aldehyde C–H is not a candidate: it is an sp2 C–H σ bond (pKa > 42) and its anion is in an sp2 orbital not in resonance with the π system.",
+    "rubric": [
+      "Chooses the 4-OH (para to CHO) phenoxide as the more stable conjugate base",
+      "Shows the phenoxide charge delocalized onto ring ortho/para carbons",
+      "Shows the 4-O⁻ charge delocalized onto the aldehyde oxygen (C=O), which the 3-O⁻ cannot do",
+      "States more resonance/delocalization (charge on electronegative O) = more stable anion",
+      "Dismisses the aldehyde C–H (sp2 σ bond, not acidic, anion not in resonance)"
+    ],
+    "explanation": "The key stresses that resonance structures were required. Free-response converted to explain with a self-grading rubric."
+  },
+  {
+    "id": "pq1key-p3-q3a",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "resonance",
+      "induction"
+    ],
+    "points": 4,
+    "source": "PracticeQuiz1Key p3 Q3a",
+    "group": "PracticeQuiz1Key Q3 equilibria",
+    "difficulty": 2,
+    "type": "pick_faster",
+    "prompt": "For the equilibrium below, which side is favored? 2-(trifluoromethyl)piperidine + piperidinium ⇌ 2-(trifluoromethyl)piperidinium + piperidine.",
+    "options": [
+      {
+        "id": "left",
+        "smiles": "FC(F)(F)C1CCCCN1.C1CC[NH2+]CC1",
+        "text": "Left side"
+      },
+      {
+        "id": "right",
+        "smiles": "FC(F)(F)C1CCCC[NH2+]1.C1CCNCC1",
+        "text": "Right side"
+      }
+    ],
+    "correct": "left",
+    "explanation": "Left side favored. The electron-withdrawing CF3 group destabilizes the positive charge on the adjacent ammonium N (inductive effect), so 2-CF3-piperidinium is the stronger acid and the equilibrium lies toward piperidinium (the weaker acid). (No pKa values were printed, so this is a two-choice side pick rather than a numeric Keq item.)"
+  },
+  {
+    "id": "pq1key-p3-q3b",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "resonance",
+      "induction"
+    ],
+    "points": 4,
+    "source": "PracticeQuiz1Key p3 Q3b",
+    "group": "PracticeQuiz1Key Q3 equilibria",
+    "difficulty": 2,
+    "type": "pick_faster",
+    "prompt": "For the equilibrium below, which side is favored? 3-cyanophenoxide + 4-cyanophenol ⇌ 3-cyanophenol + 4-cyanophenoxide.",
+    "options": [
+      {
+        "id": "left",
+        "smiles": "[O-]c1cccc(C#N)c1.Oc1ccc(C#N)cc1",
+        "text": "Left side"
+      },
+      {
+        "id": "right",
+        "smiles": "Oc1cccc(C#N)c1.[O-]c1ccc(C#N)cc1",
+        "text": "Right side"
+      }
+    ],
+    "correct": "right",
+    "explanation": "Right side favored. The 4-cyanophenoxide is stabilized by resonance: the negative charge delocalizes through the ring onto the nitrile N (O=C6H4=C=N⁻ form). A meta-CN cannot accept the charge by resonance. The more stable anion forms. (No pKa values were printed, so this is a two-choice side pick rather than a numeric Keq item.)"
+  },
+  {
+    "id": "pq1key-p3-q3c",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "resonance",
+      "induction"
+    ],
+    "points": 4,
+    "source": "PracticeQuiz1Key p3 Q3c",
+    "group": "PracticeQuiz1Key Q3 equilibria",
+    "difficulty": 3,
+    "type": "pick_faster",
+    "needs_review": true,
+    "prompt": "For the equilibrium below, which side is favored? 2-methoxypyridine + 2-pentylpyridinium ⇌ 2-methoxypyridinium + 2-pentylpyridine.",
+    "options": [
+      {
+        "id": "left",
+        "smiles": "COc1ccccn1.CCCCCc1cccc[nH+]1",
+        "text": "Left side"
+      },
+      {
+        "id": "right",
+        "smiles": "COc1cccc[nH+]1.CCCCCc1ccccn1",
+        "text": "Right side"
+      }
+    ],
+    "correct": "right",
+    "explanation": "The key circles the RIGHT side, reasoning that 2-methoxypyridinium is \"stabilized ⊕ by resonance\" (an O lone pair donates into the ring, putting + on O). NEEDS REVIEW: measured pKa values disagree with this key. 2-Methoxypyridinium has pKa ≈ 3.3 and 2-alkylpyridinium ions have pKa ≈ 6 (inductive withdrawal by O near N outweighs resonance donation), which would favor the LEFT side. (No pKa values were printed, so this is a two-choice side pick rather than a numeric Keq item.)"
+  },
+  {
+    "id": "pq1key-p3-q3d",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "resonance",
+      "induction"
+    ],
+    "points": 4,
+    "source": "PracticeQuiz1Key p3 Q3d",
+    "group": "PracticeQuiz1Key Q3 equilibria",
+    "difficulty": 3,
+    "type": "pick_faster",
+    "prompt": "For the equilibrium below, which side is favored? β-keto amide (pyrrolidine) enolate + β-keto thioester (S-ethyl) ⇌ β-keto amide + β-keto thioester enolate.",
+    "options": [
+      {
+        "id": "left",
+        "smiles": "CC(=O)[CH-]C(=O)N1CCCC1.CC(=O)CC(=O)SCC",
+        "text": "Left side"
+      },
+      {
+        "id": "right",
+        "smiles": "CC(=O)CC(=O)N1CCCC1.CC(=O)[CH-]C(=O)SCC",
+        "text": "Right side"
+      }
+    ],
+    "correct": "right",
+    "explanation": "Right side favored. In the amide the N lone pair donates strongly into its C=O (δ+ on N), so that carbonyl accepts less of the enolate charge. Sulfur donates poorly into its C=O (poor 3p–2p overlap), so the thioester carbonyl stabilizes the enolate better. The thioester is the stronger acid, and its enolate forms. (No pKa values were printed, so this is a two-choice side pick rather than a numeric Keq item.)"
+  },
+  {
+    "id": "pq1key-p5-q6a",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "acidity",
+      "pka"
+    ],
+    "points": 3,
+    "source": "PracticeQuiz1Key p5 Q6a",
+    "group": "PracticeQuiz1Key Q6 most acidic proton",
+    "difficulty": 1,
+    "type": "click_atom",
+    "prompt": "From Klein 3.23: tap the most acidic proton in this molecule.",
+    "smiles": "[H:10][C:1]#[C:2][CH:3]([H:11])[N:4]([H:12])[CH3:5]",
+    "correct": [
+      10
+    ],
+    "mode": "any",
+    "explanation": "The terminal alkyne C–H (pKa ~25, sp C: 50% s-character holds the anion close to the nucleus) is far more acidic than the N–H (~35) or the propargylic C–H (~32)."
+  },
+  {
+    "id": "pq1key-p5-q6b",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "acidity",
+      "pka"
+    ],
+    "points": 3,
+    "source": "PracticeQuiz1Key p5 Q6b",
+    "group": "PracticeQuiz1Key Q6 most acidic proton",
+    "difficulty": 2,
+    "type": "click_atom",
+    "prompt": "From Klein 3.23: tap the most acidic proton in this molecule.",
+    "smiles": "[H:10][N:1]1[CH:2]=[N:3][CH:4]([H:11])[CH2:5][CH:6]1[H:12]",
+    "correct": [
+      10
+    ],
+    "mode": "any",
+    "explanation": "The N–H (key: pKa ~30) is the most acidic: its conjugate base is an N anion delocalized by resonance onto the other N of the amidine (N–C=N). The sp3 C–H bonds give localized carbanions."
+  },
+  {
+    "id": "pq1key-p5-q6c",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "acidity",
+      "pka"
+    ],
+    "points": 3,
+    "source": "PracticeQuiz1Key p5 Q6c",
+    "group": "PracticeQuiz1Key Q6 most acidic proton",
+    "difficulty": 1,
+    "type": "click_atom",
+    "prompt": "From Klein 3.23: tap the most acidic proton in this molecule.",
+    "smiles": "[O:1]=[C:2]1[N:3]([H:20])[CH2:4][CH:5]([S:9](=[O:10])(=[O:11])[O:12][H:21])[CH2:6][CH:7]1[H:22]",
+    "correct": [
+      21
+    ],
+    "mode": "any",
+    "explanation": "The sulfonic acid O–H (pKa ~ −7, like TsOH) is by far the most acidic; the sulfonate is delocalized over three O atoms. The lactam N–H and the α-C–H are much weaker acids."
+  },
+  {
+    "id": "pq1key-p5-q7a",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "basicity",
+      "protonation-site",
+      "hybridization"
+    ],
+    "points": 3,
+    "source": "PracticeQuiz1Key p5 Q7a",
+    "group": "PracticeQuiz1Key Q7 alkaloid mono-protonation",
+    "difficulty": 2,
+    "type": "click_atom",
+    "prompt": "Alkaloids rely on their mono-protonated form to cross the blood-brain barrier. Lysergic acid diethylamide (LSD) is treated with 1 equiv. HCl. Tap the atom that is protonated to give the MONO-PROTONATED compound.",
+    "smiles": "[N:1]1([CH3:24])[CH2:10][C@H:9]([C:7]([N:4]([CH2:3][CH3:2])[CH2:5][CH3:6])=[O:8])[CH:23]=[C:22]2[C@H:11]1[CH2:12][c:13]1[cH:14][nH:15][c:16]3[cH:17][cH:18][cH:19][c:20]2[c:21]13",
+    "correct": [
+      1
+    ],
+    "mode": "any",
+    "explanation": "The tertiary amine N (N–CH3, sp3) is protonated. The amide N lone pair is in resonance with the C=O, and the indole N–H lone pair is part of the aromatic π system; protonating either would destroy that resonance. Converted from \"draw the mono-protonated compound\" to tapping the protonation site."
+  },
+  {
+    "id": "pq1key-p5-q7b",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "basicity",
+      "protonation-site",
+      "hybridization"
+    ],
+    "points": 3,
+    "source": "PracticeQuiz1Key p5 Q7b",
+    "group": "PracticeQuiz1Key Q7 alkaloid mono-protonation",
+    "difficulty": 2,
+    "type": "click_atom",
+    "prompt": "Alkaloids rely on their mono-protonated form to cross the blood-brain barrier. Psilocybin (drawn as the phosphate monoanion) is treated with 1 equiv. HCl. Tap the atom that is protonated to give the MONO-PROTONATED compound.",
+    "smiles": "[N:1]([CH3:2])([CH3:3])[CH2:4][CH2:5][c:6]1[cH:7][nH:8][c:9]2[cH:10][cH:11][cH:12][c:13]([O:14][P:15](=[O:16])([O-:17])[OH:18])[c:19]12",
+    "correct": [
+      1
+    ],
+    "mode": "any",
+    "explanation": "The dimethylamino N (sp3, localized lone pair) is protonated. The indole N lone pair is in resonance (part of the aromatic system). The key's product keeps the phosphate as drawn (HO–P(=O)(O⁻)–O–Ar) and puts H⁺ on the NMe2 nitrogen. Converted from \"draw the mono-protonated compound\" to tapping the protonation site."
+  },
+  {
+    "id": "pq1key-p5-q7c",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "basicity",
+      "protonation-site",
+      "hybridization"
+    ],
+    "points": 3,
+    "source": "PracticeQuiz1Key p5 Q7c",
+    "group": "PracticeQuiz1Key Q7 alkaloid mono-protonation",
+    "difficulty": 2,
+    "type": "click_atom",
+    "prompt": "Alkaloids rely on their mono-protonated form to cross the blood-brain barrier. Nicotine is treated with 1 equiv. HCl. Tap the atom that is protonated to give the MONO-PROTONATED compound.",
+    "smiles": "[N:1]1([CH3:2])[CH2:3][CH2:4][CH2:5][C@H:6]1[c:7]1[cH:8][cH:9][cH:10][n:11][cH:12]1",
+    "correct": [
+      1
+    ],
+    "mode": "any",
+    "explanation": "The pyrrolidine N (sp3) is protonated. The pyridine N lone pair is not in resonance (it lies in the ring plane, outside the π system) but it is sp2 hybridized: more s-character holds the lone pair closer to the nucleus, making it less basic than the sp3 amine. Converted from \"draw the mono-protonated compound\" to tapping the protonation site."
+  },
+  {
+    "id": "pq1key-p6-q8-basicity",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "basicity",
+      "hybridization"
+    ],
+    "points": 6,
+    "source": "PracticeQuiz1Key p6 Q8 (intro)",
+    "group": "PracticeQuiz1Key Q8 mandelonitrile",
+    "difficulty": 2,
+    "type": "explain",
+    "prompt": "Mandelonitrile (PhCH(OH)C≡N) is protonated at the alcohol oxygen, not at the nitrile nitrogen, when exposed to acid (HCl). Explain why the oxygen is more basic than the nitrogen in this compound.",
+    "keyAnswer": "Think about the orbitals holding the lone pairs. The alcohol O is sp3 hybridized; its protonated form (an oxonium) has pKa ~ −2. The nitrile N is sp hybridized: its lone pair is in an orbital with 50% s-character, held tightly near the nucleus and less available, and the protonated nitrile (nitrilium) has pKa ~ −12. The weaker the conjugate acid, the stronger the base, so the O is ~10^10 more basic.",
+    "rubric": [
+      "Identifies the O as sp3 and the nitrile N as sp hybridized",
+      "Explains that more s-character (sp N) holds the lone pair closer to the nucleus, making it less basic",
+      "Compares conjugate acids: protonated alcohol pKa ~ −2 vs protonated nitrile ~ −12",
+      "Concludes O is protonated because its conjugate acid is weaker (more stable)"
+    ],
+    "explanation": "Free response converted to explain with a rubric; the key's answer is handwritten (\"orbitals!\", pKa ~ −2 sp3 vs pKa ~ −12 sp)."
+  },
+  {
+    "id": "pq1key-p6-q8a",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "equilibrium",
+      "pka"
+    ],
+    "points": 6,
+    "source": "PracticeQuiz1Key p6 Q8A",
+    "group": "PracticeQuiz1Key Q8 mandelonitrile",
+    "difficulty": 2,
+    "type": "pick_faster",
+    "prompt": "Mandelonitrile (OH pKa 10.8) can release HCN (pKa 9.2) and benzaldehyde. Which side of the equilibrium is favored?",
+    "options": [
+      {
+        "id": "left",
+        "smiles": "N#CC(O)c1ccccc1",
+        "text": "Left side: mandelonitrile"
+      },
+      {
+        "id": "right",
+        "smiles": "O=Cc1ccccc1.C#N",
+        "text": "Right side: benzaldehyde + HCN"
+      }
+    ],
+    "correct": "left",
+    "explanation": "The key circles mandelonitrile, labeling it the weaker acid (pKa 10.8 vs 9.2 for HCN); the side with the weaker acid is favored, so the left side is favored."
+  },
+  {
+    "id": "pq1key-p6-q8b",
+    "exam": 1,
+    "topic": [
+      "acid-base",
+      "acidity",
+      "induction"
+    ],
+    "points": 6,
+    "source": "PracticeQuiz1Key p6 Q8B",
+    "group": "PracticeQuiz1Key Q8 mandelonitrile",
+    "difficulty": 2,
+    "type": "explain",
+    "prompt": "Why is the hydroxyl proton of mandelonitrile so acidic (pKa 10.8) compared with methanol (pKa 16)?",
+    "keyAnswer": "Compare the conjugate bases: PhCH(C≡N)O⁻ vs CH3O⁻. In mandelonitrile the alkoxide is stabilized by induction: the electron-withdrawing nitrile (and the phenyl) on the carbon bearing O⁻ pull electron density away from the anion. There is NO resonance: the O is sp3 hybridized and the charge cannot delocalize into the C≡N or the ring. Methoxide has no such withdrawing groups, so methanol is the weaker acid.",
+    "rubric": [
+      "Compares the two conjugate bases (alkoxides)",
+      "Attributes the extra stability to inductive withdrawal by the C≡N (and phenyl) group",
+      "States that resonance is NOT involved (O is sp3; the charge is not delocalized)",
+      "Concludes the more stabilized anion means the stronger acid (lower pKa)"
+    ],
+    "explanation": "Free response converted to explain with a rubric. Key: \"anion stabilized by induction. No resonance!! O is sp3 hybridized.\""
+  }
+]

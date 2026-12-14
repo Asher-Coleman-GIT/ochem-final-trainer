@@ -1,0 +1,192 @@
+[
+  {
+    "id": "q1key-p3-q2a",
+    "exam": 1,
+    "topic": [
+      "hybridization",
+      "allene"
+    ],
+    "points": 4,
+    "source": "Quiz_1_KEY p3 Q2A",
+    "group": "Quiz_1_KEY Q2 allene",
+    "difficulty": 1,
+    "type": "classify",
+    "prompt": "Allene (H2C=C=CH2) is an unusual molecule. Give the hybridization of each carbon atom (left to right).",
+    "smiles": [
+      "C=C=C"
+    ],
+    "items": [
+      {
+        "id": "c1",
+        "label": "Terminal carbon C1 (CH2)",
+        "choices": [
+          "sp",
+          "sp2",
+          "sp3"
+        ],
+        "correct": "sp2"
+      },
+      {
+        "id": "c2",
+        "label": "Central carbon C2",
+        "choices": [
+          "sp",
+          "sp2",
+          "sp3"
+        ],
+        "correct": "sp"
+      },
+      {
+        "id": "c3",
+        "label": "Terminal carbon C3 (CH2)",
+        "choices": [
+          "sp",
+          "sp2",
+          "sp3"
+        ],
+        "correct": "sp2"
+      }
+    ],
+    "explanation": "Each terminal CH2 carbon has three σ bonds and one π bond: sp2. The central carbon has two σ bonds and two π bonds: sp."
+  },
+  {
+    "id": "q1key-p3-q2b",
+    "exam": 1,
+    "topic": [
+      "hybridization",
+      "allene",
+      "mo-theory"
+    ],
+    "points": 4,
+    "source": "Quiz_1_KEY p3 Q2B",
+    "group": "Quiz_1_KEY Q2 allene",
+    "difficulty": 3,
+    "type": "explain",
+    "prompt": "Using π-orbitals, explain why the two sets of hydrogens in allene are perpendicular to each other.",
+    "keyAnswer": "The central carbon is sp hybridized, leaving two unhybridized p orbitals (2py and 2pz) at 90° to each other. One forms a π bond (πy) with the 2p orbital of one terminal carbon; the other forms a π bond (πz) with the other terminal carbon, so the two π bonds are perpendicular. Each terminal carbon is sp2: its two H atoms lie in the trigonal plane perpendicular to that carbon's p orbital. The πy carbon's H atoms therefore lie perpendicular to the viewing plane and the πz carbon's H atoms lie in it, so the two CH2 planes are perpendicular.",
+    "rubric": [
+      "Central carbon is sp with two perpendicular unhybridized p orbitals (py, pz)",
+      "Each p orbital forms a separate π bond with a different terminal carbon, so the two π bonds are perpendicular",
+      "Terminal carbons are sp2, with their H atoms in a plane perpendicular to their own p orbital",
+      "Concludes the two H–C–H planes are therefore perpendicular"
+    ],
+    "explanation": "Free-response orbital drawing converted to explain with a rubric."
+  },
+  {
+    "id": "q1key-p6-q4",
+    "exam": 1,
+    "topic": [
+      "aromaticity",
+      "stability",
+      "conjugation"
+    ],
+    "points": 8,
+    "source": "Quiz_1_KEY p6 Q4",
+    "difficulty": 1,
+    "type": "rank",
+    "prompt": "Rank these structures in order of stability.",
+    "items": [
+      {
+        "id": "c14",
+        "smiles": "C1=CCC=CC1",
+        "text": "cyclohexa-1,4-diene"
+      },
+      {
+        "id": "chx",
+        "smiles": "C1=CCCCC1",
+        "text": "cyclohexene"
+      },
+      {
+        "id": "bz",
+        "smiles": "c1ccccc1",
+        "text": "benzene"
+      },
+      {
+        "id": "c13",
+        "smiles": "C1=CC=CCC1",
+        "text": "cyclohexa-1,3-diene"
+      }
+    ],
+    "correctOrder": [
+      "bz",
+      "c13",
+      "c14",
+      "chx"
+    ],
+    "direction": "most stable first",
+    "explanation": "Key (1 = least, 4 = most stable): cyclohexene 1, cyclohexa-1,4-diene 2, cyclohexa-1,3-diene 3, benzene 4. Benzene is aromatic (cyclic, all 2p orbitals conjugated, 4n+2 = 6 π electrons). In the 1,3-diene the four 2p orbitals are conjugated; in the 1,4-diene they are insulated by sp3 carbons (not conjugated); cyclohexene has only one π bond."
+  },
+  {
+    "id": "pq1key-p3-q4",
+    "exam": 1,
+    "topic": [
+      "functional-groups"
+    ],
+    "points": 10,
+    "source": "PracticeQuiz1Key p3 Q4",
+    "difficulty": 1,
+    "type": "classify",
+    "prompt": "Amoxicillin is a common β-lactam antibiotic. Identify the functional groups indicated.",
+    "smiles": [
+      "CC1(C)S[C@@H]2[C@H](NC(=O)[C@H](N)c3ccc(O)cc3)C(=O)N2[C@H]1C(=O)O"
+    ],
+    "items": [
+      {
+        "id": "phenol",
+        "label": "HO– on the benzene ring",
+        "choices": [
+          "Alcohol",
+          "Phenol",
+          "Ether",
+          "Carboxylic acid"
+        ],
+        "correct": "Phenol"
+      },
+      {
+        "id": "amine",
+        "label": "–NH2 on the carbon next to the benzene ring",
+        "choices": [
+          "Primary (1°) amine",
+          "Secondary (2°) amine",
+          "Amide",
+          "Imine"
+        ],
+        "correct": "Primary (1°) amine"
+      },
+      {
+        "id": "sulfide",
+        "label": "The S atom in the five-membered ring",
+        "choices": [
+          "Thiol",
+          "Sulfide (thioether)",
+          "Sulfone",
+          "Thioester"
+        ],
+        "correct": "Sulfide (thioether)"
+      },
+      {
+        "id": "lactam",
+        "label": "The C(=O)–N in the four-membered ring",
+        "choices": [
+          "Lactone",
+          "Lactam (cyclic amide)",
+          "Ketone",
+          "Imide"
+        ],
+        "correct": "Lactam (cyclic amide)"
+      },
+      {
+        "id": "acid",
+        "label": "–C(=O)OH on the five-membered ring",
+        "choices": [
+          "Ester",
+          "Aldehyde",
+          "Carboxylic acid",
+          "Ketone"
+        ],
+        "correct": "Carboxylic acid"
+      }
+    ],
+    "explanation": "Key labels: phenol, 1° amine, sulfide, lactam, carboxylic acid. (The side-chain C(=O)–NH is a secondary amide; the key did not label it.) Converted from \"label the arrows\" to dropdowns."
+  }
+]

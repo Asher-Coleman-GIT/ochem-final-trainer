@@ -1,0 +1,468 @@
+[
+  {
+    "id": "q1key-p4-q2a",
+    "exam": 1,
+    "topic": [
+      "mo-theory",
+      "allyl",
+      "nodes"
+    ],
+    "points": 10,
+    "source": "Quiz_1_KEY p4 Q2A",
+    "group": "Quiz_1_KEY Q2 allyl cation FMOs",
+    "difficulty": 2,
+    "type": "classify",
+    "prompt": "The allylic cation (CH2=CH–CH2⁺). Build its π molecular orbitals from 3 × carbon 2p atomic orbitals (ψ1 lowest energy, ψ3 highest), then answer.",
+    "smiles": [
+      "C=C[CH2+]"
+    ],
+    "items": [
+      {
+        "id": "nodes1",
+        "label": "Number of nodes in ψ1",
+        "choices": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct": "0"
+      },
+      {
+        "id": "nodes2",
+        "label": "Number of nodes in ψ2",
+        "choices": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct": "1"
+      },
+      {
+        "id": "nodes3",
+        "label": "Number of nodes in ψ3",
+        "choices": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct": "2"
+      },
+      {
+        "id": "c2",
+        "label": "In ψ2, the central carbon's 2p contribution is",
+        "choices": [
+          "zero (the node passes through C2)",
+          "the largest of the three",
+          "equal to each terminal carbon"
+        ],
+        "correct": "zero (the node passes through C2)"
+      },
+      {
+        "id": "elec",
+        "label": "Number of π electrons in the allyl cation",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": "2"
+      }
+    ],
+    "explanation": "Three 2p AOs combine to give three π MOs: ψ1 (all in phase, 0 nodes), ψ2 (1 node through the central carbon, so only the terminal carbons contribute, with opposite phases), ψ3 (2 nodes, alternating phases). The cation has only 2 π electrons (one 2p orbital is empty), which fill ψ1. The sp2-derived σ/σ* orbitals are too low/high in energy to be frontier orbitals. (Original asked to draw the FMOs on an energy diagram; converted to node/occupancy dropdowns.)"
+  },
+  {
+    "id": "q1key-p4-q2b",
+    "exam": 1,
+    "topic": [
+      "mo-theory",
+      "allyl",
+      "homo-lumo"
+    ],
+    "points": 10,
+    "source": "Quiz_1_KEY p4 Q2B",
+    "group": "Quiz_1_KEY Q2 allyl cation FMOs",
+    "difficulty": 1,
+    "type": "classify",
+    "prompt": "For the allylic cation, identify the highest occupied molecular orbital (HOMO) and the lowest unoccupied molecular orbital (LUMO).",
+    "smiles": [
+      "C=C[CH2+]"
+    ],
+    "items": [
+      {
+        "id": "homo",
+        "label": "HOMO",
+        "choices": [
+          "ψ1",
+          "ψ2",
+          "ψ3"
+        ],
+        "correct": "ψ1"
+      },
+      {
+        "id": "lumo",
+        "label": "LUMO",
+        "choices": [
+          "ψ1",
+          "ψ2",
+          "ψ3"
+        ],
+        "correct": "ψ2"
+      }
+    ],
+    "explanation": "With 2 π electrons, only ψ1 is filled, so ψ1 is the HOMO and ψ2 (1 node, density on the terminal carbons) is the LUMO. This is why electrophilic (+) character appears at the two end carbons."
+  },
+  {
+    "id": "q1key-p7-q6",
+    "exam": 1,
+    "topic": [
+      "mo-theory",
+      "orbitals"
+    ],
+    "points": 12,
+    "source": "Quiz_1_KEY p7 Q6",
+    "difficulty": 1,
+    "type": "classify",
+    "prompt": "Match each orbital cartoon (described in words) with the correct orbital label (σ, σ*, π, π*).",
+    "items": [
+      {
+        "id": "side-in",
+        "label": "Two p orbitals side by side, parallel, with matching phases on the same side (shaded lobes both up)",
+        "choices": [
+          "σ",
+          "σ*",
+          "π",
+          "π*"
+        ],
+        "correct": "π"
+      },
+      {
+        "id": "end-in",
+        "label": "Two lobes overlapping end-on along the bond axis, same phase, merging into one large lobe between the nuclei",
+        "choices": [
+          "σ",
+          "σ*",
+          "π",
+          "π*"
+        ],
+        "correct": "σ"
+      },
+      {
+        "id": "side-out",
+        "label": "Two p orbitals side by side, parallel, with opposite phases on the same side (one shaded lobe up, the other down)",
+        "choices": [
+          "σ",
+          "σ*",
+          "π",
+          "π*"
+        ],
+        "correct": "π*"
+      },
+      {
+        "id": "end-out",
+        "label": "Two lobes pointing at each other along the bond axis with opposite phases facing (node between the nuclei)",
+        "choices": [
+          "σ",
+          "σ*",
+          "π",
+          "π*"
+        ],
+        "correct": "σ*"
+      }
+    ],
+    "explanation": "End-on (head-to-head) overlap makes σ (in phase, constructive) and σ* (out of phase, node between nuclei). Side-by-side overlap of parallel p orbitals makes π (in phase) and π* (out of phase, node between nuclei). Original was a draw-a-line matching of pictures; the pictures are described in words here."
+  },
+  {
+    "id": "pq1key-p2-q1-hybrid",
+    "exam": 1,
+    "topic": [
+      "resonance",
+      "enamine",
+      "nucleophilicity"
+    ],
+    "points": 5,
+    "source": "PracticeQuiz1Key p2 Q1",
+    "group": "PracticeQuiz1Key Q1 enamine resonance",
+    "difficulty": 2,
+    "type": "click_atom",
+    "prompt": "For this enamine (1-(dimethylamino)cyclohexa-1,3-diene), draw all important resonance structures and the resonance hybrid. In the hybrid, which ring carbons carry partial negative charge (δ−)? Tap every one.",
+    "smiles": "[CH3:7][N:1]([CH3:8])[C:2]1=[CH:3][CH:4]=[CH:5][CH2:6][CH2:9]1",
+    "correct": [
+      3,
+      5
+    ],
+    "mode": "all",
+    "explanation": "The N lone pair pushes into C1=C2, giving an iminium (N⁺=C1) with a carbanion at C2; that carbanion can push into C3=C4, moving the negative charge to C4. Hybrid: δ+ on N, δ− on C2 and C4. In the HOMO there is more electron density on these δ− carbons. Converted from \"draw all resonance structures and the hybrid\" to tapping the δ− carbons."
+  },
+  {
+    "id": "pq1key-p2-q1-contrib",
+    "exam": 1,
+    "topic": [
+      "resonance",
+      "enamine"
+    ],
+    "points": 5,
+    "source": "PracticeQuiz1Key p2 Q1",
+    "group": "PracticeQuiz1Key Q1 enamine resonance",
+    "difficulty": 2,
+    "type": "pick_product",
+    "prompt": "Which ONE of the following is a valid resonance contributor of this enamine? (The others move hydrogen atoms or σ bonds, so they are isomers, not resonance structures.)",
+    "reactant": "CN(C)C1=CC=CCC1",
+    "reagents": "resonance (push electrons only; atoms stay put)",
+    "options": [
+      {
+        "id": "c4",
+        "smiles": "C[N+](C)=C1C=C[CH-]CC1"
+      },
+      {
+        "id": "c3",
+        "smiles": "C[N+](C)=C1C[CH-]C=CC1"
+      },
+      {
+        "id": "c5",
+        "smiles": "C[N+](C)=C1C=CC[CH-]C1"
+      },
+      {
+        "id": "iso",
+        "smiles": "CN(C)C1=CCC=CC1"
+      }
+    ],
+    "correct": "c4",
+    "explanation": "Key: N lone pair → C1=N⁺ with C2⁻; then C2⁻ → C2=C3 with the charge pushed to C4 (the structure with N⁺=C1, C2=C3 and C4⁻). The other options change where H atoms are (carbanion at C3 or C5, or a 1,4-diene), so they are not resonance forms. Converted from \"draw all resonance structures\" to multiple choice; distractors are generated."
+  },
+  {
+    "id": "pq1key-p2-q2a",
+    "exam": 1,
+    "topic": [
+      "resonance",
+      "enamine",
+      "nucleophilicity"
+    ],
+    "points": 5,
+    "source": "PracticeQuiz1Key p2 Q2A",
+    "group": "PracticeQuiz1Key Q2 enamine nucleophilicity",
+    "difficulty": 2,
+    "type": "pick_faster",
+    "prompt": "Which enamine will react faster as a nucleophile with an electrophile X⁺?",
+    "options": [
+      {
+        "id": "e1",
+        "smiles": "CN(C)C1=CC=CCC1",
+        "text": "Enamine 1 (no OMe)"
+      },
+      {
+        "id": "e2",
+        "smiles": "CN(C)C1=CC(OC)=CCC1",
+        "text": "Enamine 2 (3-OMe)"
+      }
+    ],
+    "correct": "e2",
+    "explanation": "The OMe oxygen is π-donating: its lone pair pushes into the C3=C4 π bond, placing additional negative charge on C4, which is already δ− from the enamine N. More electron-rich = more reactive, so enamine 2 is the faster nucleophile."
+  },
+  {
+    "id": "pq1key-p2-q2b",
+    "exam": 1,
+    "topic": [
+      "resonance",
+      "enamine",
+      "nucleophilicity"
+    ],
+    "points": 5,
+    "source": "PracticeQuiz1Key p2 Q2B",
+    "group": "PracticeQuiz1Key Q2 enamine nucleophilicity",
+    "difficulty": 3,
+    "type": "click_atom",
+    "needs_review": true,
+    "prompt": "For enamine 2 (1-(dimethylamino)-3-methoxycyclohexa-1,3-diene), predict which carbon X⁺ will bond to. Tap it.",
+    "smiles": "[CH3:9][N:1]([CH3:10])[C:2]1=[CH:3][C:4]([O:7][CH3:8])=[CH:5][CH2:6][CH2:11]1",
+    "correct": [
+      5
+    ],
+    "mode": "any",
+    "explanation": "Combine the two resonance donors: N pushes charge to C2 and (through the diene) to C4; the OMe lone pair pushes into C3=C4 and also puts charge on C4. C4 (next to the OMe-bearing carbon, away from N) is δ− from both donors, and the key's handwritten product shows X bonded there. Converted from \"draw the product\" to tapping the carbon that bonds to X⁺."
+  },
+  {
+    "id": "pq1key-p4-q5-mo",
+    "exam": 1,
+    "topic": [
+      "mo-theory",
+      "carbonyl",
+      "homo-lumo",
+      "nodes"
+    ],
+    "points": 9,
+    "source": "PracticeQuiz1Key p4 Q5",
+    "group": "PracticeQuiz1Key Q5 C=O MO diagram",
+    "difficulty": 2,
+    "type": "classify",
+    "prompt": "For acetone's C=O, four orbitals come from mixing C and O sp2 orbitals (two) and C and O 2p orbitals (two). Label them from lowest to highest energy, identify the HOMO/LUMO among these four, and give the number of nodes for each.",
+    "smiles": [
+      "CC(C)=O"
+    ],
+    "items": [
+      {
+        "id": "e1",
+        "label": "Orbital 1 (lowest energy)",
+        "choices": [
+          "σ",
+          "π",
+          "π*",
+          "σ*"
+        ],
+        "correct": "σ"
+      },
+      {
+        "id": "e2",
+        "label": "Orbital 2",
+        "choices": [
+          "σ",
+          "π",
+          "π*",
+          "σ*"
+        ],
+        "correct": "π"
+      },
+      {
+        "id": "e3",
+        "label": "Orbital 3",
+        "choices": [
+          "σ",
+          "π",
+          "π*",
+          "σ*"
+        ],
+        "correct": "π*"
+      },
+      {
+        "id": "e4",
+        "label": "Orbital 4 (highest energy)",
+        "choices": [
+          "σ",
+          "π",
+          "π*",
+          "σ*"
+        ],
+        "correct": "σ*"
+      },
+      {
+        "id": "homo",
+        "label": "HOMO (of these four)",
+        "choices": [
+          "σ",
+          "π",
+          "π*",
+          "σ*"
+        ],
+        "correct": "π"
+      },
+      {
+        "id": "lumo",
+        "label": "LUMO",
+        "choices": [
+          "σ",
+          "π",
+          "π*",
+          "σ*"
+        ],
+        "correct": "π*"
+      },
+      {
+        "id": "n-s",
+        "label": "Nodes (between C and O) in σ",
+        "choices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "correct": "0"
+      },
+      {
+        "id": "n-p",
+        "label": "Nodes (between C and O) in π",
+        "choices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "correct": "0"
+      },
+      {
+        "id": "n-ps",
+        "label": "Nodes (between C and O) in π*",
+        "choices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "correct": "1"
+      },
+      {
+        "id": "n-ss",
+        "label": "Nodes (between C and O) in σ*",
+        "choices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "correct": "1"
+      }
+    ],
+    "explanation": "Energy order σ < π < π* < σ*; with 4 electrons σ and π are filled, so (among these four) π is the HOMO and π* the LUMO. The key counts nodes between the nuclei: σ 0, π 0, π* 1, σ* 1 (the nodal plane that contains the bond axis in π/π* is not counted in this course's convention). The pictorial part of the question (drawing each orbital) is not graded here."
+  },
+  {
+    "id": "pq1key-p4-q5-oxocarb",
+    "exam": 1,
+    "topic": [
+      "mo-theory",
+      "carbonyl",
+      "resonance",
+      "protonation-site"
+    ],
+    "points": 4,
+    "source": "PracticeQuiz1Key p4 Q5 (A or B)",
+    "group": "PracticeQuiz1Key Q5 C=O MO diagram",
+    "difficulty": 2,
+    "type": "pick_faster",
+    "prompt": "The carbonyl oxygen lone pairs (non-bonding electrons) lie in energy between the π and π* orbitals. If a carbonyl reacts with acid to give an oxocarbenium ion, which depiction is more accurate?",
+    "options": [
+      {
+        "id": "A",
+        "smiles": "C[C+](C)O",
+        "text": "Positive charge on carbon (carbocation, C–OH)"
+      },
+      {
+        "id": "B",
+        "smiles": "CC(C)=[OH+]",
+        "text": "Positive charge on oxygen (C=OH⁺)"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Key answer: B. The non-bonding lone pairs are the true HOMO, and they react with the LUMO of H⁺, so the proton bonds to O while the C=O π bond stays intact. In B the O is ⊕ but every atom has a filled octet."
+  },
+  {
+    "id": "pq1key-p4-q5-explain",
+    "exam": 1,
+    "topic": [
+      "mo-theory",
+      "carbonyl",
+      "homo-lumo"
+    ],
+    "points": 5,
+    "source": "PracticeQuiz1Key p4 Q5 (explain)",
+    "group": "PracticeQuiz1Key Q5 C=O MO diagram",
+    "difficulty": 2,
+    "type": "explain",
+    "prompt": "Briefly explain your choice of depiction (A: + on carbon, or B: + on oxygen) for the protonated carbonyl.",
+    "keyAnswer": "The oxygen lone pairs (n) are higher in energy than the C=O π orbital, so they are the HOMO. They react with the LUMO of H⁺: the proton adds to an O lone pair and the π bond is untouched, giving C=O⁺–H (B). In B, O is ⊕ but has a full octet and every atom has an octet; A has a 6-electron carbocation.",
+    "rubric": [
+      "Identifies the O lone pairs (non-bonding electrons) as the HOMO",
+      "States that the HOMO reacts with the LUMO of H⁺ (proton adds to a lone pair, not the π bond)",
+      "Notes that in B every atom has a full octet even though O carries the + charge",
+      "Chooses B"
+    ],
+    "explanation": "Free response converted to explain with a rubric; the key's answer is handwritten."
+  }
+]
