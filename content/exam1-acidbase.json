@@ -14,7 +14,7 @@
     "type": "pick_product",
     "prompt": "What is the strongest base that is present after methyllithium (CH3–Li) is treated with water?",
     "reactant": "C[Li].O",
-    "reagents": "CH3Li + H2O; which species is the strongest base present afterward?",
+    "reagents": "H2O",
     "options": [
       {
         "id": "a",
@@ -161,12 +161,13 @@
     "difficulty": 2,
     "type": "click_atom",
     "prompt": "In the following series of compounds, choose the strongest base (series 4: 2,2,6,6-tetramethylpiperidide, amide (NH2⁻), diisopropylamide). Tap its basic atom.",
+    "needs_review": true,
     "smiles": "[CH3:1][C:2]1([CH3:3])[CH2:4][CH2:5][CH2:6][C:7]([CH3:8])([CH3:9])[N-:10]1.[NH2-:11].[CH3:12][CH:13]([CH3:14])[N-:15][CH:16]([CH3:17])[CH3:18]",
     "correct": [
       10
     ],
     "mode": "any",
-    "explanation": "All are sp3 N anions with no resonance, so only induction differs. The tetramethylpiperidide anion has the most C–C bonds flanking N (four methyls on the two α-carbons), releasing the most electron density toward the anion and making it the least stable, strongest base. (Circle-the-compound converted to tapping its basic atom.)"
+    "explanation": "All are sp3 N anions with no resonance, so only induction differs. The tetramethylpiperidide anion has the most C–C bonds flanking N (four methyls on the two α-carbons), releasing the most electron density toward the anion and making it the least stable, strongest base. NEEDS REVIEW: the course pKa sheet (PracticeQuiz1Key p7) conflicts with this key, listing NaNH2 at 38 vs LDA at 36 (literature: TMP–H ~37, NH3 ~38–41), which makes NH2⁻ at least as strong a base as the dialkylamides. (Circle-the-compound converted to tapping its basic atom.)"
   },
   {
     "id": "q1key-p6-q5a",
