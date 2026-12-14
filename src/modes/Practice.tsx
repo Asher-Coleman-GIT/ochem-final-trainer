@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { Problem } from '../engine/types';
 import type { Store } from '../App';
 import QuestionView from './QuestionView';
 import ProblemMeta, { TYPE_LABELS, examLabel } from './ProblemMeta';
+import { firstAttemptRecorder } from './store';
 
 const EXAMS: Problem['exam'][] = [1, 2, 3, 'final'];
 
@@ -14,6 +15,9 @@ export default function Practice({ problems, store }: { problems: Problem[]; sto
   const [idx, setIdx] = useState(0);
   const [attempt, setAttempt] = useState(0);
   const [graded, setGraded] = useState(false);
+  // A "view" changes on every navigation / filter change, not on Try again.
+  const [view, setView] = useState(0);
+  const shouldRecord = useRef(firstAttemptRecorder()).current;
 
   const topics = useMemo(() => [...new Set(problems.flatMap((p) => p.topic))].sort(), [problems]);
   const types = useMemo(() => [...new Set(problems.map((p) => p.type))].sort(), [problems]);
@@ -22,8 +26,8 @@ export default function Practice({ problems, store }: { problems: Problem[]; sto
     (topic === 'all' || p.topic.includes(topic)) &&
     (type === 'all' || p.type === type)), [problems, exam, topic, type]);
 
-  const go = (i: number) => { setIdx(((i % list.length) + list.length) % list.length); setAttempt((a) => a + 1); setGraded(false); };
-  const onFilter = (set: (v: string) => void) => (e: React.ChangeEvent<HTMLSelectElement>) => { set(e.target.value); setIdx(0); setGraded(false); };
+  const go = (i: number) => { setIdx(((i % list.length) + list.length) % list.length); setAttempt((a) => a + 1); setView((v) => v + 1); setGraded(false); };
+  const onFilter = (set: (v: string) => void) => (e: React.ChangeEvent<HTMLSelectElement>) => { set(e.target.value); setIdx(0); setView((v) => v + 1); setGraded(false); };
 
   const p = list[Math.min(idx, list.length - 1)];
   return (
@@ -66,11 +70,12 @@ export default function Practice({ problems, store }: { problems: Problem[]; sto
               key={`${p.id}#${attempt}`}
               problem={p}
               showFeedback
-              onGraded={(r) => { store.record(p.id, r.score); setGraded(true); }}
+              onGraded={(r) => { if (shouldRecord(`${p.id}@${view}`)) store.record(p.id, r.score); setGraded(true); }}
             />
             {graded && (
               <div className="row">
-                <button className="btn" onClick={() => { setAttempt((a) => a + 1); setGraded(false); }}>Try again</button>
+                <button className="btn" title="Retries are for practice; only your first attempt is recorded for Review." onClick={() => { setAttempt((a) => a + 1); setGraded(false); }}>Try again</button>
+                <span className="muted" style={{ fontSize: 13 }}>Only the first attempt counts toward Review.</span>
                 <button className="btn primary" onClick={() => go(idx + 1)}>Next problem ›</button>
               </div>
             )}

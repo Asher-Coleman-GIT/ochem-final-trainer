@@ -108,3 +108,17 @@ export function isEligible(p: Problem, flags: Record<string, Flag>): boolean {
   if (f === 'flagged') return false;
   return !p.needs_review || f === 'approved';
 }
+
+/**
+ * Practice records only the first graded attempt of each problem view: after the key has been shown,
+ * "Try again" is for practice and must not count as a (full-credit) attempt or promote the Leitner box.
+ * Returns a gate: call it with a key that changes on every navigation (e.g. `${id}@${viewNo}`).
+ */
+export function firstAttemptRecorder(): (viewKey: string) => boolean {
+  let last: string | null = null;
+  return (viewKey) => {
+    if (viewKey === last) return false;
+    last = viewKey;
+    return true;
+  };
+}

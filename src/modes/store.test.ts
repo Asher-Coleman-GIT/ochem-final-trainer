@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { STORAGE_KEY, defaultState, dueForReview, loadState, recordAttempt, saveState, topicAccuracy, isEligible } from './store';
+import { firstAttemptRecorder } from './store';
 import type { Problem } from '../engine/types';
 
 class MemStorage {
@@ -121,5 +122,18 @@ describe('isEligible', () => {
     expect(isEligible(p({}), { x: 'flagged' })).toBe(false);
     expect(isEligible(p({ needs_review: true }), {})).toBe(false);
     expect(isEligible(p({ needs_review: true }), { x: 'approved' })).toBe(true);
+  });
+});
+
+// I8: Practice "Try again" must not record a second (full-credit, key already seen) attempt.
+describe('firstAttemptRecorder', () => {
+  it('records only the first graded attempt per problem view', () => {
+    const shouldRecord = firstAttemptRecorder();
+    expect(shouldRecord('p1@1')).toBe(true);
+    expect(shouldRecord('p1@1')).toBe(false); // Try again, same view
+    expect(shouldRecord('p1@1')).toBe(false);
+    expect(shouldRecord('p2@2')).toBe(true); // navigated to another problem
+    expect(shouldRecord('p1@3')).toBe(true); // came back to p1: a new view
+    expect(shouldRecord('p1@3')).toBe(false);
   });
 });
