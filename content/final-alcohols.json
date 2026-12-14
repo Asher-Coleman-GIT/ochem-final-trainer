@@ -1,0 +1,1966 @@
+[
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 4,
+    "id": "final-alcohols-tscl-mech",
+    "topic": [
+      "alcohols",
+      "tosylate",
+      "leaving-group",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p6 TsCl/pyridine tosylation",
+    "group": "ALL_REACTIONS_ANSWERS p6 TsCl pyridine",
+    "difficulty": 1,
+    "prompt": "Cyclohexylmethanol is treated with TsCl in pyridine. Push arrows for formation of the tosylate (pyridine is the base).",
+    "steps": [
+      {
+        "smiles": "[H:9][O:8][CH2:1][CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[Cl:30][S:20](=[O:21])(=[O:22])[c:23]9[cH:24][cH:25][c:26]([CH3:27])[cH:28][cH:29]9.[n:40]1[cH:41][cH:42][cH:43][cH:44][cH:45]1",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                20
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                20,
+                30
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "O attacks S, Cl⁻ leaves",
+        "hint": "The alcohol oxygen is the nucleophile; it attacks sulfur and chloride leaves."
+      },
+      {
+        "smiles": "[H:9][O+:8]([CH2:1][CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1)[S:20](=[O:21])(=[O:22])[c:23]9[cH:24][cH:25][c:26]([CH3:27])[cH:28][cH:29]9.[Cl-:30].[n:40]1[cH:41][cH:42][cH:43][cH:44][cH:45]1",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 40
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                40,
+                9
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                8,
+                9
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "deprotonation by pyridine",
+        "hint": "Pyridine removes the proton from the oxonium ion."
+      },
+      {
+        "smiles": "[O:8]([CH2:1][CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1)[S:20](=[O:21])(=[O:22])[c:23]9[cH:24][cH:25][c:26]([CH3:27])[cH:28][cH:29]9.[Cl-:30].[H:9][n+:40]1[cH:41][cH:42][cH:43][cH:44][cH:45]1",
+        "arrows": []
+      }
+    ],
+    "product": "Cc1ccc(cc1)S(=O)(=O)OCC1CCCCC1",
+    "explanation": "Sheet: TsCl/pyridine converts the OH into OTs. The O lone pair attacks S and displaces Cl⁻; pyridine removes the O–H proton. The C–O bond is not broken, so the carbon keeps its configuration; OH (poor leaving group) becomes OTs (excellent leaving group, the conjugate base of a strong acid)."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alcohols-tscl-pick",
+    "topic": [
+      "alcohols",
+      "tosylate"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p6 TsCl/pyridine tosylation",
+    "group": "ALL_REACTIONS_ANSWERS p6 TsCl pyridine",
+    "difficulty": 1,
+    "prompt": "Choose the product of cyclohexylmethanol with TsCl, pyridine.",
+    "reactant": "OCC1CCCCC1",
+    "reagents": "TsCl, pyridine",
+    "options": [
+      {
+        "id": "ots",
+        "smiles": "Cc1ccc(cc1)S(=O)(=O)OCC1CCCCC1",
+        "text": "cyclohexylmethyl tosylate (R–O–Ts)"
+      },
+      {
+        "id": "cl",
+        "smiles": "ClCC1CCCCC1",
+        "text": "(chloromethyl)cyclohexane"
+      },
+      {
+        "id": "sulfone",
+        "smiles": "Cc1ccc(cc1)S(=O)(=O)CC1CCCCC1",
+        "text": "cyclohexylmethyl p-tolyl sulfone (C–S bond)"
+      },
+      {
+        "id": "alk",
+        "smiles": "C=C1CCCCC1",
+        "text": "methylenecyclohexane"
+      }
+    ],
+    "correct": "ots",
+    "explanation": "The alcohol O attacks sulfur and Cl⁻ leaves: the O–S bond forms and the C–O bond is untouched, giving the tosylate. Chloride is too weak a nucleophile here and pyridine is too weak a base for elimination."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 2,
+    "id": "final-alcohols-e2-primary-mech",
+    "topic": [
+      "alcohols",
+      "e2",
+      "tosylate",
+      "bulky-base",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p6 KOtBu E2 (cyclohexylmethyl tosylate)",
+    "group": "ALL_REACTIONS_ANSWERS p6 KOtBu E2 primary tosylate",
+    "difficulty": 1,
+    "prompt": "Cyclohexylmethyl tosylate is treated with KOtBu in tBuOH. Push arrows for the E2 elimination.",
+    "steps": [
+      {
+        "smiles": "[CH2:1]([O:8][S:20](=[O:21])(=[O:22])[c:23]9[cH:24][cH:25][c:26]([CH3:27])[cH:28][cH:29]9)[C:2]1([H:10])[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[O-:40][C:41]([CH3:42])([CH3:43])[CH3:44]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 40
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                40,
+                10
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                10
+              ]
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "E2 (concerted)",
+        "hint": "tert-Butoxide removes the β-H on the ring CH while the C–H electrons form the π bond and TsO⁻ leaves, all in one step."
+      },
+      {
+        "smiles": "[CH2:1]=[C:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[O-:8][S:20](=[O:21])(=[O:22])[c:23]9[cH:24][cH:25][c:26]([CH3:27])[cH:28][cH:29]9.[H:10][O:40][C:41]([CH3:42])([CH3:43])[CH3:44]",
+        "arrows": []
+      }
+    ],
+    "product": "C=C1CCCCC1",
+    "explanation": "Sheet: E2. KOtBu is a strong, bulky base and a poor nucleophile, so even this primary tosylate eliminates rather than substitutes. The only β-H is on the ring carbon; removing it gives methylenecyclohexane in one concerted step."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alcohols-e2-primary-pick",
+    "topic": [
+      "alcohols",
+      "e2",
+      "tosylate",
+      "bulky-base"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p6 KOtBu E2 (cyclohexylmethyl tosylate)",
+    "group": "ALL_REACTIONS_ANSWERS p6 KOtBu E2 primary tosylate",
+    "difficulty": 1,
+    "prompt": "Choose the major product of cyclohexylmethyl tosylate with KOtBu, tBuOH.",
+    "reactant": "Cc1ccc(cc1)S(=O)(=O)OCC1CCCCC1",
+    "reagents": "KOtBu, tBuOH",
+    "options": [
+      {
+        "id": "exo",
+        "smiles": "C=C1CCCCC1",
+        "text": "methylenecyclohexane"
+      },
+      {
+        "id": "endo",
+        "smiles": "CC1=CCCCC1",
+        "text": "1-methylcyclohexene"
+      },
+      {
+        "id": "ether",
+        "smiles": "CC(C)(C)OCC1CCCCC1",
+        "text": "tert-butyl cyclohexylmethyl ether"
+      },
+      {
+        "id": "ol",
+        "smiles": "OCC1CCCCC1",
+        "text": "cyclohexylmethanol"
+      }
+    ],
+    "correct": "exo",
+    "explanation": "Bulky tBuO⁻ cannot reach the carbon for SN2, so it removes the β-H (E2). The only β-H is on the ring CH, so the C=C forms between CH2 and the ring carbon (exocyclic). 1-Methylcyclohexene would require a rearrangement, which E2 does not do."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 4,
+    "id": "final-alcohols-pbr3-mech",
+    "topic": [
+      "alcohols",
+      "pbr3",
+      "sn2",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p6 PBr3 (primary alcohol to bromide)",
+    "group": "ALL_REACTIONS_ANSWERS p6 PBr3",
+    "difficulty": 1,
+    "prompt": "Cyclohexylmethanol is treated with PBr3 in CH2Cl2. Push arrows for the conversion to the alkyl bromide.",
+    "steps": [
+      {
+        "smiles": "[OH:8][CH2:1][CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[P:20]([Br:21])([Br:22])[Br:23]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                20
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                20,
+                21
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 21
+            }
+          }
+        ],
+        "label": "O attacks P, Br⁻ leaves",
+        "hint": "The OH oxygen attacks phosphorus and one bromide leaves; OH becomes a good leaving group."
+      },
+      {
+        "smiles": "[OH+:8]([CH2:1][CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1)[P:20]([Br:22])[Br:23].[Br-:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 21
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                21,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "SN2 by Br⁻",
+        "hint": "Bromide attacks the CH2 carbon from the back side; HOPBr2 leaves."
+      },
+      {
+        "smiles": "[Br:21][CH2:1][CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[OH:8][P:20]([Br:22])[Br:23]",
+        "arrows": []
+      }
+    ],
+    "product": "BrCC1CCCCC1",
+    "explanation": "Sheet: PBr3 converts the primary alcohol into the bromide. O attacks P and displaces Br⁻ (activating the OH), then Br⁻ does SN2 at carbon, expelling HOPBr2. Because the C–Br bond forms by SN2, there is no carbocation and no rearrangement (and inversion at a stereocenter)."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alcohols-pbr3-pick",
+    "topic": [
+      "alcohols",
+      "pbr3",
+      "sn2"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p6 PBr3 (primary alcohol to bromide)",
+    "group": "ALL_REACTIONS_ANSWERS p6 PBr3",
+    "difficulty": 1,
+    "prompt": "Choose the product of cyclohexylmethanol with PBr3, CH2Cl2.",
+    "reactant": "OCC1CCCCC1",
+    "reagents": "PBr3, CH2Cl2",
+    "options": [
+      {
+        "id": "br",
+        "smiles": "BrCC1CCCCC1",
+        "text": "(bromomethyl)cyclohexane"
+      },
+      {
+        "id": "tert",
+        "smiles": "CC1(Br)CCCCC1",
+        "text": "1-bromo-1-methylcyclohexane"
+      },
+      {
+        "id": "ring",
+        "smiles": "BrC1CCCCCC1",
+        "text": "bromocycloheptane"
+      },
+      {
+        "id": "alk",
+        "smiles": "C=C1CCCCC1",
+        "text": "methylenecyclohexane"
+      }
+    ],
+    "correct": "br",
+    "explanation": "PBr3 replaces OH by Br through an SN2 step on the activated alcohol. No carbocation forms, so there is no hydride shift (tertiary bromide) and no ring expansion."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 2,
+    "id": "final-alcohols-e2-hofmann-mech",
+    "topic": [
+      "alcohols",
+      "e2",
+      "hofmann",
+      "bulky-base",
+      "stereochemistry",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p6 KOtBu E2 Hofmann",
+    "group": "ALL_REACTIONS_ANSWERS p6 E2 Hofmann KOtBu",
+    "difficulty": 2,
+    "prompt": "(2R,3S)-3-Phenylbutan-2-yl tosylate is treated with KOtBu in tBuOH. Push arrows for the E2 elimination that gives the major (Hofmann) product.",
+    "steps": [
+      {
+        "smiles": "[H:10][CH2:1][C@@H:2]([O:8][S:20](=[O:21])(=[O:22])[c:23]9[cH:24][cH:25][c:26]([CH3:27])[cH:28][cH:29]9)[C@@H:3]([CH3:4])[c:12]1[cH:13][cH:14][cH:15][cH:16][cH:17]1.[O-:40][C:41]([CH3:42])([CH3:43])[CH3:44]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 40
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                40,
+                10
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                10
+              ]
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "E2 (Hofmann)",
+        "hint": "The bulky base removes the most accessible β-H: one on the CH3 group."
+      },
+      {
+        "smiles": "[CH2:1]=[CH:2][C@@H:3]([CH3:4])[c:12]1[cH:13][cH:14][cH:15][cH:16][cH:17]1.[O-:8][S:20](=[O:21])(=[O:22])[c:23]9[cH:24][cH:25][c:26]([CH3:27])[cH:28][cH:29]9.[H:10][O:40][C:41]([CH3:42])([CH3:43])[CH3:44]",
+        "arrows": []
+      }
+    ],
+    "product": "C=C[C@@H](C)c1ccccc1",
+    "explanation": "Sheet: E2-Hofmann. tert-Butoxide is too bulky to reach the internal β-H (on the carbon bearing Ph and CH3), so it removes a primary H from the CH3 group, giving the less substituted terminal alkene, (R)-3-phenylbut-1-ene. The stereocenter bearing Ph is not involved, so its configuration is unchanged (it is still drawn with the Me on a hash)."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alcohols-e2-hofmann-pick",
+    "topic": [
+      "alcohols",
+      "e2",
+      "hofmann",
+      "bulky-base",
+      "stereochemistry"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p6 KOtBu E2 Hofmann",
+    "group": "ALL_REACTIONS_ANSWERS p6 E2 Hofmann KOtBu",
+    "difficulty": 2,
+    "prompt": "Choose the major product of (2R,3S)-3-phenylbutan-2-yl tosylate with KOtBu, tBuOH.",
+    "reactant": "C[C@@H](OS(=O)(=O)c1ccc(C)cc1)[C@@H](C)c1ccccc1",
+    "reagents": "KOtBu, tBuOH",
+    "options": [
+      {
+        "id": "hof",
+        "smiles": "C=C[C@@H](C)c1ccccc1",
+        "text": "(R)-3-phenylbut-1-ene"
+      },
+      {
+        "id": "hofS",
+        "smiles": "C=C[C@H](C)c1ccccc1",
+        "text": "(S)-3-phenylbut-1-ene"
+      },
+      {
+        "id": "z",
+        "smiles": "C/C=C(/C)c1ccccc1",
+        "text": "(Z)-2-phenylbut-2-ene"
+      },
+      {
+        "id": "e",
+        "smiles": "C/C=C(\\C)c1ccccc1",
+        "text": "(E)-2-phenylbut-2-ene"
+      }
+    ],
+    "correct": "hof",
+    "explanation": "A bulky base gives the Hofmann (less substituted) alkene: the H is removed from the CH3 group. The benzylic stereocenter does not take part, so it keeps its configuration ((R) in the product). The 2-phenylbut-2-enes are the Zaitsev products formed with a small base (NaOH)."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 2,
+    "id": "final-alcohols-e2-zaitsev-mech",
+    "topic": [
+      "alcohols",
+      "e2",
+      "zaitsev",
+      "anti-periplanar",
+      "stereochemistry",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p6 NaOH E2 Zaitsev (anti-periplanar)",
+    "group": "ALL_REACTIONS_ANSWERS p6 E2 Zaitsev NaOH",
+    "difficulty": 3,
+    "prompt": "(2R,3S)-3-Phenylbutan-2-yl tosylate is treated with NaOH in H2O. Push arrows for the E2 elimination that gives the major (Zaitsev) product, from the conformer in which the H and OTs are anti-periplanar.",
+    "steps": [
+      {
+        "smiles": "[CH3:1][C@@H:2]([O:8][S:20](=[O:21])(=[O:22])[c:23]9[cH:24][cH:25][c:26]([CH3:27])[cH:28][cH:29]9)[C@@:3]([H:11])([CH3:4])[c:12]1[cH:13][cH:14][cH:15][cH:16][cH:17]1.[OH-:40]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 40
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                40,
+                11
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                3,
+                11
+              ]
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "E2 (Zaitsev, anti-periplanar)",
+        "hint": "Hydroxide removes the H on the carbon bearing Ph; that C–H must be anti-periplanar to the C–OTs bond."
+      },
+      {
+        "smiles": "[CH3:1]/[CH:2]=[C:3](/[CH3:4])[c:12]1[cH:13][cH:14][cH:15][cH:16][cH:17]1.[O-:8][S:20](=[O:21])(=[O:22])[c:23]9[cH:24][cH:25][c:26]([CH3:27])[cH:28][cH:29]9.[H:11][OH:40]",
+        "arrows": []
+      }
+    ],
+    "product": "C/C=C(/C)c1ccccc1",
+    "explanation": "Sheet: E2-Zaitsev, drawn through the Newman projection with H and OTs anti. A small base removes the internal H (on the Ph-bearing carbon) to give the more substituted, conjugated alkene. E2 requires H and OTs anti-periplanar; in that conformer the Ph on C3 and the CH3 on C2 are on the same side, so the alkene is (Z)-2-phenylbut-2-ene (Ph cis to the C2 methyl). This is stereospecific: the other diastereomer of the tosylate would give the (E) alkene."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alcohols-e2-zaitsev-pick",
+    "topic": [
+      "alcohols",
+      "e2",
+      "zaitsev",
+      "anti-periplanar",
+      "stereochemistry"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p6 NaOH E2 Zaitsev (anti-periplanar)",
+    "group": "ALL_REACTIONS_ANSWERS p6 E2 Zaitsev NaOH",
+    "difficulty": 3,
+    "prompt": "Choose the major product of (2R,3S)-3-phenylbutan-2-yl tosylate with NaOH, H2O (E2).",
+    "reactant": "C[C@@H](OS(=O)(=O)c1ccc(C)cc1)[C@@H](C)c1ccccc1",
+    "reagents": "NaOH, H2O",
+    "options": [
+      {
+        "id": "z",
+        "smiles": "C/C=C(/C)c1ccccc1",
+        "text": "(Z)-2-phenylbut-2-ene"
+      },
+      {
+        "id": "e",
+        "smiles": "C/C=C(\\C)c1ccccc1",
+        "text": "(E)-2-phenylbut-2-ene"
+      },
+      {
+        "id": "hof",
+        "smiles": "C=C[C@@H](C)c1ccccc1",
+        "text": "(R)-3-phenylbut-1-ene"
+      },
+      {
+        "id": "ol",
+        "smiles": "CC(O)C(C)c1ccccc1",
+        "text": "3-phenylbutan-2-ol"
+      }
+    ],
+    "correct": "z",
+    "explanation": "With a small base the E2 is Zaitsev (more substituted, conjugated alkene). The H and OTs must be anti-periplanar; in that conformation the Ph and the C2 methyl are on the same side, so only the (Z) alkene forms (stereospecific). The sheet treats this as E2 rather than substitution."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 6,
+    "id": "final-alcohols-e1-mech",
+    "topic": [
+      "alcohols",
+      "e1",
+      "dehydration",
+      "zaitsev",
+      "carbocation",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p7 H2SO4/H2O E1 dehydration (Zaitsev)",
+    "group": "ALL_REACTIONS_ANSWERS p7 E1 dehydration",
+    "difficulty": 1,
+    "prompt": "1-Methylcyclohexan-1-ol is treated with H2SO4 (H2O). Push arrows for the E1 dehydration. (H–A = the acid; the water that leaves serves as the base.)",
+    "steps": [
+      {
+        "smiles": "[CH3:7][C:1]1([OH:8])[CH:2]([H:10])[CH2:3][CH2:4][CH2:5][CH2:6]1.[H:901][*:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                901
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                901,
+                902
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 902
+            }
+          }
+        ],
+        "label": "protonation of OH",
+        "hint": "Turn OH into a good leaving group (water)."
+      },
+      {
+        "smiles": "[CH3:7][C:1]1([OH+:8][H:901])[CH:2]([H:10])[CH2:3][CH2:4][CH2:5][CH2:6]1.[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "loss of water (rate-determining)",
+        "hint": "The C–O bond breaks to give the tertiary carbocation."
+      },
+      {
+        "smiles": "[CH3:7][C+:1]1[CH:2]([H:10])[CH2:3][CH2:4][CH2:5][CH2:6]1.[OH:8][H:901].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                10
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                10
+              ]
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "label": "deprotonation (Zaitsev)",
+        "hint": "Water removes a ring β-H, giving the more substituted (trisubstituted) alkene."
+      },
+      {
+        "smiles": "[CH3:7][C:1]1=[CH:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[OH+:8]([H:901])[H:10].[*-:902]",
+        "arrows": []
+      }
+    ],
+    "product": "CC1=CCCCC1",
+    "explanation": "Sheet: E1-Zaitsev. Protonation of the OH, loss of water to the tertiary carbocation, then removal of a ring β-H gives the trisubstituted 1-methylcyclohexene (more stable than the exocyclic, disubstituted methylenecyclohexane)."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alcohols-e1-pick",
+    "topic": [
+      "alcohols",
+      "e1",
+      "dehydration",
+      "zaitsev"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p7 H2SO4/H2O E1 dehydration (Zaitsev)",
+    "group": "ALL_REACTIONS_ANSWERS p7 E1 dehydration",
+    "difficulty": 1,
+    "prompt": "Choose the major product of 1-methylcyclohexan-1-ol with H2SO4 (heat, H2O).",
+    "reactant": "CC1(O)CCCCC1",
+    "reagents": "H2SO4, H2O",
+    "options": [
+      {
+        "id": "endo",
+        "smiles": "CC1=CCCCC1",
+        "text": "1-methylcyclohexene"
+      },
+      {
+        "id": "exo",
+        "smiles": "C=C1CCCCC1",
+        "text": "methylenecyclohexane"
+      },
+      {
+        "id": "three",
+        "smiles": "CC1CCCC=C1",
+        "text": "3-methylcyclohexene"
+      },
+      {
+        "id": "ring",
+        "smiles": "C1=CCCCCC1",
+        "text": "cycloheptene"
+      }
+    ],
+    "correct": "endo",
+    "explanation": "E1 through the tertiary carbocation; loss of a ring β-H gives the most substituted (Zaitsev) alkene, 1-methylcyclohexene. A tertiary cation does not need to rearrange."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 8,
+    "id": "final-alcohols-meerwein-e1-mech",
+    "topic": [
+      "alcohols",
+      "e1",
+      "carbocation-rearrangement",
+      "alkyl-shift",
+      "ring-expansion",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p7 H2SO4/H2O 1,2-alkyl shift (Meerwein) E1",
+    "group": "ALL_REACTIONS_ANSWERS p7 Meerwein shift E1",
+    "difficulty": 3,
+    "prompt": "1-Cyclobutylethan-1-ol is treated with H2SO4 (H2O). Push arrows for the formation of 1-methylcyclopentene. (H–A = the acid; the water that leaves serves as the base.)",
+    "steps": [
+      {
+        "smiles": "[CH3:2][C:1]([H:8])([OH:7])[CH:3]1[CH2:4][CH2:5][CH2:6]1.[H:901][*:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                7,
+                901
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                901,
+                902
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 902
+            }
+          }
+        ],
+        "label": "protonation of OH",
+        "hint": "Make water the leaving group."
+      },
+      {
+        "smiles": "[CH3:2][C:1]([H:8])([OH+:7][H:901])[CH:3]1[CH2:4][CH2:5][CH2:6]1.[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "loss of water",
+        "hint": "This gives a secondary carbocation next to the strained four-membered ring."
+      },
+      {
+        "smiles": "[CH3:2][C+:1]([H:8])[CH:3]1[CH2:4][CH2:5][CH2:6]1.[OH:7][H:901].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                4,
+                1
+              ]
+            }
+          }
+        ],
+        "label": "1,2-alkyl shift (ring expansion)",
+        "hint": "A ring C–C bond migrates to the cation: the four-membered ring becomes a less strained five-membered ring."
+      },
+      {
+        "smiles": "[CH3:2][C:1]1([H:8])[CH2:4][CH2:5][CH2:6][CH+:3]1.[OH:7][H:901].[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                3
+              ]
+            }
+          }
+        ],
+        "label": "deprotonation (Zaitsev)",
+        "hint": "Remove the H on the carbon bearing CH3 to give the trisubstituted alkene."
+      },
+      {
+        "smiles": "[CH3:2][C:1]1=[CH:3][CH2:6][CH2:5][CH2:4]1.[OH+:7]([H:901])[H:8].[*-:902]",
+        "arrows": []
+      }
+    ],
+    "product": "CC1=CCCC1",
+    "explanation": "Sheet: 1,2-alkyl shift (Meerwein shift). After protonation and loss of water, the secondary cation sits next to a cyclobutane. Migration of a ring C–C bond to the cationic carbon expands the ring to a cyclopentyl cation, relieving ring strain (~26 → ~6 kcal/mol). Loss of the H on the carbon bearing CH3 gives the trisubstituted alkene, 1-methylcyclopentene."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alcohols-meerwein-e1-pick",
+    "topic": [
+      "alcohols",
+      "e1",
+      "carbocation-rearrangement",
+      "ring-expansion"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p7 H2SO4/H2O 1,2-alkyl shift (Meerwein) E1",
+    "group": "ALL_REACTIONS_ANSWERS p7 Meerwein shift E1",
+    "difficulty": 2,
+    "prompt": "Choose the major product of 1-cyclobutylethan-1-ol with H2SO4, H2O.",
+    "reactant": "CC(O)C1CCC1",
+    "reagents": "H2SO4, H2O",
+    "options": [
+      {
+        "id": "mcp",
+        "smiles": "CC1=CCCC1",
+        "text": "1-methylcyclopentene"
+      },
+      {
+        "id": "ethyl",
+        "smiles": "CC=C1CCC1",
+        "text": "ethylidenecyclobutane"
+      },
+      {
+        "id": "vinyl",
+        "smiles": "C=CC1CCC1",
+        "text": "vinylcyclobutane"
+      },
+      {
+        "id": "hex",
+        "smiles": "C1=CCCCC1",
+        "text": "cyclohexene"
+      }
+    ],
+    "correct": "mcp",
+    "explanation": "The secondary cation next to the cyclobutane undergoes a 1,2-alkyl shift (ring expansion to a five-membered ring, relieving strain). E1 from that cation gives 1-methylcyclopentene, the most substituted alkene. The cyclobutane alkenes would come from the unrearranged cation."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 8,
+    "id": "final-alcohols-sn1-hydride-mech",
+    "topic": [
+      "alcohols",
+      "sn1",
+      "hbr",
+      "carbocation-rearrangement",
+      "hydride-shift",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p7 HBr SN1 with 1,2-hydride shift",
+    "group": "ALL_REACTIONS_ANSWERS p7 SN1 hydride shift",
+    "difficulty": 2,
+    "prompt": "2-Methylcyclohexan-1-ol is treated with HBr. Push arrows for the formation of 1-bromo-1-methylcyclohexane.",
+    "steps": [
+      {
+        "smiles": "[OH:8][CH:1]1[C:2]([H:10])([CH3:7])[CH2:3][CH2:4][CH2:5][CH2:6]1.[H:20][Br:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                20
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                20,
+                21
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 21
+            }
+          }
+        ],
+        "label": "protonation of OH",
+        "hint": "HBr protonates the alcohol."
+      },
+      {
+        "smiles": "[OH+:8]([H:20])[CH:1]1[C:2]([H:10])([CH3:7])[CH2:3][CH2:4][CH2:5][CH2:6]1.[Br-:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "loss of water",
+        "hint": "This gives a secondary carbocation."
+      },
+      {
+        "smiles": "[CH+:1]1[C:2]([H:10])([CH3:7])[CH2:3][CH2:4][CH2:5][CH2:6]1.[OH:8][H:20].[Br-:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                2,
+                10
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                10,
+                1
+              ]
+            }
+          }
+        ],
+        "label": "1,2-hydride shift",
+        "hint": "The H on the neighboring carbon moves (with its electrons) to the cation, making a more stable tertiary cation."
+      },
+      {
+        "smiles": "[CH:1]1([H:10])[C+:2]([CH3:7])[CH2:3][CH2:4][CH2:5][CH2:6]1.[OH:8][H:20].[Br-:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 21
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                21,
+                2
+              ]
+            }
+          }
+        ],
+        "label": "bromide captures the tertiary cation",
+        "hint": "Br⁻ adds to the tertiary carbocation."
+      },
+      {
+        "smiles": "[CH:1]1([H:10])[C:2]([Br:21])([CH3:7])[CH2:3][CH2:4][CH2:5][CH2:6]1.[OH:8][H:20]",
+        "arrows": []
+      }
+    ],
+    "product": "CC1(Br)CCCCC1",
+    "explanation": "Sheet: SN1 with 1,2-hydride shift. Protonation and loss of water give a secondary cation; the H on the adjacent carbon (which carries the methyl) shifts with its bonding pair to give the tertiary cation, which Br⁻ traps. Br ends up on the carbon bearing the CH3, not on the carbon that originally held the OH."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alcohols-sn1-hydride-pick",
+    "topic": [
+      "alcohols",
+      "sn1",
+      "carbocation-rearrangement",
+      "hydride-shift"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p7 HBr SN1 with 1,2-hydride shift",
+    "group": "ALL_REACTIONS_ANSWERS p7 SN1 hydride shift",
+    "difficulty": 2,
+    "prompt": "Choose the major product of 2-methylcyclohexan-1-ol with HBr.",
+    "reactant": "CC1CCCCC1O",
+    "reagents": "HBr",
+    "options": [
+      {
+        "id": "tert",
+        "smiles": "CC1(Br)CCCCC1",
+        "text": "1-bromo-1-methylcyclohexane"
+      },
+      {
+        "id": "sec",
+        "smiles": "CC1CCCCC1Br",
+        "text": "1-bromo-2-methylcyclohexane"
+      },
+      {
+        "id": "alk",
+        "smiles": "CC1=CCCCC1",
+        "text": "1-methylcyclohexene"
+      },
+      {
+        "id": "ring",
+        "smiles": "CC1(Br)CCCC1",
+        "text": "1-bromo-1-methylcyclopentane"
+      }
+    ],
+    "correct": "tert",
+    "explanation": "The secondary cation formed by loss of water undergoes a 1,2-hydride shift to the tertiary cation, and Br⁻ adds there. The unrearranged bromide would require SN2 (not favored for this secondary alcohol with HBr per the sheet)."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 8,
+    "id": "final-alcohols-sn1-alkyl-mech",
+    "topic": [
+      "alcohols",
+      "sn1",
+      "hbr",
+      "carbocation-rearrangement",
+      "alkyl-shift",
+      "ring-expansion",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p7 HBr SN1 with 1,2-alkyl shift",
+    "group": "ALL_REACTIONS_ANSWERS p7 SN1 alkyl shift",
+    "difficulty": 3,
+    "needs_review": true,
+    "prompt": "1-Cyclobutylethan-1-ol is treated with HBr. Push arrows for the formation of 1-bromo-2-methylcyclopentane.",
+    "steps": [
+      {
+        "smiles": "[CH3:2][CH:1]([OH:7])[CH:3]1[CH2:4][CH2:5][CH2:6]1.[H:20][Br:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 7
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                7,
+                20
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                20,
+                21
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 21
+            }
+          }
+        ],
+        "label": "protonation of OH",
+        "hint": "HBr protonates the alcohol."
+      },
+      {
+        "smiles": "[CH3:2][CH:1]([OH+:7][H:20])[CH:3]1[CH2:4][CH2:5][CH2:6]1.[Br-:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                7
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 7
+            }
+          }
+        ],
+        "label": "loss of water",
+        "hint": "This gives a secondary cation next to the cyclobutane."
+      },
+      {
+        "smiles": "[CH3:2][CH+:1][CH:3]1[CH2:4][CH2:5][CH2:6]1.[OH:7][H:20].[Br-:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                3,
+                4
+              ]
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                4,
+                1
+              ]
+            }
+          }
+        ],
+        "label": "1,2-alkyl shift (ring expansion)",
+        "hint": "A ring C–C bond migrates to the cation, expanding the strained four-membered ring to five."
+      },
+      {
+        "smiles": "[CH3:2][CH:1]1[CH2:4][CH2:5][CH2:6][CH+:3]1.[OH:7][H:20].[Br-:21]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 21
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                21,
+                3
+              ]
+            }
+          }
+        ],
+        "label": "bromide captures the cation",
+        "hint": "Br⁻ adds to the ring cation."
+      },
+      {
+        "smiles": "[CH3:2][CH:1]1[CH2:4][CH2:5][CH2:6][CH:3]1[Br:21].[OH:7][H:20]",
+        "arrows": []
+      }
+    ],
+    "product": "CC1CCCC1Br",
+    "explanation": "Sheet: SN1 with 1,2-alkyl shift; product drawn as 1-bromo-2-methylcyclopentane (no stereochemistry shown). Protonation and loss of water give the secondary cation; a ring bond migrates (ring expansion 4 → 5, strain relief); Br⁻ captures the new secondary cyclopentyl cation. NEEDS REVIEW: the cyclopentyl cation formed here is secondary and sits next to the CH bearing CH3, so a further 1,2-hydride shift to the tertiary 1-methylcyclopentyl cation (→ 1-bromo-1-methylcyclopentane) would normally be expected. This problem follows the sheet's stated product; please confirm with the instructor."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alcohols-sn1-alkyl-pick",
+    "topic": [
+      "alcohols",
+      "sn1",
+      "carbocation-rearrangement",
+      "ring-expansion"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p7 HBr SN1 with 1,2-alkyl shift",
+    "group": "ALL_REACTIONS_ANSWERS p7 SN1 alkyl shift",
+    "difficulty": 2,
+    "needs_review": true,
+    "prompt": "Choose the product shown on the reaction sheet for 1-cyclobutylethan-1-ol with HBr.",
+    "reactant": "CC(O)C1CCC1",
+    "reagents": "HBr",
+    "options": [
+      {
+        "id": "ring",
+        "smiles": "CC1CCCC1Br",
+        "text": "1-bromo-2-methylcyclopentane"
+      },
+      {
+        "id": "unr",
+        "smiles": "CC(Br)C1CCC1",
+        "text": "(1-bromoethyl)cyclobutane"
+      },
+      {
+        "id": "hex",
+        "smiles": "BrC1CCCCC1",
+        "text": "bromocyclohexane"
+      },
+      {
+        "id": "alk",
+        "smiles": "CC1=CCCC1",
+        "text": "1-methylcyclopentene"
+      }
+    ],
+    "correct": "ring",
+    "explanation": "Sheet answer: ring expansion (1,2-alkyl shift) of the secondary cation next to the cyclobutane, then Br⁻ capture, gives 1-bromo-2-methylcyclopentane. The unrearranged bromide ignores the strain-relieving shift; HBr gives substitution, not the alkene. NEEDS REVIEW: a further hydride shift to the tertiary cation (giving 1-bromo-1-methylcyclopentane) is chemically reasonable; that option is deliberately left out so the question stays unambiguous."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 8,
+    "id": "final-alcohols-swern-primary-mech",
+    "topic": [
+      "alcohols",
+      "oxidation",
+      "swern",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p8 Swern oxidation (1° alcohol to aldehyde)",
+    "group": "ALL_REACTIONS_ANSWERS p8 Swern primary",
+    "difficulty": 3,
+    "prompt": "Cyclohexylmethanol is oxidized under Swern conditions: 1. DMSO, (COCl)2; 2. Et3N. Starting from the active oxidant (chlorodimethylsulfonium ion, Me2S⁺–Cl), push arrows for the oxidation. (B: = Et3N.)",
+    "steps": [
+      {
+        "smiles": "[CH:1]([H:10])([O:8][H:9])[CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[CH3:20][S+:21]([CH2:22][H:23])[Cl:24].[*-:901].[*-:903]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                21
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                21,
+                24
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 24
+            }
+          }
+        ],
+        "label": "alcohol O attacks S, Cl⁻ leaves",
+        "hint": "The alcohol attacks the sulfur of the chlorodimethylsulfonium ion (the active oxidant)."
+      },
+      {
+        "smiles": "[CH:1]([H:10])([O+:8]([H:9])[S+:21]([CH3:20])[CH2:22][H:23])[CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[Cl-:24].[*-:901].[*-:903]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 901
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                901,
+                9
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                8,
+                9
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "deprotonation of O",
+        "hint": "Et3N (B:) removes the O–H proton: alkoxysulfonium ion."
+      },
+      {
+        "smiles": "[CH:1]([H:10])([O:8][S+:21]([CH3:20])[CH2:22][H:23])[CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[Cl-:24].[H:9][*:901].[*-:903]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 903
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                903,
+                23
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                22,
+                23
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 22
+            }
+          }
+        ],
+        "label": "deprotonation of S–CH3 (ylide)",
+        "hint": "Et3N removes an H from a CH3 on S+ (acidified by the positive sulfur)."
+      },
+      {
+        "smiles": "[CH:1]([H:10])([O:8][S+:21]([CH3:20])[CH2-:22])[CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[Cl-:24].[H:9][*:901].[H:23][*:903]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 22
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                22,
+                10
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                10
+              ]
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                8,
+                21
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 21
+            }
+          }
+        ],
+        "label": "intramolecular elimination (5-membered TS)",
+        "hint": "The CH2⁻ takes the α-H from the carbinol carbon, the C–H electrons form C=O, and Me2S leaves."
+      },
+      {
+        "smiles": "[O:8]=[CH:1][CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[CH3:20][S:21][CH2:22][H:10].[Cl-:24].[H:9][*:901].[H:23][*:903]",
+        "arrows": []
+      }
+    ],
+    "product": "O=CC1CCCCC1",
+    "explanation": "Sheet: Swern oxidation stops at the aldehyde; active oxidant = Me2S⁺–Cl (formed from DMSO and oxalyl chloride). The alcohol O attacks S⁺ and displaces Cl⁻; Et3N removes the O–H proton and then a proton from an S–CH3 to form a sulfur ylide; the ylide carbon removes the α-H (one of the two α-hydrogens highlighted on the sheet) in a five-membered TS, forming C=O and releasing Me2S. There is no water present, so no aldehyde hydrate can form and the aldehyde is not oxidized further. (The sheet's drawing of the active oxidant shows three methyl groups on S; the actual species is chlorodimethylsulfonium, Me2S⁺Cl, as used here.)"
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alcohols-swern-primary-pick",
+    "topic": [
+      "alcohols",
+      "oxidation",
+      "swern"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p8 Swern oxidation (1° alcohol to aldehyde)",
+    "group": "ALL_REACTIONS_ANSWERS p8 Swern primary",
+    "difficulty": 1,
+    "prompt": "Choose the product of cyclohexylmethanol with 1. DMSO, (COCl)2; 2. Et3N.",
+    "reactant": "OCC1CCCCC1",
+    "reagents": "1. DMSO, (COCl)2; 2. Et3N",
+    "options": [
+      {
+        "id": "ald",
+        "smiles": "O=CC1CCCCC1",
+        "text": "cyclohexanecarbaldehyde"
+      },
+      {
+        "id": "acid",
+        "smiles": "OC(=O)C1CCCCC1",
+        "text": "cyclohexanecarboxylic acid"
+      },
+      {
+        "id": "hyd",
+        "smiles": "OC(O)C1CCCCC1",
+        "text": "cyclohexylmethanediol (aldehyde hydrate)"
+      },
+      {
+        "id": "alk",
+        "smiles": "C=C1CCCCC1",
+        "text": "methylenecyclohexane"
+      }
+    ],
+    "correct": "ald",
+    "explanation": "Swern oxidation stops at the aldehyde: the conditions are anhydrous, so no hydrate forms and there is nothing to oxidize further. Jones (CrO3, H2SO4, H2O/acetone) would give the carboxylic acid via the hydrate."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 8,
+    "id": "final-alcohols-swern-secondary-mech",
+    "topic": [
+      "alcohols",
+      "oxidation",
+      "swern",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p8 Swern oxidation (2° alcohol to ketone)",
+    "group": "ALL_REACTIONS_ANSWERS p8 Swern secondary",
+    "difficulty": 3,
+    "prompt": "Cyclohexanol is oxidized under Swern conditions: 1. DMSO, (COCl)2; 2. Et3N. Starting from the active oxidant (chlorodimethylsulfonium ion, Me2S⁺–Cl), push arrows for the oxidation. (B: = Et3N.)",
+    "steps": [
+      {
+        "smiles": "[C:1]1([H:10])([O:8][H:9])[CH2:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[CH3:20][S+:21]([CH2:22][H:23])[Cl:24].[*-:901].[*-:903]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                21
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                21,
+                24
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 24
+            }
+          }
+        ],
+        "label": "alcohol O attacks S, Cl⁻ leaves",
+        "hint": "The alcohol attacks the sulfur of the chlorodimethylsulfonium ion (the active oxidant)."
+      },
+      {
+        "smiles": "[C:1]1([H:10])([O+:8]([H:9])[S+:21]([CH3:20])[CH2:22][H:23])[CH2:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[Cl-:24].[*-:901].[*-:903]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 901
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                901,
+                9
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                8,
+                9
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "deprotonation of O",
+        "hint": "Et3N (B:) removes the O–H proton: alkoxysulfonium ion."
+      },
+      {
+        "smiles": "[C:1]1([H:10])([O:8][S+:21]([CH3:20])[CH2:22][H:23])[CH2:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[Cl-:24].[H:9][*:901].[*-:903]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 903
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                903,
+                23
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                22,
+                23
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 22
+            }
+          }
+        ],
+        "label": "deprotonation of S–CH3 (ylide)",
+        "hint": "Et3N removes an H from a CH3 on S+ (acidified by the positive sulfur)."
+      },
+      {
+        "smiles": "[C:1]1([H:10])([O:8][S+:21]([CH3:20])[CH2-:22])[CH2:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[Cl-:24].[H:9][*:901].[H:23][*:903]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 22
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                22,
+                10
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                10
+              ]
+            },
+            "to": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                8,
+                21
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 21
+            }
+          }
+        ],
+        "label": "intramolecular elimination (5-membered TS)",
+        "hint": "The CH2⁻ takes the α-H from the carbinol carbon, the C–H electrons form C=O, and Me2S leaves."
+      },
+      {
+        "smiles": "[O:8]=[C:1]1[CH2:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[CH3:20][S:21][CH2:22][H:10].[Cl-:24].[H:9][*:901].[H:23][*:903]",
+        "arrows": []
+      }
+    ],
+    "product": "O=C1CCCCC1",
+    "explanation": "Sheet: the secondary alcohol is oxidized to cyclohexanone. Same mechanism as for the primary alcohol: alkoxysulfonium ion, ylide, intramolecular removal of the single α-H, loss of Me2S. A ketone has no H on the carbonyl carbon, so it cannot be oxidized further."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alcohols-swern-secondary-pick",
+    "topic": [
+      "alcohols",
+      "oxidation",
+      "swern"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p8 Swern oxidation (2° alcohol to ketone)",
+    "group": "ALL_REACTIONS_ANSWERS p8 Swern secondary",
+    "difficulty": 1,
+    "prompt": "Choose the product of cyclohexanol with 1. DMSO, (COCl)2; 2. Et3N.",
+    "reactant": "OC1CCCCC1",
+    "reagents": "1. DMSO, (COCl)2; 2. Et3N",
+    "options": [
+      {
+        "id": "ket",
+        "smiles": "O=C1CCCCC1",
+        "text": "cyclohexanone"
+      },
+      {
+        "id": "adip",
+        "smiles": "OC(=O)CCCCC(=O)O",
+        "text": "hexanedioic acid"
+      },
+      {
+        "id": "alk",
+        "smiles": "C1=CCCCC1",
+        "text": "cyclohexene"
+      },
+      {
+        "id": "hyd",
+        "smiles": "OC1(O)CCCCC1",
+        "text": "cyclohexane-1,1-diol (hydrate)"
+      }
+    ],
+    "correct": "ket",
+    "explanation": "Swern oxidizes a secondary alcohol to the ketone. The ketone has no H on the carbonyl carbon, so no further oxidation (no C–C cleavage)."
+  },
+  {
+    "exam": "final",
+    "type": "mechanism",
+    "points": 6,
+    "id": "final-alcohols-jones-hydrate-mech",
+    "topic": [
+      "alcohols",
+      "oxidation",
+      "jones",
+      "hydrate",
+      "carbonyls",
+      "mechanism"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p8 Jones' oxidation (1° alcohol to acid via hydrate)",
+    "group": "ALL_REACTIONS_ANSWERS p8 Jones primary",
+    "difficulty": 2,
+    "prompt": "In Jones' oxidation (CrO3, H2SO4, H2O/acetone) of cyclohexylmethanol, the first-formed aldehyde reacts with water to form a hydrate, which is oxidized again to the carboxylic acid. Push arrows for the acid-catalyzed formation of the hydrate from the aldehyde. (H–A = the acid; A⁻ = its conjugate base.)",
+    "steps": [
+      {
+        "smiles": "[O:8]=[CH:1][CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[H:901][*:902].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 8
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                8,
+                901
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                901,
+                902
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 902
+            }
+          }
+        ],
+        "label": "protonation of C=O",
+        "hint": "Acid activates the carbonyl by protonating its oxygen."
+      },
+      {
+        "smiles": "[H:901][O+:8]=[CH:1][CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[*-:902].[OH:30][H:31]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 30
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                30,
+                1
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                1,
+                8
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 8
+            }
+          }
+        ],
+        "label": "water attacks the carbonyl carbon",
+        "hint": "Water adds to the C=O carbon; the π electrons go onto O."
+      },
+      {
+        "smiles": "[H:901][O:8][CH:1]([OH+:30][H:31])[CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[*-:902]",
+        "arrows": [
+          {
+            "from": {
+              "kind": "lone_pair",
+              "atom": 902
+            },
+            "to": {
+              "kind": "new_bond",
+              "atoms": [
+                902,
+                31
+              ]
+            }
+          },
+          {
+            "from": {
+              "kind": "bond",
+              "atoms": [
+                30,
+                31
+              ]
+            },
+            "to": {
+              "kind": "atom",
+              "atom": 30
+            }
+          }
+        ],
+        "label": "deprotonation",
+        "hint": "Remove H⁺ to give the neutral hydrate (gem-diol)."
+      },
+      {
+        "smiles": "[H:901][O:8][CH:1]([OH:30])[CH:2]1[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[H:31][*:902]",
+        "arrows": []
+      }
+    ],
+    "product": "OC(O)C1CCCCC1",
+    "explanation": "Sheet: Jones' oxidation goes to the ACID: aldehyde + H2O ⇌ hydrate, and the hydrate (which still has a C–H and an OH, like an alcohol) is oxidized again to the carboxylic acid. The arrow engine has no chromium, so the chromate-ester oxidation steps are not drawn here; this problem covers the key hydrate step (acid-catalyzed addition of water to C=O). Swern stops at the aldehyde because no water is present."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alcohols-jones-primary-pick",
+    "topic": [
+      "alcohols",
+      "oxidation",
+      "jones",
+      "hydrate"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p8 Jones' oxidation (1° alcohol to acid via hydrate)",
+    "group": "ALL_REACTIONS_ANSWERS p8 Jones primary",
+    "difficulty": 1,
+    "prompt": "Choose the product of cyclohexylmethanol with CrO3, H2SO4, acetone (Jones reagent, aqueous).",
+    "reactant": "OCC1CCCCC1",
+    "reagents": "CrO3, H2SO4, acetone (H2O)",
+    "options": [
+      {
+        "id": "acid",
+        "smiles": "OC(=O)C1CCCCC1",
+        "text": "cyclohexanecarboxylic acid"
+      },
+      {
+        "id": "ald",
+        "smiles": "O=CC1CCCCC1",
+        "text": "cyclohexanecarbaldehyde"
+      },
+      {
+        "id": "hyd",
+        "smiles": "OC(O)C1CCCCC1",
+        "text": "cyclohexylmethanediol (aldehyde hydrate)"
+      },
+      {
+        "id": "ket",
+        "smiles": "O=C1CCCCC1",
+        "text": "cyclohexanone"
+      }
+    ],
+    "correct": "acid",
+    "explanation": "Jones oxidizes the primary alcohol to the aldehyde, which forms a hydrate in the aqueous acid; the hydrate is oxidized again, so the reaction goes to the carboxylic acid. The aldehyde and hydrate are intermediates."
+  },
+  {
+    "id": "final-alcohols-swern-vs-jones-explain",
+    "exam": "final",
+    "type": "explain",
+    "points": 4,
+    "topic": [
+      "alcohols",
+      "oxidation",
+      "jones",
+      "swern",
+      "hydrate"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p8 Jones' oxidation (1° alcohol to acid via hydrate)",
+    "group": "ALL_REACTIONS_ANSWERS p8 Jones primary",
+    "difficulty": 2,
+    "prompt": "Cyclohexylmethanol gives the aldehyde with Swern conditions (DMSO, (COCl)2; Et3N) but the carboxylic acid with Jones reagent (CrO3, H2SO4, acetone/H2O). Explain the difference.",
+    "keyAnswer": "Both reagents oxidize an alcohol carbon that carries an α-H to a C=O. Jones is run in aqueous acid: the aldehyde formed first adds water to give a hydrate (gem-diol). The hydrate has an O–H and an α-C–H on the same carbon, just like an alcohol, so it is oxidized again to the carboxylic acid. Swern conditions contain no water, so no hydrate forms and the aldehyde (which itself has no OH to react with the oxidant) is not oxidized further. Swern stops at the aldehyde; Jones goes to the acid.",
+    "rubric": [
+      "Jones conditions contain water (and acid); Swern conditions are anhydrous",
+      "The aldehyde reacts with water to form a hydrate (gem-diol)",
+      "The hydrate has C–H and O–H on the same carbon, so it can be oxidized like an alcohol → carboxylic acid",
+      "Without water (Swern) there is no hydrate, so oxidation stops at the aldehyde"
+    ],
+    "explanation": "Sheet: Swern 'stops at aldehyde'; Jones 'goes to ACID' via the hydrate shown in brackets."
+  },
+  {
+    "id": "final-alcohols-jones-secondary-explain",
+    "exam": "final",
+    "type": "explain",
+    "points": 3,
+    "topic": [
+      "alcohols",
+      "oxidation",
+      "jones",
+      "hydrate"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p8 Jones' oxidation (2° alcohol to ketone)",
+    "group": "ALL_REACTIONS_ANSWERS p8 Jones secondary",
+    "difficulty": 2,
+    "prompt": "Cyclohexanol with Jones reagent (CrO3, H2SO4, acetone/H2O) stops at cyclohexanone, even though water is present and the ketone can form a hydrate. Why is the ketone not oxidized further?",
+    "keyAnswer": "Chromic-acid oxidation removes the H on the carbon bearing the O (the α-C–H) as the C=O forms. The ketone hydrate (cyclohexane-1,1-diol) has two OH groups but no H on that carbon (the carbon is bonded to two ring carbons and two O), so it cannot be oxidized; oxidizing further would require breaking a C–C bond. Hence secondary alcohols stop at the ketone with both Jones and Swern.",
+    "rubric": [
+      "Oxidation at the carbinol carbon requires an H on that carbon (α-C–H)",
+      "The ketone hydrate has no H on the carbon bearing the OH groups",
+      "So the hydrate cannot be oxidized; further oxidation would need C–C bond cleavage",
+      "Secondary alcohols give ketones with both Jones and Swern"
+    ],
+    "explanation": "Sheet: 2° alcohol + CrO3/H2SO4 → cyclohexanone, with the hydrate in brackets labeled \"hydrate can't get oxidized\". Chromium is not available in the arrow engine, so this oxidation has no mechanism item."
+  },
+  {
+    "exam": "final",
+    "type": "pick_product",
+    "points": 3,
+    "id": "final-alcohols-jones-secondary-pick",
+    "topic": [
+      "alcohols",
+      "oxidation",
+      "jones"
+    ],
+    "source": "ALL_REACTIONS_ANSWERS p8 Jones' oxidation (2° alcohol to ketone)",
+    "group": "ALL_REACTIONS_ANSWERS p8 Jones secondary",
+    "difficulty": 1,
+    "prompt": "Choose the product of cyclohexanol with CrO3, H2SO4, acetone (Jones reagent).",
+    "reactant": "OC1CCCCC1",
+    "reagents": "CrO3, H2SO4, acetone (H2O)",
+    "options": [
+      {
+        "id": "ket",
+        "smiles": "O=C1CCCCC1",
+        "text": "cyclohexanone"
+      },
+      {
+        "id": "adip",
+        "smiles": "OC(=O)CCCCC(=O)O",
+        "text": "hexanedioic acid"
+      },
+      {
+        "id": "hyd",
+        "smiles": "OC1(O)CCCCC1",
+        "text": "cyclohexane-1,1-diol (hydrate)"
+      },
+      {
+        "id": "alk",
+        "smiles": "C1=CCCCC1",
+        "text": "cyclohexene"
+      }
+    ],
+    "correct": "ket",
+    "explanation": "Secondary alcohols are oxidized to ketones. The ketone (and its hydrate) has no H on the carbonyl carbon, so Jones cannot oxidize it further; the hydrate is only a minor equilibrium species."
+  }
+]
