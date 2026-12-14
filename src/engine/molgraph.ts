@@ -6,6 +6,8 @@ export interface GAtom {
   charge: number;
   /** Implicit H count (explicit [H:n] neighbor atoms are separate graph nodes). */
   implicitH: number;
+  /** Mass number; absent/0 = natural abundance. */
+  isotope?: number;
 }
 export interface MolGraph {
   atoms: Map<number, GAtom>;
@@ -23,7 +25,7 @@ export function bondKey(a: number, b: number): string {
   return a < b ? `${a}-${b}` : `${b}-${a}`;
 }
 
-interface JsonAtom { z?: number; impHs?: number; chg?: number }
+interface JsonAtom { z?: number; isotope?: number; impHs?: number; chg?: number }
 interface JsonBond { bo?: number; atoms: [number, number] }
 
 /**
@@ -62,12 +64,15 @@ export function parseMapped(rd: RDKitModule, smiles: string): MolGraph {
         );
       }
       if (atoms.has(map)) throw new Error(`duplicate map ${map}`);
-      atoms.set(map, {
+      const atom: GAtom = {
         map,
         symbol,
         charge: a.chg ?? defaults.atom.chg,
         implicitH: a.impHs ?? defaults.atom.impHs,
-      });
+      };
+      const iso = a.isotope ?? defaults.atom.isotope ?? 0;
+      if (iso) atom.isotope = iso;
+      atoms.set(map, atom);
     });
 
     const bonds = new Map<string, number>();
@@ -101,6 +106,7 @@ export function diffGraphs(a: MolGraph, b: MolGraph): string[] {
       continue;
     }
     if (x.symbol !== y.symbol) out.push(`atom ${id} element: expected ${y.symbol}, got ${x.symbol}`);
+    if ((x.isotope ?? 0) !== (y.isotope ?? 0)) out.push(`atom ${id} isotope: expected ${y.isotope ?? 0}, got ${x.isotope ?? 0}`);
     if (x.charge !== y.charge) out.push(`atom ${id} charge: expected ${fmtCharge(y.charge)}, got ${fmtCharge(x.charge)}`);
     if (x.implicitH !== y.implicitH) out.push(`implicit H count changed on atom map ${id}`);
   }

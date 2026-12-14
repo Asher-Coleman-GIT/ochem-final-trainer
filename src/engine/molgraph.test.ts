@@ -32,3 +32,14 @@ describe('parseMapped', () => {
     expect(g.bonds.get('1-4')).toBe(1);
   });
 });
+
+describe('isotopes', () => {
+  it('parses deuterium and diffGraphs sees it', async () => {
+    const rd = await getRDKit();
+    const { diffGraphs } = await import('./molgraph');
+    const d = parseMapped(rd, '[2H:1][CH3:2]');
+    expect(d.atoms.get(1)!.isotope).toBe(2);
+    const diff = diffGraphs(d, parseMapped(rd, '[H:1][CH3:2]'));
+    expect(diff).toContain('atom 1 isotope: expected 0, got 2');
+  });
+});

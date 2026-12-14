@@ -71,3 +71,18 @@ describe('applyArrows', () => {
     ).toThrow();
   });
 });
+
+describe('isotope preservation', () => {
+  it('D transfer keeps isotope', async () => {
+    const rd = await getRDKit();
+    const { diffGraphs } = await import('./molgraph');
+    const g = parseMapped(rd, '[CH2:1]=[CH:2][CH3:3].[2H:4][Br:5]');
+    const out = applyArrows(g, [
+      { from: { kind: 'bond', atoms: [1, 2] }, to: { kind: 'new_bond', atoms: [1, 4] } },
+      { from: { kind: 'bond', atoms: [4, 5] }, to: { kind: 'atom', atom: 5 } },
+    ]);
+    expect(out.atoms.get(4)!.isotope).toBe(2);
+    expect(diffGraphs(out, parseMapped(rd, '[CH2:1]([2H:4])[CH+:2][CH3:3].[Br-:5]'))).toEqual([]);
+    expect(diffGraphs(out, parseMapped(rd, '[CH2:1]([H:4])[CH+:2][CH3:3].[Br-:5]')).length).toBeGreaterThan(0);
+  });
+});
