@@ -1,0 +1,199 @@
+[
+  {
+    "type": "rank",
+    "source": "generated",
+    "points": 5,
+    "difficulty": 1,
+    "id": "gen-rates-rank-carbocations",
+    "exam": 3,
+    "topic": [
+      "carbocation",
+      "stability",
+      "hyperconjugation",
+      "allylic"
+    ],
+    "prompt": "Rank these carbocations by stability.",
+    "items": [
+      {
+        "id": "me",
+        "smiles": "[CH3+]",
+        "text": "methyl"
+      },
+      {
+        "id": "et",
+        "smiles": "C[CH2+]",
+        "text": "ethyl (1°)"
+      },
+      {
+        "id": "ipr",
+        "smiles": "C[CH+]C",
+        "text": "isopropyl (2°)"
+      },
+      {
+        "id": "tbu",
+        "smiles": "C[C+](C)C",
+        "text": "tert-butyl (3°)"
+      },
+      {
+        "id": "allyl",
+        "smiles": "C=C[C+](C)C",
+        "text": "2-methylbut-3-en-2-yl (3°, allylic)"
+      }
+    ],
+    "correctOrder": [
+      "allyl",
+      "tbu",
+      "ipr",
+      "et",
+      "me"
+    ],
+    "direction": "most stable first",
+    "explanation": "Alkyl groups stabilize a carbocation by hyperconjugation (and weak induction), so 3° > 2° > 1° > methyl. The tertiary allylic cation is further stabilized by resonance: the positive charge is shared with the terminal CH2 carbon, so it is the most stable."
+  },
+  {
+    "type": "rank",
+    "source": "generated",
+    "points": 5,
+    "difficulty": 2,
+    "id": "gen-rates-rank-alkene-combustion",
+    "exam": 2,
+    "topic": [
+      "alkenes",
+      "stability",
+      "heat-of-combustion"
+    ],
+    "prompt": "These C6H12 alkenes are isomers. Rank them by heat of combustion.",
+    "items": [
+      {
+        "id": "m1",
+        "smiles": "C=CCCCC",
+        "text": "hex-1-ene"
+      },
+      {
+        "id": "z2",
+        "smiles": "C/C=C\\CCC",
+        "text": "(Z)-hex-2-ene"
+      },
+      {
+        "id": "e2",
+        "smiles": "C/C=C/CCC",
+        "text": "(E)-hex-2-ene"
+      },
+      {
+        "id": "tri",
+        "smiles": "CCC=C(C)C",
+        "text": "2-methylpent-2-ene"
+      },
+      {
+        "id": "tetra",
+        "smiles": "CC(C)=C(C)C",
+        "text": "2,3-dimethylbut-2-ene"
+      }
+    ],
+    "correctOrder": [
+      "m1",
+      "z2",
+      "e2",
+      "tri",
+      "tetra"
+    ],
+    "direction": "highest heat of combustion (least stable) first",
+    "explanation": "Same formula, so the least stable isomer releases the most heat on combustion. Alkene stability rises with substitution (hyperconjugation): mono < di < tri < tetra. Among the disubstituted alkenes, cis is less stable than trans (steric clash of the groups on the same side). So hex-1-ene has the highest heat of combustion and 2,3-dimethylbut-2-ene the lowest."
+  },
+  {
+    "type": "rank",
+    "source": "generated",
+    "points": 5,
+    "difficulty": 1,
+    "id": "gen-rates-rank-sn2",
+    "exam": 3,
+    "topic": [
+      "sn2",
+      "sterics",
+      "rates"
+    ],
+    "prompt": "Rank these alkyl bromides by SN2 rate with NaI in acetone.",
+    "items": [
+      {
+        "id": "me",
+        "smiles": "CBr",
+        "text": "bromomethane"
+      },
+      {
+        "id": "et",
+        "smiles": "CCBr",
+        "text": "bromoethane"
+      },
+      {
+        "id": "ipr",
+        "smiles": "CC(C)Br",
+        "text": "2-bromopropane"
+      },
+      {
+        "id": "tbu",
+        "smiles": "CC(C)(C)Br",
+        "text": "2-bromo-2-methylpropane"
+      }
+    ],
+    "correctOrder": [
+      "me",
+      "et",
+      "ipr",
+      "tbu"
+    ],
+    "direction": "fastest first",
+    "explanation": "SN2 needs backside attack at the carbon bearing the leaving group. Each extra alkyl group on that carbon blocks the nucleophile: methyl > 1° > 2° >> 3° (tertiary essentially does not react by SN2)."
+  },
+  {
+    "type": "rank",
+    "source": "generated",
+    "points": 6,
+    "difficulty": 3,
+    "id": "gen-rates-rank-sn1",
+    "exam": 3,
+    "topic": [
+      "sn1",
+      "carbocation",
+      "leaving-group",
+      "allylic",
+      "rates"
+    ],
+    "prompt": "Rank these alkyl halides by rate of SN1 solvolysis in aqueous ethanol.",
+    "items": [
+      {
+        "id": "allyl",
+        "smiles": "C=CC(C)(C)Br",
+        "text": "3-bromo-3-methylbut-1-ene"
+      },
+      {
+        "id": "tbubr",
+        "smiles": "CC(C)(C)Br",
+        "text": "2-bromo-2-methylpropane"
+      },
+      {
+        "id": "tbucl",
+        "smiles": "CC(C)(C)Cl",
+        "text": "2-chloro-2-methylpropane"
+      },
+      {
+        "id": "iprbr",
+        "smiles": "CC(C)Br",
+        "text": "2-bromopropane"
+      },
+      {
+        "id": "nbu",
+        "smiles": "CCCCBr",
+        "text": "1-bromobutane"
+      }
+    ],
+    "correctOrder": [
+      "allyl",
+      "tbubr",
+      "tbucl",
+      "iprbr",
+      "nbu"
+    ],
+    "direction": "fastest first",
+    "explanation": "The SN1 rate-determining step is ionization to the carbocation, so rate follows cation stability first, then leaving-group ability. The tertiary allylic bromide gives a resonance-stabilized tertiary allylic cation (fastest). tert-Butyl bromide beats tert-butyl chloride because Br⁻ is the better leaving group (weaker base). Secondary bromides ionize far more slowly than tertiary ones, and the primary bromide essentially does not react by SN1 (a primary cation is too unstable)."
+  }
+]
