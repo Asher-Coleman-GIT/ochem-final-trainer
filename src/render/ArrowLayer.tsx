@@ -1,0 +1,73 @@
+import type { PointerEvent } from 'react';
+import type { Arrow, ElectronSource } from '../engine/types';
+import type { RenderedMol } from './molsvg';
+import { arrowGeometry } from './interaction';
+
+export type ArrowTone = 'user' | 'hint' | 'key';
+const COLORS: Record<ArrowTone, string> = { user: '#1d4ed8', hint: '#c2410c', key: '#15803d' };
+
+/**
+ * Transparent SVG overlay in the RDKit drawing's coordinate space. Draws curved arrows and the current
+ * source selection, and reports taps converted to SVG pixel coordinates.
+ */
+export default function ArrowLayer({
+  mol,
+  arrows,
+  selected,
+  onTap,
+}: {
+  mol: RenderedMol;
+  arrows: { arrow: Arrow; tone: ArrowTone }[];
+  selected: ElectronSource | null;
+  onTap: (x: number, y: number) => void;
+}) {
+  const handle = (e: PointerEvent<SVGSVGElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    onTap(((e.clientX - r.left) * mol.width) / r.width, ((e.clientY - r.top) * mol.height) / r.height);
+  };
+  const atom = (m: number) => mol.atoms.find((a) => a.map === m);
+
+  let selection = null;
+  if (selected?.kind === 'lone_pair') {
+    const a = atom(selected.atom);
+    if (a) {
+      const pts = a.lpPos.length ? a.lpPos : [a];
+      selection = pts.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={a.lpPos.length ? 8 : 16} fill="rgba(250,204,21,0.45)" stroke="#ca8a04" />);
+    }
+  } else if (selected?.kind === 'bond') {
+    const a = atom(selected.atoms[0]);
+    const b = atom(selected.atoms[1]);
+    if (a && b) selection = <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="rgba(250,204,21,0.6)" strokeWidth={14} strokeLinecap="round" />;
+  }
+
+  return (
+    <svg
+      viewBox={`0 0 ${mol.width} ${mol.height}`}
+      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', touchAction: 'manipulation', cursor: 'pointer' }}
+      onPointerUp={handle}
+      role="application"
+      aria-label="Arrow-pushing canvas: tap a lone pair or bond, then where the electrons go"
+    >
+      <defs>
+        {(Object.keys(COLORS) as ArrowTone[]).map((t) => (
+          <marker key={t} id={`head-${t}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill={COLORS[t]} />
+          </marker>
+        ))}
+      </defs>
+      {/* invisible anchors: atom / bond-midpoint positions (used by browser tests and for debugging) */}
+      {mol.atoms.map((a) => <circle key={`a${a.map}`} data-atom={a.map} cx={a.x} cy={a.y} r={0.5} fill="none" />)}
+      {mol.bonds.map((b) => <circle key={`b${b.a}-${b.b}`} data-bond={`${b.a}-${b.b}`} cx={b.x} cy={b.y} r={0.5} fill="none" />)}
+      {selection}
+      {arrows.map(({ arrow, tone }, i) => {
+        let d: string;
+        try {
+          d = arrowGeometry(arrow, mol.atoms).d;
+        } catch {
+          return null;
+        }
+        return <path key={i} d={d} fill="none" stroke={COLORS[tone]} strokeWidth={2.2} markerEnd={`url(#head-${tone})`} />;
+      })}
+    </svg>
+  );
+}

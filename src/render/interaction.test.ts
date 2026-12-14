@@ -1,0 +1,91 @@
+import { describe, it, expect } from 'vitest';
+import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, hitArrow, type AtomPos } from './interaction';
+import { arrowKey } from '../engine/grade-mechanism';
+import type { Arrow } from '../engine/types';
+
+// O(1) ... C(3)–Br(4) laid out on a line; H(5) on C
+const atoms: AtomPos[] = [
+  { map: 1, x: 0, y: 0, lonePairs: 3 },
+  { map: 3, x: 100, y: 0, lonePairs: 0 },
+  { map: 4, x: 150, y: 0, lonePairs: 3 },
+  { map: 5, x: 100, y: 50, lonePairs: 0 },
+];
+const bonds = [
+  { a: 3, b: 4, x: 125, y: 0 },
+  { a: 3, b: 5, x: 100, y: 25 },
+];
+
+describe('pickTarget', () => {
+  it('picks a bond near its midpoint, else the atom', () => {
+    expect(pickTarget(atoms, bonds, 126, 3)).toEqual({ kind: 'bond', atoms: [3, 4] });
+    expect(pickTarget(atoms, bonds, 148, 2)).toEqual({ kind: 'atom', map: 4 });
+    expect(pickTarget(atoms, bonds, 50, 100)).toBeNull();
+  });
+});
+
+describe('arrowFromTap (controller sink rules)', () => {
+  const lp = sourceFromTap({ kind: 'atom', map: 1 });
+  const bd = sourceFromTap({ kind: 'bond', atoms: [3, 4] });
+  it('lone pair → atom C makes new_bond [A,C]', () => {
+    expect(arrowFromTap(lp, { kind: 'atom', map: 3 }, atoms)).toEqual({ from: { kind: 'lone_pair', atom: 1 }, to: { kind: 'new_bond', atoms: [1, 3] } });
+  });
+  it('lone pair → bond makes a bond sink', () => {
+    expect(arrowFromTap(lp, { kind: 'bond', atoms: [3, 4] }, atoms)).toEqual({ from: lp, to: { kind: 'bond', atoms: [3, 4] } });
+  });
+  it('tapping the source again cancels', () => {
+    expect(arrowFromTap(lp, { kind: 'atom', map: 1 }, atoms)).toBe('cancel');
+    expect(arrowFromTap(bd, { kind: 'bond', atoms: [4, 3] }, atoms)).toBe('cancel');
+  });
+  it('bond A–B → A or B is heterolysis onto that atom', () => {
+    expect(arrowFromTap(bd, { kind: 'atom', map: 4 }, atoms)).toEqual({ from: bd, to: { kind: 'atom', atom: 4 } });
+  });
+  it('bond A–B → C outside uses the nearer of A/B as the pivot', () => {
+    const a = arrowFromTap(bd, { kind: 'atom', map: 1 }, atoms);
+    expect(a).toEqual({ from: bd, to: { kind: 'new_bond', atoms: [3, 1] } });
+  });
+  it('bond → other bond is a bond sink', () => {
+    expect(arrowFromTap(bd, { kind: 'bond', atoms: [3, 5] }, atoms)).toEqual({ from: bd, to: { kind: 'bond', atoms: [3, 5] } });
+  });
+  it('the SN2 key arrows are reachable by taps', () => {
+    const a1 = arrowFromTap(lp, { kind: 'atom', map: 3 }, atoms);
+    const a2 = arrowFromTap(bd, { kind: 'atom', map: 4 }, atoms);
+    expect(arrowKey(a1 as never)).toBe('lp:1>new_bond:1,3');
+    expect(arrowKey(a2 as never)).toBe('bond:3,4>atom:4');
+  });
+});
+
+describe('arrowGeometry / hitArrow', () => {
+  it('draws a curve and is tappable along its middle only', () => {
+    const g = arrowGeometry({ from: { kind: 'lone_pair', atom: 1 }, to: { kind: 'new_bond', atoms: [1, 3] } }, atoms);
+    expect(g.d.startsWith('M ')).toBe(true);
+    expect(g.end.x).toBeCloseTo(70);
+    const mid = { x: 0.25 * g.start.x + 0.5 * g.ctrl.x + 0.25 * g.end.x, y: 0.25 * g.start.y + 0.5 * g.ctrl.y + 0.25 * g.end.y };
+    expect(hitArrow([g], mid.x, mid.y)).toBe(0);
+    expect(hitArrow([g], g.start.x, g.start.y)).toBeNull();
+  });
+});
+
+describe('SN2 demo solved by taps on the real render (Node smoke test of the player logic)', () => {
+  it('two taps per arrow reproduce the key and grade correct', async () => {
+    const { getRDKit } = await import('../engine/rdkit');
+    const { renderMol } = await import('./molsvg');
+    const { gradeStep } = await import('../engine/grade-mechanism');
+    const demo = (await import('../../content/demo.json')).default[0] as unknown as import('../engine/types').MechanismProblem;
+    const rd = await getRDKit();
+    const step = demo.steps[0];
+    const mol = renderMol(rd, step.smiles, { width: 360, height: 260, lonePairs: true });
+    const at = (m: number) => mol.atoms.find((a) => a.map === m)!;
+    const tap = (x: number, y: number) => pickTarget(mol.atoms, mol.bonds, x, y)!;
+    // arrow 1: tap O (selects its lone pair), then tap C
+    const a1 = arrowFromTap(sourceFromTap(tap(at(1).x, at(1).y)), tap(at(3).x + 3, at(3).y - 3), mol.atoms) as Arrow;
+    // arrow 2: tap the C–Br bond midpoint, then Br
+    const b = mol.bonds.find((x) => x.a === 3 && x.b === 4)!;
+    const a2 = arrowFromTap(sourceFromTap(tap(b.x + 2, b.y + 2)), tap(at(4).x, at(4).y), mol.atoms) as Arrow;
+    expect(gradeStep([a2, a1], step, mol.graph).correct).toBe(true);
+    // a backwards arrow (C → O) gets the specific message
+    const wrong = arrowFromTap(sourceFromTap(tap(at(3).x, at(3).y)), tap(at(1).x, at(1).y), mol.atoms) as Arrow;
+    expect(gradeStep([wrong, a2], step, mol.graph).feedback.join(' ')).toMatch(/backwards|electrons/);
+    // geometry exists for every key arrow
+    for (const k of step.arrows) expect(arrowGeometry(k, mol.atoms).d).toMatch(/^M /);
+  });
+});

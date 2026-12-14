@@ -1,0 +1,193 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Arrow, ElectronSource, MechanismProblem } from '../engine/types';
+import { getRDKit, type RDKitModule } from '../engine/rdkit';
+import { gradeStep, nextHint, scoreMechanism, arrowKey } from '../engine/grade-mechanism';
+import { renderMol, type RenderedMol } from '../render/molsvg';
+import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, hitArrow } from '../render/interaction';
+import MoleculeView from '../render/MoleculeView';
+import ArrowLayer, { type ArrowTone } from '../render/ArrowLayer';
+
+interface StepResult { correct: boolean; hintsUsed: number; revealed: boolean }
+type Status = 'drawing' | 'correct' | 'revealed';
+
+const VIEW_W = 360;
+const VIEW_H = 260;
+
+const describeSource = (s: ElectronSource, mol: RenderedMol) => {
+  const sym = (m: number) => mol.atoms.find((a) => a.map === m)?.symbol ?? '?';
+  return s.kind === 'lone_pair' ? `lone pair on ${sym(s.atom)}` : `${sym(s.atoms[0])}–${sym(s.atoms[1])} bond`;
+};
+
+export default function MechanismPlayer({
+  problem,
+  onDone,
+  immediateFeedback,
+}: {
+  problem: MechanismProblem;
+  onDone: (score: number) => void;
+  immediateFeedback: boolean;
+}) {
+  const [rd, setRd] = useState<RDKitModule | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [idx, setIdx] = useState(0);
+  const [drawn, setDrawn] = useState<{ arrow: Arrow; tone: ArrowTone }[]>([]);
+  const [selected, setSelected] = useState<ElectronSource | null>(null);
+  const [feedback, setFeedback] = useState<string[]>([]);
+  const [status, setStatus] = useState<Status>('drawing');
+  const [hints, setHints] = useState(0);
+  const [results, setResults] = useState<StepResult[]>([]);
+  const doneSent = useRef(false);
+
+  useEffect(() => {
+    getRDKit().then(setRd, (e) => setLoadError(String(e)));
+  }, []);
+
+  // Reset when a different problem is passed in.
+  useEffect(() => {
+    setIdx(0); setDrawn([]); setSelected(null); setFeedback([]); setStatus('drawing'); setHints(0); setResults([]);
+    doneSent.current = false;
+  }, [problem.id]);
+
+  const lastIdx = problem.steps.length - 1;
+  const finished = idx >= lastIdx;
+  const step = problem.steps[Math.min(idx, lastIdx)];
+
+  const mol = useMemo<RenderedMol | string | null>(() => {
+    if (!rd) return null;
+    try {
+      return renderMol(rd, step.smiles, { width: VIEW_W, height: VIEW_H, lonePairs: true });
+    } catch (e) {
+      return `Could not render this step: ${(e as Error).message}`;
+    }
+  }, [rd, step.smiles]);
+
+  const score = finished ? scoreMechanism(results) : 0;
+  useEffect(() => {
+    if (finished && !doneSent.current) {
+      doneSent.current = true;
+      onDone(score);
+    }
+  }, [finished, score, onDone]);
+
+  if (loadError) return <p role="alert">RDKit failed to load: {loadError}</p>;
+  if (!mol) return <p>Loading structure renderer…</p>;
+  if (typeof mol === 'string') return <p role="alert">{mol}</p>;
+
+  const locked = status !== 'drawing';
+  const userArrows = drawn.map((d) => d.arrow);
+
+  const onTap = (x: number, y: number) => {
+    if (locked || finished) return;
+    const target = pickTarget(mol.atoms, mol.bonds, x, y);
+    if (!selected) {
+      const geoms = drawn.flatMap((d, i) => {
+        try { return [{ i, g: arrowGeometry(d.arrow, mol.atoms) }]; } catch { return []; }
+      });
+      const hit = hitArrow(geoms.map((x) => x.g), x, y, 10);
+      if (hit !== null) {
+        const remove = geoms[hit].i;
+        setDrawn(drawn.filter((_, i) => i !== remove));
+        return;
+      }
+      if (target) { setSelected(sourceFromTap(target)); setFeedback([]); }
+      return;
+    }
+    if (!target) { setSelected(null); return; }
+    const a = arrowFromTap(selected, target, mol.atoms);
+    setSelected(null);
+    if (a === 'cancel') return;
+    if (drawn.some((d) => arrowKey(d.arrow) === arrowKey(a))) return; // ignore exact duplicates
+    setDrawn([...drawn, { arrow: a, tone: 'user' }]);
+  };
+
+  const advance = (r: StepResult) => {
+    setResults([...results, r]);
+    setIdx(idx + 1);
+    setDrawn([]); setSelected(null); setFeedback([]); setStatus('drawing'); setHints(0);
+  };
+
+  const check = () => {
+    const g = gradeStep(userArrows, step, mol.graph);
+    if (!immediateFeedback) {
+      advance({ correct: g.correct, hintsUsed: 0, revealed: false });
+      return;
+    }
+    if (g.correct) { setStatus('correct'); setFeedback(['Correct!']); }
+    else setFeedback(g.feedback);
+  };
+
+  const hint = () => {
+    const h = nextHint(userArrows, step);
+    if (!h) {
+      setFeedback(['Every key arrow is already drawn — remove the extra arrow(s) and check again.']);
+      return;
+    }
+    setDrawn([...drawn, { arrow: h, tone: 'hint' }]);
+    setHints(hints + 1);
+    setFeedback([]);
+  };
+
+  const reveal = () => {
+    setDrawn(step.arrows.map((arrow) => ({ arrow, tone: 'key' as const })));
+    setSelected(null);
+    setStatus('revealed');
+    setFeedback(step.hint ? [step.hint] : []);
+  };
+
+  const undo = () => {
+    if (selected) { setSelected(null); return; }
+    setDrawn(drawn.slice(0, -1));
+  };
+
+  const btn = { minHeight: 44, padding: '0 14px', fontSize: 16 } as const;
+
+  return (
+    <section className="mechanism-player">
+      <p style={{ margin: '4px 0', color: '#555' }}>
+        {finished ? 'Final species' : `Step ${idx + 1} of ${lastIdx}`}
+        {step.label && !finished ? ` · ${step.label}` : ''}
+      </p>
+      <MoleculeView mol={mol}>
+        <ArrowLayer mol={mol} arrows={drawn} selected={selected} onTap={onTap} />
+      </MoleculeView>
+      {finished ? (
+        <div role="status">
+          <p><strong>Mechanism complete.</strong> Score: {Math.round(score * 100)}%</p>
+          {problem.explanation && <p>{problem.explanation}</p>}
+        </div>
+      ) : (
+        <>
+          <p aria-live="polite" style={{ minHeight: '1.5em', margin: '6px 0' }}>
+            {selected
+              ? `Selected ${describeSource(selected, mol)} — tap where the electrons go (tap it again to cancel).`
+              : locked
+                ? ''
+                : 'Tap an atom (its lone pair) or a bond to start an arrow. Tap an arrow to remove it.'}
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {status === 'drawing' ? (
+              <>
+                <button style={btn} onClick={check}>{immediateFeedback ? 'Check step' : 'Submit step'}</button>
+                {immediateFeedback && <button style={btn} onClick={hint}>Show next arrow</button>}
+                {immediateFeedback && <button style={btn} onClick={reveal}>Reveal step</button>}
+                <button style={btn} onClick={undo} disabled={!selected && drawn.length === 0}>Undo</button>
+              </>
+            ) : (
+              <button
+                style={btn}
+                onClick={() => advance({ correct: status === 'correct', hintsUsed: hints, revealed: status === 'revealed' })}
+              >
+                {idx + 1 >= lastIdx ? 'Show product' : 'Next step'}
+              </button>
+            )}
+          </div>
+          {feedback.length > 0 && (
+            <ul role="status" style={{ color: status === 'correct' ? '#15803d' : '#b91c1c', paddingLeft: 18 }}>
+              {feedback.map((f, i) => <li key={i}>{f}</li>)}
+            </ul>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
