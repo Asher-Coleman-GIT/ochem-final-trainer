@@ -7,8 +7,10 @@ const cell = { border: '1px solid #ccc', padding: '4px 8px', textAlign: 'left' }
 
 /**
  * Spectroscopy: show formula / MS / 13C / 1H data, pick the structure from shuffled candidates, then
- * assign each 1H signal to an H label (Ha, Hb, ...). The labels are drawn on the candidates via their
+ * assign each 1H signal to an H label (Ha, Hb, ...). The labels are given on the candidates via their
  * `text` (rendered under the structure). Mapping dropdowns appear only after a structure is picked.
+ * Content convention (enforced by the validator): EVERY candidate's `text` labels EVERY entry of
+ * `hLabels`, so labels on only the correct candidate cannot give the answer away.
  */
 export default function Spectro({
   problem, onSubmit, locked, reveal,

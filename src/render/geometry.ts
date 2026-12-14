@@ -1,39 +1,44 @@
 import type { ChairPos } from '../engine/types';
 
 /**
- * Chair cyclohexane template drawn by the textbook rules: axial bonds exactly vertical, equatorial
- * bonds exactly parallel to the ring bonds once removed (see chairGeometry).
+ * Chair cyclohexane drawings, by the textbook rules: axial bonds exactly vertical, equatorial bonds
+ * exactly parallel to the ring bonds once removed (see chairGeometry).
  *
  * Convention (binding for content):
- * - C1 is the right-hand end carbon, which points UP. Numbering runs clockwise as drawn:
- *   C1 right end (up) -> C2 front-right (down) -> C3 front-left (up) -> C4 left end (down)
- *   -> C5 back-left (up) -> C6 back-right (down).
- * - Each carbon has one axial and one equatorial position. Axial is vertical and points the same way as
- *   the carbon's pucker: C1/C3/C5 axial = up, C2/C4/C6 axial = down. The equatorial bond on that carbon
- *   points outward (in 3D also slightly toward the opposite face).
- * - A ring flip keeps every substituent on the same carbon and on the same face (up stays up) but swaps
- *   axial <-> equatorial. The flipped chair is drawn with this SAME template and numbering, so
- *   "1ax" in chair A becomes "1eq" in chair B (see ringFlip in engine/grade.ts).
+ * - Both chairs: C1 is the right-hand tip carbon and numbering runs clockwise as drawn.
+ * - Chair A ("as drawn"): C1 tip points UP. C1 right tip (up) -> C2 front-right (down) -> C3 (up)
+ *   -> C4 left tip (down) -> C5 (up) -> C6 (down). Axial up on C1/C3/C5, down on C2/C4/C6.
+ * - Chair B (the ring-flipped chair): in a ring flip every carbon's pucker inverts, so B is drawn as the
+ *   textbook "other chair" (x-mirror of A) with C1 at the right-hand tip, which is now the low "foot"
+ *   and a DOWN carbon. Axial up on C2/C4/C6, down on C1/C3/C5.
+ * - Each carbon has one axial and one equatorial position; the equatorial bond points outward and in 3D
+ *   slightly toward the face opposite its axial bond. So "up face" = axial on an up carbon or
+ *   equatorial on a down carbon.
+ * - A ring flip keeps every substituent on the same carbon AND the same face (up stays up) but swaps
+ *   axial <-> equatorial: "1ax" (up) in chair A is "1eq" in chair B, still on the up face, because C1 is
+ *   a down carbon in B. Content must satisfy chairB === ringFlip(chairA) (engine/grade.ts).
  */
 export interface ChairCarbon { n: number; x: number; y: number; up: boolean; ax: { x: number; y: number }; eq: { x: number; y: number } }
 
 /**
- * Textbook-style chair drawing (Klein's drawing rules), not a photographic projection: the ring is a
- * centrosymmetric hexagon with three pairs of parallel bonds (C1–C2 ∥ C4–C5, C2–C3 ∥ C5–C6,
- * C3–C4 ∥ C6–C1). C2/C3 form the front (lower) long bond, C5/C6 the back (upper) one; C1 is the
- * right-hand tip pointing up, C4 the left-hand tip pointing down.
- *   axial      = exactly vertical; up on C1/C3/C5, down on C2/C4/C6.
- *   equatorial = parallel to the ring bonds once removed, pointing away from the ring:
- *                eq(Ci) has direction C(i+2)→C(i+1) (for a real D3d chair this is exactly the
- *                tetrahedral equatorial direction, by symmetry).
- * Screen coordinates: x right, y DOWN (SVG), origin at ring centre. `scale` = px per unit, `bondLen`
- * = drawn substituent bond length (px). Template proportions were chosen so the 12 tap targets stay
- * ≥ 38 px apart and the drawing fits a 390 px phone screen.
+ * Template slots S1..S6 (normalized, y DOWN): a real chair projection (centrosymmetric, three pairs of
+ * parallel ring bonds). S1 right tip (up), S2 front-right (down), S3 (up), S4 left tip (down), S5 (up), S6 (down).
  */
-export function chairGeometry(scale = 100, bondLen = 56): ChairCarbon[] {
-  const T = { a: 1.05, b: 0.25, p: 0.3, q: 0.4, m: 0.5, n: 0.05 };
-  const ring = [[T.a, -T.b], [T.p, T.q], [-T.m, T.n], [-T.a, T.b], [-T.p, -T.q], [T.m, -T.n]]
-    .map(([x, y], i) => ({ x: x * scale, y: y * scale, up: i % 2 === 0 }));
+const SLOTS: [number, number][] = [[1.019, -0.366], [0.729, 0.533], [-0.289, 0.055], [-1.019, 0.366], [-0.729, -0.533], [0.289, -0.055]];
+
+/**
+ * @param flipped false = chair A (C1..C6 on slots S1..S6); true = chair B, the ring-flipped chair:
+ *   the x-mirror of the template with C1..C6 on mirrored slots S4,S3,S2,S1,S6,S5 (C1 = right tip, down;
+ *   still clockwise because mirroring and reversing the order cancel).
+ *   axial      = exactly vertical; up on up carbons.
+ *   equatorial = eq(Ci) has direction C(i+2)→C(i+1), i.e. parallel to the ring bonds once removed and
+ *                pointing outward (for a real D3d chair this is exactly the tetrahedral equatorial direction).
+ * Screen coordinates: x right, y DOWN (SVG), origin at ring centre. `scale` = px per unit, `bondLen`
+ * = drawn substituent bond length (px).
+ */
+export function chairGeometry(scale = 105, bondLen = 50, flipped = false): ChairCarbon[] {
+  const slots = SLOTS.map(([x, y], i) => ({ x: x * scale, y: y * scale, up: i % 2 === 0 }));
+  const ring = flipped ? [3, 2, 1, 0, 5, 4].map((k) => ({ ...slots[k], x: -slots[k].x })) : slots;
   return ring.map((c, i) => {
     const p = ring[(i + 1) % 6], q = ring[(i + 2) % 6];
     const dx = p.x - q.x, dy = p.y - q.y, l = Math.hypot(dx, dy);
@@ -43,6 +48,13 @@ export function chairGeometry(scale = 100, bondLen = 56): ChairCarbon[] {
       eq: { x: c.x + (dx / l) * bondLen, y: c.y + (dy / l) * bondLen },
     };
   });
+}
+
+/** Which face ('up' | 'down') a position's substituent is on in a given chair drawing. */
+export function chairFace(g: ChairCarbon[], pos: ChairPos): 'up' | 'down' {
+  const c = g[Number(pos[0]) - 1];
+  const axial = pos.endsWith('ax');
+  return c.up === axial ? 'up' : 'down';
 }
 
 export const CHAIR_POSITIONS: ChairPos[] = ([1, 2, 3, 4, 5, 6] as const).flatMap((n) => [`${n}ax`, `${n}eq`] as ChairPos[]);

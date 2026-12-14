@@ -72,6 +72,18 @@ describe('validateProblem', () => {
     const badLabel = { ...p, chairA: { '1ax': 'Me' }, chairB: { '1eq': 'Me' } } as Problem;
     expect(validateProblem(rd, badLabel).some((e) => /substituents/.test(e))).toBe(true);
   });
+  it('spectro: every candidate text must carry every hLabel (labels must not leak the answer)', async () => {
+    const rd = await getRDKit();
+    const { steps: _s, product: _p, ...rest } = demo();
+    const p = { ...rest, type: 'spectro', formula: 'C3H6O', h1: [{ shift: '9.8', mult: 't', integ: '1H' }, { shift: '1.1', mult: 't', integ: '3H' }],
+      candidates: [{ id: 'x', smiles: 'CC(C)=O', text: 'Ha = CH3, Hb = CH3' }, { id: 'y', smiles: 'CCC=O', text: 'Ha = CHO, Hb = CH3' }],
+      correct: 'y', hLabels: ['Ha', 'Hb'], signalToLabel: ['Ha', 'Hb'] } as unknown as Problem;
+    expect(validateProblem(rd, p)).toEqual([]);
+    const leak = { ...p, candidates: [{ id: 'x', smiles: 'CC(C)=O' }, { id: 'y', smiles: 'CCC=O', text: 'Ha = CHO, Hb = CH3' }] } as Problem;
+    expect(validateProblem(rd, leak).some((e) => /hLabel/.test(e))).toBe(true);
+    const partial = { ...p, candidates: [{ id: 'x', smiles: 'CC(C)=O', text: 'Hab' }, { id: 'y', smiles: 'CCC=O', text: 'Ha = CHO, Hb = CH3' }] } as Problem;
+    expect(validateProblem(rd, partial).some((e) => /hLabel/.test(e))).toBe(true);
+  });
   it('reports bad base fields', async () => {
     const rd = await getRDKit();
     const p = { ...demo(), difficulty: 5 } as unknown as Problem;

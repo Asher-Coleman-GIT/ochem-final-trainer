@@ -7,8 +7,9 @@ type Placements = Partial<Record<ChairPos, string>>;
 
 /**
  * Chair question: pick a substituent label, tap a position to place it (tap a filled position to clear
- * it). Chair A = as drawn; chair B = the ring-flipped chair, drawn with the same template and numbering
- * (so a ring flip is ax <-> eq on the same carbon). Then choose the more stable chair.
+ * it). Chair A = as drawn; chair B = the ring-flipped chair, drawn as the mirror-image "other chair" with
+ * C1 still at the right-hand tip (now pointing down). A ring flip keeps each group on its carbon and face
+ * but swaps ax <-> eq. Then choose the more stable chair.
  */
 export default function Chair({
   problem, onSubmit, locked, reveal,
@@ -38,7 +39,7 @@ export default function Chair({
   const chairBox = (name: string, sub: string, cur: Placements, set: (p: Placements) => void, key: Placements) => (
     <div style={{ flex: '1 1 300px', minWidth: 0 }} data-chair={name}>
       <div style={{ fontWeight: 600, textAlign: 'center' }}>Chair {name} <span style={{ fontWeight: 400, color: '#555' }}>({sub})</span></div>
-      <ChairSvg placements={cur} onPick={locked ? undefined : toggle(cur, set)} highlight={hl(key, cur)} title={`Chair ${name}`} />
+      <ChairSvg flipped={name === 'B'} placements={cur} onPick={locked ? undefined : toggle(cur, set)} highlight={hl(key, cur)} title={`Chair ${name}`} />
       {reveal && <div style={{ fontSize: 14, textAlign: 'center' }}>Key: {keyText(key)}</div>}
     </div>
   );
@@ -53,7 +54,7 @@ export default function Chair({
             style={{ ...btn, background: sel === s ? '#dbeafe' : '#fff', borderColor: sel === s ? '#2563eb' : '#888', borderWidth: sel === s ? 2 : 1 }}>{s}</button>
         ))}
       </div>
-      <p style={{ fontSize: 14, color: '#555', margin: '4px 0' }}>Tap a position to place the selected group; tap it again to clear. Chair B is the ring-flipped chair (same carbon numbering).</p>
+      <p style={{ fontSize: 14, color: '#555', margin: '4px 0' }}>Tap a position to place the selected group; tap it again to clear. Chair B is the ring-flipped chair: each group stays on the same carbon and the same face (up stays up), but axial and equatorial swap.</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         {chairBox('A', 'as drawn', a, setA, problem.chairA)}
         {chairBox('B', 'after ring flip', b, setB, problem.chairB)}

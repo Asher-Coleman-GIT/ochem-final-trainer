@@ -202,6 +202,13 @@ export function validateProblem(rd: RDKitModule, p: Problem): string[] {
       if (!ids.has(p.correct)) errs.push(`correct "${p.correct}" is not an existing candidate id`);
       if ((p.signalToLabel ?? []).length !== (p.h1 ?? []).length) errs.push('signalToLabel.length must equal h1.length');
       for (const l of p.signalToLabel ?? []) if (!p.hLabels?.includes(l)) errs.push(`signalToLabel entry "${l}" not in hLabels`);
+      // Every candidate must be labeled with every hLabel, or labels on only the correct one leak the answer.
+      const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      for (const c of p.candidates ?? []) {
+        for (const l of p.hLabels ?? []) {
+          if (!new RegExp(`(^|[^A-Za-z0-9])${esc(l)}(?![A-Za-z0-9])`).test(c.text ?? '')) errs.push(`candidate "${c.id}": text must contain hLabel "${l}"`);
+        }
+      }
       break;
     }
     case 'explain':
