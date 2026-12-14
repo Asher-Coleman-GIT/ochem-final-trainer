@@ -9,6 +9,9 @@ import Classify from './questions/Classify';
 import Equilibrium from './questions/Equilibrium';
 import Explain from './questions/Explain';
 import SmilesView from './questions/SmilesView';
+import Chair from './questions/Chair';
+import Newman from './questions/Newman';
+import Spectro from './questions/Spectro';
 
 export interface QuestionViewProps {
   problem: Problem;
@@ -69,8 +72,15 @@ export default function QuestionView({ problem, onGraded, showFeedback }: Questi
     case 'explain':
       body = <Explain key={problem.id} problem={problem} locked={locked} onSubmit={(checked) => submit({ type: 'explain', checked })} />;
       break;
-    default:
-      body = <p role="note">The "{problem.type}" question type is not yet supported.</p>;
+    case 'chair':
+      body = <Chair key={problem.id} problem={problem} locked={locked} reveal={locked && showFeedback} onSubmit={(x) => submit({ type: 'chair', ...x })} />;
+      break;
+    case 'newman':
+      body = <Newman key={problem.id} problem={problem} locked={locked} correctId={locked && showFeedback ? problem.correct : undefined} onSubmit={(optionId) => submit({ type: 'newman', optionId })} />;
+      break;
+    case 'spectro':
+      body = <Spectro key={problem.id} problem={problem} locked={locked} reveal={locked && showFeedback} onSubmit={(structureId, signalToLabel) => submit({ type: 'spectro', structureId, signalToLabel })} />;
+      break;
   }
 
   return (

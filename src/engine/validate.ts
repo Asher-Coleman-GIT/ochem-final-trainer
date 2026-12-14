@@ -2,6 +2,7 @@ import type { RDKitModule } from './rdkit';
 import type { Arrow, Option, Problem, Step } from './types';
 import { diffGraphs, parseMapped, totalCharge, type MolGraph } from './molgraph';
 import { applyArrows } from './arrows';
+import { ringFlip } from './grade';
 
 const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
@@ -175,9 +176,21 @@ export function validateProblem(rd: RDKitModule, p: Problem): string[] {
       else sides.forEach((s, i) => chk(s, `reaction side ${i}`));
       break;
     }
-    case 'chair':
+    case 'chair': {
       chk(p.smiles, 'smiles');
+      const subs = new Set(p.substituents ?? []);
+      for (const [name, m] of [['chairA', p.chairA], ['chairB', p.chairB]] as const) {
+        for (const [pos, v] of Object.entries(m ?? {})) {
+          if (!/^[1-6](ax|eq)$/.test(pos)) errs.push(`${name}: bad position "${pos}"`);
+          if (!subs.has(v as string)) errs.push(`${name}.${pos}: "${v}" not in substituents`);
+        }
+      }
+      const flip = ringFlip(p.chairA ?? {});
+      const norm = (m: object) => JSON.stringify(Object.entries(m).sort(([x], [y]) => (x < y ? -1 : 1)));
+      if (norm(flip) !== norm(p.chairB ?? {})) errs.push('chairB must equal ringFlip(chairA) (same carbon, ax <-> eq)');
+      if (!['A', 'B', 'equal'].includes(p.moreStable)) errs.push('moreStable must be A, B or equal');
       break;
+    }
     case 'newman': {
       const ids = new Set((p.options ?? []).map((o) => o.id));
       if (ids.size !== (p.options ?? []).length) errs.push('duplicate newman option id');

@@ -33,6 +33,25 @@ export function rankScore(correctOrder: string[], order: string[]): number {
   return total === 0 ? 1 : good / total;
 }
 
+/** Exact match of two chair placement maps (same positions, same labels; empty/undefined entries ignored). */
+function samePlacements(key: Partial<Record<ChairPos, string>>, ans: Partial<Record<ChairPos, string>>): boolean {
+  const norm = (m: Partial<Record<ChairPos, string>>) => Object.entries(m).filter(([, v]) => v).sort(([x], [y]) => (x < y ? -1 : 1));
+  return JSON.stringify(norm(key)) === JSON.stringify(norm(ans));
+}
+
+/**
+ * Ring flip of a chair placement map: every substituent stays on the same carbon (and keeps its
+ * up/down face) but swaps axial <-> equatorial. Content convention: chairB === ringFlip(chairA).
+ */
+export function ringFlip(p: Partial<Record<ChairPos, string>>): Partial<Record<ChairPos, string>> {
+  const out: Partial<Record<ChairPos, string>> = {};
+  for (const [pos, v] of Object.entries(p) as [ChairPos, string][]) {
+    const flipped = (pos.endsWith('ax') ? pos.slice(0, -2) + 'eq' : pos.slice(0, -2) + 'ax') as ChairPos;
+    out[flipped] = v;
+  }
+  return out;
+}
+
 /** Equilibrium tolerance in log units (inclusive). */
 export const LOGK_TOLERANCE = 0.5;
 
@@ -87,9 +106,31 @@ export function grade(p: Problem, a: Answer): GradeResult {
       const got = p.rubric.filter((_, i) => a.checked[i]).length;
       return result(n === 0 ? 1 : got / n, [`Self-graded: ${got}/${n} rubric items.`]);
     }
-    case 'chair':
-    case 'newman':
-    case 'spectro':
-      throw new Error(`grade for ${p.type} not implemented yet`);
+    case 'chair': {
+      if (a.type !== 'chair') throw mismatch();
+      const okA = samePlacements(p.chairA, a.chairA);
+      const okB = samePlacements(p.chairB, a.chairB);
+      const okS = a.moreStable === p.moreStable;
+      const fb: string[] = [];
+      fb.push(okA ? 'Chair A placements correct.' : 'Chair A placements are not right.');
+      fb.push(okB ? 'Ring-flipped chair B placements correct.' : 'Chair B placements are not right (a ring flip swaps axial and equatorial on each carbon).');
+      fb.push(okS ? 'Stability choice correct.' : 'Stability choice is wrong.');
+      return result(0.4 * +okA + 0.4 * +okB + 0.2 * +okS, fb);
+    }
+    case 'newman': {
+      if (a.type !== 'newman') throw mismatch();
+      return a.optionId === p.correct ? result(1, ['Correct.']) : result(0, ['Incorrect.']);
+    }
+    case 'spectro': {
+      if (a.type !== 'spectro') throw mismatch();
+      const okS = a.structureId === p.correct;
+      const n = p.signalToLabel.length;
+      const right = p.signalToLabel.filter((l, i) => a.signalToLabel[i] === l).length;
+      const frac = n === 0 ? 1 : right / n;
+      return result(0.5 * +okS + 0.5 * frac, [
+        okS ? 'Structure correct.' : 'Structure is wrong.',
+        `${right}/${n} ¹H signals assigned correctly.`,
+      ]);
+    }
   }
 }

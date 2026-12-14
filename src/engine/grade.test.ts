@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { grade } from './grade';
+import { grade, ringFlip } from './grade';
 import type { Problem } from './types';
 
 const base = { id: 'x', exam: 1 as const, topic: [], points: 5, source: 'generated', explanation: '', difficulty: 1 as const, prompt: '' };
@@ -65,12 +65,53 @@ describe('grade', () => {
     expect(grade(p, { type: 'explain', checked: [false, false, false, false] }).correct).toBe(false);
   });
 
-  it('mechanism passes score through; others throw until Task 7', () => {
+  it('mechanism passes score through', () => {
     const m = { ...base, type: 'mechanism', steps: [], product: '' } as unknown as Problem;
     expect(grade(m, { type: 'mechanism', score: 1 }).correct).toBe(true);
     expect(grade(m, { type: 'mechanism', score: 0.5 }).correct).toBe(false);
-    const n: Problem = { ...base, type: 'newman', options: [], correct: 'a' };
-    expect(() => grade(n, { type: 'newman', optionId: 'a' })).toThrow(/not implemented/);
+  });
+
+  it('chair: 0.4 chairA + 0.4 chairB + 0.2 moreStable, all-or-nothing per part', () => {
+    const p: Problem = { ...base, type: 'chair', smiles: 'CC1CCCCC1O', substituents: ['CH3', 'OH'],
+      chairA: { '1ax': 'CH3', '2eq': 'OH' }, chairB: { '1eq': 'CH3', '2ax': 'OH' }, moreStable: 'B' };
+    expect(grade(p, { type: 'chair', chairA: { '1ax': 'CH3', '2eq': 'OH' }, chairB: { '1eq': 'CH3', '2ax': 'OH' }, moreStable: 'B' }))
+      .toMatchObject({ score: 1, correct: true });
+    // chairA right, chairB one substituent wrong, stability right -> 0.6
+    const r = grade(p, { type: 'chair', chairA: { '1ax': 'CH3', '2eq': 'OH' }, chairB: { '1eq': 'CH3', '2eq': 'OH' }, moreStable: 'B' });
+    expect(r.score).toBeCloseTo(0.6);
+    expect(r.correct).toBe(false);
+    // extra placement makes a chair wrong
+    expect(grade(p, { type: 'chair', chairA: { '1ax': 'CH3', '2eq': 'OH', '4ax': 'OH' }, chairB: { '1eq': 'CH3', '2ax': 'OH' }, moreStable: 'A' }).score).toBeCloseTo(0.4);
+    expect(grade(p, { type: 'chair', chairA: {}, chairB: {}, moreStable: 'equal' }).score).toBe(0);
+  });
+
+  it('ringFlip swaps ax/eq on the same carbon', () => {
+    expect(ringFlip({ '1ax': 'CH3', '2eq': 'OH', '4ax': 'Cl' })).toEqual({ '1eq': 'CH3', '2ax': 'OH', '4eq': 'Cl' });
+    expect(ringFlip({})).toEqual({});
+    const x = { '3eq': 'Br', '6ax': 'H' } as const;
+    expect(ringFlip(ringFlip(x))).toEqual(x);
+  });
+
+  it('newman: pick 1/0, feedback hides ids', () => {
+    const p: Problem = { ...base, type: 'newman', correct: 'b', options: [
+      { id: 'a', front: ['H', 'H', 'CH3'], back: ['H', 'H', 'CH3'], dihedralOffset: 0 },
+      { id: 'b', front: ['H', 'H', 'CH3'], back: ['H', 'H', 'CH3'], dihedralOffset: 60 },
+    ] };
+    expect(grade(p, { type: 'newman', optionId: 'b' })).toMatchObject({ score: 1, correct: true });
+    const r = grade(p, { type: 'newman', optionId: 'a' });
+    expect(r).toMatchObject({ score: 0, correct: false });
+    expect(r.feedback.join(' ')).not.toMatch(/\bb\b/);
+  });
+
+  it('spectro: 0.5 structure + 0.5 x fraction of signals', () => {
+    const p: Problem = { ...base, type: 'spectro', formula: 'C3H6O', h1: [
+      { shift: '2.1', mult: 's', integ: '3H' }, { shift: '1.1', mult: 't', integ: '3H' }, { shift: '2.4', mult: 'q', integ: '2H' }, { shift: '9.8', mult: 's', integ: '1H' },
+    ], candidates: [{ id: 'x', smiles: 'CC(C)=O' }, { id: 'y', smiles: 'CCC=O' }], correct: 'y', hLabels: ['Ha', 'Hb', 'Hc', 'Hd'], signalToLabel: ['Ha', 'Hb', 'Hc', 'Hd'] };
+    expect(grade(p, { type: 'spectro', structureId: 'y', signalToLabel: ['Ha', 'Hb', 'Hc', 'Hd'] })).toMatchObject({ score: 1, correct: true });
+    expect(grade(p, { type: 'spectro', structureId: 'y', signalToLabel: ['Ha', 'Hb', 'Hd', 'Hc'] }).score).toBeCloseTo(0.75);
+    expect(grade(p, { type: 'spectro', structureId: 'x', signalToLabel: ['Ha', 'Hb', 'Hc', 'Hd'] }).score).toBeCloseTo(0.5);
+    expect(grade(p, { type: 'spectro', structureId: 'x', signalToLabel: [] }).score).toBe(0);
+    expect(grade(p, { type: 'spectro', structureId: 'x', signalToLabel: [] }).feedback.join(' ')).not.toMatch(/\by\b/);
   });
 
   it('rejects mismatched answer type', () => {

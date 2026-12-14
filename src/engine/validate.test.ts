@@ -61,6 +61,17 @@ describe('validateProblem', () => {
     p.correct = 'a';
     expect(validateProblem(rd, p)).toEqual([]);
   });
+  it('chair: chairB must be ringFlip(chairA) and labels must be listed substituents', async () => {
+    const rd = await getRDKit();
+    const { steps: _s, product: _p, ...rest } = demo();
+    const p = { ...rest, type: 'chair', smiles: 'CC1CCCCC1', substituents: ['CH3'],
+      chairA: { '1ax': 'CH3' }, chairB: { '1eq': 'CH3' }, moreStable: 'B' } as unknown as Problem;
+    expect(validateProblem(rd, p)).toEqual([]);
+    const bad = { ...p, chairB: { '1ax': 'CH3' } } as Problem;
+    expect(validateProblem(rd, bad).some((e) => /ringFlip/.test(e))).toBe(true);
+    const badLabel = { ...p, chairA: { '1ax': 'Me' }, chairB: { '1eq': 'Me' } } as Problem;
+    expect(validateProblem(rd, badLabel).some((e) => /substituents/.test(e))).toBe(true);
+  });
   it('reports bad base fields', async () => {
     const rd = await getRDKit();
     const p = { ...demo(), difficulty: 5 } as unknown as Problem;
