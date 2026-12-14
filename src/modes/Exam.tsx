@@ -4,7 +4,9 @@ import type { Store } from '../App';
 import QuestionView from './QuestionView';
 import { buildExam } from './exam-builder';
 import { finalizeExamScores, type ScoreSource } from './exam-scoring';
-import type { Answer } from '../engine/grade';
+import { grade, type Answer } from '../engine/grade';
+import KeyView from './KeyView';
+import { answerSummary } from './answer-summary';
 
 interface Built { problems: Problem[]; totalPoints: number; notice?: string }
 type Phase = 'setup' | 'taking' | 'results';
@@ -31,6 +33,8 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
   // `checked`: results of an explicit Submit; `drafts`: current unsubmitted answers (see QuestionView onDraft).
   const [checked, setChecked] = useState<Record<string, number>>({});
   const [drafts, setDrafts] = useState<Record<string, Answer>>({});
+  // The submitted answer of each explicitly submitted part (shown in the results next to the key).
+  const [answers, setAnswers] = useState<Record<string, Answer>>({});
   const [final, setFinal] = useState<Record<string, { score: number; from: ScoreSource }>>({});
   const [deadline, setDeadline] = useState<number | null>(null);
   const [now, setNow] = useState(Date.now());
@@ -42,7 +46,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
   const start = () => {
     const built = buildExam(problems, Math.random, store.state.flags);
     setExam(built);
-    setChecked({}); setDrafts({}); setFinal({});
+    setChecked({}); setDrafts({}); setAnswers({}); setFinal({});
     submitted.current = false;
     const m = Number(minutes);
     setDeadline(minutes.trim() && m > 0 ? Date.now() + m * 60_000 : null);
@@ -129,7 +133,22 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
                     {fin?.from === 'draft' && <span className="badge" title="Not submitted; graded as it stood at the end (mechanisms: completed steps only).">graded unsubmitted</span>}
                   </div>
                   <p style={{ whiteSpace: 'pre-wrap', margin: '6px 0' }}>{p.prompt}</p>
+                  {(() => {
+                    const a = answers[p.id] ?? drafts[p.id];
+                    let fb: string[] = [];
+                    try { if (a) fb = grade(p, a).feedback; } catch { fb = []; }
+                    return (
+                      <div style={{ margin: '6px 0', borderLeft: `4px solid ${tone === 'ok' ? '#16a34a' : tone === 'warn' ? '#d97706' : '#dc2626'}`, paddingLeft: 8 }} data-testid="your-answer">
+                        <strong>Your answer:</strong> {answerSummary(p, a)}
+                        {fb.filter((f) => f !== 'Correct.' && f !== 'Incorrect.').map((f, k) => <div key={k}>{f}</div>)}
+                      </div>
+                    );
+                  })()}
                   <p style={{ margin: '6px 0', borderLeft: '4px solid #93c5fd', paddingLeft: 8 }}><strong>Explanation:</strong> {p.explanation}</p>
+                  <details open={p.type !== 'mechanism'} style={{ margin: '6px 0' }}>
+                    <summary style={{ cursor: 'pointer', minHeight: 36 }}><strong>Answer key</strong></summary>
+                    <KeyView problem={p} chosen={(() => { const a = answers[p.id] ?? drafts[p.id]; return a?.type === 'pick' ? a.optionId : undefined; })()} />
+                  </details>
                 </div>
               );
             })}
@@ -158,7 +177,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
                 <span>{p.points} pts</span>
                 {p.id in checked ? <span className="badge">submitted</span> : p.id in drafts ? <span className="badge warn">in progress</span> : null}
               </div>
-              <QuestionView key={`${examNo}:${p.id}`} problem={p} showFeedback={false} onGraded={(r) => setChecked((s) => ({ ...s, [p.id]: r.score }))}
+              <QuestionView key={`${examNo}:${p.id}`} problem={p} showFeedback={false} onGraded={(r, a) => { setChecked((s) => ({ ...s, [p.id]: r.score })); setAnswers((s) => ({ ...s, [p.id]: a })); }}
                 onDraft={(a) => setDrafts((d) => ({ ...d, [p.id]: a }))} />
             </div>
           ))}

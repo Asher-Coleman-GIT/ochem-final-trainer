@@ -5,6 +5,7 @@ import ClickAtom from './questions/ClickAtom';
 import Chair from './questions/Chair';
 import Newman from './questions/Newman';
 import Spectro from './questions/Spectro';
+import { seededShuffle } from '../engine/shuffle';
 
 const noop = () => {};
 const keyBox = { border: '2px solid #16a34a', background: '#f0fdf4' } as const;
@@ -28,12 +29,13 @@ function MechanismKey({ p }: { p: MechanismProblem }) {
   );
 }
 
-function Options({ options, correct }: { options: Option[]; correct: string }) {
+/** Options in the same seeded order and letters the student saw; `chosen` marks the student's pick (Exam results). */
+function Options({ options, correct, seed, chosen }: { options: Option[]; correct: string; seed: string; chosen?: string }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8 }}>
-      {options.map((o) => (
-        <div key={o.id} data-option={o.id} style={{ border: '1px solid #d1d5db', borderRadius: 8, padding: 4, ...(o.id === correct ? keyBox : {}) }}>
-          <div style={{ fontWeight: 600, fontSize: 13 }}>{o.id === correct ? '✓ key' : 'distractor'}</div>
+      {seededShuffle(options, seed).map((o, i) => (
+        <div key={o.id} data-option={o.id} style={{ border: '1px solid #d1d5db', borderRadius: 8, padding: 4, ...(o.id === correct ? keyBox : {}), ...(o.id === chosen && o.id !== correct ? { borderColor: '#dc2626', borderWidth: 2 } : {}) }}>
+          <div style={{ fontWeight: 600, fontSize: 13 }}>{String.fromCharCode(65 + i)} · {o.id === correct ? '✓ key' : 'distractor'}{o.id === chosen ? ' · your pick' : ''}</div>
           {o.smiles && <SmilesView smiles={o.smiles} width={220} height={150} />}
           {o.text && <div>{o.text}</div>}
         </div>
@@ -45,16 +47,16 @@ function Options({ options, correct }: { options: Option[]; correct: string }) {
 const placements = (m: Partial<Record<ChairPos, string>>) =>
   Object.entries(m).filter(([, v]) => v).map(([k, v]) => `C${k.slice(0, 1)}-${k.slice(1)}: ${v}`).join(', ') || '(none)';
 
-/** Read-only rendering of a problem's answer key (Audit). */
-export default function KeyView({ problem: p }: { problem: Problem }) {
+/** Read-only rendering of a problem's answer key (Audit; Exam results pass the student's `chosen` option). */
+export default function KeyView({ problem: p, chosen }: { problem: Problem; chosen?: string }) {
   switch (p.type) {
     case 'mechanism': return <MechanismKey p={p} />;
-    case 'pick_faster': return <Options options={p.options} correct={p.correct} />;
+    case 'pick_faster': return <Options options={p.options} correct={p.correct} seed={p.id} chosen={chosen} />;
     case 'pick_product':
       return (<div>
         <SmilesView smiles={p.reactant} width={300} height={170} />
         <p style={{ textAlign: 'center', margin: 4 }}>↓ {p.reagents}</p>
-        <Options options={p.options} correct={p.correct} />
+        <Options options={p.options} correct={p.correct} seed={p.id} chosen={chosen} />
       </div>);
     case 'pick_reagents':
       return (<div>
@@ -63,7 +65,7 @@ export default function KeyView({ problem: p }: { problem: Problem }) {
           <span style={{ fontSize: 24 }}>→</span>
           <div style={{ flex: '1 1 140px' }}><SmilesView smiles={p.target} width={300} height={170} /></div>
         </div>
-        <Options options={p.options} correct={p.correct} />
+        <Options options={p.options} correct={p.correct} seed={p.id} chosen={chosen} />
       </div>);
     case 'click_atom':
       return (<div>
