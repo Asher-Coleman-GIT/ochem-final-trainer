@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { getRDKit } from './rdkit';
 import { parseMapped } from './molgraph';
 import type { Arrow, Step } from './types';
@@ -95,5 +97,103 @@ describe('nextHint', () => {
     expect(nextHint([a1], step)).toEqual(a2);
     expect(nextHint([], step)).toEqual(a1);
     expect(nextHint([a1, a2], step)).toBeNull();
+  });
+});
+
+// C1: a correct answer drawn on a symmetry-equivalent atom (or a mirror-image depiction that
+// gives the same next species) must be accepted; a genuinely wrong set must still be rejected.
+describe('gradeStep with symmetry-equivalent atoms (next-step isomorphism)', () => {
+  const bank = JSON.parse(readFileSync(resolve(__dirname, '../../content/final-alkenes.json'), 'utf8')) as {
+    id: string; steps: Step[];
+  }[];
+  const remap = (arrows: Arrow[], swap: Record<number, number>): Arrow[] => {
+    const sw = (n: number) => swap[n] ?? n;
+    return arrows.map((a) => JSON.parse(JSON.stringify(a), (k, v) => (k === 'atom' ? sw(v) : k === 'atoms' ? v.map(sw) : v)));
+  };
+  const setup = async (id: string, i = 0) => {
+    const rd = await getRDKit();
+    const steps = bank.find((p) => p.id === id)!.steps;
+    return { rd, st: steps[i], next: steps[i + 1].smiles, gg: parseMapped(rd, steps[i].smiles) };
+  };
+
+  it('Br2: swapping Br10/Br11 is accepted', async () => {
+    const { rd, st, next, gg } = await setup('final-alkenes-br2-cis-mech');
+    const user = remap(st.arrows, { 10: 11, 11: 10 });
+    expect(gradeStep(user, st, gg).correct).toBe(false); // literal comparison alone cannot see it
+    expect(gradeStep(user, st, gg, { rd, next })).toMatchObject({ correct: true, feedback: [] });
+  });
+
+  it('OsO4: mirror depiction (pi electrons to the other O) is accepted', async () => {
+    const { rd, st, next, gg } = await setup('final-alkenes-oso4-cis-mech');
+    const user: Arrow[] = [
+      { from: { kind: 'bond', atoms: [2, 3] }, to: { kind: 'new_bond', atoms: [2, 20] } },
+      { from: { kind: 'bond', atoms: [20, 21] }, to: { kind: 'atom', atom: 21 } },
+      { from: { kind: 'bond', atoms: [21, 22] }, to: { kind: 'new_bond', atoms: [22, 3] } },
+    ];
+    expect(gradeStep(user, st, gg).correct).toBe(false);
+    expect(gradeStep(user, st, gg, { rd, next }).correct).toBe(true);
+  });
+
+  it('OsO4: using O23/O24 instead of O20/O22 is accepted', async () => {
+    const { rd, st, next, gg } = await setup('final-alkenes-oso4-cis-mech');
+    const user = remap(st.arrows, { 20: 23, 22: 24 });
+    expect(gradeStep(user, st, gg, { rd, next }).correct).toBe(true);
+  });
+
+  it('a genuinely wrong arrow set is still rejected, with the usual feedback', async () => {
+    const { rd, st, next, gg } = await setup('final-alkenes-br2-cis-mech');
+    // Br–Br bond breaks toward the wrong Br (the one forming the bromonium).
+    const wrong: Arrow[] = [st.arrows[0], st.arrows[1], { from: { kind: 'bond', atoms: [10, 11] }, to: { kind: 'atom', atom: 10 } }];
+    const r = gradeStep(wrong, st, gg, { rd, next });
+    expect(r.correct).toBe(false);
+    expect(r.feedback.length).toBeGreaterThan(0);
+    // Bromide opening at C2 instead of C3: same constitution, different (non-equivalent) atom -> still rejected.
+    const s2 = await setup('final-alkenes-br2-cis-mech', 1);
+    const atC2: Arrow[] = [
+      { from: { kind: 'lone_pair', atom: 11 }, to: { kind: 'new_bond', atoms: [11, 2] } },
+      { from: { kind: 'bond', atoms: [2, 10] }, to: { kind: 'atom', atom: 10 } },
+    ];
+    expect(gradeStep(atC2, s2.st, s2.gg, { rd: s2.rd, next: s2.next }).correct).toBe(false);
+    // Arrows that fail to replay (source bond does not exist) are wrong, not a crash.
+    const bogus: Arrow[] = [{ from: { kind: 'bond', atoms: [1, 11] }, to: { kind: 'atom', atom: 11 } }, st.arrows[1], st.arrows[2]];
+    expect(gradeStep(bogus, st, gg, { rd, next }).correct).toBe(false);
+  });
+
+  it('extra canceling arrows are not accepted just because the outcome matches', async () => {
+    const { rd, st, next, gg } = await setup('final-alkenes-br2-cis-mech');
+    const there: Arrow = { from: { kind: 'lone_pair', atom: 11 }, to: { kind: 'new_bond', atoms: [11, 1] } };
+    const back: Arrow = { from: { kind: 'bond', atoms: [11, 1] }, to: { kind: 'atom', atom: 11 } };
+    expect(gradeStep([...st.arrows, there, back], st, gg, { rd, next }).correct).toBe(false);
+  });
+});
+
+// I7: a missing hydride arrow (H moves WITH the bonding pair) is not a proton transfer.
+describe('missing hydride-transfer arrow', () => {
+  const MSG_H = 'Missing the hydride-transfer arrow: show the C–H (or B–H/Al–H) bond moving to the electrophile.';
+  const MSG_P = 'Missing the proton-transfer arrow: show the bond to H breaking / forming.';
+  it('Al–H delivery to a carbonyl gives the hydride message, not the proton one', async () => {
+    const smi = '[CH3:1][CH:2]=[O:3].[H:20][AlH3-:21]';
+    const gg = parseMapped(await getRDKit(), smi);
+    const k1: Arrow = { from: { kind: 'bond', atoms: [21, 20] }, to: { kind: 'new_bond', atoms: [20, 2] } };
+    const k2: Arrow = { from: { kind: 'bond', atoms: [2, 3] }, to: { kind: 'atom', atom: 3 } };
+    const r = gradeStep([k2], { smiles: smi, arrows: [k1, k2] }, gg);
+    expect(r.feedback).toContain(MSG_H);
+    expect(r.feedback).not.toContain(MSG_P);
+  });
+  it('1,2-hydride shift gives the hydride message', async () => {
+    const smi = '[CH3:1][C:2]([CH3:5])([H:9])[CH+:3][CH3:4]';
+    const gg = parseMapped(await getRDKit(), smi);
+    const k: Arrow = { from: { kind: 'bond', atoms: [2, 9] }, to: { kind: 'new_bond', atoms: [9, 3] } };
+    const r = gradeStep([], { smiles: smi, arrows: [k] }, gg);
+    expect(r.feedback).toEqual([MSG_H]);
+  });
+  it('a missing deprotonation arrow still gives the proton message', async () => {
+    const smi = '[CH3:1][CH+:2][CH2:3][H:9].[*-:901]';
+    const gg = parseMapped(await getRDKit(), smi);
+    const k1: Arrow = { from: { kind: 'lone_pair', atom: 901 }, to: { kind: 'new_bond', atoms: [901, 9] } };
+    const k2: Arrow = { from: { kind: 'bond', atoms: [3, 9] }, to: { kind: 'bond', atoms: [3, 2] } };
+    const r = gradeStep([k1], { smiles: smi, arrows: [k1, k2] }, gg);
+    expect(r.feedback).toContain(MSG_P);
+    expect(r.feedback).not.toContain(MSG_H);
   });
 });

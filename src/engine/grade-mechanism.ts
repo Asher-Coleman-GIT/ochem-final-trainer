@@ -1,5 +1,7 @@
 import type { Arrow, Step } from './types';
 import { lonePairCount, type MolGraph } from './molgraph';
+import type { RDKitModule } from './rdkit';
+import { equivalentOutcome } from './equivalence';
 
 const pair = (p: [number, number]) => (p[0] < p[1] ? `${p[0]},${p[1]}` : `${p[1]},${p[0]}`);
 
@@ -13,6 +15,7 @@ export function arrowKey(a: Arrow): string {
 const MSG_NO_ELECTRONS = 'Arrows start at electrons — a lone pair or a bond — not at an atom.';
 const MSG_BACKWARDS = 'This arrow points backwards: electrons flow from the nucleophile (electron-rich) to the electrophile.';
 const MSG_PROTON = 'Missing the proton-transfer arrow: show the bond to H breaking / forming.';
+const MSG_HYDRIDE = 'Missing the hydride-transfer arrow: show the C–H (or B–H/Al–H) bond moving to the electrophile.';
 
 function counts(arrows: Arrow[]): Map<string, number> {
   const m = new Map<string, number>();
@@ -48,10 +51,24 @@ function involvesH(a: Arrow, g: MolGraph): boolean {
   return atoms.some((m) => g.atoms.get(m)?.symbol === 'H');
 }
 
+/**
+ * Grade one step. Arrows are compared as an order-insensitive set against the key and its alternates.
+ * When `ctx` (RDKit + the next step's SMILES) is given and the literal comparison fails, an answer that
+ * uses symmetry-equivalent atoms or a mirror-image depiction is still accepted if it replays to the next
+ * step's species (see equivalentOutcome).
+ */
+/** Hydride arrow: H moves WITH the bonding pair, i.e. a bond X–H pivots on H into a bond H–Y. */
+function isHydride(a: Arrow, g: MolGraph): boolean {
+  if (a.from.kind !== 'bond' || a.to.kind === 'atom') return false;
+  const to = a.to.atoms;
+  return a.from.atoms.some((m) => g.atoms.get(m)?.symbol === 'H' && to.includes(m));
+}
+
 export function gradeStep(
   user: Arrow[],
   step: Step,
   g: MolGraph,
+  ctx?: { rd: RDKitModule; next: string },
 ): { correct: boolean; feedback: string[]; missing: number; extra: number } {
   const uc = counts(user);
   const candidates = [step.arrows, ...(step.alternates ?? [])];
@@ -62,6 +79,9 @@ export function gradeStep(
     if (d.missing + d.extra < bd.missing + bd.extra) { best = c; bd = d; }
   }
   if (bd.missing === 0 && bd.extra === 0) return { correct: true, feedback: [], ...bd };
+  if (ctx && equivalentOutcome(ctx.rd, step.smiles, g, user, candidates, ctx.next)) {
+    return { correct: true, feedback: [], missing: 0, extra: 0 };
+  }
 
   const feedback: string[] = [];
   const keyKeys = new Set(best.map(arrowKey));
@@ -71,7 +91,9 @@ export function gradeStep(
   if (user.some((a) => { const r = reversedKey(a); return r !== null && keyKeys.has(r) && !keyKeys.has(arrowKey(a)); })) {
     feedback.push(MSG_BACKWARDS);
   }
-  if (best.some((a) => involvesH(a, g) && !userKeys.has(arrowKey(a)))) feedback.push(MSG_PROTON);
+  const missingH = best.filter((a) => involvesH(a, g) && !userKeys.has(arrowKey(a)));
+  if (missingH.some((a) => isHydride(a, g))) feedback.push(MSG_HYDRIDE);
+  if (missingH.some((a) => !isHydride(a, g))) feedback.push(MSG_PROTON);
   if (feedback.length === 0) feedback.push(`Not quite — ${bd.missing} arrow(s) missing, ${bd.extra} extra.`);
   return { correct: false, feedback, ...bd };
 }
