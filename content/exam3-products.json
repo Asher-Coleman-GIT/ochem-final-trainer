@@ -256,7 +256,7 @@
     "type": "pick_product",
     "id": "q3key-p6-q6-3",
     "topic": [
-      "hydroboration",
+      "hydroboration-oxidation",
       "chemoselectivity",
       "sterics"
     ],
@@ -298,8 +298,7 @@
     "id": "q3key-p6-q6-4",
     "topic": [
       "halohydrin",
-      "epoxide",
-      "epoxide-opening",
+      "epoxides",
       "stereochemistry"
     ],
     "difficulty": 3,
@@ -510,7 +509,7 @@
       "e2",
       "anti-periplanar",
       "cyclohexane",
-      "conformations",
+      "conformation",
       "menthyl"
     ],
     "points": 15,

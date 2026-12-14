@@ -830,7 +830,7 @@
     "topic": [
       "alkenes",
       "halogenation",
-      "bromonium",
+      "halonium",
       "anti-addition",
       "stereochemistry",
       "mechanism"
@@ -1026,7 +1026,7 @@
     "topic": [
       "alkenes",
       "halogenation",
-      "bromonium",
+      "halonium",
       "anti-addition",
       "stereochemistry",
       "mechanism"
@@ -1222,8 +1222,8 @@
     "topic": [
       "alkenes",
       "halohydrin",
-      "bromonium",
-      "epoxide",
+      "halonium",
+      "epoxides",
       "intramolecular-sn2",
       "stereochemistry",
       "mechanism"
@@ -1476,7 +1476,7 @@
     "topic": [
       "alkenes",
       "halohydrin",
-      "epoxide",
+      "epoxides",
       "stereochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p2 Br2/H2O halohydrin then KOtBu epoxide (cis-2-pentene)",
@@ -1518,8 +1518,8 @@
     "topic": [
       "alkenes",
       "halohydrin",
-      "bromonium",
-      "epoxide",
+      "halonium",
+      "epoxides",
       "intramolecular-sn2",
       "stereochemistry",
       "mechanism"
@@ -1772,7 +1772,7 @@
     "topic": [
       "alkenes",
       "halohydrin",
-      "epoxide",
+      "epoxides",
       "stereochemistry"
     ],
     "source": "ALL_REACTIONS_ANSWERS p2 Br2/H2O halohydrin then KOtBu epoxide (trans-2-pentene)",

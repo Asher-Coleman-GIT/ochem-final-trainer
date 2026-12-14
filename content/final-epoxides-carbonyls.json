@@ -6,7 +6,6 @@
     "id": "final-epoxides-carbonyls-epoxide-acid-water-mech",
     "topic": [
       "epoxides",
-      "epoxide-opening",
       "acid-catalyzed",
       "regiochemistry",
       "mechanism"
@@ -130,7 +129,6 @@
     "id": "final-epoxides-carbonyls-epoxide-acid-water-pick",
     "topic": [
       "epoxides",
-      "epoxide-opening",
       "acid-catalyzed",
       "regiochemistry",
       "stereochemistry"
@@ -173,7 +171,6 @@
     "id": "final-epoxides-carbonyls-epoxide-acid-ethanol-mech",
     "topic": [
       "epoxides",
-      "epoxide-opening",
       "acid-catalyzed",
       "regiochemistry",
       "mechanism"
@@ -297,7 +294,6 @@
     "id": "final-epoxides-carbonyls-epoxide-acid-ethanol-pick",
     "topic": [
       "epoxides",
-      "epoxide-opening",
       "acid-catalyzed",
       "regiochemistry"
     ],
@@ -339,7 +335,6 @@
     "id": "final-epoxides-carbonyls-epoxide-acetylide-mech",
     "topic": [
       "epoxides",
-      "epoxide-opening",
       "acetylide",
       "sn2",
       "regiochemistry",
@@ -434,7 +429,6 @@
     "id": "final-epoxides-carbonyls-epoxide-acetylide-pick",
     "topic": [
       "epoxides",
-      "epoxide-opening",
       "acetylide",
       "regiochemistry"
     ],
@@ -476,7 +470,6 @@
     "id": "final-epoxides-carbonyls-epoxide-amine-mech",
     "topic": [
       "epoxides",
-      "epoxide-opening",
       "amine",
       "sn2",
       "regiochemistry",
@@ -568,7 +561,6 @@
     "id": "final-epoxides-carbonyls-epoxide-amine-pick",
     "topic": [
       "epoxides",
-      "epoxide-opening",
       "amine",
       "regiochemistry"
     ],

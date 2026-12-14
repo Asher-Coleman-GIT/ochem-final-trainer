@@ -2,7 +2,7 @@
   {
     "id": "demo-sn2-ch3br-oh",
     "exam": 3,
-    "topic": ["sn2"],
+    "topic": ["mechanism", "sn2"],
     "points": 4,
     "source": "generated",
     "explanation": "Hydroxide attacks the backside of the methyl carbon while bromide leaves in one concerted step.",

@@ -393,7 +393,7 @@
     "topic": [
       "mechanism",
       "halogenation",
-      "bromonium",
+      "halonium",
       "anti-addition"
     ],
     "points": 8,
@@ -545,7 +545,7 @@
     "topic": [
       "mechanism",
       "halogenation",
-      "bromonium",
+      "halonium",
       "carbocation-rearrangement",
       "alkyl-shift"
     ],
@@ -721,7 +721,7 @@
     "exam": 3,
     "topic": [
       "mechanism",
-      "epoxide-opening",
+      "epoxides",
       "acid-catalyzed-cyclization"
     ],
     "points": 8,
@@ -844,7 +844,7 @@
     "exam": 3,
     "topic": [
       "mechanism",
-      "epoxide-opening",
+      "epoxides",
       "hydride-shift",
       "carbocation-rearrangement"
     ],

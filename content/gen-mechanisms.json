@@ -338,7 +338,6 @@
     "difficulty": 2,
     "topic": [
       "epoxides",
-      "epoxide-opening",
       "acid-catalyzed",
       "regiochemistry",
       "mechanism"
@@ -462,7 +461,6 @@
     "difficulty": 1,
     "topic": [
       "epoxides",
-      "epoxide-opening",
       "sn2",
       "regiochemistry",
       "mechanism"
@@ -827,7 +825,7 @@
     "topic": [
       "alkenes",
       "halohydrin",
-      "bromonium",
+      "halonium",
       "anti-addition",
       "stereochemistry",
       "mechanism"
