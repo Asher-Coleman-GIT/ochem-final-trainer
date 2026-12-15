@@ -55,7 +55,9 @@ function involvesH(a: Arrow, g: MolGraph): boolean {
  * Grade one step. Arrows are compared as an order-insensitive set against the key and its alternates.
  * When `ctx` (RDKit + the next step's SMILES) is given and the literal comparison fails, an answer that
  * uses symmetry-equivalent atoms or a mirror-image depiction is still accepted if it replays to the next
- * step's species (see equivalentOutcome).
+ * step's species (see equivalentOutcome). A step's `branches` are accepted the same way (literal match, or
+ * an equivalent outcome against the branch's first step); `branch` then names the branch that matched.
+ * Feedback for wrong answers is always computed against the main key.
  */
 /** Hydride arrow: H moves WITH the bonding pair, i.e. a bond X–H pivots on H into a bond H–Y. */
 function isHydride(a: Arrow, g: MolGraph): boolean {
@@ -69,7 +71,7 @@ export function gradeStep(
   step: Step,
   g: MolGraph,
   ctx?: { rd: RDKitModule; next: string },
-): { correct: boolean; feedback: string[]; missing: number; extra: number } {
+): { correct: boolean; feedback: string[]; missing: number; extra: number; branch?: number } {
   const uc = counts(user);
   const candidates = [step.arrows, ...(step.alternates ?? [])];
   let best = candidates[0];
@@ -79,8 +81,16 @@ export function gradeStep(
     if (d.missing + d.extra < bd.missing + bd.extra) { best = c; bd = d; }
   }
   if (bd.missing === 0 && bd.extra === 0) return { correct: true, feedback: [], ...bd };
+  // A branch (different, non-isomorphic intermediate) is tried only after the main key and alternates.
+  const branches = step.branches ?? [];
+  const lit = branches.findIndex((b) => { const d = diff(uc, counts(b.arrows)); return d.missing === 0 && d.extra === 0; });
+  if (lit >= 0) return { correct: true, feedback: [], missing: 0, extra: 0, branch: lit };
   if (ctx && equivalentOutcome(ctx.rd, step.smiles, g, user, candidates, ctx.next)) {
     return { correct: true, feedback: [], missing: 0, extra: 0 };
+  }
+  if (ctx) {
+    const eq = branches.findIndex((b) => b.steps.length > 0 && equivalentOutcome(ctx.rd, step.smiles, g, user, [b.arrows], b.steps[0].smiles));
+    if (eq >= 0) return { correct: true, feedback: [], missing: 0, extra: 0, branch: eq };
   }
 
   const feedback: string[] = [];

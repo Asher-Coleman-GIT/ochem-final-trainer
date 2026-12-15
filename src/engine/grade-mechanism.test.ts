@@ -197,3 +197,60 @@ describe('missing hydride-transfer arrow', () => {
     expect(r.feedback).not.toContain(MSG_H);
   });
 });
+
+// Step branches: ozonolysis of an unsymmetrical alkene can fragment either way round.
+describe('gradeStep with step branches', () => {
+  const bank = JSON.parse(readFileSync(resolve(__dirname, '../../content/final-alkenes.json'), 'utf8')) as {
+    id: string; steps: Step[];
+  }[];
+  const setup = async (id: string, i: number) => {
+    const rd = await getRDKit();
+    const steps = bank.find((p) => p.id === id)!.steps;
+    return { rd, st: steps[i], next: steps[i + 1].smiles, gg: parseMapped(rd, steps[i].smiles) };
+  };
+  // Mirror split of the molozonide (C2–O20–O21–O22–C3): carbonyl oxide on the C that bears O20.
+  const mirror = (cA: number, cB: number): Arrow[] => [
+    { from: { kind: 'lone_pair', atom: 20 }, to: { kind: 'bond', atoms: [20, cA] } },
+    { from: { kind: 'bond', atoms: [cA, cB] }, to: { kind: 'bond', atoms: [cB, 22] } },
+    { from: { kind: 'bond', atoms: [22, 21] }, to: { kind: 'atom', atom: 21 } },
+  ];
+
+  it('pentene: the other split is accepted and reports branch 0', async () => {
+    const { rd, st, next, gg } = await setup('final-alkenes-ozonolysis-pentene-mech', 1);
+    const r = gradeStep(mirror(2, 3), st, gg, { rd, next });
+    expect(r).toMatchObject({ correct: true, feedback: [], branch: 0 });
+    // literal match needs no RDKit context
+    expect(gradeStep(mirror(2, 3), st, gg)).toMatchObject({ correct: true, branch: 0 });
+  });
+  it('pentene: the key split is still accepted on the main path', async () => {
+    const { rd, st, next, gg } = await setup('final-alkenes-ozonolysis-pentene-mech', 1);
+    const r = gradeStep(st.arrows, st, gg, { rd, next });
+    expect(r.correct).toBe(true);
+    expect(r.branch).toBeUndefined();
+  });
+  it('pentene: a genuinely wrong arrow set is still rejected with feedback', async () => {
+    const { rd, st, next, gg } = await setup('final-alkenes-ozonolysis-pentene-mech', 1);
+    const wrong = [...mirror(2, 3).slice(0, 2), { from: { kind: 'bond', atoms: [22, 21] }, to: { kind: 'atom', atom: 22 } } as Arrow];
+    const r = gradeStep(wrong, st, gg, { rd, next });
+    expect(r.correct).toBe(false);
+    expect(r.branch).toBeUndefined();
+    expect(r.feedback.length).toBeGreaterThan(0);
+    expect(gradeStep(mirror(2, 3).slice(0, 2), st, gg, { rd, next }).correct).toBe(false);
+  });
+  it('pentene: branch recombination is graded against the branch step', async () => {
+    const rd = await getRDKit();
+    const st = bank.find((p) => p.id === 'final-alkenes-ozonolysis-pentene-mech')!.steps[1];
+    const b = st.branches![0];
+    const gg = parseMapped(rd, b.steps[0].smiles);
+    expect(gradeStep(b.steps[0].arrows, b.steps[0], gg, { rd, next: b.steps[1].smiles }).correct).toBe(true);
+  });
+  it('cyclohexene: the mirror split is accepted on the main path by symmetry (no branch needed)', async () => {
+    const { rd, st, next, gg } = await setup('final-alkenes-ozonolysis-cyclohexene-mech', 1);
+    expect(st.branches).toBeUndefined();
+    expect(gradeStep(mirror(1, 2), st, gg).correct).toBe(false);
+    const r = gradeStep(mirror(1, 2), st, gg, { rd, next });
+    expect(r.correct).toBe(true);
+    expect(r.branch).toBeUndefined();
+  });
+});
+

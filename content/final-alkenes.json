@@ -2413,7 +2413,110 @@
           }
         ],
         "label": "retro-cycloaddition (C–C and O–O break)",
-        "hint": "The molozonide splits into acetaldehyde and a carbonyl oxide."
+        "hint": "The molozonide splits into acetaldehyde and a carbonyl oxide.",
+        "branches": [
+          {
+            "arrows": [
+              {
+                "from": {
+                  "kind": "lone_pair",
+                  "atom": 20
+                },
+                "to": {
+                  "kind": "bond",
+                  "atoms": [
+                    20,
+                    2
+                  ]
+                }
+              },
+              {
+                "from": {
+                  "kind": "bond",
+                  "atoms": [
+                    2,
+                    3
+                  ]
+                },
+                "to": {
+                  "kind": "bond",
+                  "atoms": [
+                    3,
+                    22
+                  ]
+                }
+              },
+              {
+                "from": {
+                  "kind": "bond",
+                  "atoms": [
+                    22,
+                    21
+                  ]
+                },
+                "to": {
+                  "kind": "atom",
+                  "atom": 21
+                }
+              }
+            ],
+            "steps": [
+              {
+                "smiles": "[CH3:1][CH:2]=[O+:20][O-:21].[CH3:5][CH2:4][CH:3]=[O:22]",
+                "arrows": [
+                  {
+                    "from": {
+                      "kind": "lone_pair",
+                      "atom": 21
+                    },
+                    "to": {
+                      "kind": "new_bond",
+                      "atoms": [
+                        21,
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "from": {
+                      "kind": "bond",
+                      "atoms": [
+                        3,
+                        22
+                      ]
+                    },
+                    "to": {
+                      "kind": "new_bond",
+                      "atoms": [
+                        22,
+                        2
+                      ]
+                    }
+                  },
+                  {
+                    "from": {
+                      "kind": "bond",
+                      "atoms": [
+                        2,
+                        20
+                      ]
+                    },
+                    "to": {
+                      "kind": "atom",
+                      "atom": 20
+                    }
+                  }
+                ],
+                "label": "recombination (ozonide)",
+                "hint": "The acetaldehyde O-oxide adds back across the propanal C=O to give the same ozonide."
+              },
+              {
+                "smiles": "[CH3:1][CH:2]1[O:22][CH:3]([CH2:4][CH3:5])[O:21][O:20]1",
+                "arrows": []
+              }
+            ]
+          }
+        ]
       },
       {
         "smiles": "[CH3:1][CH:2]=[O:20].[CH3:5][CH2:4][CH:3]=[O+:22][O-:21]",
@@ -2470,7 +2573,7 @@
       }
     ],
     "product": "CCC1OOC(C)O1",
-    "explanation": "Sheet: the C=C is cut into acetaldehyde (from C1–C2) and propanal (from C3–C5). O3 cycloaddition → molozonide → acetaldehyde + carbonyl oxide → ozonide (the graded end point; no stereochemistry is assigned to it). Me2S then reduces the ozonide to the two aldehydes and becomes DMSO. The cis/trans geometry of the alkene is lost. The mechanism ends at the ozonide (the steps Klein draws); Me2S then reduces the ozonide to the two C=O groups and is itself oxidized to DMSO."
+    "explanation": "Sheet: the C=C is cut into acetaldehyde (from C1–C2) and propanal (from C3–C5). O3 cycloaddition → molozonide → acetaldehyde + carbonyl oxide → ozonide (the graded end point; no stereochemistry is assigned to it). Me2S then reduces the ozonide to the two aldehydes and becomes DMSO. The cis/trans geometry of the alkene is lost. The mechanism ends at the ozonide (the steps Klein draws); Me2S then reduces the ozonide to the two C=O groups and is itself oxidized to DMSO. The molozonide can fragment either way round (carbonyl oxide on C3 + acetaldehyde, or on C2 + propanal); both are accepted and recombine to the same ozonide."
   },
   {
     "exam": "final",

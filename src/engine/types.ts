@@ -13,7 +13,17 @@ export interface ProblemBase {
 export type ElectronSource = { kind: 'lone_pair'; atom: number } | { kind: 'bond'; atoms: [number, number] };
 export type ElectronSink = { kind: 'atom'; atom: number } | { kind: 'new_bond'; atoms: [number, number] } | { kind: 'bond'; atoms: [number, number] };
 export interface Arrow { from: ElectronSource; to: ElectronSink }
-export interface Step { smiles: string; arrows: Arrow[]; alternates?: Arrow[][]; label?: string; hint?: string }
+export interface Step {
+  smiles: string; arrows: Arrow[]; alternates?: Arrow[][]; label?: string; hint?: string;
+  /**
+   * Other accepted arrow sets that lead to a different (non-isomorphic) intermediate. Applying
+   * `branch.arrows` to this step's smiles gives `branch.steps[0].smiles`; `branch.steps` continues to a
+   * terminal step (arrows []) containing the product, with as many steps as the main path has left.
+   * Not allowed inside a branch's own steps.
+   */
+  branches?: StepBranch[];
+}
+export interface StepBranch { arrows: Arrow[]; steps: Step[] }
 export interface MechanismProblem extends ProblemBase { type: 'mechanism'; steps: Step[] /* last step: arrows [] terminal state */; product: string /* final species SMILES, stereo included */ }
 export interface Option { id: string; smiles?: string; text?: string }  // at least one of smiles/text
 export interface PickFasterProblem extends ProblemBase { type: 'pick_faster'; options: [Option, Option]; correct: string }

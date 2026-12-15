@@ -67,58 +67,85 @@ function checkOptions(rd: RDKitModule, opts: Option[], label: string, errs: stri
   return ids;
 }
 
+/**
+ * Check one chain of steps (the main path, or a branch spliced onto its branching step): parsing, charge
+ * balance, arrow replay (key + alternates), terminal step and product. Errors are pushed with `tag` in
+ * front; step numbers are global (`offset` = index of chain[0] in the main path).
+ */
+function checkChain(rd: RDKitModule, chain: Step[], product: string, errs: string[], tag = '', offset = 0) {
+  const push = (e: string) => errs.push(tag + e);
+  const graphs: (MolGraph | null)[] = chain.map((s, i) => {
+    try {
+      return parseMapped(rd, s.smiles);
+    } catch (e) {
+      push(`step ${i + offset}: ${msg(e)}`);
+      return null;
+    }
+  });
+  const last = chain.length - 1;
+  if ((chain[last].arrows ?? []).length > 0) push(`last step (${last + offset}) must be a terminal state with arrows: []`);
+
+  for (let i = 0; i < last; i++) {
+    const n = i + offset;
+    const g = graphs[i];
+    const next = graphs[i + 1];
+    if (!g || !next) continue;
+    if (totalCharge(g) !== totalCharge(next)) {
+      push(`step ${n + 1}: total charge ${totalCharge(next)} != step ${n} charge ${totalCharge(g)}`);
+    }
+    const sets: [string, Arrow[]][] = [['arrows', chain[i].arrows]];
+    (chain[i].alternates ?? []).forEach((alt, k) => sets.push([`alternate ${k}`, alt]));
+    for (const [name, arrows] of sets) {
+      const where = `step ${n}→${n + 1}${name === 'arrows' ? '' : ` (${name})`}`;
+      try {
+        const d = diffGraphs(applyArrows(g, arrows), next);
+        for (const line of d) push(`${where}: ${line}`);
+      } catch (e) {
+        push(`${where}: ${msg(e)}`);
+      }
+    }
+  }
+
+  if (checkParses(rd, product, 'product')) return; // reported once, by the caller
+  try {
+    const want = canonFragments(rd, product);
+    const have = canonFragments(rd, chain[last].smiles);
+    if (want.length !== 1) push(`product "${product}" must be a single species`);
+    else if (!have.includes(want[0])) {
+      push(`product ${want[0]} not found among final-step species [${have.join(', ')}]`);
+    }
+  } catch (e) {
+    push(`product comparison: ${msg(e)}`);
+  }
+}
+
 function checkMechanism(rd: RDKitModule, p: Extract<Problem, { type: 'mechanism' }>, errs: string[]) {
   const steps: Step[] = p.steps ?? [];
   if (steps.length < 2) {
     errs.push('mechanism needs at least 2 steps (reactants + terminal state)');
     return;
   }
-  const graphs: (MolGraph | null)[] = steps.map((s, i) => {
-    try {
-      return parseMapped(rd, s.smiles);
-    } catch (e) {
-      errs.push(`step ${i}: ${msg(e)}`);
-      return null;
-    }
-  });
-  const last = steps.length - 1;
-  if (steps[last].arrows.length > 0) errs.push(`last step (${last}) must be a terminal state with arrows: []`);
-
-  for (let n = 0; n < last; n++) {
-    const g = graphs[n];
-    const next = graphs[n + 1];
-    if (!g || !next) continue;
-    if (totalCharge(g) !== totalCharge(next)) {
-      errs.push(`step ${n + 1}: total charge ${totalCharge(next)} != step ${n} charge ${totalCharge(g)}`);
-    }
-    const sets: [string, Arrow[]][] = [['arrows', steps[n].arrows]];
-    (steps[n].alternates ?? []).forEach((alt, k) => sets.push([`alternate ${k}`, alt]));
-    for (const [name, arrows] of sets) {
-      const tag = `step ${n}→${n + 1}${name === 'arrows' ? '' : ` (${name})`}`;
-      try {
-        const d = diffGraphs(applyArrows(g, arrows), next);
-        for (const line of d) errs.push(`${tag}: ${line}`);
-      } catch (e) {
-        errs.push(`${tag}: ${msg(e)}`);
-      }
-    }
-  }
-
   const pe = checkParses(rd, p.product, 'product');
-  if (pe) {
-    errs.push(pe);
-    return;
-  }
-  try {
-    const want = canonFragments(rd, p.product);
-    const have = canonFragments(rd, steps[last].smiles);
-    if (want.length !== 1) errs.push(`product "${p.product}" must be a single species`);
-    else if (!have.includes(want[0])) {
-      errs.push(`product ${want[0]} not found among final-step species [${have.join(', ')}]`);
-    }
-  } catch (e) {
-    errs.push(`product comparison: ${msg(e)}`);
-  }
+  if (pe) errs.push(pe);
+  checkChain(rd, steps, p.product, errs);
+
+  steps.forEach((s, n) => {
+    (s.branches ?? []).forEach((b, k) => {
+      const tag = `step ${n} branch ${k}: `;
+      const want = steps.length - (n + 1);
+      const bs: Step[] = Array.isArray(b?.steps) ? b.steps : [];
+      if (want < 1) { errs.push(`${tag}the terminal step cannot branch`); return; }
+      if (bs.length !== want) {
+        errs.push(`${tag}has ${bs.length} steps, expected ${want} (same number of remaining steps as the main path)`);
+        return;
+      }
+      bs.forEach((x, j) => {
+        if (x.branches?.length) errs.push(`${tag}nested branches are not supported (branch step ${n + 1 + j})`);
+      });
+      // The branching step with the branch's arrows, followed by the branch's own steps.
+      checkChain(rd, [{ smiles: s.smiles, arrows: b.arrows ?? [] }, ...bs], p.product, errs, tag, n);
+    });
+  });
 }
 
 /** Validate one problem. Returns errors (empty when valid). */

@@ -151,3 +151,73 @@ describe('validator guards (M1)', () => {
     expect((await errsOf(c(['x', 'x']))).some((e) => /duplicate item id/.test(e))).toBe(true);
   });
 });
+
+// Step branches: a step may accept a second, non-isomorphic arrow set that continues on its own path.
+describe('step branches', () => {
+  const bank = () => JSON.parse(readFileSync('content/final-alkenes.json', 'utf8')) as Problem[];
+  const pentene = () => bank().find((p) => p.id === 'final-alkenes-ozonolysis-pentene-mech') as MechanismProblem;
+  // Other split of the molozonide: carbonyl oxide on C2 (acetaldehyde O-oxide + propanal).
+  const otherSplit = [
+    { from: { kind: 'lone_pair', atom: 20 }, to: { kind: 'bond', atoms: [20, 2] } },
+    { from: { kind: 'bond', atoms: [2, 3] }, to: { kind: 'bond', atoms: [3, 22] } },
+    { from: { kind: 'bond', atoms: [22, 21] }, to: { kind: 'atom', atom: 21 } },
+  ] as MechanismProblem['steps'][0]['arrows'];
+  const branch = () => ({
+    arrows: otherSplit,
+    steps: [
+      {
+        smiles: '[CH3:1][CH:2]=[O+:20][O-:21].[CH3:5][CH2:4][CH:3]=[O:22]',
+        arrows: [
+          { from: { kind: 'lone_pair', atom: 21 }, to: { kind: 'new_bond', atoms: [21, 3] } },
+          { from: { kind: 'bond', atoms: [3, 22] }, to: { kind: 'new_bond', atoms: [22, 2] } },
+          { from: { kind: 'bond', atoms: [2, 20] }, to: { kind: 'atom', atom: 20 } },
+        ],
+      },
+      { smiles: '[CH3:1][CH:2]1[O:22][CH:3]([CH2:4][CH3:5])[O:21][O:20]1', arrows: [] },
+    ],
+  }) as NonNullable<MechanismProblem['steps'][0]['branches']>[0];
+  const withBranch = (b = branch()) => {
+    const p = pentene();
+    p.steps[1].branches = [b];
+    return p;
+  };
+  const errs = async (p: MechanismProblem) => validateProblem(await getRDKit(), p);
+
+  it('the bank item carries the other-split branch, and it validates', async () => {
+    const p = pentene();
+    expect(p.steps[1].branches?.length).toBe(1);
+    expect(await errs(p)).toEqual([]);
+  });
+  it('accepts a valid branch', async () => {
+    expect(await errs(withBranch())).toEqual([]);
+  });
+  it('rejects a branch whose arrows do not replay to its first step', async () => {
+    const b = branch();
+    b.arrows = pentene().steps[1].arrows; // key split -> carbonyl oxide on C3, not branch step 0
+    const e = await errs(withBranch(b));
+    expect(e.some((x) => /step 1 branch 0/.test(x) && /2/.test(x))).toBe(true);
+  });
+  it('rejects a branch step whose arrows do not replay', async () => {
+    const b = branch();
+    b.steps[0].arrows = b.steps[0].arrows.slice(0, 2);
+    expect((await errs(withBranch(b))).some((x) => /step 1 branch 0/.test(x))).toBe(true);
+  });
+  it('rejects a branch with the wrong number of remaining steps', async () => {
+    const b = branch();
+    b.steps = [b.steps[1]];
+    expect((await errs(withBranch(b))).some((x) => /step 1 branch 0/.test(x) && /steps/.test(x))).toBe(true);
+  });
+  it('rejects a branch whose terminal step has arrows or lacks the product', async () => {
+    const b = branch();
+    b.steps[1].arrows = [b.steps[0].arrows[0]];
+    expect((await errs(withBranch(b))).some((x) => /step 1 branch 0/.test(x) && /terminal/.test(x))).toBe(true);
+    const p = withBranch();
+    p.product = 'CCC1OOC(CC)O1';
+    expect((await errs(p)).some((x) => /step 1 branch 0/.test(x) && /product/.test(x))).toBe(true);
+  });
+  it('rejects nested branches', async () => {
+    const b = branch();
+    b.steps[0].branches = [branch()];
+    expect((await errs(withBranch(b))).some((x) => /step 1 branch 0/.test(x) && /nested/.test(x))).toBe(true);
+  });
+});
