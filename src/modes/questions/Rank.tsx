@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDraft } from './useDraft';
 import type { Option } from '../../engine/types';
 import { shuffleRank } from '../../engine/shuffle';
-import SmilesView, { btn } from './SmilesView';
+import SmilesView from './SmilesView';
 
 /**
  * Reorder by dragging the handle (pointer events; touch-action none so touch works) or with the
@@ -53,32 +53,32 @@ export default function Rank({
   }
   return (
     <div>
-      <p style={{ color: '#555', margin: '4px 0' }}>Drag the handle (or use the arrows) to order the items: <strong>{direction}</strong> at the top.</p>
-      <ol style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 6 }}>
+      <p className="caption">Drag the handle (or use the arrows) to order the items: <strong className="rank-dir">{direction}</strong> at the top.</p>
+      <ol className="rank-list">
         {order.map((id, i) => {
           const o = byId.get(id)!;
           return (
             <li key={id} data-rank-item={id} ref={(el) => { if (el) rows.current.set(id, el); else rows.current.delete(id); }}
-              style={{ display: 'flex', alignItems: 'center', gap: 8, border: dragId === id ? '2px solid #2563eb' : '1px solid #aaa', borderRadius: 8, padding: 4, background: dragId === id ? '#eff6ff' : '#fff' }}>
+              className={`rank-item${dragId === id ? ' dragging' : ''}`}>
               <button
                 type="button" data-drag-handle={id} aria-label={`Drag ${id} to reorder`} disabled={locked}
-                style={{ ...btn, width: 44, padding: 0, touchAction: 'none', cursor: locked ? 'default' : 'grab', userSelect: 'none', fontSize: 20 }}
+                className="btn btn-icon btn-ghost rank-handle"
                 onPointerDown={(e) => { if (locked) return; e.preventDefault(); setDragId(id); }}
               >{'\u2630'}</button>
-              <span style={{ width: 20, textAlign: 'center', fontWeight: 600 }}>{i + 1}</span>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                {o.smiles && <SmilesView smiles={o.smiles} width={220} height={110} />}
-                {o.text && <div>{o.text}</div>}
+              <span className="rank-pos num">{i + 1}</span>
+              <div className="rank-body">
+                {o.smiles && <div className="rank-mol"><SmilesView smiles={o.smiles} width={220} height={110} /></div>}
+                {o.text && <div className="rank-text">{o.text}</div>}
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                <button style={{ ...btn, minHeight: 36, padding: '2px 10px' }} disabled={locked || i === 0} onClick={() => move(i, -1)} aria-label={`Move ${id} up`}>{'▲'}</button>
-                <button style={{ ...btn, minHeight: 36, padding: '2px 10px' }} disabled={locked || i === order.length - 1} onClick={() => move(i, 1)} aria-label={`Move ${id} down`}>{'▼'}</button>
+              <div className="rank-moves">
+                <button className="btn btn-ghost rank-move" disabled={locked || i === 0} onClick={() => move(i, -1)} aria-label={`Move ${id} up`}>{'▲'}</button>
+                <button className="btn btn-ghost rank-move" disabled={locked || i === order.length - 1} onClick={() => move(i, 1)} aria-label={`Move ${id} down`}>{'▼'}</button>
               </div>
             </li>
           );
         })}
       </ol>
-      <p><button style={btn} disabled={locked} onClick={() => onSubmit(order)}>Submit</button></p>
+      <p className="submit-row"><button className="btn btn-primary" disabled={locked} onClick={() => onSubmit(order)}>Submit</button></p>
     </div>
   );
 }

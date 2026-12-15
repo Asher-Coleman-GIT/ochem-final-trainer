@@ -2,9 +2,8 @@ import { useMemo, useState } from 'react';
 import { useDraft } from './useDraft';
 import type { SpectroProblem } from '../../engine/types';
 import { seededShuffle } from '../../engine/shuffle';
-import SmilesView, { btn } from './SmilesView';
-
-const cell = { border: '1px solid #ccc', padding: '4px 8px', textAlign: 'left' } as const;
+import SmilesView from './SmilesView';
+import { OptionGrid } from './PickOptions';
 
 /**
  * Spectroscopy: show formula / MS / 13C / 1H data, pick the structure from shuffled candidates, then
@@ -23,26 +22,26 @@ export default function Spectro({
   const complete = sel !== null && map.every((m) => m);
   return (
     <div>
-      <div style={{ margin: '6px 0' }}>
-        <div><strong>Formula:</strong> {problem.formula}</div>
-        {problem.ms && <div><strong>MS:</strong> {problem.ms}</div>}
-        {problem.c13 && <div><strong>¹³C NMR (ppm):</strong> {problem.c13.join(', ')}</div>}
-      </div>
-      <div style={{ overflowX: 'auto' }}>
-        <table style={{ borderCollapse: 'collapse', fontSize: 15, margin: '6px 0' }} aria-label="1H NMR data">
-          <thead><tr><th style={cell}>¹H δ (ppm)</th><th style={cell}>Mult.</th><th style={cell}>Integ.</th>{sel && <th style={cell}>Assign</th>}</tr></thead>
+      <dl className="data-list">
+        <div><dt>Formula</dt><dd className="mono">{problem.formula}</dd></div>
+        {problem.ms && <div><dt>MS</dt><dd className="mono">{problem.ms}</dd></div>}
+        {problem.c13 && <div><dt>¹³C NMR (ppm)</dt><dd className="mono">{problem.c13.join(', ')}</dd></div>}
+      </dl>
+      <div className="table-scroll">
+        <table className="simple nmr" aria-label="1H NMR data">
+          <thead><tr><th className="num">¹H δ (ppm)</th><th>Mult.</th><th className="num">Integ.</th>{sel && <th>Assign</th>}</tr></thead>
           <tbody>
             {problem.h1.map((s, i) => (
               <tr key={i}>
-                <td style={cell}>{s.shift}</td><td style={cell}>{s.mult}</td><td style={cell}>{s.integ}</td>
+                <td className="num">{s.shift}</td><td>{s.mult}</td><td className="num">{s.integ}</td>
                 {sel && (
-                  <td style={cell}>
+                  <td>
                     <select data-signal={i} disabled={locked} value={map[i]} aria-label={`assign signal at ${s.shift} ppm`}
-                      onChange={(e) => setMap(map.map((m, j) => (j === i ? e.target.value : m)))} style={{ minHeight: 40, fontSize: 16 }}>
+                      onChange={(e) => setMap(map.map((m, j) => (j === i ? e.target.value : m)))} className="select nmr-select">
                       <option value="" disabled>…</option>
                       {problem.hLabels.map((l) => <option key={l} value={l}>{l}</option>)}
                     </select>
-                    {reveal && map[i] !== problem.signalToLabel[i] && <span style={{ color: '#dc2626', marginLeft: 6 }}>key: {problem.signalToLabel[i]}</span>}
+                    {reveal && map[i] !== problem.signalToLabel[i] && <span className="key-miss">key: {problem.signalToLabel[i]}</span>}
                   </td>
                 )}
               </tr>
@@ -50,18 +49,16 @@ export default function Spectro({
           </tbody>
         </table>
       </div>
-      <p style={{ margin: '6px 0' }}>Pick the structure{sel ? ', then assign each ¹H signal to a labeled H.' : '.'}</p>
-      <div role="radiogroup" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8 }}>
-        {shown.map((o, i) => (
-          <button key={o.id} role="radio" aria-checked={sel === o.id} disabled={locked} onClick={() => setSel(o.id)} data-option={o.id}
-            style={{ ...btn, minHeight: 80, background: sel === o.id ? '#dbeafe' : '#fff', borderWidth: sel === o.id ? 2 : 1, borderColor: sel === o.id ? '#2563eb' : '#888' }}>
-            <div style={{ fontWeight: 600 }}>{String.fromCharCode(65 + i)}{reveal && problem.correct === o.id ? ' (correct answer)' : ''}</div>
-            {o.smiles && <SmilesView smiles={o.smiles} width={220} height={150} />}
-            {o.text && <div style={{ whiteSpace: 'pre-wrap', fontSize: 14 }}>{o.text}</div>}
-          </button>
-        ))}
-      </div>
-      <p><button style={btn} disabled={locked || !complete} onClick={() => sel && onSubmit(sel, map)}>Submit</button></p>
+      <p className="caption">Pick the structure{sel ? ', then assign each ¹H signal to a labeled H.' : '.'}</p>
+      <OptionGrid options={shown} sel={sel} correctId={reveal ? problem.correct : undefined} locked={locked} onPick={setSel}
+        render={(o) => {
+          const c = shown.find((x) => x.id === o.id)!;
+          return (<>
+            {c.smiles && <SmilesView smiles={c.smiles} width={220} height={150} />}
+            {c.text && <span className="opt-text opt-pre">{c.text}</span>}
+          </>);
+        }} />
+      <p className="submit-row"><button className="btn btn-primary" disabled={locked || !complete} onClick={() => sel && onSubmit(sel, map)}>Submit</button></p>
     </div>
   );
 }

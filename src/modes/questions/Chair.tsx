@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useDraft } from './useDraft';
 import type { ChairPos, ChairProblem } from '../../engine/types';
 import ChairSvg from '../../render/ChairSvg';
-import SmilesView, { btn } from './SmilesView';
+import SmilesView from './SmilesView';
 
 type Placements = Partial<Record<ChairPos, string>>;
 
@@ -40,38 +40,37 @@ export default function Chair({
   };
   const keyText = (p: Placements) => Object.entries(p).map(([k, v]) => `${v} ${k}`).join(', ') || '(none)';
   const chairBox = (name: string, sub: string, cur: Placements, set: (p: Placements) => void, key: Placements) => (
-    <div style={{ flex: '1 1 300px', minWidth: 0 }} data-chair={name}>
-      <div style={{ fontWeight: 600, textAlign: 'center' }}>Chair {name} <span style={{ fontWeight: 400, color: '#555' }}>({sub})</span></div>
+    <div className="chair-box" data-chair={name}>
+      <div className="chair-title">Chair {name} <span className="muted">({sub})</span></div>
       <ChairSvg flipped={name === 'B'} placements={cur} onPick={locked ? undefined : toggle(cur, set)} highlight={hl(key, cur)} title={`Chair ${name}`} />
-      {reveal && <div style={{ fontSize: 14, textAlign: 'center' }}>Key: {keyText(key)}</div>}
+      {reveal && <div className="caption center">Key: <span className="mono">{keyText(key)}</span></div>}
     </div>
   );
 
   return (
     <div>
       <SmilesView smiles={problem.smiles} width={260} height={150} />
-      <div role="radiogroup" aria-label="substituent to place" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', margin: '6px 0' }}>
-        <span>Place:</span>
+      <div role="radiogroup" aria-label="substituent to place" className="choice-row">
+        <span className="choice-label">Place</span>
         {problem.substituents.map((s) => (
-          <button key={s} role="radio" aria-checked={sel === s} disabled={locked} onClick={() => setSel(s)}
-            style={{ ...btn, background: sel === s ? '#dbeafe' : '#fff', borderColor: sel === s ? '#2563eb' : '#888', borderWidth: sel === s ? 2 : 1 }}>{s}</button>
+          <button key={s} type="button" role="radio" aria-checked={sel === s} disabled={locked} onClick={() => setSel(s)} className="btn choice">{s}</button>
         ))}
       </div>
-      <p style={{ fontSize: 14, color: '#555', margin: '4px 0' }}>Tap a position to place the selected group; tap it again to clear. Chair B is the ring-flipped chair: each group stays on the same carbon and the same face (up stays up), but axial and equatorial swap.</p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      <p className="caption measure">Tap a position to place the selected group; tap it again to clear. Chair B is the ring-flipped chair: each group stays on the same carbon and the same face (up stays up), but axial and equatorial swap.</p>
+      <div className="chair-pair">
         {chairBox('A', 'as drawn', a, setA, problem.chairA)}
         {chairBox('B', 'after ring flip', b, setB, problem.chairB)}
       </div>
-      <div role="radiogroup" aria-label="more stable chair" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', margin: '8px 0' }}>
-        <span>More stable:</span>
+      <div role="radiogroup" aria-label="more stable chair" className="choice-row">
+        <span className="choice-label">More stable</span>
         {(['A', 'B', 'equal'] as const).map((s) => (
-          <button key={s} role="radio" aria-checked={stable === s} disabled={locked} onClick={() => setStable(s)} data-stable={s}
-            style={{ ...btn, background: stable === s ? '#dbeafe' : '#fff', borderColor: stable === s ? '#2563eb' : '#888', borderWidth: stable === s ? 2 : 1 }}>
-            {s === 'equal' ? 'Equal' : `Chair ${s}`}{reveal && problem.moreStable === s ? ' (correct answer)' : ''}
+          <button key={s} type="button" role="radio" aria-checked={stable === s} disabled={locked} onClick={() => setStable(s)} data-stable={s}
+            className={`btn choice${reveal && problem.moreStable === s ? ' choice-key' : ''}`}>
+            {s === 'equal' ? 'Equal' : `Chair ${s}`}{reveal && problem.moreStable === s ? ' ✓ correct answer' : ''}
           </button>
         ))}
       </div>
-      <p><button style={btn} disabled={locked || stable === null} onClick={() => stable && onSubmit({ chairA: a, chairB: b, moreStable: stable })}>Submit</button></p>
+      <p className="submit-row"><button className="btn btn-primary" disabled={locked || stable === null} onClick={() => stable && onSubmit({ chairA: a, chairB: b, moreStable: stable })}>Submit</button></p>
     </div>
   );
 }

@@ -2,33 +2,62 @@ import { useMemo, useState } from 'react';
 import { useDraft } from './useDraft';
 import type { Option } from '../../engine/types';
 import { seededShuffle } from '../../engine/shuffle';
-import SmilesView, { btn } from './SmilesView';
+import SmilesView from './SmilesView';
+import { optionIndexFromKey, useShortcuts } from '../../ui/shortcuts';
 
 /** Single-choice picker for pick_faster / pick_product / pick_reagents. Options show smiles and/or text. */
 export default function PickOptions({
-  options, onSubmit, onDraft, locked, header, seed, correctId,
-}: { options: Option[]; onSubmit: (optionId: string) => void; onDraft?: (optionId: string) => void; locked: boolean; header?: React.ReactNode; seed: string; correctId?: string }) {
+  options, onSubmit, onDraft, locked, header, seed, correctId, shortcuts = false,
+}: { options: Option[]; onSubmit: (optionId: string) => void; onDraft?: (optionId: string) => void; locked: boolean; header?: React.ReactNode; seed: string; correctId?: string; shortcuts?: boolean }) {
   const [sel, setSel] = useState<string | null>(null);
   useDraft(sel !== null, () => onDraft?.(sel!), [sel]);
   // Deterministic shuffle so the key is not positionally predictable. Letters shown are display positions.
   const shown = useMemo(() => seededShuffle(options, seed), [options, seed]);
+  useShortcuts(shortcuts && !locked, (k) => {
+    const i = optionIndexFromKey(k, shown.length);
+    if (i !== null) { setSel(shown[i].id); return true; }
+    if (k === 'enter' && sel) { onSubmit(sel); return true; }
+    return false;
+  });
   return (
     <div>
       {header}
-      <div role="radiogroup" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8 }}>
-        {shown.map((o, i) => (
-          <button
-            key={o.id} role="radio" aria-checked={sel === o.id} disabled={locked} onClick={() => setSel(o.id)}
-            data-option={o.id}
-            style={{ ...btn, minHeight: 80, textAlign: 'center', background: sel === o.id ? '#dbeafe' : '#fff', borderWidth: sel === o.id ? 2 : 1, borderColor: sel === o.id ? '#2563eb' : '#888' }}
-          >
-            <div style={{ fontWeight: 600 }}>{String.fromCharCode(65 + i)}{correctId === o.id ? ' (correct answer)' : ''}</div>
-            {o.smiles && <SmilesView smiles={o.smiles} width={220} height={150} />}
-            {o.text && <div>{o.text}</div>}
-          </button>
-        ))}
+      <OptionGrid options={shown} sel={sel} correctId={correctId} locked={locked} onPick={setSel} />
+      <div className="submit-row">
+        <button className="btn btn-primary" disabled={locked || sel === null} onClick={() => sel && onSubmit(sel)}>Submit {shortcuts && <span className="kbd">⏎</span>}</button>
+        {shortcuts && !locked && <span className="caption kbd-hint">Press <span className="kbd">1</span>–<span className="kbd">{Math.min(5, shown.length)}</span> to choose</span>}
       </div>
-      <p><button style={btn} disabled={locked || sel === null} onClick={() => sel && onSubmit(sel)}>Submit</button></p>
+    </div>
+  );
+}
+
+/** Lettered option cards (radiogroup). `correctId` marks the key after grading; `sel` the student's pick. */
+export function OptionGrid({
+  options, sel, correctId, locked, onPick, render,
+}: {
+  options: { id: string; smiles?: string; text?: string }[]; sel: string | null; correctId?: string; locked: boolean;
+  onPick: (id: string) => void; render?: (o: { id: string }) => React.ReactNode;
+}) {
+  return (
+    <div role="radiogroup" aria-label="Options" className="opt-grid">
+      {options.map((o, i) => {
+        const key = correctId === o.id;
+        const wrong = correctId !== undefined && sel === o.id && !key;
+        return (
+          <button key={o.id} type="button" role="radio" aria-checked={sel === o.id} disabled={locked} onClick={() => onPick(o.id)}
+            data-option={o.id} className={`opt${key ? ' opt-key' : ''}${wrong ? ' opt-wrong' : ''}`}>
+            <span className="opt-head">
+              <span className="opt-letter">{String.fromCharCode(65 + i)}</span>
+              {key && <span className="badge badge-ok">✓ correct answer</span>}
+              {wrong && <span className="badge badge-bad">your pick</span>}
+            </span>
+            {render ? render(o) : (<>
+              {o.smiles && <SmilesView smiles={o.smiles} width={220} height={150} />}
+              {o.text && <span className="opt-text">{o.text}</span>}
+            </>)}
+          </button>
+        );
+      })}
     </div>
   );
 }

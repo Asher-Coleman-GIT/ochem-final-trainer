@@ -12,12 +12,12 @@ export const examLabel = (e: Problem['exam']) => (e === 'final' ? 'Final' : `Mid
 export default function ProblemMeta({ problem, flag, showSource = true }: { problem: Problem; flag?: Flag; showSource?: boolean }) {
   return (
     <div className="meta">
-      <span className="badge">{TYPE_LABELS[problem.type]}</span>
+      <span className="badge badge-type">{TYPE_LABELS[problem.type]}</span>
       <span>{examLabel(problem.exam)}</span>
-      <span>{problem.points} pts</span>
-      {showSource && <span>{problem.source === 'generated' ? 'generated' : problem.source}</span>}
+      <span className="pts">{problem.points} pts</span>
       {problem.needs_review && flag !== 'approved' && <span className="badge badge-warn" title="This key was not verified against the source; check it in Audit.">unverified key</span>}
       {flag === 'flagged' && <span className="badge badge-bad">flagged</span>}
+      {showSource && <span className="source">{problem.source === 'generated' ? 'generated' : problem.source}</span>}
     </div>
   );
 }

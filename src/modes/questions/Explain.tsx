@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useDraft } from './useDraft';
 import type { ExplainProblem } from '../../engine/types';
-import { btn } from './SmilesView';
 
 /** Free-text answer, then reveal key + rubric checklist; the self-graded checklist is submitted. */
 export default function Explain({ problem, onSubmit, onDraft, locked }: { problem: ExplainProblem; onSubmit: (checked: boolean[]) => void; onDraft?: (checked: boolean[]) => void; locked: boolean }) {
@@ -13,23 +12,23 @@ export default function Explain({ problem, onSubmit, onDraft, locked }: { proble
     <div>
       <textarea
         value={text} onChange={(e) => setText(e.target.value)} disabled={revealed} rows={5} aria-label="Your explanation"
-        style={{ width: '100%', fontSize: 16, boxSizing: 'border-box' }}
+        className="textarea" placeholder="Write your explanation, then reveal the key to self-grade."
       />
       {!revealed ? (
-        <p><button style={btn} onClick={() => setRevealed(true)}>Reveal key</button></p>
+        <p className="submit-row"><button className="btn btn-primary" onClick={() => setRevealed(true)}>Reveal key</button></p>
       ) : (
-        <div>
-          <h4>Key</h4>
-          <p data-testid="key-answer">{problem.keyAnswer}</p>
-          <h4>Rubric: check what your answer covered</h4>
+        <div className="explain-key">
+          <h4 className="eyebrow">Key</h4>
+          <p data-testid="key-answer" className="measure">{problem.keyAnswer}</p>
+          <h4 className="eyebrow">Rubric — check what your answer covered</h4>
           {problem.rubric.map((r, i) => (
-            <label key={i} style={{ display: 'flex', gap: 8, alignItems: 'center', minHeight: 44 }}>
-              <input type="checkbox" disabled={locked} checked={checked[i]} style={{ width: 24, height: 24 }}
+            <label key={i} className="check">
+              <input type="checkbox" disabled={locked} checked={checked[i]}
                 onChange={() => setChecked(checked.map((c, j) => (j === i ? !c : c)))} />
               <span>{r}</span>
             </label>
           ))}
-          <p><button style={btn} disabled={locked} onClick={() => onSubmit(checked)}>Submit self-grade</button></p>
+          <p className="submit-row"><button className="btn btn-primary" disabled={locked} onClick={() => onSubmit(checked)}>Submit self-grade</button></p>
         </div>
       )}
     </div>

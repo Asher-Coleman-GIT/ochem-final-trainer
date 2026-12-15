@@ -12,6 +12,8 @@ import SmilesView from './questions/SmilesView';
 import Chair from './questions/Chair';
 import Newman from './questions/Newman';
 import Spectro from './questions/Spectro';
+import Feedback from '../ui/Feedback';
+import { feedbackTone } from '../ui/progress';
 
 export interface QuestionViewProps {
   problem: Problem;
@@ -23,10 +25,12 @@ export interface QuestionViewProps {
    * submit/timeout. Practice/Review leave it out.
    */
   onDraft?: (a: Answer) => void;
+  /** Enable keyboard shortcuts (Practice / Review only; Exam shows many questions at once). */
+  shortcuts?: boolean;
 }
 
 /** Renders any problem type, grades the submitted answer, and (if showFeedback) shows feedback + explanation. */
-export default function QuestionView({ problem, onGraded, showFeedback, onDraft }: QuestionViewProps) {
+export default function QuestionView({ problem, onGraded, showFeedback, onDraft, shortcuts = false }: QuestionViewProps) {
   const [result, setResult] = useState<GradeResult | null>(null);
   const [forId, setForId] = useState(problem.id);
   if (forId !== problem.id) { setForId(problem.id); setResult(null); }
@@ -41,28 +45,29 @@ export default function QuestionView({ problem, onGraded, showFeedback, onDraft 
 
   const draft = (a: Answer) => { if (!locked) onDraft?.(a); };
   const pickDraft = (optionId: string) => draft({ type: 'pick', optionId });
+  const keys = shortcuts && !locked;
 
   let body: React.ReactNode;
   switch (problem.type) {
     case 'mechanism':
-      body = <MechanismPlayer problem={problem} immediateFeedback={showFeedback} onProgress={(score) => draft({ type: 'mechanism', score })} onDone={(score) => submit({ type: 'mechanism', score })} />;
+      body = <MechanismPlayer problem={problem} shortcuts={shortcuts} immediateFeedback={showFeedback} onProgress={(score) => draft({ type: 'mechanism', score })} onDone={(score) => submit({ type: 'mechanism', score })} />;
       break;
     case 'pick_faster':
-      body = <PickOptions key={problem.id} onDraft={pickDraft} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })} />;
+      body = <PickOptions key={problem.id} shortcuts={keys} onDraft={pickDraft} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })} />;
       break;
     case 'pick_product':
       body = (
-        <PickOptions key={problem.id} onDraft={pickDraft} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })}
-          header={<div><SmilesView smiles={problem.reactant} width={300} height={170} /><p style={{ textAlign: 'center' }}>{'↓'} {problem.reagents}</p></div>} />
+        <PickOptions key={problem.id} shortcuts={keys} onDraft={pickDraft} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })}
+          header={<div className="rxn rxn-vertical"><div className="rxn-mol"><SmilesView smiles={problem.reactant} width={300} height={170} /></div><p className="rxn-reagents"><span aria-hidden="true">↓</span> {problem.reagents}</p></div>} />
       );
       break;
     case 'pick_reagents':
       body = (
-        <PickOptions key={problem.id} onDraft={pickDraft} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })}
-          header={<div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <div style={{ flex: '1 1 140px' }}><SmilesView smiles={problem.start} width={300} height={170} /></div>
-            <span style={{ fontSize: 24 }}>{'→'}</span>
-            <div style={{ flex: '1 1 140px' }}><SmilesView smiles={problem.target} width={300} height={170} /></div>
+        <PickOptions key={problem.id} shortcuts={keys} onDraft={pickDraft} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })}
+          header={<div className="rxn">
+            <div className="rxn-mol"><SmilesView smiles={problem.start} width={300} height={170} /></div>
+            <span className="rxn-arrow" aria-label="to">{'→'}</span>
+            <div className="rxn-mol"><SmilesView smiles={problem.target} width={300} height={170} /></div>
           </div>} />
       );
       break;
@@ -85,7 +90,7 @@ export default function QuestionView({ problem, onGraded, showFeedback, onDraft 
       body = <Chair key={problem.id} onDraft={(x) => draft({ type: 'chair', ...x })} problem={problem} locked={locked} reveal={locked && showFeedback} onSubmit={(x) => submit({ type: 'chair', ...x })} />;
       break;
     case 'newman':
-      body = <Newman key={problem.id} onDraft={(optionId) => draft({ type: 'newman', optionId })} problem={problem} locked={locked} correctId={locked && showFeedback ? problem.correct : undefined} onSubmit={(optionId) => submit({ type: 'newman', optionId })} />;
+      body = <Newman key={problem.id} shortcuts={keys} onDraft={(optionId) => draft({ type: 'newman', optionId })} problem={problem} locked={locked} correctId={locked && showFeedback ? problem.correct : undefined} onSubmit={(optionId) => submit({ type: 'newman', optionId })} />;
       break;
     case 'spectro':
       body = <Spectro key={problem.id} onDraft={(structureId, signalToLabel) => draft({ type: 'spectro', structureId, signalToLabel })} problem={problem} locked={locked} reveal={locked && showFeedback} onSubmit={(structureId, signalToLabel) => submit({ type: 'spectro', structureId, signalToLabel })} />;
@@ -94,14 +99,11 @@ export default function QuestionView({ problem, onGraded, showFeedback, onDraft 
 
   return (
     <section data-problem={problem.id}>
-      <p style={{ whiteSpace: 'pre-wrap' }}>{problem.prompt}</p>
+      <p className="prompt">{problem.prompt}</p>
       {body}
       {locked && showFeedback && result && (
-        <div role="status" data-testid="feedback" style={{ borderLeft: `4px solid ${result.correct ? '#16a34a' : '#dc2626'}`, paddingLeft: 10, margin: '12px 0' }}>
-          <strong>{result.correct ? 'Correct' : result.score > 0 ? 'Partly correct' : 'Incorrect'} ({Math.round(result.score * 100)}%)</strong>
-          {result.feedback.map((f, i) => <div key={i}>{f}</div>)}
-          <p style={{ marginBottom: 0 }}>{problem.explanation}</p>
-        </div>
+        <Feedback testId="feedback" tone={feedbackTone(result.correct, result.score)} score={result.score}
+          messages={result.feedback} explanation={problem.explanation} />
       )}
     </section>
   );

@@ -41,9 +41,11 @@ export function ensureMapped(rd: RDKitModule, smiles: string): string {
 
 /** Static (non-interactive) structure for a SMILES; `children(mol)` renders an overlay in the same viewBox. */
 export default function SmilesView({
-  smiles, width = 260, height = 170, lonePairs = false, overlay,
+  smiles, width = 260, height = 170, lonePairs = false, overlay, maxScale,
 }: {
   smiles: string; width?: number; height?: number; lonePairs?: boolean;
+  /** Cap on enlargement beyond the drawing size (MoleculeView default 1.6). */
+  maxScale?: number;
   overlay?: (mol: RenderedMol) => ReactNode;
 }) {
   const { rd, error } = useRDKit();
@@ -53,21 +55,19 @@ export default function SmilesView({
     catch (e) { return `Could not render ${smiles}: ${(e as Error).message}`; }
   }, [rd, smiles, width, height, lonePairs]);
   if (error) return <p role="alert">RDKit failed to load: {error}</p>;
-  if (!mol) return <p style={{ color: '#666' }}>Loading structure…</p>;
+  if (!mol) return <p className="caption mol-loading">Loading structure…</p>;
   if (typeof mol === 'string') return <p role="alert">{mol}</p>;
-  return <MoleculeView mol={mol}>{overlay?.(mol)}</MoleculeView>;
+  return <MoleculeView mol={mol} maxScale={maxScale}>{overlay?.(mol)}</MoleculeView>;
 }
 
 /** Reaction SMILES "A.B>>C.D" drawn as left side, arrow glyph, right side. */
 export function ReactionView({ reaction, arrow = '⇌' }: { reaction: string; arrow?: string }) {
   const [left, right] = reaction.split('>>');
   return (
-    <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center', gap: 4 }}>
-      <div style={{ flex: '1 1 140px', minWidth: 140 }}><SmilesView smiles={left} width={300} height={170} /></div>
-      <div style={{ fontSize: 28 }} aria-label="equilibrium">{arrow}</div>
-      <div style={{ flex: '1 1 140px', minWidth: 140 }}><SmilesView smiles={right} width={300} height={170} /></div>
+    <div className="rxn">
+      <div className="rxn-mol"><SmilesView smiles={left} width={300} height={170} /></div>
+      <div className="rxn-arrow" aria-label="equilibrium">{arrow}</div>
+      <div className="rxn-mol"><SmilesView smiles={right} width={300} height={170} /></div>
     </div>
   );
 }
-
-export const btn = { minHeight: 44, minWidth: 44, padding: '8px 14px', fontSize: 16, borderRadius: 8, border: '1px solid #888', background: '#f4f4f4', cursor: 'pointer' } as const;
