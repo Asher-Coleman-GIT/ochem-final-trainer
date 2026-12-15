@@ -3,6 +3,7 @@ import type { Problem } from '../engine/types';
 import type { Store } from '../App';
 import ProblemMeta, { TYPE_LABELS } from './ProblemMeta';
 import KeyView from './KeyView';
+import { topicLabel } from '../ui/topics';
 
 const PAGE = 8;
 
@@ -26,65 +27,80 @@ export default function Audit({ problems, store }: { problems: Problem[]; store:
   const types = [...new Set(items.map((p) => p.type))].sort();
   const sel = (set: (v: string) => void) => (e: React.ChangeEvent<HTMLSelectElement>) => { set(e.target.value); setPage(0); };
 
+  const pending = items.length - count('approved') - count('flagged');
+  const STATUSES = [
+    { id: 'pending', label: 'Unreviewed', n: pending },
+    { id: 'approved', label: 'Approved', n: count('approved') },
+    { id: 'flagged', label: 'Flagged', n: count('flagged') },
+    { id: 'all', label: 'All', n: items.length },
+  ];
+
   const pager = (
-    <div className="row" style={{ justifyContent: 'space-between' }}>
+    <div className="pager">
       <button className="btn" disabled={pg === 0} onClick={() => { setPage(pg - 1); window.scrollTo(0, 0); }}>‹ Prev</button>
-      <span className="muted">Page {pg + 1} / {pages} · {shown.length} items</span>
+      <span className="caption">Page <span className="num">{pg + 1} / {pages}</span> · <span className="num">{shown.length}</span> items</span>
       <button className="btn" disabled={pg >= pages - 1} onClick={() => { setPage(pg + 1); window.scrollTo(0, 0); }}>Next ›</button>
     </div>
   );
 
   return (
     <div>
-      <p className="muted" style={{ margin: '6px 0' }} data-testid="audit-summary">
-        {items.length} items to audit ({items.filter((p) => p.source === 'generated').length} generated, {items.filter((p) => p.needs_review).length} unverified) ·
-        {' '}{count('approved')} approved · {count('flagged')} flagged · {items.length - count('approved') - count('flagged')} pending.
-        Flagged items are excluded from Exam and Review; approving an unverified item makes it eligible.
+      <h1 className="h-mode">Audit</h1>
+      <p className="lede measure" data-testid="audit-summary">
+        <span className="num">{items.length}</span> items to check (<span className="num">{items.filter((p) => p.source === 'generated').length}</span> generated, <span className="num">{items.filter((p) => p.needs_review).length}</span> unverified).
+        Flagged items are left out of Exam and Review; approving an unverified item makes it eligible.
       </p>
-      <div className="filters">
-        <label>Status
-          <select value={status} onChange={sel(setStatus)} aria-label="Status filter">
-            <option value="pending">Pending</option><option value="approved">Approved</option>
-            <option value="flagged">Flagged</option><option value="all">All</option>
-          </select>
-        </label>
-        <label>Kind
-          <select value={kind} onChange={sel(setKind)} aria-label="Kind filter">
-            <option value="all">All</option><option value="generated">Generated</option><option value="needs_review">Unverified key</option>
-          </select>
-        </label>
-        <label>Type
-          <select value={type} onChange={sel(setType)} aria-label="Type filter">
-            <option value="all">All types</option>
-            {types.map((t) => <option key={t} value={t}>{TYPE_LABELS[t]}</option>)}
-          </select>
-        </label>
+      <div className="audit-filters">
+        <div className="chips" role="group" aria-label="Status filter">
+          {STATUSES.map((st) => (
+            <button key={st.id} type="button" className="chip" aria-pressed={status === st.id} onClick={() => { setStatus(st.id); setPage(0); }}>
+              {st.label} <span className="num">{st.n}</span>
+            </button>
+          ))}
+        </div>
+        <div className="audit-selects">
+          <label className="field">Kind
+            <select className="select" value={kind} onChange={sel(setKind)} aria-label="Kind filter">
+              <option value="all">All</option><option value="generated">Generated</option><option value="needs_review">Unverified key</option>
+            </select>
+          </label>
+          <label className="field">Type
+            <select className="select" value={type} onChange={sel(setType)} aria-label="Type filter">
+              <option value="all">All types</option>
+              {types.map((t) => <option key={t} value={t}>{TYPE_LABELS[t]}</option>)}
+            </select>
+          </label>
+        </div>
       </div>
-      {pager}
+      {shown.length > 0 && pager}
       {slice.map((p) => {
         const f = flags[p.id];
         return (
-          <div className="card" key={p.id} data-audit={p.id}>
-            <div className="row" style={{ justifyContent: 'space-between' }}>
-              <code style={{ fontSize: 13, wordBreak: 'break-all' }}>{p.id}</code>
-              {f && <span className={`badge ${f === 'approved' ? 'ok' : 'bad'}`}>{f}</span>}
+          <article className={`card audit-item audit-${f ?? 'pending'}`} key={p.id} data-audit={p.id}>
+            <div className="audit-head">
+              <code className="audit-id">{p.id}</code>
+              <span className={`badge ${f === 'approved' ? 'badge-ok' : f === 'flagged' ? 'badge-bad' : ''}`}>{f === 'approved' ? '✓ approved' : f === 'flagged' ? '⚑ flagged' : 'unreviewed'}</span>
             </div>
             <ProblemMeta problem={p} flag={f} />
-            <div className="meta">topics: {p.topic.join(', ')}{p.group ? ` · group ${p.group}` : ''} · difficulty {p.difficulty}</div>
-            <p style={{ whiteSpace: 'pre-wrap' }}>{p.prompt}</p>
-            <KeyView problem={p} />
-            <p style={{ borderLeft: '4px solid #93c5fd', paddingLeft: 8 }}><strong>Explanation:</strong> {p.explanation}</p>
-            <div className="row">
-              <button className={`btn ${f === 'approved' ? 'good' : ''}`} aria-pressed={f === 'approved'} onClick={() => store.setFlag(p.id, f === 'approved' ? null : 'approved')}>
-                {f === 'approved' ? '✓ Approved' : 'Approve'}</button>
-              <button className={`btn ${f === 'flagged' ? 'bad' : ''}`} aria-pressed={f === 'flagged'} onClick={() => store.setFlag(p.id, f === 'flagged' ? null : 'flagged')}>
-                {f === 'flagged' ? '⚑ Flagged' : 'Flag'}</button>
+            <div className="caption audit-topics">{p.topic.map(topicLabel).join(' · ')}{p.group ? ` · group ${p.group}` : ''} · difficulty <span className="num">{p.difficulty}</span></div>
+            <p className="prompt">{p.prompt}</p>
+            <div className="audit-key">
+              <span className="eyebrow">Key</span>
+              <KeyView problem={p} />
             </div>
-          </div>
+            <div className="fb-expl audit-expl"><span className="eyebrow">Explanation</span><p>{p.explanation}</p></div>
+            <div className="after-row">
+              <button className={`btn ${f === 'approved' ? 'btn-good' : ''}`} aria-pressed={f === 'approved'} onClick={() => store.setFlag(p.id, f === 'approved' ? null : 'approved')}>
+                {f === 'approved' ? '✓ Approved' : 'Approve'}</button>
+              <button className={`btn ${f === 'flagged' ? 'btn-bad' : ''}`} aria-pressed={f === 'flagged'} onClick={() => store.setFlag(p.id, f === 'flagged' ? null : 'flagged')}>
+                {f === 'flagged' ? '⚑ Flagged' : 'Flag'}</button>
+              {f && <span className="caption">Click again to undo.</span>}
+            </div>
+          </article>
         );
       })}
       {shown.length > PAGE && pager}
-      {shown.length === 0 && <p className="muted">Nothing here.</p>}
+      {shown.length === 0 && <div className="card"><p className="h-sec">Nothing here.</p><p className="muted">{status === 'pending' ? 'Every item in this view has been reviewed.' : 'No items match these filters.'}</p></div>}
     </div>
   );
 }
