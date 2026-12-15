@@ -2,11 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Problem } from '../engine/types';
 import type { Store } from '../App';
 import QuestionView from './QuestionView';
-import { buildExam } from './exam-builder';
+import { buildExam, EXAM_RULES } from './exam-builder';
 import { finalizeExamScores, type ScoreSource } from './exam-scoring';
 import { grade, type Answer } from '../engine/grade';
 import KeyView from './KeyView';
 import { answerSummary } from './answer-summary';
+import { isEligible } from './store';
+import Feedback from '../ui/Feedback';
+import { TIMER_PRESETS, feedbackTone, formatClock, timerTone } from '../ui/progress';
 
 interface Built { problems: Problem[]; totalPoints: number; notice?: string }
 type Phase = 'setup' | 'taking' | 'results';
@@ -22,13 +25,13 @@ function questionsOf(ps: Problem[]): { key: string; parts: Problem[] }[] {
   return out;
 }
 const partLabel = (i: number, n: number) => (n > 1 ? String.fromCharCode(97 + i) : '');
-const fmt = (ms: number) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const round1 = (x: number) => Math.round(x * 10) / 10;
 
 /** Exam: weighted mixed set, optional timer, no feedback until submit, then per-question results. */
 export default function Exam({ problems, store }: { problems: Problem[]; store: Store }) {
   const [phase, setPhase] = useState<Phase>('setup');
   const [minutes, setMinutes] = useState('');
+  const [custom, setCustom] = useState(false);
   const [exam, setExam] = useState<Built | null>(null);
   // `checked`: results of an explicit Submit; `drafts`: current unsubmitted answers (see QuestionView onDraft).
   const [checked, setChecked] = useState<Record<string, number>>({});
@@ -76,22 +79,47 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
   const timeUp = phase === 'taking' && deadline !== null && now >= deadline;
   useEffect(() => { if (timeUp) submit(); });   // auto-submit when the timer runs out
 
+  const R = EXAM_RULES;
+  const eligible = useMemo(() => problems.filter((p) => isEligible(p, store.state.flags)), [problems, store.state.flags]);
+
   if (phase === 'setup' || !exam) {
+    const presetOn = (m: number | null) => !custom && (m === null ? !minutes.trim() : Number(minutes) === m);
     return (
-      <div className="card">
-        <h2 style={{ marginTop: 0, fontSize: 20 }}>Build an exam</h2>
-        <p>A mixed set like the real quizzes: 100–150 points, 5–8 multi-part questions, about a third of the points from mechanisms.
-          No feedback until you submit. Unverified and flagged problems are left out.</p>
-        <div className="filters">
-          <label>Timer (minutes, blank = untimed)
-            <input type="number" inputMode="numeric" min={1} value={minutes} onChange={(e) => setMinutes(e.target.value)} aria-label="Timer minutes" />
-          </label>
+      <div className="exam-setup">
+        <h1 className="h-mode">Exam</h1>
+        <p className="lede measure">A mixed set weighted like the real quizzes. No feedback until you submit; then every part is scored and missed items go to Review.</p>
+        <div className="card">
+          <dl className="stat-row">
+            <div><dt>Questions</dt><dd className="num">{R.minGroups}–{R.maxGroups}</dd><span className="caption">multi-part</span></div>
+            <div><dt>Points</dt><dd className="num">{R.minPts}–{R.maxPts}</dd><span className="caption">total</span></div>
+            <div><dt>Mechanisms</dt><dd className="num">{Math.round(R.minMech * 100)}–{Math.round(R.maxMech * 100)}%</dd><span className="caption">of points</span></div>
+            <div><dt>Pool</dt><dd className="num">{eligible.length}</dd><span className="caption">eligible problems</span></div>
+          </dl>
+          <p className="caption">Unverified and flagged problems are left out (approve them in Audit to include them).</p>
+          <hr className="divider" />
+          <div className="field-block">
+            <span className="eyebrow" id="timer-label">Timer</span>
+            <div className="seg" role="group" aria-labelledby="timer-label">
+              {TIMER_PRESETS.map((t) => (
+                <button key={t.label} type="button" aria-pressed={presetOn(t.minutes)} onClick={() => { setCustom(false); setMinutes(t.minutes === null ? '' : String(t.minutes)); }}>{t.label}</button>
+              ))}
+              <button type="button" aria-pressed={custom} onClick={() => setCustom(true)}>Custom</button>
+            </div>
+            {custom && (
+              <label className="custom-min">
+                <input className="input num" type="number" inputMode="numeric" min={1} value={minutes} onChange={(e) => setMinutes(e.target.value)} aria-label="Timer minutes" autoFocus />
+                <span className="muted">minutes</span>
+              </label>
+            )}
+          </div>
+          <div className="submit-row">
+            <button className="btn btn-primary btn-lg" onClick={start}>Start exam</button>
+            <span className="caption">{minutes.trim() && Number(minutes) > 0 ? `${Number(minutes)} min, auto-submits at 0:00` : 'Untimed'}</span>
+          </div>
         </div>
-        <button className="btn btn-primary" onClick={start}>Start exam</button>
       </div>
     );
   }
-
   const answered = exam.problems.filter((p) => p.id in checked).length;
   const drafted = exam.problems.filter((p) => !(p.id in checked) && p.id in drafts).length;
   const blank = exam.problems.length - answered - drafted;
@@ -99,99 +127,120 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
   const earned = exam.problems.reduce((s, p) => s + score(p.id) * p.points, 0);
 
   if (phase === 'results') {
+    const pct = exam.totalPoints ? Math.round((100 * earned) / exam.totalPoints) : 0;
     return (
       <div>
-        <div className="card">
-          <h2 style={{ marginTop: 0, fontSize: 20 }}>Results</h2>
-          <p style={{ fontSize: 22, margin: '4px 0' }} data-testid="exam-total"><strong>{round1(earned)}</strong> / {exam.totalPoints} pts
-            <span className="muted"> ({exam.totalPoints ? Math.round((100 * earned) / exam.totalPoints) : 0}%)</span></p>
-          <table className="simple">
+        <h1 className="h-mode">Results</h1>
+        <div className="card results-hero">
+          <div className="score-block">
+            <p className="big-score" data-testid="exam-total"><span className="display">{round1(earned)}</span><span className="big-score-of"> / {exam.totalPoints} pts</span></p>
+            <p className={`big-pct num tone-${pct >= 85 ? 'strong' : pct >= 60 ? 'mid' : 'weak'}`}>{pct}%</p>
+          </div>
+          <table className="simple results-table">
             <thead><tr><th>Question</th><th className="num">Score</th><th className="num">Points</th></tr></thead>
             <tbody>
               {questions.map((q, qi) => {
                 const pts = q.parts.reduce((s, p) => s + p.points, 0);
                 const got = q.parts.reduce((s, p) => s + score(p.id) * p.points, 0);
-                return <tr key={q.key}><td>Q{qi + 1}</td><td className="num">{pts ? Math.round((100 * got) / pts) : 0}%</td><td className="num">{round1(got)} / {pts}</td></tr>;
+                const qp = pts ? Math.round((100 * got) / pts) : 0;
+                return <tr key={q.key}><td><a href={`#exam-r-${qi}`} onClick={(e) => { e.preventDefault(); document.getElementById(`exam-r-${qi}`)?.scrollIntoView({ behavior: 'smooth' }); }}>Q{qi + 1}</a></td>
+                  <td className={`num tone-${qp >= 85 ? 'strong' : qp >= 60 ? 'mid' : 'weak'}`}>{qp}%</td><td className="num">{round1(got)} / {pts}</td></tr>;
               })}
             </tbody>
           </table>
-          <div className="row" style={{ marginTop: 10 }}><button className="btn btn-primary" onClick={() => setPhase('setup')}>New exam</button></div>
+          <div className="submit-row"><button className="btn btn-primary" onClick={() => setPhase('setup')}>New exam</button></div>
         </div>
         {questions.map((q, qi) => (
-          <div className="card" key={q.key}>
-            <h3 style={{ margin: '0 0 6px', fontSize: 17 }}>Question {qi + 1}</h3>
+          <section className="card" key={q.key} id={`exam-r-${qi}`}>
+            <h2 className="q-title">Question {qi + 1}</h2>
             {q.parts.map((p, i) => {
               const fin = final[p.id];
               const s = fin && fin.from !== 'none' ? fin.score : undefined;
-              const tone = s === undefined ? 'bad' : s === 1 ? 'ok' : s > 0 ? 'warn' : 'bad';
+              const a = answers[p.id] ?? drafts[p.id];
+              let fb: string[] = [];
+              try { if (a) fb = grade(p, a).feedback; } catch { fb = []; }
+              const lbl = partLabel(i, q.parts.length);
               return (
-                <div key={p.id} style={{ borderTop: i ? '1px solid #e5e7eb' : undefined, paddingTop: i ? 8 : 0, marginTop: i ? 8 : 0 }}>
+                <div key={p.id} className="part">
                   <div className="meta">
-                    {partLabel(i, q.parts.length) && <strong>({partLabel(i, q.parts.length)})</strong>}
-                    <span className={`badge ${tone}`}>{s === undefined ? 'unanswered' : `${Math.round(s * 100)}%`}</span>
-                    <span>{round1((s ?? 0) * p.points)} / {p.points} pts</span>
+                    {lbl && <strong className="part-label">({lbl})</strong>}
+                    <span className="pts">{round1((s ?? 0) * p.points)} / {p.points} pts</span>
                     {fin?.from === 'draft' && <span className="badge" title="Not submitted; graded as it stood at the end (mechanisms: completed steps only).">graded unsubmitted</span>}
                   </div>
-                  <p style={{ whiteSpace: 'pre-wrap', margin: '6px 0' }}>{p.prompt}</p>
-                  {(() => {
-                    const a = answers[p.id] ?? drafts[p.id];
-                    let fb: string[] = [];
-                    try { if (a) fb = grade(p, a).feedback; } catch { fb = []; }
-                    return (
-                      <div style={{ margin: '6px 0', borderLeft: `4px solid ${tone === 'ok' ? '#16a34a' : tone === 'warn' ? '#d97706' : '#dc2626'}`, paddingLeft: 8 }} data-testid="your-answer">
-                        <strong>Your answer:</strong> {answerSummary(p, a)}
-                        {fb.filter((f) => f !== 'Correct.' && f !== 'Incorrect.').map((f, k) => <div key={k}>{f}</div>)}
-                      </div>
-                    );
-                  })()}
-                  <p style={{ margin: '6px 0', borderLeft: '4px solid #93c5fd', paddingLeft: 8 }}><strong>Explanation:</strong> {p.explanation}</p>
-                  <details open={p.type !== 'mechanism'} style={{ margin: '6px 0' }}>
-                    <summary style={{ cursor: 'pointer', minHeight: 36 }}><strong>Answer key</strong></summary>
-                    <KeyView problem={p} chosen={(() => { const a = answers[p.id] ?? drafts[p.id]; return a?.type === 'pick' ? a.optionId : undefined; })()} />
+                  <p className="prompt">{p.prompt}</p>
+                  <div data-testid="your-answer">
+                    <Feedback compact tone={s === undefined ? 'incorrect' : feedbackTone(s === 1, s)} title={s === undefined ? 'Unanswered' : undefined} score={s}
+                      messages={[`${answerSummary(p, a)}`, ...fb.filter((f) => f !== 'Correct.' && f !== 'Incorrect.')]} explanation={p.explanation} />
+                  </div>
+                  <details className="disclosure key-disclosure" open={p.type !== 'mechanism'}>
+                    <summary>Answer key</summary>
+                    <KeyView problem={p} chosen={a?.type === 'pick' ? a.optionId : undefined} />
                   </details>
                 </div>
               );
             })}
-          </div>
+          </section>
         ))}
       </div>
     );
   }
 
+  const left = deadline === null ? null : deadline - now;
+  const qState = (q: { parts: Problem[] }) => {
+    const done = q.parts.filter((p) => p.id in checked).length;
+    const touched = q.parts.filter((p) => p.id in checked || p.id in drafts).length;
+    return done === q.parts.length ? 'answered' : touched ? 'partial' : 'unanswered';
+  };
+  const confirmSubmit = () => {
+    const warn = [
+      blank ? `${blank} part(s) have no answer and will score 0.` : '',
+      drafted ? `${drafted} part(s) were not submitted and will be graded as they stand (mechanisms: completed steps only).` : '',
+    ].filter(Boolean).join('\n');
+    if (warn && !window.confirm(`${warn}\nSubmit the exam?`)) return;
+    submit();
+  };
+
   return (
-    <div>
-      <div className="card" style={{ position: 'sticky', top: 88, zIndex: 5 }}>
-        <div className="row" style={{ justifyContent: 'space-between' }}>
-          <span>{exam.totalPoints} pts · {questions.length} questions · submitted {answered}/{exam.problems.length}</span>
-          {deadline !== null && <span className="timer" aria-live="off">{fmt(deadline - now)}</span>}
+    <div className="exam-taking">
+      <div className="exam-bar" role="region" aria-label="Exam status">
+        <div className="exam-bar-info">
+          <span className="exam-bar-title">Exam</span>
+          <span className="caption"><span className="num">{exam.totalPoints}</span> pts · <span className="num">{answered}/{exam.problems.length}</span> parts submitted</span>
         </div>
+        <ol className="qnav" aria-label="Questions">
+          {questions.map((q, qi) => {
+            const st = qState(q);
+            return (
+              <li key={q.key}>
+                <button type="button" className={`qpip qpip-${st}`} aria-label={`Question ${qi + 1}: ${st}`} title={`Question ${qi + 1}: ${st}`}
+                  onClick={() => document.getElementById(`exam-q-${qi}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{qi + 1}</button>
+              </li>
+            );
+          })}
+        </ol>
+        {left !== null && <span className={`timer timer-${timerTone(left)}`} aria-live="off" aria-label="Time left">{formatClock(left)}</span>}
+        <button className="btn btn-primary" onClick={confirmSubmit}>Submit exam</button>
       </div>
       {exam.notice && <div className="notice" role="note">{exam.notice}</div>}
       {questions.map((q, qi) => (
-        <div className="card" key={q.key}>
-          <h3 style={{ margin: '0 0 6px', fontSize: 17 }}>Question {qi + 1} <span className="muted" style={{ fontWeight: 400 }}>({q.parts.reduce((s, p) => s + p.points, 0)} pts)</span></h3>
+        <section className="card exam-q" key={q.key} id={`exam-q-${qi}`}>
+          <h2 className="q-title">Question {qi + 1} <span className="pts muted">{q.parts.reduce((s, p) => s + p.points, 0)} pts</span></h2>
           {q.parts.map((p, i) => (
-            <div key={p.id} style={{ borderTop: i ? '1px solid #e5e7eb' : undefined, paddingTop: i ? 8 : 0, marginTop: i ? 8 : 0 }}>
+            <div key={p.id} className="part">
               <div className="meta">
-                {partLabel(i, q.parts.length) && <strong>({partLabel(i, q.parts.length)})</strong>}
-                <span>{p.points} pts</span>
-                {p.id in checked ? <span className="badge">submitted</span> : p.id in drafts ? <span className="badge badge-warn">in progress</span> : null}
+                {partLabel(i, q.parts.length) && <strong className="part-label">({partLabel(i, q.parts.length)})</strong>}
+                <span className="pts">{p.points} pts</span>
+                {p.id in checked ? <span className="badge badge-type">submitted</span> : p.id in drafts ? <span className="badge badge-warn">in progress</span> : null}
               </div>
               <QuestionView key={`${examNo}:${p.id}`} problem={p} showFeedback={false} onGraded={(r, a) => { setChecked((s) => ({ ...s, [p.id]: r.score })); setAnswers((s) => ({ ...s, [p.id]: a })); }}
                 onDraft={(a) => setDrafts((d) => ({ ...d, [p.id]: a }))} />
             </div>
           ))}
-        </div>
+        </section>
       ))}
-      <div className="row">
-        <button className="btn btn-primary" onClick={() => {
-          const warn = [
-            blank ? `${blank} part(s) have no answer and will score 0.` : '',
-            drafted ? `${drafted} part(s) were not submitted and will be graded as they stand (mechanisms: completed steps only).` : '',
-          ].filter(Boolean).join('\n');
-          if (warn && !window.confirm(`${warn}\nSubmit the exam?`)) return;
-          submit();
-        }}>Submit exam</button>
+      <div className="submit-row exam-end">
+        <button className="btn btn-primary btn-lg" onClick={confirmSubmit}>Submit exam</button>
+        <span className="caption">{blank ? `${blank} part(s) still blank` : 'Every part has an answer'}</span>
       </div>
     </div>
   );
