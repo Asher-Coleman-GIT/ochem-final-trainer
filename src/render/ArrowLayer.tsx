@@ -1,7 +1,7 @@
-import { useId, type PointerEvent } from 'react';
+import { useId, useMemo, type PointerEvent } from 'react';
 import type { Arrow, ElectronSource } from '../engine/types';
 import type { RenderedMol } from './molsvg';
-import { arrowGeometry } from './interaction';
+import { arrowGeometries } from './interaction';
 
 export type ArrowTone = 'user' | 'hint' | 'key';
 // Design tokens (index.css): user = nitrogen blue, hint = sulfur (darkened for line contrast), key = chlorine green.
@@ -33,6 +33,8 @@ export default function ArrowLayer({
     onTap(((e.clientX - r.left) * mol.width) / r.width, ((e.clientY - r.top) * mol.height) / r.height, mol.width / r.width);
   };
   const atom = (m: number) => mol.atoms.find((a) => a.map === m);
+  // Laid out together (sides chosen so arrows don't cross); MechanismPlayer hit-tests the same geometry.
+  const geoms = useMemo(() => arrowGeometries(arrows.map((a) => a.arrow), mol), [arrows, mol]);
 
   let selection = null;
   if (selected?.kind === 'lone_pair') {
@@ -67,14 +69,9 @@ export default function ArrowLayer({
       {mol.atoms.map((a) => <circle key={`a${a.map}`} data-atom={a.map} cx={a.x} cy={a.y} r={0.5} fill="none" />)}
       {mol.bonds.map((b) => <circle key={`b${b.a}-${b.b}`} data-bond={`${b.a}-${b.b}`} cx={b.x} cy={b.y} r={0.5} fill="none" />)}
       {selection}
-      {arrows.map(({ arrow, tone }, i) => {
-        let d: string;
-        try {
-          d = arrowGeometry(arrow, mol.atoms).d;
-        } catch {
-          return null;
-        }
-        return <path key={i} d={d} fill="none" stroke={COLORS[tone]} strokeWidth={2.2} markerEnd={`url(#${markerId(tone)})`} />;
+      {arrows.map(({ tone }, i) => {
+        const g = geoms[i];
+        return g && <path key={i} d={g.d} fill="none" stroke={COLORS[tone]} strokeWidth={2.2} markerEnd={`url(#${markerId(tone)})`} />;
       })}
     </svg>
   );

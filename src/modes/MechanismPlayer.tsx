@@ -3,7 +3,7 @@ import type { Arrow, ElectronSource, MechanismProblem } from '../engine/types';
 import { getRDKit, type RDKitModule } from '../engine/rdkit';
 import { gradeStep, nextHint, scoreMechanism, arrowKey } from '../engine/grade-mechanism';
 import { renderMol, type RenderedMol } from '../render/molsvg';
-import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, hitArrow, flipPivot } from '../render/interaction';
+import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometries, hitArrow, flipPivot } from '../render/interaction';
 import { shouldReportDone, partialMechanismScore, pathSteps, type MechPath } from './player-state';
 import { useDraft } from './questions/useDraft';
 import MoleculeView from '../render/MoleculeView';
@@ -115,9 +115,8 @@ export default function MechanismPlayer({
     if (locked || finished) return;
     const target = pickTarget(mol.atoms, mol.bonds, x, y, scale);
     if (!selected) {
-      const geoms = drawn.flatMap((d, i) => {
-        try { return [{ i, g: arrowGeometry(d.arrow, mol.atoms) }]; } catch { return []; }
-      });
+      // The same joint geometry ArrowLayer draws for these arrows.
+      const geoms = arrowGeometries(drawn.map((d) => d.arrow), mol).flatMap((g, i) => (g ? [{ i, g }] : []));
       const hit = hitArrow(geoms.map((x) => x.g), x, y, 10 * Math.max(1, scale));
       if (hit !== null) {
         const remove = geoms[hit].i;
