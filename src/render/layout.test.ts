@@ -138,6 +138,35 @@ describe('relieveClashes', () => {
       expect(Math.hypot(out[a].x - out[b].x, out[a].y - out[b].y)).toBeCloseTo(Math.hypot(pos[a].x - pos[b].x, pos[a].y - pos[b].y), 6);
     }
   });
+  it('never bends a CH2 of a chain to near-linear (RDKit then labels that carbon "C")', () => {
+    // RDKit's layout of 2-methylpentan-3-ol with explicit H on C3 (NaBH4 mechanism): the ethyl CH3 (0) and
+    // the isopropyl CH3 (8) are 1.3 bond lengths apart; swinging CH3 0 about CH2 1 made C0–C1–C2 ≈ 165°.
+    const pos: P[] = [
+      { x: 0.0, y: 0.0 }, { x: 1.299, y: 0.75 }, { x: 2.5981, y: 0.0 }, { x: 3.8971, y: -0.75 }, { x: 3.3481, y: 1.299 },
+      { x: 4.8481, y: 1.299 }, { x: 1.8481, y: -1.299 }, { x: 2.5981, y: -2.5981 }, { x: 0.3481, y: -1.299 },
+    ];
+    const bonds: [number, number][] = [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [2, 6], [6, 7], [6, 8]];
+    const out = relieveClashes(pos, bonds, 1.2);
+    for (let c = 0; c < pos.length; c++) {
+      const nb = bonds.filter((b) => b.includes(c)).map((b) => (b[0] === c ? b[1] : b[0]));
+      if (nb.length !== 2) continue;
+      const [a, b] = nb.map((i) => out[i]);
+      const o = out[c];
+      const cos = ((a.x - o.x) * (b.x - o.x) + (a.y - o.y) * (b.y - o.y)) / (Math.hypot(a.x - o.x, a.y - o.y) * Math.hypot(b.x - o.x, b.y - o.y));
+      expect(Math.acos(cos) * 180 / Math.PI, `angle at ${c}`).toBeLessThanOrEqual(155);
+    }
+  });
+  it('keeps a linear (alkyne) atom linear', () => {
+    // C–C≡C–C drawn linear; a crowding ring atom near the terminal methyl must not bend the alkyne.
+    const pos: P[] = [{ x: 0, y: 0 }, { x: 1.5, y: 0 }, { x: 3, y: 0 }, { x: 4.5, y: 0 }, { x: 4.5, y: 0.4 }, { x: 6, y: 0.4 }, { x: 6, y: -1 }];
+    const bonds: [number, number][] = [[0, 1], [1, 2], [2, 3], [4, 5], [5, 6], [6, 4]];
+    const out = relieveClashes(pos, bonds);
+    for (const i of [1, 2]) {
+      const a = out[i - 1], c = out[i], b = out[i + 1];
+      const cos = ((a.x - c.x) * (b.x - c.x) + (a.y - c.y) * (b.y - c.y)) / (Math.hypot(a.x - c.x, a.y - c.y) * Math.hypot(b.x - c.x, b.y - c.y));
+      expect(cos).toBeLessThan(-0.999);
+    }
+  });
   it('does nothing when there is no clash', () => {
     const pos = [{ x: 0, y: 0 }, { x: 1.5, y: 0 }, { x: 2.25, y: 1.3 }];
     expect(relieveClashes(pos, [[0, 1], [1, 2]])).toEqual(pos);

@@ -154,26 +154,100 @@ export function arrangeFragments(pos0: P[], bonds: [number, number][], maxRowW =
   return pos;
 }
 
+/** Half-height of a drawn atom label, in bond lengths (RDKit's label font is ~0.42 bond lengths tall). */
+export const LABEL_HALF_H = 0.25;
+/** Clearance (bond lengths) wanted between two labels of atoms that are neither bonded nor geminal. */
+export const LABEL_GAP_MIN = 0.35;
+
+/**
+ * Smallest gap, in bond lengths, between two drawn atom labels in the same fragment (boxes `pad[i]` bond
+ * lengths either side of the atom and LABEL_HALF_H above and below), skipping bonded and geminal (1,3)
+ * pairs, whose labels sit close by construction (the O's of a phosphate). Infinity when there is no such pair.
+ * Catches "OH HO" side by side on a 1,3-diol drawn with both O's pointing down.
+ */
+export function labelGap(pos: P[], bonds: [number, number][], pad: number[]): number {
+  return Math.min(Infinity, ...labelGaps(pos, bonds, pad));
+}
+
+/** Every label–label gap labelGap considers. */
+function labelGaps(pos: P[], bonds: [number, number][], pad: number[]): number[] {
+  const L = meanBond(pos, bonds);
+  const n = pos.length;
+  const adj: number[][] = Array.from({ length: n }, () => []);
+  for (const [a, b] of bonds) { adj[a].push(b); adj[b].push(a); }
+  const comp = components(n, adj);
+  const out: number[] = [];
+  for (let i = 0; i < n; i++) {
+    if (!(pad[i] > 0)) continue;
+    for (let j = i + 1; j < n; j++) {
+      if (!(pad[j] > 0) || comp[i] !== comp[j] || adj[i].includes(j) || adj[i].some((k) => adj[k].includes(j))) continue;
+      out.push(Math.max(Math.abs(pos[i].x - pos[j].x) / L - pad[i] - pad[j], Math.abs(pos[i].y - pos[j].y) / L - 2 * LABEL_HALF_H));
+    }
+  }
+  return out;
+}
+
 /**
  * Closest non-bonded contact in bond lengths. Contacts between different fragments count as
  * d × CLASH_GAP / fragGap (fragGap = the gap the fragments were laid out with), so a move that relieves one
  * clash by pushing a substituent into another fragment (a reagent, B:, H–A) is not an improvement.
  */
 function contactScore(pos: P[], bonded: Set<string>, comp: number[], L: number, fragGap: number): number {
-  let min = Infinity;
+  return Math.min(Infinity, ...contacts(pos, bonded, comp, L, fragGap).map((c) => c.d));
+}
+
+/** Every non-bonded contact contactScore considers. */
+function contacts(pos: P[], bonded: Set<string>, comp: number[], L: number, fragGap: number): { d: number; intra: boolean }[] {
+  const out: { d: number; intra: boolean }[] = [];
   for (let i = 0; i < pos.length; i++) {
     for (let j = i + 1; j < pos.length; j++) {
       if (bonded.has(`${i},${j}`)) continue;
       let d = Math.hypot(pos[i].x - pos[j].x, pos[i].y - pos[j].y) / L;
       if (comp[i] !== comp[j]) d *= CLASH_GAP / fragGap;
-      min = Math.min(min, d);
+      out.push({ d, intra: comp[i] === comp[j] });
     }
   }
-  return min;
+  return out;
 }
 
-/** Rotate / reflect substituents about acyclic bonds to relieve close contacts inside a fragment. */
-export function relieveClashes(pos0: P[], bonds: [number, number][], fragGap = FRAG_GAP): P[] {
+const angleAt = (o: P, a: P, b: P) => {
+  const c = ((a.x - o.x) * (b.x - o.x) + (a.y - o.y) * (b.y - o.y)) / ((Math.hypot(a.x - o.x, a.y - o.y) * Math.hypot(b.x - o.x, b.y - o.y)) || 1);
+  return Math.acos(Math.max(-1, Math.min(1, c)));
+};
+const DEG = Math.PI / 180;
+/** Widest bend allowed at a two-bond atom: RDKit labels a carbon whose bonds are within ~18° of linear. */
+const MAX_BEND = 155 * DEG;
+const MIN_BEND = 45 * DEG;
+
+/**
+ * May the head of pivot–head be rotated by `t` about the pivot? Only the pivot's bond angles change.
+ * A linear pivot (alkyne, allene, > 170°) stays linear; otherwise no angle at a two-bond pivot may open
+ * past MAX_BEND (a chain CH2 drawn near-linear gets an explicit "C" label), and no angle may close below
+ * MIN_BEND (unless RDKit's own layout already had it that tight).
+ */
+function bendOk(pos: P[], adj: number[][], pivot: number, head: number, t: number): boolean {
+  const o = pos[pivot];
+  const h = pos[head];
+  const others = adj[pivot].filter((v) => v !== head);
+  if (others.some((v) => angleAt(o, pos[v], h) > 170 * DEG)) return false;
+  const c = Math.cos(t);
+  const si = Math.sin(t);
+  const dx = h.x - o.x;
+  const dy = h.y - o.y;
+  const nh = { x: o.x + c * dx - si * dy, y: o.y + si * dx + c * dy };
+  return others.every((v) => {
+    const after = angleAt(o, pos[v], nh);
+    const before = angleAt(o, pos[v], h);
+    return (others.length > 1 || after <= MAX_BEND) && after >= Math.min(MIN_BEND, before - 1e-9);
+  });
+}
+
+/**
+ * Rotate / reflect substituents about acyclic bonds to relieve close contacts inside a fragment. With
+ * `pad` (label half-widths, as for arrangeFragments) two labels closer than LABEL_GAP_MIN (labelGap) also
+ * count as a clash.
+ */
+export function relieveClashes(pos0: P[], bonds: [number, number][], fragGap = FRAG_GAP, pad?: number[]): P[] {
   let pos = pos0.map((p) => ({ ...p }));
   const n = pos.length;
   const L = meanBond(pos, bonds);
@@ -193,12 +267,28 @@ export function relieveClashes(pos0: P[], bonds: [number, number][], fragGap = F
     else sides.push({ pivot: b, head: a, atoms: sa });
   }
   const ANGLES = [15, -15, 30, -30, 45, -45, 60, -60].map((d) => (d * Math.PI) / 180);
-  let score = contactScore(pos, bonded, comp, L, fragGap);
-  for (let pass = 0; pass < 6 && score < CLASH_GAP; pass++) {
-    let best: { pos: P[]; score: number } | null = null;
+  // A layout's worst contact (min) and total shortfall below CLASH_GAP over all contacts (deficit). A move
+  // must raise the worst contact or, with label sizes, keep it and cut the shortfall (two symmetric clashes,
+  // fixed one at a time). Without `pad` this is the original point-contact relief.
+  const total = (p: P[]) => {
+    const all = contacts(p, bonded, comp, L, fragGap);
+    const labels = pad ? labelGaps(p, bonds, pad).map((g) => g + CLASH_GAP - LABEL_GAP_MIN) : [];
+    let min = Infinity;
+    for (const v of all) min = Math.min(min, v.d);
+    let deficit = 0;
+    // fragments are re-laid out afterwards, so only contacts inside a fragment count towards the shortfall
+    for (const v of all) if (v.intra) deficit += Math.max(0, CLASH_GAP - v.d);
+    for (const v of labels) { min = Math.min(min, v); deficit += Math.max(0, CLASH_GAP - v); }
+    return { min, deficit };
+  };
+  const better = (a: { min: number; deficit: number }, b: { min: number; deficit: number }) =>
+    a.min > b.min + 0.02 || (!!pad && a.min >= b.min - 1e-9 && a.deficit < b.deficit - 0.02);
+  let score = total(pos);
+  for (let pass = 0; pass < 8 && score.min < CLASH_GAP; pass++) {
+    let best: { pos: P[]; score: { min: number; deficit: number } } | null = null;
     for (const s of sides) {
       const o = pos[s.pivot];
-      const cands: P[][] = ANGLES.map((t) => {
+      const cands: P[][] = ANGLES.filter((t) => bendOk(pos, adj, s.pivot, s.head, t)).map((t) => {
         const c = Math.cos(t);
         const si = Math.sin(t);
         const np = pos.slice();
@@ -225,8 +315,8 @@ export function relieveClashes(pos0: P[], bonds: [number, number][], fragGap = F
       }
       cands.push(refl);
       for (const np of cands) {
-        const sc = contactScore(np, bonded, comp, L, fragGap);
-        if (sc > score + 0.02 && (!best || sc > best.score + 1e-9)) best = { pos: np, score: sc };
+        const sc = total(np);
+        if (better(sc, score) && (!best || better(sc, best.score))) best = { pos: np, score: sc };
       }
     }
     if (!best) break;
