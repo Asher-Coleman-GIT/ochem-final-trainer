@@ -370,7 +370,7 @@
       12
     ],
     "mode": "any",
-    "explanation": "The carboxylic acid O–H (pKa ~4.3) is most acidic: its conjugate base spreads the charge equally over two oxygens. The phenol O–H (pKa ~10) gives a phenoxide whose charge is delocalized onto ring carbons, which is less effective. The CH2 protons (pKa > 20) are far less acidic."
+    "explanation": "The carboxylic acid O–H (pKa ~4.5) is most acidic: its conjugate base spreads the charge equally over two oxygens. The phenol O–H (pKa ~10) gives a phenoxide whose charge is delocalized onto ring carbons, which is less effective. The CH2 protons (pKa > 20) are far less acidic."
   },
   {
     "exam": 1,
@@ -676,7 +676,7 @@
     ],
     "points": 5,
     "difficulty": 1,
-    "prompt": "Phenol (pKa 10) is about a million times more acidic than cyclohexanol (pKa ~16–18). Explain why.",
+    "prompt": "Phenol (pKa 10) is roughly 10^6–10^8 times more acidic than cyclohexanol (pKa ~16–18). Explain why.",
     "keyAnswer": "Both deprotonate at O–H, so compare the conjugate bases. Cyclohexoxide has its negative charge localized on one sp3 O. In phenoxide, the O is attached to the aromatic ring, and its charge is delocalized by resonance into the ring onto the two ortho carbons and the para carbon (four resonance structures in total). Spreading the charge stabilizes phenoxide, so phenol is the stronger acid. (The sp2 ring carbon is also slightly electron-withdrawing inductively.)",
     "rubric": [
       "Compares the conjugate bases: phenoxide vs cyclohexoxide",

@@ -41,18 +41,18 @@
     "points": 6,
     "difficulty": 2,
     "chairB": {
-      "1eq": "CH3",
-      "2eq": "OH"
+      "1eq": "OH",
+      "2eq": "CH3"
     },
-    "prompt": "trans-2-Methylcyclohexan-1-ol: place CH3 on C1 (up face) and OH on C2 (down face, trans to CH3). Draw both chairs and pick the more stable one. Use the template numbering: C1 = right-hand tip of chair A, numbered clockwise; \"up\"/\"down\" are the faces of the ring. Hydrogens are implied. (The 2-D structure above may be drawn from the other face.)",
+    "prompt": "trans-2-Methylcyclohexan-1-ol: place OH on C1 (up face) and CH3 on C2 (down face, trans to OH). Draw both chairs and pick the more stable one. Use the template numbering: C1 = right-hand tip of chair A, numbered clockwise; \"up\"/\"down\" are the faces of the ring. Hydrogens are implied. (The 2-D structure above may be drawn from the other face.)",
     "smiles": "C1[C@@H](C)[C@H](O)CCC1",
     "substituents": [
-      "CH3",
-      "OH"
+      "OH",
+      "CH3"
     ],
     "chairA": {
-      "1ax": "CH3",
-      "2ax": "OH"
+      "1ax": "OH",
+      "2ax": "CH3"
     },
     "moreStable": "B",
     "explanation": "trans-1,2: both axial or both equatorial. In chair A, C1 is an up carbon (up = axial) and C2 is a down carbon (down = axial), so both groups are axial. The ring flip (B) makes both equatorial, which avoids all 1,3-diaxial interactions: B is more stable (only a gauche CH3/OH interaction remains)."
@@ -127,21 +127,21 @@
     "points": 6,
     "difficulty": 2,
     "chairB": {
-      "1eq": "Ph",
-      "4ax": "CH3"
+      "1eq": "CH3",
+      "4ax": "Ph"
     },
-    "prompt": "cis-1-Methyl-4-phenylcyclohexane: place the phenyl (Ph) on C1 (up face) and CH3 on C4 (up face, cis to Ph). Draw both chairs and pick the more stable one. Use the template numbering: C1 = right-hand tip of chair A, numbered clockwise; \"up\"/\"down\" are the faces of the ring. Hydrogens are implied. (The 2-D structure above may be drawn from the other face.)",
+    "prompt": "cis-1-Methyl-4-phenylcyclohexane: place CH3 on C1 (up face) and the phenyl (Ph) on C4 (up face, cis to CH3). Draw both chairs and pick the more stable one. Use the template numbering: C1 = right-hand tip of chair A, numbered clockwise; \"up\"/\"down\" are the faces of the ring. Hydrogens are implied. (The 2-D structure above may be drawn from the other face.)",
     "smiles": "C1[C@@H](c2ccccc2)CC[C@@H](C)C1",
     "substituents": [
-      "Ph",
-      "CH3"
+      "CH3",
+      "Ph"
     ],
     "chairA": {
-      "1ax": "Ph",
-      "4eq": "CH3"
+      "1ax": "CH3",
+      "4eq": "Ph"
     },
-    "moreStable": "B",
-    "explanation": "cis-1,4: one axial, one equatorial in each chair. Chair A has Ph axial and CH3 equatorial; chair B has Ph equatorial and CH3 axial. Ph has the larger A-value (~2.8 vs ~1.7 kcal/mol for CH3), so the chair with Ph equatorial (B) is more stable."
+    "moreStable": "A",
+    "explanation": "cis-1,4: one axial, one equatorial in each chair. Chair A has CH3 axial (C1 is an up carbon, so up = axial) and Ph equatorial (C4 is a down carbon, so up = equatorial); chair B has CH3 equatorial and Ph axial. Ph has the larger A-value (~2.8 vs ~1.7 kcal/mol for CH3), so the chair with Ph equatorial (A) is more stable."
   },
   {
     "exam": 2,

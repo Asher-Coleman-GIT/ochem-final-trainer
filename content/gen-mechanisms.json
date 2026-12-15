@@ -830,7 +830,7 @@
       "stereochemistry",
       "mechanism"
     ],
-    "prompt": "1-Methylcyclohexene is treated with Br2 in H2O. Push arrows for formation of the bromohydrin (water opens the bromonium ion anti to Br, at the carbon that bears the methyl), then for the deprotonation by a second water molecule.",
+    "prompt": "1-Methylcyclohexene is treated with Br2 in H2O. Push arrows for formation of the bromonium ion, its opening by water, and the deprotonation by a second water molecule.",
     "steps": [
       {
         "smiles": "[CH3:7][C:1]1=[CH:2][CH2:3][CH2:4][CH2:5][CH2:6]1.[Br:8][Br:9].[O:30]([H:31])[H:32].[OH2:33]",

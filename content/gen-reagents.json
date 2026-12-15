@@ -273,7 +273,7 @@
       }
     ],
     "correct": "bh3",
-    "explanation": "Hydroboration of a terminal alkyne puts B (then OH) on the terminal carbon (anti-Markovnikov); the enol tautomerizes to the aldehyde. Acid-catalyzed hydration is Markovnikov and gives the methyl ketone (hexan-2-one); Lindlar gives hex-1-ene."
+    "explanation": "Hydroboration of a terminal alkyne puts B (then OH) on the terminal carbon (anti-Markovnikov); the enol tautomerizes to the aldehyde. Acid-catalyzed hydration is Markovnikov and gives the methyl ketone (hexan-2-one); Lindlar gives hex-1-ene; ozonolysis cleaves the C≡C bond instead of adding water across it."
   },
   {
     "type": "pick_reagents",
@@ -349,7 +349,7 @@
       }
     ],
     "correct": "nanh2",
-    "explanation": "The terminal alkyne C–H (pKa ≈ 25) must be deprotonated by a base whose conjugate acid is weaker: NH2⁻ (NH3 pKa ≈ 38) works. The acetylide then does SN2 on CH3I. Hydroxide is too weak (H2O pKa ≈ 14–16 < 25, so the equilibrium lies on the alkyne side). The neutral alkyne does not attack CH3I. CH3MgBr only deprotonates the alkyne (making methane), and the H2O workup gives back hex-1-yne."
+    "explanation": "The terminal alkyne C–H (pKa ≈ 25) must be deprotonated by a base whose conjugate acid is weaker: NH2⁻ (NH3 pKa ≈ 38) works. The acetylide then does SN2 on CH3I. Hydroxide is too weak (H2O pKa ≈ 14 < 25, so the equilibrium lies on the alkyne side). The neutral alkyne does not attack CH3I. CH3MgBr only deprotonates the alkyne (making methane), and the H2O workup gives back hex-1-yne."
   },
   {
     "type": "pick_reagents",

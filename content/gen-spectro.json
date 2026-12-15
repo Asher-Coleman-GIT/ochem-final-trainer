@@ -156,7 +156,7 @@
     "id": "gen-spectro-1-phenylethanol",
     "formula": "C8H10O",
     "prompt": "Identify the compound and assign the ¹H NMR signals. IR: broad O–H near 3350 cm⁻¹, no C=O.",
-    "ms": "m/z 122 (M⁺), 107 (base peak, M − 15), 79, 77",
+    "ms": "m/z 122 (M⁺), 107 (M − 15, strong), 79, 77",
     "c13": [
       "145.8",
       "128.5 (2 C)",
