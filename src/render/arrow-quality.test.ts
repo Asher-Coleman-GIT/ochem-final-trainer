@@ -3,7 +3,8 @@
  * (reveal / KeyView), each accepted alternate, each alternative path's arrows, and the hint prefixes
  * ("Show next arrow" k times) — drawn by the real renderer and arrowGeometries, at the laptop (row 20)
  * and phone (rowMaxForWidth(360) = 8) layouts, plus KeyView's 300×200 branch canvases. Checks
- * (arrowcheck.ts): the arrowhead is nearest its intended target, the tail nearest its intended source,
+ * (arrowcheck.ts): the arrowhead is nearest its intended target and points into it (a heterolysis head
+ * along its bond, the shaft entering the head's base, no folded hook), the tail nearest its intended source,
  * nothing is clipped by the viewBox; unrelated labels under a curve and confusing pairs (crossing curves,
  * heads together) are also failures. ARROW_REPORT=<file> writes the measurements as JSON.
  */
@@ -14,7 +15,7 @@ import { getRDKit } from '../engine/rdkit';
 import { renderMol, type RenderedMol } from './molsvg';
 import { ROW_MAX_W, rowMaxForWidth } from './layout';
 import { arrowGeometries } from './interaction';
-import { checkArrow, meanBondPx, pairProblem } from './arrowcheck';
+import { checkArrow, meanBondPx, pairProblem, HEAD_ANGLE_MAX, BOND_APPROACH_MAX, SHAFT_OFFSET_MAX, TURN_MAX } from './arrowcheck';
 import { glyphBoxes } from './drawcheck';
 import { arrowKey } from '../engine/grade-mechanism';
 import type { Arrow, MechanismProblem, Problem, Step } from '../engine/types';
@@ -57,24 +58,23 @@ function shown(p: MechanismProblem): Shown[] {
  * Known exceptions: "<problem> step<n> <set> row<r>|<arrowKey>|<check>" → reason. Keep this short; each
  * entry must still fail (stale entries fail the test).
  */
-const MCPBA = 'mCPBA "butterfly": four concerted arrows inside the 5-atom peracid ring (O–O, C=O, O–H), so two of them run within 0.2 bond lengths; heads and tails are all on their targets';
+const MCPBA = 'mCPBA "butterfly" on the phone: the 8-bond row stacks the alkene above the peracid (side by side would need < 36 px bonds), so the two long arrows between them must cross the peracid ring arrows / graze the ester O label; every head and tail is on its target';
 const EXCEPTIONS: Record<string, string> = {
-  'final-alkenes-mcpba-cis-mech step1 key row20|bond:2,3>new_bond:3,20|bond:23,24>new_bond:21,24|pair': MCPBA,
-  'final-alkenes-mcpba-cis-mech step1 key row8|bond:20,22>bond:22,23|bond:23,24>new_bond:21,24|pair': MCPBA,
-  'final-alkenes-mcpba-cis-mech step1 key row8|bond:23,24>new_bond:21,24|bond:20,21>new_bond:2,20|pair': MCPBA,
-  'final-alkenes-mcpba-cis-mech step1 hint3 row20|bond:2,3>new_bond:3,20|bond:23,24>new_bond:21,24|pair': MCPBA,
-  'final-alkenes-mcpba-cis-mech step1 hint3 row8|bond:20,22>bond:22,23|bond:23,24>new_bond:21,24|pair': MCPBA,
-  'final-alkenes-mcpba-trans-mech step1 key row8|bond:20,22>bond:22,23|bond:23,24>new_bond:21,24|pair': MCPBA,
-  'final-alkenes-mcpba-trans-mech step1 hint3 row8|bond:20,22>bond:22,23|bond:23,24>new_bond:21,24|pair': MCPBA,
+  'final-alkenes-mcpba-cis-mech step1 key row8|bond:20,21>new_bond:2,20|label': MCPBA,
+  'final-alkenes-mcpba-trans-mech step1 key row8|bond:20,21>new_bond:2,20|label': MCPBA,
+  'final-alkenes-mcpba-cis-mech step1 key row8|bond:2,3>new_bond:3,20|bond:23,24>new_bond:21,24|pair': MCPBA,
+  'final-alkenes-mcpba-cis-mech step1 hint3 row8|bond:2,3>new_bond:3,20|bond:23,24>new_bond:21,24|pair': MCPBA,
+  'final-alkenes-mcpba-trans-mech step1 key row8|bond:2,3>new_bond:3,20|bond:23,24>new_bond:21,24|pair': MCPBA,
+  'final-alkenes-mcpba-trans-mech step1 hint3 row8|bond:2,3>new_bond:3,20|bond:23,24>new_bond:21,24|pair': MCPBA,
 };
 
 export interface ArrowRow {
   key: string; row: number; arrow: string; endDist: number; headOk: boolean; headNearest?: string;
-  tailOk: boolean; tailNearest?: string; clipPx: number; overLabels: string[];
+  tailOk: boolean; tailNearest?: string; clipPx: number; overLabels: string[]; headAngle: number; bondApproach: number; shaftOffset: number; turn: number;
 }
 
 describe('curved arrows over all content', () => {
-  it('every head nearest its target, every tail nearest its source, nothing clipped, no label under a curve, no confusing pairs', async () => {
+  it('every head nearest its target, head pointing into its target, every tail nearest its source, nothing clipped, no label under a curve, no confusing pairs', async () => {
     const rd = await getRDKit();
     const rows: ArrowRow[] = [];
     const pairs: { key: string; row: number; a: string; b: string; problem: string }[] = [];
@@ -108,6 +108,10 @@ describe('curved arrows over all content', () => {
     for (const r of rows) {
       const id = `${r.key} row${r.row}|${r.arrow}`;
       if (!r.headOk) failing.set(`${id}|head`, `head nearest ${r.headNearest} (${r.endDist.toFixed(2)} bonds from target)`);
+      if (r.headAngle > HEAD_ANGLE_MAX) failing.set(`${id}|dir`, `head points ${r.headAngle.toFixed(0)}° off its target`);
+      if (r.bondApproach > BOND_APPROACH_MAX) failing.set(`${id}|approach`, `heterolysis head comes in ${r.bondApproach.toFixed(0)}° off the bond`);
+      if (r.shaftOffset > SHAFT_OFFSET_MAX) failing.set(`${id}|shaft`, `shaft enters the head ${r.shaftOffset.toFixed(1)} px off its axis`);
+      if (r.turn > TURN_MAX) failing.set(`${id}|turn`, `curve folds back (turns ${r.turn.toFixed(0)}°)`);
       if (!r.tailOk) failing.set(`${id}|tail`, `tail nearest ${r.tailNearest}`);
       if (r.clipPx > 0.5) failing.set(`${id}|clip`, `clipped by ${r.clipPx.toFixed(1)} px`);
       if (r.overLabels.length) failing.set(`${id}|label`, `passes over ${r.overLabels.join(', ')}`);

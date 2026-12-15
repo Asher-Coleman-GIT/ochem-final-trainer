@@ -7,7 +7,7 @@
 import type { Arrow } from '../engine/types';
 import type { RenderedMol } from './molsvg';
 import { glyphBoxes, type Rect } from './drawcheck';
-import { arrowTarget, curvesTouch, sourceKey, HEAD, type ArrowGeom, type Pt } from './interaction';
+import { arrowTarget, curvesTouch, shaftOffset, sourceKey, HEAD, type ArrowGeom, type Pt } from './interaction';
 
 export interface ArrowCheck {
   /** Arrowhead tip → intended target, in bond lengths. */
@@ -23,7 +23,38 @@ export interface ArrowCheck {
   clipPx: number;
   /** Unrelated atom labels the curve passes over (symbol + map). */
   overLabels: string[];
+  /**
+   * Angle (degrees) between the head's direction (end tangent) and the vector from the path end to the
+   * target centre: 0 = points straight into it; > 90 = the target is behind the head (overshot).
+   */
+  headAngle: number;
+  /**
+   * Heterolysis (bond A–B → B) only: angle (degrees) between the head's direction and the bond direction
+   * A→B. The textbook arc bulges off the bond and lands beside B heading into it roughly along the bond,
+   * not hooking back up onto it from below. 0 for other arrows.
+   */
+  bondApproach: number;
+  /**
+   * Sideways offset (px) from the head's axis of the curve point 1.3 head-lengths back from the path end.
+   * Large when the shaft enters the arrowhead from its side (a tiny hook), which makes the triangle read as
+   * pointing somewhere else.
+   */
+  shaftOffset: number;
+  /** Angle (degrees) the curve turns from its start tangent to its end tangent; near 180 = a folded hook. */
+  turn: number;
 }
+
+/** Largest accepted turn. */
+export const TURN_MAX = 155;
+
+/** Largest accepted shaftOffset: well inside the head's half-width. */
+export const SHAFT_OFFSET_MAX = HEAD.half * 0.6;
+
+/** Largest accepted bondApproach. */
+export const BOND_APPROACH_MAX = 65;
+
+/** Largest accepted headAngle. */
+export const HEAD_ANGLE_MAX = 35;
 
 const dist = (p: Pt, q: Pt) => Math.hypot(p.x - q.x, p.y - q.y);
 
@@ -122,7 +153,23 @@ export function checkArrow(mol: RenderedMol, arrow: Arrow, g: ArrowGeom, bondPx 
       if (boxes.some((r) => inRect(p, r, 1))) { overLabels.push(sym(a.map)); return; }
     }
   });
-  return { endDist, headOk, headNearest, tailOk, tailNearest, clipPx, overLabels };
+  const tv = { x: g.end.x - g.ctrl.x, y: g.end.y - g.ctrl.y };
+  const wv = { x: target.p.x - g.end.x, y: target.p.y - g.end.y };
+  const cosA = (tv.x * wv.x + tv.y * wv.y) / ((Math.hypot(tv.x, tv.y) * Math.hypot(wv.x, wv.y)) || 1);
+  const headAngle = (Math.acos(Math.max(-1, Math.min(1, cosA))) * 180) / Math.PI;
+  let bondApproach = 0;
+  if (arrow.from.kind === 'bond' && arrow.to.kind === 'atom' && arrow.from.atoms.includes(arrow.to.atom)) {
+    const t = atom(arrow.to.atom);
+    const o = atom(arrow.from.atoms[0] === t.map ? arrow.from.atoms[1] : arrow.from.atoms[0]);
+    const dv = { x: t.x - o.x, y: t.y - o.y };
+    const c = (tv.x * dv.x + tv.y * dv.y) / ((Math.hypot(tv.x, tv.y) * Math.hypot(dv.x, dv.y)) || 1);
+    bondApproach = (Math.acos(Math.max(-1, Math.min(1, c))) * 180) / Math.PI;
+  }
+  const shaft = shaftOffset(g.start, g.ctrl, g.end);
+  const sv = { x: g.ctrl.x - g.start.x, y: g.ctrl.y - g.start.y };
+  const cosT = (sv.x * tv.x + sv.y * tv.y) / ((Math.hypot(sv.x, sv.y) * Math.hypot(tv.x, tv.y)) || 1);
+  const turn = (Math.acos(Math.max(-1, Math.min(1, cosT))) * 180) / Math.PI;
+  return { endDist, headOk, headNearest, tailOk, tailNearest, clipPx, overLabels, headAngle, bondApproach, shaftOffset: shaft, turn };
 }
 
 function sharedAtoms(mol: RenderedMol, a: Arrow, b: Arrow): Pt[] {
