@@ -124,14 +124,14 @@ type Step = {
 - **Practice:** filter by exam / topic / type; immediate feedback; explanation after each answer.
 - **Exam:** builds a mixed set weighted like the real quizzes (100–150 pts, 5–8 multi-part questions, ~⅓ mechanism points), with an optional timer; feedback only at the end.
 - **Review:** missed items resurface (simple spaced repetition, localStorage); per-topic accuracy table.
-- **Audit:** lists every problem with `source: "generated"` and its rendered key, so Asher can approve or flag it. Flagged items are excluded from Exam mode.
+- **No Audit mode.** It was retired once every generated problem had been independently checked (Dec 2026). Exam and Review exclude only problems marked `needs_review: true` in content. Don't rebuild an approve/flag UI; resolve an unverified item in content (fix it, or delete it), asking Asher when the answer is genuinely theirs to decide.
 
 ---
 
 ## 6. Content-building process
 1. Rasterize all PDFs and transcribe **every** question from the keys into JSON first (`source` = file + page + Q#). Use the key's answer. Where the key is handwritten and ambiguous, set `needs_review: true` rather than guessing.
 2. For each reaction on `ALL_REACTIONS_ANSWERS.pdf`, create one `mechanism` problem and one `pick_product` problem, using the sheet's own substrates.
-3. Generate variants (different substrates, same concept) to reach roughly: 60+ mechanisms, 40 product/faster/reagent MC, 30 acid-base/resonance/MO, 30 stereo/conformation, 10 spectroscopy. Every generated item goes through the §4 validator and the Audit queue.
+3. Generate variants (different substrates, same concept) to reach roughly: 60+ mechanisms, 40 product/faster/reagent MC, 30 acid-base/resonance/MO, 30 stereo/conformation, 10 spectroscopy. Every generated item goes through the §4 validator and an independent re-solve of its key (another agent solves it before looking at the key) before it ships; anything uncertain gets `needs_review: true`.
 4. Keep the problem bank in `content/*.json`, one file per topic, separate from the code.
 
 ---
@@ -147,5 +147,5 @@ type Step = {
 3. Transcribe the three quiz keys.
 4. MC/click/rank/classify types.
 5. Chair, Newman, spectro types.
-6. Reaction-sheet mechanisms + generated variants → Audit.
+6. Reaction-sheet mechanisms + generated variants (independently re-solved; see §6).
 7. Exam / Review modes.
