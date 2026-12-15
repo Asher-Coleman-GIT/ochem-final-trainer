@@ -171,8 +171,8 @@ function lonePairDots(atom: { x: number; y: number }, lp: { x: number; y: number
       const a = Math.atan2(p.y - atom.y, p.x - atom.x) + Math.PI / 2;
       const dx = Math.cos(a) * sep;
       const dy = Math.sin(a) * sep;
-      return `<circle class='lp' cx='${(p.x + dx).toFixed(1)}' cy='${(p.y + dy).toFixed(1)}' r='${r.toFixed(1)}' fill='#222'/>` +
-        `<circle class='lp' cx='${(p.x - dx).toFixed(1)}' cy='${(p.y - dy).toFixed(1)}' r='${r.toFixed(1)}' fill='#222'/>`;
+      return `<circle class='lp' cx='${(p.x + dx).toFixed(1)}' cy='${(p.y + dy).toFixed(1)}' r='${r.toFixed(1)}' fill='#1B2230'/>` +
+        `<circle class='lp' cx='${(p.x - dx).toFixed(1)}' cy='${(p.y - dy).toFixed(1)}' r='${r.toFixed(1)}' fill='#1B2230'/>`;
     })
     .join('');
 }

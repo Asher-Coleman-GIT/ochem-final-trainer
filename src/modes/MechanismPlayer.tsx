@@ -8,6 +8,9 @@ import { shouldReportDone, partialMechanismScore, pathSteps, type MechPath } fro
 import { useDraft } from './questions/useDraft';
 import MoleculeView from '../render/MoleculeView';
 import ArrowLayer, { type ArrowTone } from '../render/ArrowLayer';
+import Feedback from '../ui/Feedback';
+import { stepPips } from '../ui/progress';
+import { useShortcuts } from '../ui/shortcuts';
 
 interface StepResult { correct: boolean; hintsUsed: number; revealed: boolean }
 type Status = 'drawing' | 'correct' | 'revealed';
@@ -25,12 +28,15 @@ export default function MechanismPlayer({
   onDone,
   onProgress,
   immediateFeedback,
+  shortcuts = false,
 }: {
   problem: MechanismProblem;
   onDone: (score: number) => void;
   /** Called after each completed step with the credit earned so far (remaining steps count 0). */
   onProgress?: (score: number) => void;
   immediateFeedback: boolean;
+  /** Keyboard shortcuts (Enter / H / U / Esc); only one player on the page may enable them. */
+  shortcuts?: boolean;
 }) {
   const [rd, setRd] = useState<RDKitModule | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -43,6 +49,8 @@ export default function MechanismPlayer({
   const [results, setResults] = useState<StepResult[]>([]);
   // Branch the student took (an accepted alternative path); null = main path.
   const [path, setPath] = useState<MechPath | null>(null);
+  // Reveal zeroes the step, so it takes a second, confirming click.
+  const [confirmReveal, setConfirmReveal] = useState(false);
   // Which problem the step state above belongs to, and which problem onDone was last reported for.
   const [runFor, setRunFor] = useState(problem.id);
   const sentFor = useRef<string | null>(null);
@@ -56,7 +64,7 @@ export default function MechanismPlayer({
   const fresh = runFor === problem.id;
   if (!fresh) {
     setRunFor(problem.id);
-    setIdx(0); setDrawn([]); setSelected(null); setFeedback([]); setStatus('drawing'); setHints(0); setResults([]); setPath(null);
+    setIdx(0); setDrawn([]); setSelected(null); setFeedback([]); setStatus('drawing'); setHints(0); setResults([]); setPath(null); setConfirmReveal(false);
   }
 
   const steps = useMemo(() => pathSteps(problem.steps, fresh ? path : null), [problem.steps, path, fresh]);
@@ -74,6 +82,9 @@ export default function MechanismPlayer({
   }, [rd, step.smiles]);
 
   const score = finished ? scoreMechanism(results) : 0;
+  // Keyboard handler reads the latest closures through this ref (set below once the step has rendered).
+  const keyRef = useRef<(k: string) => boolean>(() => false);
+  useShortcuts(shortcuts && immediateFeedback && !finished, (k) => keyRef.current(k));
   useDraft(fresh && results.length > 0, () => onProgress?.(partialMechanismScore(results, lastIdx)), [results]);
   useEffect(() => {
     if (shouldReportDone({ finished, runFor, problemId: problem.id, sentFor: sentFor.current })) {
@@ -117,7 +128,7 @@ export default function MechanismPlayer({
   const advance = (r: StepResult) => {
     setResults([...results, r]);
     setIdx(idx + 1);
-    setDrawn([]); setSelected(null); setFeedback([]); setStatus('drawing'); setHints(0);
+    setDrawn([]); setSelected(null); setFeedback([]); setStatus('drawing'); setHints(0); setConfirmReveal(false);
   };
 
   const check = () => {
@@ -151,6 +162,7 @@ export default function MechanismPlayer({
     setDrawn(step.arrows.map((arrow) => ({ arrow, tone: 'key' as const })));
     setSelected(null);
     setStatus('revealed');
+    setConfirmReveal(false);
     setFeedback(step.hint ? [step.hint] : []);
   };
 
@@ -167,55 +179,80 @@ export default function MechanismPlayer({
     setDrawn(drawn.slice(0, -1));
   };
 
-  const btn = { minHeight: 44, padding: '0 14px', fontSize: 16 } as const;
+  const nextLabel = idx + 1 >= lastIdx ? 'Show product' : 'Next step';
+  const next = () => advance({ correct: status === 'correct', hintsUsed: hints, revealed: status === 'revealed' });
+  keyRef.current = (k) => {
+    if (k === 'escape') {
+      if (confirmReveal) { setConfirmReveal(false); return true; }
+      if (selected) { setSelected(null); return true; }
+      return false;
+    }
+    if (k === 'enter') { if (status === 'drawing') check(); else next(); return true; }
+    if (status !== 'drawing') return false;
+    if (k === 'h') { hint(); return true; }
+    if (k === 'u' || k === 'mod+z') { undo(); return true; }
+    return false;
+  };
+
+  const pips = stepPips(results, idx, lastIdx, immediateFeedback);
+  const kbd = shortcuts && immediateFeedback;
+  const fbTone = status === 'correct' ? 'correct' : 'incorrect';
+  const fbTitle = status === 'correct' ? undefined : status === 'revealed' ? 'Step revealed · no credit for this step' : 'Not yet';
 
   return (
-    <section className="mechanism-player">
-      <p style={{ margin: '4px 0', color: '#555' }}>
-        {finished ? 'Final species' : `Step ${idx + 1} of ${lastIdx}`}
-        {step.label && !finished ? ` · ${step.label}` : ''}
-      </p>
-      <MoleculeView mol={mol}>
-        <ArrowLayer mol={mol} arrows={drawn} selected={selected} onTap={onTap} />
-      </MoleculeView>
+    <section className="mech">
+      <div className="mech-head">
+        <span className="mech-step">
+          {finished ? 'Final species' : <>Step <span className="num">{idx + 1}</span> of <span className="num">{lastIdx}</span></>}
+          {step.label && !finished ? <span className="mech-label"> · {step.label}</span> : ''}
+        </span>
+        <ol className="pips" aria-label={`Step progress: ${results.length} of ${lastIdx} done`}>
+          {pips.map((p, i) => <li key={i} className={`pip pip-${p}`} title={`Step ${i + 1}: ${p}`} />)}
+        </ol>
+      </div>
+      <div className={`bench${status === 'correct' ? ' bench-correct' : status === 'revealed' ? ' bench-revealed' : ''}`}>
+        <MoleculeView mol={mol} maxScale={1.8} maxVh={55}>
+          <ArrowLayer mol={mol} arrows={drawn} selected={selected} onTap={onTap} />
+        </MoleculeView>
+      </div>
       {finished ? (
         // Score and explanation are shown once, by QuestionView's feedback, and only when feedback is on (not in Exam).
-        <div role="status">
-          <p><strong>{immediateFeedback ? 'Mechanism complete.' : 'Mechanism submitted.'}</strong></p>
-        </div>
+        <p role="status" className="mech-done">{immediateFeedback ? 'Mechanism complete.' : 'Mechanism submitted.'}</p>
       ) : (
         <>
-          <p aria-live="polite" style={{ minHeight: '1.5em', margin: '6px 0' }}>
+          <p aria-live="polite" className="mech-caption">
             {selected
-              ? `Selected ${describeSource(selected, mol)} — tap where the electrons go (tap it again to cancel).`
+              ? <>Selected <strong>{describeSource(selected, mol)}</strong> — tap where the electrons go.{kbd && <span className="kbd-hint"> <span className="kbd">Esc</span> cancels.</span>}</>
               : locked
                 ? ''
-                : 'Tap an atom (its lone pair) or a bond to start an arrow. Tap an arrow to remove it.'}
+                : <>Tap a lone pair or bond, then its destination. Tap an arrow to remove it.</>}
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          <div className="mech-toolbar">
             {status === 'drawing' ? (
               <>
-                <button style={btn} onClick={check}>{immediateFeedback ? 'Check step' : 'Submit step'}</button>
-                {immediateFeedback && <button style={btn} onClick={hint}>Show next arrow</button>}
-                {immediateFeedback && <button style={btn} onClick={reveal}>Reveal step</button>}
-                <button style={btn} onClick={undo} disabled={!selected && drawn.length === 0}>Undo</button>
+                <button className="btn btn-primary" onClick={check}>{immediateFeedback ? 'Check step' : 'Submit step'}{kbd && <span className="kbd">⏎</span>}</button>
+                {immediateFeedback && <button className="btn" onClick={hint}>Show next arrow{kbd && <span className="kbd">H</span>}</button>}
+                <button className="btn" onClick={undo} disabled={!selected && drawn.length === 0}>Undo{kbd && <span className="kbd">U</span>}</button>
                 {flipped && !selected && (
-                  <button style={btn} onClick={flip} title="Make the new bond from the other atom of the bond you started at">Other end of bond</button>
+                  <button className="btn btn-ghost" onClick={flip} title="Make the new bond from the other atom of the bond you started at">Other end of bond</button>
                 )}
+                <span className="spacer" />
+                {immediateFeedback && (confirmReveal ? (
+                  <span className="confirm" role="group" aria-label="Confirm reveal">
+                    <span className="confirm-q">Reveal step? It scores 0.</span>
+                    <button className="btn btn-danger-solid" onClick={reveal}>Yes, reveal</button>
+                    <button className="btn btn-ghost" onClick={() => setConfirmReveal(false)}>Cancel</button>
+                  </span>
+                ) : (
+                  <button className="btn btn-danger" onClick={() => setConfirmReveal(true)}>Reveal step</button>
+                ))}
               </>
             ) : (
-              <button
-                style={btn}
-                onClick={() => advance({ correct: status === 'correct', hintsUsed: hints, revealed: status === 'revealed' })}
-              >
-                {idx + 1 >= lastIdx ? 'Show product' : 'Next step'}
-              </button>
+              <button className="btn btn-primary" onClick={next}>{nextLabel} <span aria-hidden="true">›</span>{kbd && <span className="kbd">⏎</span>}</button>
             )}
           </div>
           {feedback.length > 0 && (
-            <ul role="status" style={{ color: status === 'correct' ? '#15803d' : '#b91c1c', paddingLeft: 18 }}>
-              {feedback.map((f, i) => <li key={i}>{f}</li>)}
-            </ul>
+            <Feedback compact tone={fbTone} title={fbTitle} messages={feedback[0] === 'Correct!' ? feedback.slice(1) : feedback} />
           )}
         </>
       )}

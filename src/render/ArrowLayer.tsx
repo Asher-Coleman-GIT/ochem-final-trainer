@@ -4,7 +4,8 @@ import type { RenderedMol } from './molsvg';
 import { arrowGeometry } from './interaction';
 
 export type ArrowTone = 'user' | 'hint' | 'key';
-const COLORS: Record<ArrowTone, string> = { user: '#1d4ed8', hint: '#c2410c', key: '#15803d' };
+// Design tokens (index.css): user = nitrogen blue, hint = sulfur (darkened for line contrast), key = chlorine green.
+const COLORS: Record<ArrowTone, string> = { user: '#2B50C8', hint: '#B58600', key: '#23935A' };
 
 /**
  * Transparent SVG overlay in the RDKit drawing's coordinate space. Draws curved arrows and the current
@@ -38,18 +39,19 @@ export default function ArrowLayer({
     const a = atom(selected.atom);
     if (a) {
       const pts = a.lpPos.length ? a.lpPos : [a];
-      selection = pts.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={a.lpPos.length ? 8 : 16} fill="rgba(250,204,21,0.45)" stroke="#ca8a04" />);
+      selection = pts.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={a.lpPos.length ? 8 : 16} fill="rgba(43,80,200,0.18)" stroke="#2B50C8" strokeWidth={1.5} />);
     }
   } else if (selected?.kind === 'bond') {
     const a = atom(selected.atoms[0]);
     const b = atom(selected.atoms[1]);
-    if (a && b) selection = <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="rgba(250,204,21,0.6)" strokeWidth={14} strokeLinecap="round" />;
+    if (a && b) selection = <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="rgba(43,80,200,0.22)" strokeWidth={14} strokeLinecap="round" />;
   }
 
   return (
     <svg
       viewBox={`0 0 ${mol.width} ${mol.height}`}
-      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', touchAction: 'manipulation', cursor: onTap ? 'pointer' : 'default', pointerEvents: onTap ? 'auto' : 'none' }}
+      className="overlay-svg"
+      style={{ cursor: onTap ? 'pointer' : 'default', pointerEvents: onTap ? 'auto' : 'none' }}
       onPointerUp={onTap ? handle : undefined}
       role={onTap ? 'application' : 'img'}
       aria-label={onTap ? 'Arrow-pushing canvas: tap a lone pair or bond, then where the electrons go' : 'Curved arrows'}

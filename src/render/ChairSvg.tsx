@@ -52,26 +52,26 @@ export default function ChairSvg({
     <svg viewBox={`${minX} ${minY} ${W} ${H}`} width="100%" style={{ maxWidth: W, display: 'block', margin: '0 auto', touchAction: 'manipulation', WebkitTapHighlightColor: 'transparent' }}
       role="group" aria-label={title ?? 'chair cyclohexane'}>
       {/* ring */}
-      <polygon points={G.map((c) => `${c.x},${c.y}`).join(' ')} fill="none" stroke="#111" strokeWidth={2.5} strokeLinejoin="round" />
+      <polygon points={G.map((c) => `${c.x},${c.y}`).join(' ')} fill="none" stroke="#1B2230" strokeWidth={2.5} strokeLinejoin="round" />
       {G.map((c, i) => {
         const p = CLABEL[i];
-        return <text key={`n${c.n}`} x={p.x} y={p.y} dy="0.35em" fontSize={11} fill="#6b7280" textAnchor="middle" pointerEvents="none">C{c.n}</text>;
+        return <text key={`n${c.n}`} x={p.x} y={p.y} dy="0.35em" fontSize={11} fill="#5E6778" textAnchor="middle" pointerEvents="none">C{c.n}</text>;
       })}
       {CHAIR_POSITIONS.map((pos) => {
         const c = G[Number(pos[0]) - 1];
         const end = pos.endsWith('ax') ? c.ax : c.eq;
         const label = placements[pos];
         const hl = highlight?.[pos];
-        const stroke = hl === 'ok' ? '#16a34a' : hl === 'bad' ? '#dc2626' : label ? '#2563eb' : '#9ca3af';
+        const stroke = hl === 'ok' ? '#23935A' : hl === 'bad' ? '#D23240' : label ? '#2B50C8' : '#A3ACBA';
         return (
           <g key={pos} data-pos={pos} onClick={onPick ? () => onPick(pos) : undefined}
             style={{ cursor: onPick ? 'pointer' : 'default' }} role={onPick ? 'button' : undefined}
             aria-label={`C${pos[0]} ${pos.endsWith('ax') ? 'axial' : 'equatorial'}${label ? `: ${label}` : ''}`}>
-            <line x1={c.x} y1={c.y} x2={end.x} y2={end.y} stroke="#111" strokeWidth={1.8} />
-            <circle cx={end.x} cy={end.y} r={HIT_R} fill={label ? '#eff6ff' : '#fff'} fillOpacity={label ? 1 : 0.7}
+            <line x1={c.x} y1={c.y} x2={end.x} y2={end.y} stroke="#1B2230" strokeWidth={1.8} />
+            <circle cx={end.x} cy={end.y} r={HIT_R} fill={hl === 'ok' ? '#E5F2EB' : hl === 'bad' ? '#FAE6E8' : label ? '#E6EAF8' : '#fff'} fillOpacity={label ? 1 : 0.7}
               stroke={stroke} strokeWidth={label || hl ? 2 : 1} strokeDasharray={label ? undefined : '3 3'} />
             <text x={end.x} y={end.y} dy="0.35em" textAnchor="middle" pointerEvents="none"
-              fontSize={label ? (label.length > 3 ? 10 : 13) : 10} fontWeight={label ? 700 : 400} fill={label ? '#111' : '#9ca3af'}>
+              fontSize={label ? (label.length > 3 ? 10 : 13) : 10} fontWeight={label ? 700 : 400} fill={label ? '#1B2230' : '#7A8394'}>
               {label ?? pos}
             </text>
           </g>

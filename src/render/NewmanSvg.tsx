@@ -39,15 +39,15 @@ export default function NewmanSvg({ option, size = 200 }: { option: NewmanOption
       {/* back carbon bonds first (behind the circle) */}
       {back.map((deg, j) => {
         const a = pt(deg, CR), b = pt(deg, d.back);
-        return <line key={`b${j}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#374151" strokeWidth={2.2} />;
+        return <line key={`b${j}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#4A5568" strokeWidth={2.2} />;
       })}
-      <circle cx={0} cy={0} r={CR} fill="#fff" stroke="#111" strokeWidth={2.2} />
+      <circle cx={0} cy={0} r={CR} fill="#fff" stroke="#1B2230" strokeWidth={2.2} />
       {front.map((deg, i) => {
         const b = pt(deg, d.front);
-        return <line key={`f${i}`} x1={0} y1={0} x2={b.x} y2={b.y} stroke="#111" strokeWidth={2.6} />;
+        return <line key={`f${i}`} x1={0} y1={0} x2={b.x} y2={b.y} stroke="#1B2230" strokeWidth={2.6} />;
       })}
-      {back.map((deg, j) => label(deg, d.backLabel, option.back[j], `bl${j}`, '#374151'))}
-      {front.map((deg, i) => label(deg, d.frontLabel, option.front[i], `fl${i}`, '#111'))}
+      {back.map((deg, j) => label(deg, d.backLabel, option.back[j], `bl${j}`, '#4A5568'))}
+      {front.map((deg, i) => label(deg, d.frontLabel, option.front[i], `fl${i}`, '#1B2230'))}
     </svg>
   );
 }

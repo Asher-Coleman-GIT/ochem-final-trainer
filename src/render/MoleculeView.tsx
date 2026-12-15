@@ -3,17 +3,17 @@ import type { RenderedMol } from './molsvg';
 
 /**
  * RDKit SVG scaled to the container width, with an optional overlay (e.g. ArrowLayer) that shares the
- * same viewBox so overlay coordinates equal RDKit pixel coordinates.
+ * same viewBox so overlay coordinates equal RDKit pixel coordinates. `maxScale` caps the enlargement
+ * (×drawing size) and `maxVh` the height as a share of the viewport, so a large canvas still fits on screen.
  */
-export default function MoleculeView({ mol, children }: { mol: RenderedMol; children?: ReactNode }) {
+export default function MoleculeView({ mol, children, maxScale = 1.6, maxVh }: { mol: RenderedMol; children?: ReactNode; maxScale?: number; maxVh?: number }) {
   // Make RDKit's fixed-size svg responsive.
   const svg = mol.svg.replace(/width='[\d.]+px' height='[\d.]+px'/, "width='100%' height='100%'");
+  const capW = `${Math.round(mol.width * maxScale)}px`;
+  const maxWidth = maxVh ? `min(${capW}, calc(${maxVh}vh * ${(mol.width / mol.height).toFixed(4)}))` : capW;
   return (
-    <div
-      className="molecule-view"
-      style={{ position: 'relative', width: '100%', maxWidth: mol.width * 1.6, aspectRatio: `${mol.width} / ${mol.height}`, margin: '0 auto' }}
-    >
-      <div style={{ position: 'absolute', inset: 0 }} dangerouslySetInnerHTML={{ __html: svg }} />
+    <div className="molecule-view" style={{ maxWidth, aspectRatio: `${mol.width} / ${mol.height}` }}>
+      <div className="molecule-svg" dangerouslySetInnerHTML={{ __html: svg }} />
       {children}
     </div>
   );
