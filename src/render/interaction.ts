@@ -168,7 +168,8 @@ export function arrowCanvas(mol: RenderedMol): ArrowCanvas {
   return c;
 }
 
-const dist = (p: Pt, q: Pt) => Math.hypot(p.x - q.x, p.y - q.y);
+// (Math.sqrt, not Math.hypot: hypot is several times slower in V8 and this runs ~10^5 times per layout)
+const dist = (p: Pt, q: Pt) => { const dx = p.x - q.x; const dy = p.y - q.y; return Math.sqrt(dx * dx + dy * dy); };
 const inRect = (p: Pt, r: Rect, pad: number) => p.x >= r.x0 - pad && p.x <= r.x1 + pad && p.y >= r.y0 - pad && p.y <= r.y1 + pad;
 const bez = (s: Pt, c: Pt, e: Pt, t: number): Pt => ({
   x: (1 - t) ** 2 * s.x + 2 * (1 - t) * t * c.x + t * t * e.x,
@@ -184,7 +185,9 @@ function segPointDist(p: Pt, a: Pt, b: Pt): number {
   const dy = b.y - a.y;
   const l2 = dx * dx + dy * dy || 1;
   const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2));
-  return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+  const ex = p.x - a.x - t * dx;
+  const ey = p.y - a.y - t * dy;
+  return Math.sqrt(ex * ex + ey * ey);
 }
 
 /**
@@ -246,7 +249,14 @@ function bondLength(c: ArrowCanvas): number {
   return nn.length ? nn[Math.floor(nn.length / 2)] : 50;
 }
 
-interface Cand { g: ArrowGeom; cost: number; tip: Pt; samples: Pt[]; target: string; source: string; atoms: Map<number, Pt> }
+interface Cand {
+  g: ArrowGeom; cost: number; tip: Pt; samples: Pt[]; target: string; source: string; atoms: Map<number, Pt>;
+  /** Bounding box of the samples and the tip (pairCost's early-out). */
+  box: { x0: number; y0: number; x1: number; y1: number };
+  /** Creation order (orders the pair-cost cache) and the cached pairCost against later candidates. */
+  id: number;
+  pairs: Map<Cand, number>;
+}
 const N_SAMPLES = 32;
 
 /**
@@ -306,6 +316,13 @@ function candidates(arrow: Arrow, c: ArrowCanvas, L: number): Cand[] | null {
   const W = c.width;
   const H = c.height;
   const others = c.atoms.filter((a) => !own.has(a.map));
+  // each unrelated atom with the box of its label glyphs (or just its centre): a cheap pre-check below
+  const othersBox = others.map((a) => {
+    const rs = rects(a.map);
+    const bx = { x0: a.x, y0: a.y, x1: a.x, y1: a.y };
+    for (const r of rs) { bx.x0 = Math.min(bx.x0, r.x0); bx.y0 = Math.min(bx.y0, r.y0); bx.x1 = Math.max(bx.x1, r.x1); bx.y1 = Math.max(bx.y1, r.y1); }
+    return [a, bx, rs] as const;
+  });
   const bondMids = (c.bonds ?? []).map((b) => ({ p: { x: b.x, y: b.y }, key: `b${Math.min(b.a, b.b)}-${Math.max(b.a, b.b)}` }));
   const segs = (c.bonds ?? []).flatMap((b) => {
     const p = pos.get(b.a);
@@ -314,6 +331,7 @@ function candidates(arrow: Arrow, c: ArrowCanvas, L: number): Cand[] | null {
   });
   // tail rivals: every atom's lone-pair dots (keyed like sourceKey) and bond midpoints
   const lpDots = c.atoms.flatMap((a) => (a.lpPos ?? []).map((p) => ({ key: `l${a.map}`, p: p as Pt })));
+  const srcRivals = [...lpDots, ...bondMids.map((b) => ({ key: b.key, p: b.p }))];
   const srcKey = arrow.from.kind === 'lone_pair' && !(pos.get(arrow.from.atom)!.lpPos?.length) ? '' : sourceKey(arrow);
   const out: Cand[] = [];
   // Shapes to score: tail S, control point, head direction u (the head ends `r` before the target along u).
@@ -372,17 +390,29 @@ function candidates(arrow: Arrow, c: ArrowCanvas, L: number): Cand[] | null {
       }
     }
   }
+  if (!shapes.length) {
+    // every candidate was rejected: fall back to a simple arc (bend 0.6 L) from the first tail
+    const S = starts[0]?.p ?? mid(T.p, pos.get(need[0])!);
+    const chord = Math.max(1e-6, dist(S, T.p));
+    const m = mid(S, T.p);
+    const ctrl = { x: m.x - ((T.p.y - S.y) / chord) * 0.6 * L, y: m.y + ((T.p.x - S.x) / chord) * 0.6 * L };
+    const ul = Math.max(1e-6, dist(ctrl, T.p));
+    const u = { x: (T.p.x - ctrl.x) / ul, y: (T.p.y - ctrl.y) / ul };
+    shapes.push({ S, ctrl, u, r: Math.min(tipGap(u), 0.5 * ul) + HEAD.tip, cost: 0 });
+  }
   for (const sh of shapes) {
     const { S, ctrl, u, r } = sh;
     const end = { x: T.p.x - u.x * r, y: T.p.y - u.y * r };
     const tip = { x: end.x + u.x * HEAD.tip, y: end.y + u.y * HEAD.tip };
     const samples = Array.from({ length: N_SAMPLES + 1 }, (_, i) => bez(S, ctrl, end, i / N_SAMPLES));
+    let x0 = tip.x, y0 = tip.y, x1 = tip.x, y1 = tip.y;
+    for (const q of samples) { x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y); }
     const base = { x: end.x - u.x * HEAD.back, y: end.y - u.y * HEAD.back };
     const head = [tip, { x: base.x - u.y * HEAD.half, y: base.y + u.x * HEAD.half }, { x: base.x + u.y * HEAD.half, y: base.y - u.x * HEAD.half }];
 
     let cost = sh.cost;
     // the tail must sit nearest its own source: its lone-pair dots, or its bond's midpoint
-    const nearestSrc = [...lpDots, ...bondMids.map((b) => ({ key: b.key, p: b.p }))].reduce((best, q) => (dist(q.p, S) < dist(best.p, S) ? q : best), { key: '', p: { x: Infinity, y: Infinity } });
+    const nearestSrc = srcRivals.reduce((best, q) => (dist(q.p, S) < dist(best.p, S) ? q : best), { key: '', p: { x: Infinity, y: Infinity } });
     if (srcKey && nearestSrc.key && nearestSrc.key !== srcKey) cost += 500;
     // no folded hooks: the curve should turn well under 180° from tail to head
     {
@@ -406,24 +436,34 @@ function candidates(arrow: Arrow, c: ArrowCanvas, L: number): Cand[] | null {
     else if (rival < dist(T.p, tip) + 0.25 * L) cost += 20;
     // unrelated labels and atoms under the curve or the head
     const body = samples.slice(2);
-    for (const a of others) {
-      const rs = rects(a.map);
+    // (the head triangle reaches at most HEAD.back + HEAD.half beyond the sample box)
+    const pad = 0.25 * L + HEAD.back + HEAD.half;
+    for (const [a, ab, rs] of othersBox) {
+      if (ab.x1 < x0 - pad || ab.x0 > x1 + pad || ab.y1 < y0 - pad || ab.y0 > y1 + pad) continue;
       if (rs.length) {
         const hits = body.filter((q) => rs.some((rr) => inRect(q, rr, 0.12 * L))).length + head.filter((q) => rs.some((rr) => inRect(q, rr, 0.06 * L))).length;
         if (hits) cost += 60 + 2 * hits;
       } else if (body.some((q) => dist(q, a) < 0.22 * L)) cost += 12;
     }
     // crossing drawn bonds (away from the arrow's own ends) reads as "the arrow goes through that molecule"
+    // bonds near the curve's box (the head checks below reach 0.12 L + HEAD.back past it)
+    const segPad = 0.12 * L + HEAD.back;
+    const nearSegs = segs.filter((sg) => !(Math.max(sg.p.x, sg.q.x) < x0 - segPad || Math.min(sg.p.x, sg.q.x) > x1 + segPad || Math.max(sg.p.y, sg.q.y) < y0 - segPad || Math.min(sg.p.y, sg.q.y) > y1 + segPad));
     let crossings = 0;
     for (let i = 0; i < N_SAMPLES; i++) {
       const q = samples[i];
       if (dist(q, S) < 0.35 * L || dist(q, end) < 0.35 * L) continue;
-      for (const sg of segs) if (segCross(q, samples[i + 1], sg.p, sg.q)) crossings++;
+      const q2 = samples[i + 1];
+      const sx0 = Math.min(q.x, q2.x), sx1 = Math.max(q.x, q2.x), sy0 = Math.min(q.y, q2.y), sy1 = Math.max(q.y, q2.y);
+      for (const sg of nearSegs) {
+        if (Math.max(sg.p.x, sg.q.x) < sx0 || Math.min(sg.p.x, sg.q.x) > sx1 || Math.max(sg.p.y, sg.q.y) < sy0 || Math.min(sg.p.y, sg.q.y) > sy1) continue;
+        if (segCross(q, q2, sg.p, sg.q)) crossings++;
+      }
     }
     cost += 8 * crossings;
     // a head lying on a bond line is ambiguous about which atom it points at
     const headMid = { x: end.x - u.x * HEAD.back * 0.5, y: end.y - u.y * HEAD.back * 0.5 };
-    if (segs.some((sg) => sg.key !== T.key && (segPointDist(tip, sg.p, sg.q) < 0.12 * L || segPointDist(headMid, sg.p, sg.q) < 0.12 * L))) cost += 25;
+    if (nearSegs.some((sg) => sg.key !== T.key && (segPointDist(tip, sg.p, sg.q) < 0.12 * L || segPointDist(headMid, sg.p, sg.q) < 0.12 * L))) cost += 25;
     // nor should it come in along one of the target atom's bonds (it would seem to point at the neighbour)
     if (T.atom !== undefined) {
       const ta = T.atom;
@@ -447,6 +487,7 @@ function candidates(arrow: Arrow, c: ArrowCanvas, L: number): Cand[] | null {
     }
     const fx = (v: number) => v.toFixed(1);
     out.push({
+      box: { x0, y0, x1, y1 }, id: nextCandId++, pairs: new Map(),
       g: { start: S, end, ctrl, d: `M ${fx(S.x)} ${fx(S.y)} Q ${fx(ctrl.x)} ${fx(ctrl.y)} ${fx(end.x)} ${fx(end.y)}` },
       cost, tip, samples, target: T.key, source: sourceKey(arrow), atoms: ownPos,
     });
@@ -473,12 +514,30 @@ export function curvesTouch(
   if (a.target === b.source || b.target === a.source) return false;
   const free = (p: Pt) => !shared.some((s) => dist(s, p) < exR);
   const pb = b.samples.filter(free);
-  for (const p of a.samples) if (free(p)) for (const q of pb) if (dist(p, q) < gap) return true;
+  if (!pb.length) return false;
+  // points of a farther than `gap` from b's bounding box can't be within `gap` of any b point
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const q of pb) { x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y); }
+  const g2 = gap * gap;
+  for (const p of a.samples) {
+    if (p.x < x0 - gap || p.x > x1 + gap || p.y < y0 - gap || p.y > y1 + gap || !free(p)) continue;
+    for (const q of pb) {
+      const dx = p.x - q.x;
+      const dy = p.y - q.y;
+      if (dx * dx + dy * dy < g2) return true;
+    }
+  }
   return false;
 }
 
+/** Upper bound of pairCost (80 heads + 80 crossing/touching + 2 × 15 heads on curves), with margin. */
+const PAIR_MAX = 200;
 /** Cost of drawing two chosen candidates together: crossing curves, heads on top of each other. */
 function pairCost(a: Cand, b: Cand, L: number): number {
+  // Every term below needs the two curves (tips included) within max(0.4 L, HEAD.half) of each other:
+  // farther apart than that, the cost is exactly 0.
+  const gap = Math.max(0.4 * L, HEAD.half) + 1;
+  if (a.box.x0 - b.box.x1 > gap || b.box.x0 - a.box.x1 > gap || a.box.y0 - b.box.y1 > gap || b.box.y0 - a.box.y1 > gap) return 0;
   let cost = 0;
   const tipD = dist(a.tip, b.tip);
   if (tipD < 0.4 * L) cost += a.target === b.target ? 20 : 80;
@@ -486,8 +545,12 @@ function pairCost(a: Cand, b: Cand, L: number): number {
   const near = (p: Pt) => ends.some((e) => dist(e, p) < 0.3 * L);
   let crossed = false;
   for (let i = 0; i < N_SAMPLES && !crossed; i++) {
+    const p = a.samples[i];
+    const q = a.samples[i + 1];
+    // a segment entirely outside b's box crosses nothing of b
+    if (Math.max(p.x, q.x) < b.box.x0 || Math.min(p.x, q.x) > b.box.x1 || Math.max(p.y, q.y) < b.box.y0 || Math.min(p.y, q.y) > b.box.y1) continue;
     for (let j = 0; j < N_SAMPLES; j++) {
-      if (segCross(a.samples[i], a.samples[i + 1], b.samples[j], b.samples[j + 1]) && !near(a.samples[i]) && !near(b.samples[j])) { crossed = true; break; }
+      if (segCross(p, q, b.samples[j], b.samples[j + 1]) && !near(p) && !near(b.samples[j])) { crossed = true; break; }
     }
   }
   if (crossed) cost += 60;
@@ -505,14 +568,50 @@ function pairCost(a: Cand, b: Cand, L: number): number {
  * a fixed distance before their target and point into it. null for an arrow whose atoms are not drawn.
  * ArrowLayer draws, and hitArrow tests, these same geometries.
  */
+// Per canvas (arrowCanvas caches one per RenderedMol): each arrow's scored candidates, and each finished layout.
+const candCache = new WeakMap<ArrowCanvas, Map<string, Cand[] | null>>();
+const layoutCache = new WeakMap<ArrowCanvas, Map<string, (ArrowGeom | null)[]>>();
+let nextCandId = 0;
+
 export function arrowGeometries(arrows: Arrow[], canvasOrMol: ArrowCanvas | RenderedMol): (ArrowGeom | null)[] {
   const c = 'svg' in canvasOrMol ? arrowCanvas(canvasOrMol) : canvasOrMol;
   const L = bondLength(c);
-  const cands = arrows.map((a) => candidates(a, c, L));
+  // Candidates depend only on the arrow and the canvas, and pairCost only on the two candidates: both are
+  // cached on the canvas, so adding an arrow (or re-rendering the same set) scores only what is new.
+  let cache = candCache.get(c);
+  if (!cache) candCache.set(c, (cache = new Map()));
+  let done = layoutCache.get(c);
+  if (!done) layoutCache.set(c, (done = new Map()));
+  const setKey = JSON.stringify(arrows.map((a) => [a.from, a.to]));
+  const hit = done.get(setKey);
+  if (hit) return hit.slice();
+  const cands = arrows.map((a) => {
+    const key = JSON.stringify([a.from, a.to]);
+    if (!cache!.has(key)) cache!.set(key, candidates(a, c, L));
+    const cs = cache!.get(key)!;
+    return cs && cs.length ? cs : null; // (no candidates at all: draw nothing rather than crash)
+  });
   const pick: number[] = cands.map(() => 0);
+  // A candidate's total is its own cost plus at most PAIR_MAX per other arrow, so one whose own cost exceeds
+  // the arrow's cheapest by more than that can never be the (first) minimum: skip it. Output is unchanged.
+  const others = cands.filter(Boolean).length - 1;
+  const live = cands.map((cs) => {
+    if (!cs) return [];
+    const min = Math.min(...cs.map((x) => x.cost));
+    return cs.flatMap((x, k) => (x.cost > min + PAIR_MAX * others ? [] : [k]));
+  });
+  const pair = (i: number, k: number, j: number, l: number) => {
+    // pairCost is symmetric: store it once, on the candidate created first
+    let a = cands[i]![k];
+    let b = cands[j]![l];
+    if (a.id > b.id) [a, b] = [b, a];
+    let v = a.pairs.get(b);
+    if (v === undefined) { v = pairCost(a, b, L); a.pairs.set(b, v); }
+    return v;
+  };
   const total = (i: number, k: number) => {
     let s = cands[i]![k].cost;
-    cands.forEach((cs, j) => { if (j !== i && cs && pick[j] >= 0) s += pairCost(cands[i]![k], cs[pick[j]], L); });
+    cands.forEach((cs, j) => { if (j !== i && cs && pick[j] >= 0) s += pair(i, k, j, pick[j]); });
     return s;
   };
   // greedy in drawing order, then a few rounds of improving one arrow at a time
@@ -521,7 +620,7 @@ export function arrowGeometries(arrows: Arrow[], canvasOrMol: ArrowCanvas | Rend
     if (!cs) return;
     let best = 0;
     let bestCost = Infinity;
-    cs.forEach((_, k) => { const t = total(i, k); if (t < bestCost) { bestCost = t; best = k; } });
+    for (const k of live[i]) { const t = total(i, k); if (t < bestCost) { bestCost = t; best = k; } }
     pick[i] = best;
   });
   for (let round = 0; round < 3; round++) {
@@ -530,12 +629,14 @@ export function arrowGeometries(arrows: Arrow[], canvasOrMol: ArrowCanvas | Rend
       if (!cs) return;
       let best = pick[i];
       let bestCost = total(i, best);
-      cs.forEach((_, k) => { const t = total(i, k); if (t < bestCost - 1e-9) { bestCost = t; best = k; } });
+      for (const k of live[i]) { const t = total(i, k); if (t < bestCost - 1e-9) { bestCost = t; best = k; } }
       if (best !== pick[i]) { pick[i] = best; changed = true; }
     });
     if (!changed) break;
   }
-  return cands.map((cs, i) => (cs ? cs[pick[i]].g : null));
+  const result = cands.map((cs, i) => (cs ? cs[pick[i]].g : null));
+  done.set(setKey, result);
+  return result.slice();
 }
 
 /** Curved path for a single arrow (arrowGeometries with no other arrows). Throws if an atom is not drawn. */

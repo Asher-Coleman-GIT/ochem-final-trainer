@@ -103,6 +103,12 @@ export default function MechanismPlayer({
     }
   }, [finished, score, onDone, runFor, problem.id]);
 
+  // The same joint geometry ArrowLayer draws for these arrows, laid out once per (structure, arrow set) for hit-testing.
+  const tapGeoms = useMemo(
+    () => (mol && typeof mol !== 'string' ? arrowGeometries(drawn.map((d) => d.arrow), mol).flatMap((g, i) => (g ? [{ i, g }] : [])) : []),
+    [drawn, mol],
+  );
+
   if (loadError) return <p role="alert">RDKit failed to load: {loadError}</p>;
   if (!mol) return <p>Loading structure renderer…</p>;
   if (typeof mol === 'string') return <p role="alert">{mol}</p>;
@@ -115,11 +121,9 @@ export default function MechanismPlayer({
     if (locked || finished) return;
     const target = pickTarget(mol.atoms, mol.bonds, x, y, scale);
     if (!selected) {
-      // The same joint geometry ArrowLayer draws for these arrows.
-      const geoms = arrowGeometries(drawn.map((d) => d.arrow), mol).flatMap((g, i) => (g ? [{ i, g }] : []));
-      const hit = hitArrow(geoms.map((x) => x.g), x, y, 10 * Math.max(1, scale));
+      const hit = hitArrow(tapGeoms.map((x) => x.g), x, y, 10 * Math.max(1, scale));
       if (hit !== null) {
-        const remove = geoms[hit].i;
+        const remove = tapGeoms[hit].i;
         setDrawn(drawn.filter((_, i) => i !== remove));
         return;
       }

@@ -34,7 +34,9 @@ export default function ArrowLayer({
   };
   const atom = (m: number) => mol.atoms.find((a) => a.map === m);
   // Laid out together (sides chosen so arrows don't cross); MechanismPlayer hit-tests the same geometry.
-  const geoms = useMemo(() => arrowGeometries(arrows.map((a) => a.arrow), mol), [arrows, mol]);
+  // Memoized on the arrows' content, not the array: callers such as KeyView build a fresh array every render.
+  const arrowsKey = JSON.stringify(arrows.map((a) => a.arrow));
+  const geoms = useMemo(() => arrowGeometries(arrows.map((a) => a.arrow), mol), [arrowsKey, mol]);
 
   let selection = null;
   if (selected?.kind === 'lone_pair') {

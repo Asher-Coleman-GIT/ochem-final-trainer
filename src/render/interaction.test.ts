@@ -260,3 +260,81 @@ describe('pickTarget: atoms keep their nearest-center targets (review fix)', () 
     expect(pickTarget(at50, bd50, 38, 0)).toEqual({ kind: 'atom', map: 2 });
   });
 });
+
+describe('arrowGeometries cost (laid out on every tap and render: it must stay interactive)', async () => {
+  const fs = await import('fs');
+  const path = await import('path');
+  const { getRDKit } = await import('../engine/rdkit');
+  const { renderMol } = await import('./molsvg');
+  const dir = path.resolve(__dirname, '../../content');
+  const steps = fs.readdirSync(dir).filter((f) => f.endsWith('.json'))
+    .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as import('../engine/types').Problem[])
+    .flatMap((p) => (p.type === 'mechanism' ? p.steps.map((s, i) => ({ id: `${p.id} step${i + 1}`, ...s })) : []))
+    .filter((s) => s.arrows.length);
+  const opts = (row: number) => ({ width: 360, height: 260, lonePairs: true, autoSize: true, maxRowWidth: row });
+
+  it('the slowest content steps lay out cold (fresh drawing, nothing cached) in under 60 ms on average', async () => {
+    const rd = await getRDKit();
+    // cold time of every step at the phone and laptop rows, then re-time the slowest few to average out noise
+    const cold = (smiles: string, arrows: Arrow[], row: number) => {
+      const mol = renderMol(rd, smiles, opts(row));
+      const t0 = performance.now();
+      arrowGeometries(arrows, mol);
+      return performance.now() - t0;
+    };
+    const first = steps.flatMap((s) => [8, 20].map((row) => ({ s, row, ms: cold(s.smiles, s.arrows, row) })));
+    const slowest = first.sort((a, b) => b.ms - a.ms).slice(0, 5);
+    const avg = slowest.map(({ s, row }) => {
+      const runs = [0, 1, 2].map(() => cold(s.smiles, s.arrows, row));
+      return { id: `${s.id} row${row}`, ms: runs.reduce((t, x) => t + x, 0) / runs.length };
+    });
+    const worst = avg.reduce((a, b) => (b.ms > a.ms ? b : a));
+    expect(worst.ms, `${worst.id} took ${worst.ms.toFixed(1)} ms`).toBeLessThan(60);
+  }, 120000);
+
+  it('adding a fifth arrow to a laid-out step only scores the new arrow (under 60 ms), and caching never changes the layout', async () => {
+    const rd = await getRDKit();
+    const big = steps.reduce((a, b) => (b.smiles.length > a.smiles.length ? b : a));
+    const mol = renderMol(rd, big.smiles, opts(8));
+    const lp = mol.atoms.filter((a) => a.lonePairs > 0);
+    // up to three lone pair → new bond arrows (to atoms across the drawing), the rest bond heterolyses
+    const lpArrows = lp.slice(0, 3).map((a, i): Arrow => ({ from: { kind: 'lone_pair', atom: a.map }, to: { kind: 'new_bond', atoms: [a.map, mol.atoms[(i * 7 + 3) % mol.atoms.length].map] } }))
+      .filter((a) => a.to.kind === 'new_bond' && a.to.atoms[0] !== a.to.atoms[1]);
+    const arrows: Arrow[] = [
+      ...lpArrows,
+      ...mol.bonds.slice(0, 5 - lpArrows.length).map((b): Arrow => ({ from: { kind: 'bond', atoms: [b.a, b.b] }, to: { kind: 'atom', atom: b.b } })),
+    ];
+    expect(arrows).toHaveLength(5);
+    for (let k = 1; k < 5; k++) arrowGeometries(arrows.slice(0, k), mol);
+    const t0 = performance.now();
+    const incremental = arrowGeometries(arrows, mol);
+    expect(performance.now() - t0).toBeLessThan(60);
+    // same answer as a cold layout on a fresh drawing, and as a repeat call
+    const fresh = arrowGeometries(arrows, renderMol(rd, big.smiles, opts(8)));
+    expect(incremental.map((g) => g?.d)).toEqual(fresh.map((g) => g?.d));
+    expect(arrowGeometries(arrows, mol).map((g) => g?.d)).toEqual(fresh.map((g) => g?.d));
+    // and the arrow order still matters only through the layout, not the cache
+    const reversed = arrowGeometries([...arrows].reverse(), renderMol(rd, big.smiles, opts(8)));
+    expect(arrowGeometries([...arrows].reverse(), mol).map((g) => g?.d)).toEqual(reversed.map((g) => g?.d));
+  }, 120000);
+});
+
+describe('arrowGeometries on degenerate drawings', () => {
+  it('never throws and still draws an arrow when atoms coincide', () => {
+    const pts: AtomPos[] = [
+      { map: 1, x: 50, y: 50, lonePairs: 2 },
+      { map: 2, x: 50, y: 50, lonePairs: 0 },
+      { map: 3, x: 50.5, y: 50, lonePairs: 0 },
+    ];
+    const arrows: Arrow[] = [
+      { from: { kind: 'lone_pair', atom: 1 }, to: { kind: 'new_bond', atoms: [1, 2] } },
+      { from: { kind: 'bond', atoms: [2, 3] }, to: { kind: 'atom', atom: 3 } },
+      { from: { kind: 'bond', atoms: [2, 3] }, to: { kind: 'bond', atoms: [1, 2] } },
+    ];
+    const gs = arrowGeometries(arrows, { atoms: pts, bonds: [{ a: 1, b: 2, x: 50, y: 50 }, { a: 2, b: 3, x: 50.25, y: 50 }] });
+    for (const g of gs) {
+      expect(g).not.toBeNull();
+      expect(g!.d).not.toMatch(/NaN|Infinity/);
+    }
+  });
+});
