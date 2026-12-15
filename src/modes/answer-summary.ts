@@ -1,10 +1,10 @@
 import type { Option, Problem } from '../engine/types';
 import type { Answer } from '../engine/grade';
-import { seededShuffle } from '../engine/shuffle';
+import { displayOrder } from './option-order';
 
-/** Display letter of an option: options are shown in seededShuffle(options, problem.id) order (PickOptions, Newman, KeyView). */
+/** Display letter of an option: options are shown in displayOrder(options, problem.id) order (PickOptions, Newman, KeyView). */
 export function optionLetter(options: { id: string }[], seed: string, id: string): string {
-  const i = seededShuffle(options, seed).findIndex((o) => o.id === id);
+  const i = displayOrder(options, seed).findIndex((o) => o.id === id);
   return i < 0 ? '?' : String.fromCharCode(65 + i);
 }
 
