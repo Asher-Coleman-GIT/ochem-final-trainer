@@ -138,7 +138,8 @@ Shortcuts are switched off during Exam mode.
 
 ## Good to know
 
-- **Your progress is saved in your browser** on that computer. It isn't shared with anyone, and clearing your browser data erases it. Using a different browser or computer starts fresh.
+- **Your progress is saved in your browser** on that computer. It isn't shared with anyone, and clearing your browser data erases it. Using a different browser or computer starts fresh, unless you move it: **Export progress** (bottom of the left sidebar; at the bottom of the page on a phone) saves a small `.json` file, and **Import progress** on the other device reads it back. Importing asks whether to *Replace* that browser's progress or *Merge* the two (it keeps every attempt and, for each problem, the review schedule from whichever side practised it last). A file that isn't a valid export is refused and nothing changes.
+- **Dark mode:** the sidebar (the moon/sun button at the top on a phone) switches between System, Light and Dark; System follows your device. Structures and arrows stay on a light panel in dark mode so they look exactly as drawn.
 - **Accuracy:** every problem was checked carefully, and the ones made up for extra practice were solved a second time by a separate checker. Mistakes are still possible, so if something looks off, check Klein or ask your TA, and tell Asher which problem it was. The small grey label at the top of each problem says where it came from: a quiz page, or "generated".
 - **Phones:** it works in a phone browser, but it's designed for a laptop. On a phone, open your computer's address on the same Wi-Fi network: run `npm run dev -- --host` and use the "Network" address it prints.
 

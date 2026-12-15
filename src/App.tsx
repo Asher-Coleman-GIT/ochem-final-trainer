@@ -5,6 +5,9 @@ import { RailSlot, useDesktop } from './ui/layout';
 import Practice from './modes/Practice';
 import Exam from './modes/Exam';
 import Review from './modes/Review';
+import ProgressPanel from './ui/ProgressPanel';
+import { ThemeCycle, ThemeSwitch } from './ui/ThemeToggle';
+import { useTheme } from './ui/theme';
 
 const TABS = [
   { id: 'practice', label: 'Practice' },
@@ -54,6 +57,9 @@ export default function App() {
   }), [state, update]);
 
   const desktop = useDesktop();
+  const [theme, setTheme] = useTheme();
+  // Import: swap in the new state (persisted by `update`). Review/Practice read it from the store, so no reload is needed.
+  const applyImported = useCallback((next: AppState) => update(() => next), [update]);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const byId = useMemo(() => new Map(problems.map((p) => [p.id, p])), [problems]);
   const counts: Partial<Record<Tab, number>> = {
@@ -63,10 +69,13 @@ export default function App() {
   return (
     <div className="shell">
       <aside className="rail" aria-label="App navigation">
-        <a className="brand" href="#/practice">
-          <span className="brand-mark" aria-hidden="true">C</span>
-          <span><span className="brand-title">OChem Final</span><span className="brand-sub">CHEM 2311 · Klein 5e</span></span>
-        </a>
+        <div className="brand-row">
+          <a className="brand" href="#/practice">
+            <span className="brand-mark" aria-hidden="true">C</span>
+            <span><span className="brand-title">OChem Final</span><span className="brand-sub">CHEM 2311 · Klein 5e</span></span>
+          </a>
+          {!desktop && <ThemeCycle theme={theme} onChange={setTheme} />}
+        </div>
         <nav className="nav" aria-label="Modes">
           {TABS.map((t) => (
             <a key={t.id} className="nav-item" href={`#/${t.id}`} aria-current={tab === t.id ? 'page' : undefined}>
@@ -76,12 +85,19 @@ export default function App() {
           ))}
         </nav>
         {desktop && <div className="rail-slot" ref={setSlot} />}
+        {desktop && (
+          <div className="rail-foot">
+            <ThemeSwitch theme={theme} onChange={setTheme} />
+            <ProgressPanel state={state} onApply={applyImported} />
+          </div>
+        )}
       </aside>
       <RailSlot.Provider value={desktop ? slot : null}>
         <main className="main">
           {visited.has('practice') && <div data-mode="practice" hidden={tab !== 'practice'}><Practice problems={problems} store={store} active={tab === 'practice'} /></div>}
           {visited.has('exam') && <div data-mode="exam" hidden={tab !== 'exam'}><Exam problems={problems} store={store} /></div>}
           {tab === 'review' && <div data-mode="review"><Review problems={problems} store={store} /></div>}
+          {!desktop && <footer className="main-foot"><ProgressPanel state={state} onApply={applyImported} /></footer>}
         </main>
       </RailSlot.Provider>
     </div>

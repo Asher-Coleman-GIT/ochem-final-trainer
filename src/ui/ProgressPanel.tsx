@@ -56,7 +56,7 @@ export default function ProgressPanel({ state, onApply }: { state: AppState; onA
         <button type="button" className="btn btn-ghost btn-xs" onClick={() => fileRef.current?.click()}>Import progress</button>
         <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => void onFile(e.target.files?.[0])} aria-label="Progress file to import" />
       </div>
-      <p className="caption progress-help">Saved in this browser only. Export to move it to another device.</p>
+      <p className="caption progress-help">Saved in this browser only.</p>
       {error && <p className="field-error" role="alert">{error}</p>}
       {note && <p className="caption progress-note" role="status">{note}</p>}
       {pending && (
