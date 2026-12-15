@@ -1,5 +1,5 @@
 import type { Problem } from '../engine/types';
-import type { AppState } from '../modes/store';
+import { isEligible, type AppState } from '../modes/store';
 
 /** Raw topic tag → human label, where title-casing the tag would read wrong. */
 const LABELS: Record<string, string> = {
@@ -131,4 +131,16 @@ export function coverage(s: AppState, problems: Problem[]): { covered: number; t
 export function tileAriaLabel(tag: string, st: TopicStat): string {
   const base = `${topicLabel(tag)}: ${st.attempted} of ${st.total} attempted`;
   return st.mean === undefined ? base : `${base}, ${Math.round(st.mean * 100)}% correct`;
+}
+
+/** Eligible problems in `topic` whose latest attempt scored below full credit, most recent miss first. */
+export function missedInTopic(s: AppState, problems: Problem[], topic: string): string[] {
+  const inTopic = new Map(problems.filter((p) => p.topic.includes(topic) && isEligible(p, s.flags)).map((p) => [p.id, p]));
+  const latest = new Map<string, { score: number; at: number }>();
+  for (const a of s.attempts) {
+    if (!inTopic.has(a.id)) continue;
+    const prev = latest.get(a.id);
+    if (!prev || a.at >= prev.at) latest.set(a.id, { score: a.score, at: a.at });
+  }
+  return [...latest.entries()].filter(([, l]) => l.score < 1).sort((x, y) => y[1].at - x[1].at).map(([id]) => id);
 }

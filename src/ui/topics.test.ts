@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { topicLabel, topicSymbol, accuracyTone, topicStats, coverage, TILE_BLOCKS, tileAriaLabel } from './topics';
+import { topicLabel, topicSymbol, accuracyTone, topicStats, coverage, TILE_BLOCKS, tileAriaLabel, missedInTopic } from './topics';
 import type { Problem } from '../engine/types';
 import { defaultState, type AppState } from '../modes/store';
 
@@ -73,5 +73,25 @@ describe('topicStats / coverage', () => {
     expect(tileAriaLabel('hydroboration-oxidation', { total: 10, attempted: 4, mean: 0.75 }))
       .toBe('Hydroboration–oxidation: 4 of 10 attempted, 75% correct');
     expect(tileAriaLabel('sn1', { total: 3, attempted: 0, mean: undefined })).toBe('SN1: 0 of 3 attempted');
+  });
+});
+
+describe('missedInTopic', () => {
+  const ps = [prob('a', ['sn1']), prob('b', ['sn1']), prob('c', ['sn1']), prob('d', ['e2']), prob('u', ['sn1'])];
+  (ps[4] as { needs_review?: boolean }).needs_review = true;
+  const st: AppState = {
+    ...defaultState(),
+    attempts: [
+      { id: 'a', score: 0, at: 1 }, { id: 'a', score: 1, at: 5 },   // fixed since
+      { id: 'b', score: 1, at: 2 }, { id: 'b', score: 0.5, at: 6 }, // latest is a miss
+      { id: 'd', score: 0, at: 3 },                                  // other topic
+      { id: 'u', score: 0, at: 4 },                                  // unverified → not eligible
+      { id: 'c', score: 0, at: 7 },
+    ],
+  };
+  it('lists eligible problems in the topic whose latest attempt was not fully correct, most recent miss first', () => {
+    expect(missedInTopic(st, ps, 'sn1')).toEqual(['c', 'b']);
+    expect(missedInTopic(st, ps, 'e2')).toEqual(['d']);
+    expect(missedInTopic({ ...st, flags: { d: 'flagged' } }, ps, 'e2')).toEqual([]);
   });
 });

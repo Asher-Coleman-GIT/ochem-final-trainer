@@ -4,6 +4,8 @@ import type { Store } from '../App';
 import QuestionView from './QuestionView';
 import ProblemMeta from './ProblemMeta';
 import { dueForReview, isEligible, topicAccuracy } from './store';
+import TopicTiles from '../ui/TopicTiles';
+import { accuracyTone, missedInTopic, topicLabel, topicStats } from '../ui/topics';
 
 const when = (ms: number) => {
   const m = Math.round(ms / 60_000);
@@ -12,64 +14,119 @@ const when = (ms: number) => {
   return h < 48 ? `${h} h` : `${Math.round(h / 24)} days`;
 };
 
-/** Review: Leitner queue of due items (unverified / flagged excluded) plus a per-topic accuracy table. */
+/**
+ * Review: Leitner queue of due items (unverified / flagged excluded), per-topic accuracy as element tiles
+ * (click a tile to work through that topic's missed items), and the accuracy table under a disclosure.
+ */
 export default function Review({ problems, store }: { problems: Problem[]; store: Store }) {
   const { state } = store;
   const byId = useMemo(() => new Map(problems.map((p) => [p.id, p])), [problems]);
   const [now, setNow] = useState(() => Date.now());
   const due = dueForReview(state, now).filter((id) => { const p = byId.get(id); return p && isEligible(p, state.flags); });
+  // Session: null = overview; 'due' = the Leitner queue; a topic tag = that topic's missed items.
+  const [session, setSession] = useState<null | 'due' | { topic: string }>(null);
+  // Topic sessions walk each missed item once (a skipped / still-missed item would otherwise come straight back).
+  const [seen, setSeen] = useState<Set<string>>(() => new Set());
   // The problem on screen is pinned, so recording its attempt (which reschedules it) doesn't swap it out mid-feedback.
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [graded, setGraded] = useState(false);
-  const current = byId.get(currentId ?? due[0] ?? '');
 
-  const next = () => { setNow(Date.now()); setCurrentId(null); setGraded(false); };
+  const topic = session && session !== 'due' ? session.topic : null;
+  const queue = topic ? missedInTopic(state, problems, topic).filter((id) => !seen.has(id)) : due;
+  const current = session ? byId.get(currentId ?? queue[0] ?? '') : undefined;
+
+  const next = () => {
+    if (current) setSeen((s) => new Set(s).add(current.id));
+    setNow(Date.now()); setCurrentId(null); setGraded(false);
+  };
+  const begin = (s: 'due' | { topic: string }) => { setSession(s); setSeen(new Set()); setCurrentId(null); setGraded(false); setNow(Date.now()); };
+  const stop = () => { setSession(null); setCurrentId(null); setGraded(false); setNow(Date.now()); };
 
   const upcoming = Object.entries(state.review)
     .filter(([id, r]) => r.due > now && byId.has(id) && isEligible(byId.get(id)!, state.flags))
     .sort((a, b) => a[1].due - b[1].due);
 
+  const stats = useMemo(() => topicStats(state, problems), [state, problems]);
   const acc = Object.entries(topicAccuracy(state, problems)).sort((a, b) => a[1].mean - b[1].mean || b[1].n - a[1].n);
   const total = state.attempts.length;
   const mean = total ? state.attempts.reduce((s, a) => s + a.score, 0) / total : 0;
 
   return (
     <div>
-      <div className="card">
-        <h2 style={{ margin: 0, fontSize: 20 }}>Review queue</h2>
-        <p className="muted" style={{ margin: '4px 0' }} data-testid="due-count">
-          {due.length} due now{upcoming.length ? ` · next of ${upcoming.length} upcoming in ${when(upcoming[0][1].due - now)}` : ''}
-        </p>
-        {!current ? (
-          <p>{total ? 'Nothing due right now. Missed items come back after 10 minutes; correct ones after 1, 3, 7, then 21 days.' : 'No attempts yet. Answer problems in Practice or Exam and missed ones will show up here.'}</p>
-        ) : (
-          <>
-            <ProblemMeta problem={current} flag={state.flags[current.id]} />
-            <QuestionView key={`${current.id}@${now}`} problem={current} showFeedback onGraded={(r) => {
-              setCurrentId(current.id);
-              setGraded(true);
-              store.record(current.id, r.score);
-            }} />
-            <div className="row">
-              {graded ? <button className="btn btn-primary" onClick={next}>Next due ›</button>
-                : <button className="btn" onClick={() => { setCurrentId(current.id); store.record(current.id, 0); next(); }}>Skip (count as missed)</button>}
+      <h1 className="h-mode">Review</h1>
+
+      {session === null ? (
+        <div className="card due-hero">
+          <div className="due-figure">
+            <span className="big-figure display" aria-hidden="true">{due.length}</span>
+            <div>
+              <p className="h-sec" data-testid="due-count">{due.length} due now</p>
+              <p className="caption">{upcoming.length ? `Next of ${upcoming.length} upcoming in ${when(upcoming[0][1].due - now)}.` : 'Nothing scheduled after this.'}
+                {' '}Missed items return after 10 minutes; correct ones after 1, 3, 7, then 21 days.</p>
             </div>
-          </>
-        )}
-      </div>
-      <div className="card">
-        <h2 style={{ margin: 0, fontSize: 20 }}>Accuracy by topic</h2>
-        <p className="muted" style={{ margin: '4px 0' }}>{total} attempts · overall {Math.round(mean * 100)}% · weakest first</p>
-        {acc.length === 0 ? <p className="muted">No data yet.</p> : (
-          <table className="simple" data-testid="accuracy-table">
-            <thead><tr><th>Topic</th><th className="num">Attempts</th><th className="num">Mean</th></tr></thead>
-            <tbody>{acc.map(([t, a]) => (
-              <tr key={t}><td>{t}</td><td className="num">{a.n}</td>
-                <td className="num" style={{ color: a.mean < 0.6 ? '#b91c1c' : a.mean < 0.85 ? '#92400e' : '#166534' }}>{Math.round(a.mean * 100)}%</td></tr>
-            ))}</tbody>
-          </table>
-        )}
-      </div>
+          </div>
+          {due.length > 0 ? (
+            <button className="btn btn-primary btn-lg" onClick={() => begin('due')}>Start review</button>
+          ) : (
+            <p className="empty-note">{total ? 'Nothing is due. Practice a topic below to fill your review queue.' : 'Nothing is due yet. Answer problems in Practice or Exam; anything you miss shows up here.'}
+              {' '}<a href="#/practice">Go to Practice</a></p>
+          )}
+        </div>
+      ) : (
+        <div className="card review-session">
+          <div className="row row-between session-head">
+            <span className="eyebrow" data-testid="due-count">
+              {topic ? `Missed · ${topicLabel(topic)} · ${queue.length} left` : `Due now · ${due.length} left`}
+            </span>
+            <button className="btn btn-ghost btn-xs" onClick={stop}>Back to overview</button>
+          </div>
+          {!current ? (
+            <div className="session-empty">
+              <p className="h-sec">{topic ? `No more missed ${topicLabel(topic)} items.` : 'Queue cleared.'}</p>
+              <p className="muted">{topic ? 'Everything you missed in this topic has had another go. Practice it to find new gaps.' : 'Nothing else is due right now. Nice work.'}</p>
+              <button className="btn btn-primary" onClick={stop}>Back to overview</button>
+            </div>
+          ) : (
+            <>
+              <ProblemMeta problem={current} flag={state.flags[current.id]} />
+              <QuestionView key={`${current.id}@${now}`} problem={current} showFeedback shortcuts onGraded={(r) => {
+                setCurrentId(current.id);
+                setGraded(true);
+                store.record(current.id, r.score);
+              }} />
+              <div className="after-row">
+                {graded ? <><span className="spacer" /><button className="btn btn-primary" onClick={next}>{topic ? 'Next missed' : 'Next due'} <span aria-hidden="true">›</span></button></>
+                  : <button className="btn btn-ghost" onClick={() => { setCurrentId(current.id); store.record(current.id, 0); next(); }}>Skip (count as missed)</button>}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      <section className="card">
+        <div className="row row-between section-head">
+          <div>
+            <h2 className="h-sec">Accuracy by topic</h2>
+            <p className="caption"><span className="num">{total}</span> attempts · overall <span className="num">{Math.round(mean * 100)}%</span> · click a tile to retry its missed items</p>
+          </div>
+          <div className="tile-legend" aria-hidden="true">
+            <span><i className="t-none" />untouched</span><span><i className="t-weak" />&lt; 60%</span><span><i className="t-mid" />60–84%</span><span><i className="t-strong" />≥ 85%</span>
+          </div>
+        </div>
+        <TopicTiles stats={stats} selected={topic ?? undefined} onPick={(t) => { begin({ topic: t }); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
+        <details className="disclosure table-disclosure">
+          <summary>Show table (all {acc.length} tagged topics)</summary>
+          {acc.length === 0 ? <p className="muted">No data yet.</p> : (
+            <table className="simple" data-testid="accuracy-table">
+              <thead><tr><th>Topic</th><th className="num">Attempts</th><th className="num">Mean</th></tr></thead>
+              <tbody>{acc.map(([t, a]) => (
+                <tr key={t}><td>{topicLabel(t)}</td><td className="num">{a.n}</td>
+                  <td className={`num tone-${accuracyTone(a.mean)}`}>{Math.round(a.mean * 100)}%</td></tr>
+              ))}</tbody>
+            </table>
+          )}
+        </details>
+      </section>
     </div>
   );
 }
