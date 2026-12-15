@@ -10,6 +10,9 @@
     "validate": "tsx scripts/validate-content.ts"
   },
   "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@rdkit/rdkit": "^2026.9.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -16,8 +16,8 @@ export default function ProblemMeta({ problem, flag, showSource = true }: { prob
       <span>{examLabel(problem.exam)}</span>
       <span>{problem.points} pts</span>
       {showSource && <span>{problem.source === 'generated' ? 'generated' : problem.source}</span>}
-      {problem.needs_review && flag !== 'approved' && <span className="badge warn" title="This key was not verified against the source; check it in Audit.">unverified key</span>}
-      {flag === 'flagged' && <span className="badge bad">flagged</span>}
+      {problem.needs_review && flag !== 'approved' && <span className="badge badge-warn" title="This key was not verified against the source; check it in Audit.">unverified key</span>}
+      {flag === 'flagged' && <span className="badge badge-bad">flagged</span>}
     </div>
   );
 }

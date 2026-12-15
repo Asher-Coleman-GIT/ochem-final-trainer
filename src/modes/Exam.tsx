@@ -87,7 +87,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
             <input type="number" inputMode="numeric" min={1} value={minutes} onChange={(e) => setMinutes(e.target.value)} aria-label="Timer minutes" />
           </label>
         </div>
-        <button className="btn primary" onClick={start}>Start exam</button>
+        <button className="btn btn-primary" onClick={start}>Start exam</button>
       </div>
     );
   }
@@ -115,7 +115,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
               })}
             </tbody>
           </table>
-          <div className="row" style={{ marginTop: 10 }}><button className="btn primary" onClick={() => setPhase('setup')}>New exam</button></div>
+          <div className="row" style={{ marginTop: 10 }}><button className="btn btn-primary" onClick={() => setPhase('setup')}>New exam</button></div>
         </div>
         {questions.map((q, qi) => (
           <div className="card" key={q.key}>
@@ -175,7 +175,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
               <div className="meta">
                 {partLabel(i, q.parts.length) && <strong>({partLabel(i, q.parts.length)})</strong>}
                 <span>{p.points} pts</span>
-                {p.id in checked ? <span className="badge">submitted</span> : p.id in drafts ? <span className="badge warn">in progress</span> : null}
+                {p.id in checked ? <span className="badge">submitted</span> : p.id in drafts ? <span className="badge badge-warn">in progress</span> : null}
               </div>
               <QuestionView key={`${examNo}:${p.id}`} problem={p} showFeedback={false} onGraded={(r, a) => { setChecked((s) => ({ ...s, [p.id]: r.score })); setAnswers((s) => ({ ...s, [p.id]: a })); }}
                 onDraft={(a) => setDrafts((d) => ({ ...d, [p.id]: a }))} />
@@ -184,7 +184,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
         </div>
       ))}
       <div className="row">
-        <button className="btn primary" onClick={() => {
+        <button className="btn btn-primary" onClick={() => {
           const warn = [
             blank ? `${blank} part(s) have no answer and will score 0.` : '',
             drafted ? `${drafted} part(s) were not submitted and will be graded as they stand (mechanisms: completed steps only).` : '',

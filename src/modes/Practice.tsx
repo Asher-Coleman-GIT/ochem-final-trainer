@@ -76,7 +76,7 @@ export default function Practice({ problems, store }: { problems: Problem[]; sto
               <div className="row">
                 <button className="btn" title="Retries are for practice; only your first attempt is recorded for Review." onClick={() => { setAttempt((a) => a + 1); setGraded(false); }}>Try again</button>
                 <span className="muted" style={{ fontSize: 13 }}>Only the first attempt counts toward Review.</span>
-                <button className="btn primary" onClick={() => go(idx + 1)}>Next problem ›</button>
+                <button className="btn btn-primary" onClick={() => go(idx + 1)}>Next problem ›</button>
               </div>
             )}
           </div>

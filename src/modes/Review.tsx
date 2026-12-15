@@ -51,7 +51,7 @@ export default function Review({ problems, store }: { problems: Problem[]; store
               store.record(current.id, r.score);
             }} />
             <div className="row">
-              {graded ? <button className="btn primary" onClick={next}>Next due ›</button>
+              {graded ? <button className="btn btn-primary" onClick={next}>Next due ›</button>
                 : <button className="btn" onClick={() => { setCurrentId(current.id); store.record(current.id, 0); next(); }}>Skip (count as missed)</button>}
             </div>
           </>
