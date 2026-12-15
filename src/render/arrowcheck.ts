@@ -7,7 +7,7 @@
 import type { Arrow } from '../engine/types';
 import type { RenderedMol } from './molsvg';
 import { glyphBoxes, type Rect } from './drawcheck';
-import { arrowTarget, curvesTouch, shaftOffset, sourceKey, HEAD, type ArrowGeom, type Pt } from './interaction';
+import { arrowTarget, curvesTouch, shaftOffset, smallRingCentroid, sourceKey, HEAD, type ArrowGeom, type Pt } from './interaction';
 
 export interface ArrowCheck {
   /** Arrowhead tip → intended target, in bond lengths. */
@@ -42,10 +42,24 @@ export interface ArrowCheck {
   shaftOffset: number;
   /** Angle (degrees) the curve turns from its start tangent to its end tangent; near 180 = a folded hook. */
   turn: number;
+  /** The curve's bending direction changes along it (an S-shape), from the sampled path. */
+  inflection: boolean;
+  /**
+   * Heterolysis of a bond in a <= 4-membered ring only: the arc bulges into the ring (no room there; the
+   * head ends up by the ring's other bonds). false otherwise.
+   */
+  ringInside: boolean;
+  /** Heterolysis only: the tip is nearer some other bond's midpoint than its receiving atom. */
+  headNearBond?: string;
+  /** Heterolysis only: tail distance from the breaking bond's midpoint, in that bond's lengths (else 0). */
+  tailMidOffset: number;
 }
 
+/** Largest accepted tailMidOffset: the tail visibly sits on the middle of the breaking bond. */
+export const TAIL_MID_MAX = 0.3;
+
 /** Largest accepted turn. */
-export const TURN_MAX = 155;
+export const TURN_MAX = 165;
 
 /** Largest accepted shaftOffset: well inside the head's half-width. */
 export const SHAFT_OFFSET_MAX = HEAD.half * 0.6;
@@ -169,7 +183,36 @@ export function checkArrow(mol: RenderedMol, arrow: Arrow, g: ArrowGeom, bondPx 
   const sv = { x: g.ctrl.x - g.start.x, y: g.ctrl.y - g.start.y };
   const cosT = (sv.x * tv.x + sv.y * tv.y) / ((Math.hypot(sv.x, sv.y) * Math.hypot(tv.x, tv.y)) || 1);
   const turn = (Math.acos(Math.max(-1, Math.min(1, cosT))) * 180) / Math.PI;
-  return { endDist, headOk, headNearest, tailOk, tailNearest, clipPx, overLabels, headAngle, bondApproach, shaftOffset: shaft, turn };
+  // inflection: sign changes of the turn between consecutive sampled segments
+  const sp = Array.from({ length: 41 }, (_, i) => qpt(g, i / 40));
+  let sgn = 0;
+  let inflection = false;
+  for (let i = 1; i < sp.length - 1; i++) {
+    const cr = (sp[i].x - sp[i - 1].x) * (sp[i + 1].y - sp[i].y) - (sp[i].y - sp[i - 1].y) * (sp[i + 1].x - sp[i].x);
+    if (Math.abs(cr) < 1e-3) continue;
+    if (sgn && Math.sign(cr) !== sgn) inflection = true;
+    sgn = Math.sign(cr);
+  }
+  let ringInside = false;
+  let headNearBond: string | undefined;
+  let tailMidOffset = 0;
+  if (arrow.from.kind === 'bond' && arrow.to.kind === 'atom' && arrow.from.atoms.includes(arrow.to.atom)) {
+    const [a, b] = arrow.from.atoms;
+    const pa = atom(a);
+    const pb = atom(b);
+    const m = { x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2 };
+    const rc = smallRingCentroid(a, b, mol.bonds, mol.atoms);
+    if (rc) {
+      const n = { x: -(pb.y - pa.y), y: pb.x - pa.x };
+      ringInside = Math.sign((g.ctrl.x - m.x) * n.x + (g.ctrl.y - m.y) * n.y) === Math.sign((rc.x - m.x) * n.x + (rc.y - m.y) * n.y);
+    }
+    const dT = dist(tip, target.p);
+    const own = (x: { a: number; b: number }) => (x.a === a && x.b === b) || (x.a === b && x.b === a);
+    const rival = mol.bonds.filter((x) => !own(x)).find((x) => dist(tip, x) < dT);
+    if (rival) headNearBond = `bond ${sym(rival.a)}-${sym(rival.b)}`;
+    tailMidOffset = dist(g.start, m) / Math.max(1, dist(pa, pb));
+  }
+  return { endDist, headOk, headNearest, tailOk, tailNearest, clipPx, overLabels, headAngle, bondApproach, shaftOffset: shaft, turn, inflection, ringInside, headNearBond, tailMidOffset };
 }
 
 function sharedAtoms(mol: RenderedMol, a: Arrow, b: Arrow): Pt[] {

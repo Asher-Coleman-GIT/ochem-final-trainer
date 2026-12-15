@@ -202,6 +202,36 @@ export function shaftOffset(S: Pt, ctrl: Pt, end: Pt): number {
   return off(S);
 }
 
+/**
+ * Centroid of the smallest ring (<= 4 atoms) containing bond a–b, or null if the bond is in no such ring
+ * (bromonium, epoxide, cyclobutane): there is no room for an arc inside one.
+ */
+export function smallRingCentroid(a: number, b: number, bonds: { a: number; b: number }[], atoms: AtomPos[]): Pt | null {
+  const nb = new Map<number, number[]>();
+  for (const x of bonds) {
+    nb.set(x.a, [...(nb.get(x.a) ?? []), x.b]);
+    nb.set(x.b, [...(nb.get(x.b) ?? []), x.a]);
+  }
+  // shortest path a → b avoiding the a–b bond itself, at most 3 bonds long
+  const prev = new Map<number, number>([[a, -1]]);
+  let frontier = [a];
+  for (let depth = 0; depth < 3 && !prev.has(b); depth++) {
+    const next: number[] = [];
+    for (const u of frontier) for (const v of nb.get(u) ?? []) {
+      if ((u === a && v === b) || prev.has(v)) continue;
+      prev.set(v, u);
+      next.push(v);
+    }
+    frontier = next;
+  }
+  if (!prev.has(b)) return null;
+  const ring: number[] = [];
+  for (let v = b; v !== -1; v = prev.get(v)!) ring.push(v);
+  const ps = ring.map((m) => atoms.find((x) => x.map === m)).filter((x): x is AtomPos => !!x);
+  if (!ps.length) return null;
+  return { x: ps.reduce((t, q) => t + q.x, 0) / ps.length, y: ps.reduce((t, q) => t + q.y, 0) / ps.length };
+}
+
 /** Typical drawn bond length: mean bond length, else the median nearest-neighbour distance, else 50. */
 function bondLength(c: ArrowCanvas): number {
   const pos = new Map(c.atoms.map((a) => [a.map, a]));
@@ -298,10 +328,13 @@ function candidates(arrow: Arrow, c: ArrowCanvas, L: number): Cand[] | null {
     const d = { x: (T.p.x - o.x) / bl, y: (T.p.y - o.y) / bl };
     const n = { x: -d.y, y: d.x };
     const m = mid(T.p, o);
-    for (const side of [1, -1]) for (const sh of [0.1, 0.25]) {
+    // a bond in a 3- or 4-membered ring: only the outside of the ring has room for the arc
+    const ringC = smallRingCentroid(fa, fb, c.bonds ?? [], c.atoms);
+    const outside = ringC ? Math.sign((m.x - ringC.x) * n.x + (m.y - ringC.y) * n.y) || 1 : 0;
+    for (const side of outside ? [outside] : [1, -1]) for (const sh of [0.05, 0.15, 0.25]) {
       // tail just off the bond's middle on the bulge side, nudged toward the bond's other atom
       const S = { x: m.x - d.x * sh * bl + n.x * side * 0.1 * bl, y: m.y - d.y * sh * bl + n.y * side * 0.1 * bl };
-      for (const deg of [50, 40, 60]) for (const k of [0, 0.25]) {
+      for (const deg of [50, 40, 60]) for (const k of [0, 0.25, 0.5]) {
         const th = (deg * Math.PI) / 180;
         const u = { x: d.x * Math.cos(th) - n.x * side * Math.sin(th), y: d.y * Math.cos(th) - n.y * side * Math.sin(th) };
         const r = tipGap(u) + HEAD.tip;
@@ -310,10 +343,10 @@ function candidates(arrow: Arrow, c: ArrowCanvas, L: number): Cand[] | null {
         const back = Math.max(0.55 * L, 2 * HEAD.back) + k * L;
         const ctrl = { x: end.x - u.x * back, y: end.y - u.y * back };
         // ...but not behind the tail along the bond, or the arc folds back on itself
-        if ((ctrl.x - S.x) * d.x + (ctrl.y - S.y) * d.y < -0.05 * bl) continue;
+        const fold = -((ctrl.x - S.x) * d.x + (ctrl.y - S.y) * d.y) / bl - 0.05;
         const t0 = { x: ctrl.x - S.x, y: ctrl.y - S.y };
         const turn = (Math.acos(Math.max(-1, Math.min(1, (t0.x * u.x + t0.y * u.y) / (Math.hypot(t0.x, t0.y) || 1)))) * 180) / Math.PI;
-        shapes.push({ S, ctrl, u, r, cost: Math.abs(deg - 50) / 10 + 2 * k + (sh === 0.1 ? 0 : 0.5) + (side === 1 ? 0 : 0.5) + Math.max(0, turn - 130) / 5 });
+        shapes.push({ S, ctrl, u, r, cost: Math.abs(deg - 50) / 10 + 2 * k + 40 * sh + (side === 1 ? 0 : 0.5) + Math.max(0, turn - 145) / 2 + (fold > 0 ? 40 + 100 * fold : 0) });
       }
     }
   } else {
@@ -355,7 +388,7 @@ function candidates(arrow: Arrow, c: ArrowCanvas, L: number): Cand[] | null {
     {
       const t0 = { x: ctrl.x - S.x, y: ctrl.y - S.y };
       const turn = (Math.acos(Math.max(-1, Math.min(1, (t0.x * u.x + t0.y * u.y) / (Math.hypot(t0.x, t0.y) || 1)))) * 180) / Math.PI;
-      if (turn > 150) cost += 100 + (turn - 150) * 5;
+      if (turn > 160) cost += 100 + (turn - 160) * 5;
     }
     // the shaft must enter the head through its base: a tight hook makes the triangle read as pointing elsewhere
     if (shaftOffset(S, ctrl, end) > HEAD.half * 0.5) cost += 200;

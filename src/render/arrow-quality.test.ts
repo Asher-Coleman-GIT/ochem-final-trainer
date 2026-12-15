@@ -4,7 +4,9 @@
  * ("Show next arrow" k times) — drawn by the real renderer and arrowGeometries, at the laptop (row 20)
  * and phone (rowMaxForWidth(360) = 8) layouts, plus KeyView's 300×200 branch canvases. Checks
  * (arrowcheck.ts): the arrowhead is nearest its intended target and points into it (a heterolysis head
- * along its bond, the shaft entering the head's base, no folded hook), the tail nearest its intended source,
+ * along its bond, the shaft entering the head's base, no folded hook or S-shape;
+ * a ring-bond heterolysis arc outside its 3-/4-membered ring, its head nearer its atom than any other bond,
+ * its tail within 0.3 bond lengths of the breaking bond's middle), the tail nearest its intended source,
  * nothing is clipped by the viewBox; unrelated labels under a curve and confusing pairs (crossing curves,
  * heads together) are also failures. ARROW_REPORT=<file> writes the measurements as JSON.
  */
@@ -15,7 +17,7 @@ import { getRDKit } from '../engine/rdkit';
 import { renderMol, type RenderedMol } from './molsvg';
 import { ROW_MAX_W, rowMaxForWidth } from './layout';
 import { arrowGeometries } from './interaction';
-import { checkArrow, meanBondPx, pairProblem, HEAD_ANGLE_MAX, BOND_APPROACH_MAX, SHAFT_OFFSET_MAX, TURN_MAX } from './arrowcheck';
+import { checkArrow, meanBondPx, pairProblem, HEAD_ANGLE_MAX, BOND_APPROACH_MAX, SHAFT_OFFSET_MAX, TURN_MAX, TAIL_MID_MAX } from './arrowcheck';
 import { glyphBoxes } from './drawcheck';
 import { arrowKey } from '../engine/grade-mechanism';
 import type { Arrow, MechanismProblem, Problem, Step } from '../engine/types';
@@ -70,7 +72,7 @@ const EXCEPTIONS: Record<string, string> = {
 
 export interface ArrowRow {
   key: string; row: number; arrow: string; endDist: number; headOk: boolean; headNearest?: string;
-  tailOk: boolean; tailNearest?: string; clipPx: number; overLabels: string[]; headAngle: number; bondApproach: number; shaftOffset: number; turn: number;
+  tailOk: boolean; tailNearest?: string; clipPx: number; overLabels: string[]; headAngle: number; bondApproach: number; shaftOffset: number; turn: number; inflection: boolean; ringInside: boolean; headNearBond?: string; tailMidOffset: number;
 }
 
 describe('curved arrows over all content', () => {
@@ -112,6 +114,10 @@ describe('curved arrows over all content', () => {
       if (r.bondApproach > BOND_APPROACH_MAX) failing.set(`${id}|approach`, `heterolysis head comes in ${r.bondApproach.toFixed(0)}° off the bond`);
       if (r.shaftOffset > SHAFT_OFFSET_MAX) failing.set(`${id}|shaft`, `shaft enters the head ${r.shaftOffset.toFixed(1)} px off its axis`);
       if (r.turn > TURN_MAX) failing.set(`${id}|turn`, `curve folds back (turns ${r.turn.toFixed(0)}°)`);
+      if (r.inflection) failing.set(`${id}|inflection`, 'S-shaped curve');
+      if (r.ringInside) failing.set(`${id}|ring`, 'heterolysis arc inside a 3-/4-membered ring');
+      if (r.headNearBond) failing.set(`${id}|headbond`, `heterolysis head nearer ${r.headNearBond} than its atom`);
+      if (r.tailMidOffset > TAIL_MID_MAX) failing.set(`${id}|tailmid`, `heterolysis tail ${r.tailMidOffset.toFixed(2)} bonds from the breaking bond's middle`);
       if (!r.tailOk) failing.set(`${id}|tail`, `tail nearest ${r.tailNearest}`);
       if (r.clipPx > 0.5) failing.set(`${id}|clip`, `clipped by ${r.clipPx.toFixed(1)} px`);
       if (r.overLabels.length) failing.set(`${id}|label`, `passes over ${r.overLabels.join(', ')}`);

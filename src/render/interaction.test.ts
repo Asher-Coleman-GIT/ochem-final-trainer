@@ -186,6 +186,15 @@ describe('arrowGeometries', () => {
       for (const p of pts(g)) expect(p.y).toBeGreaterThan(0);
     }
   });
+  it('heterolysis of a 3-membered-ring bond arcs outside the ring (bromonium C–Br⁺ → Br⁺)', () => {
+    // C1 (100,100), C2 (150,100), Br3 (125,57): ring centroid above the C–C bond
+    const ring = { atoms: [A(1, 100, 100), A(2, 150, 100), A(3, 125, 57, 2)], bonds: [{ a: 1, b: 2, x: 125, y: 100 }, { a: 1, b: 3, x: 112.5, y: 78.5 }, { a: 2, b: 3, x: 137.5, y: 78.5 }], width: 300, height: 220 };
+    const g = arrowGeometries([{ from: { kind: 'bond', atoms: [1, 3] }, to: { kind: 'atom', atom: 3 } }], ring)[0]!;
+    const centroid = { x: 125, y: 85.7 };
+    const n = { x: -(57 - 100), y: 125 - 100 }; // normal of C1→Br
+    const sideOf = (p: { x: number; y: number }) => Math.sign((p.x - 112.5) * n.x + (p.y - 78.5) * n.y);
+    expect(sideOf(g.ctrl)).toBe(-sideOf(centroid));
+  });
   it('two arrows of one step do not cross', () => {
     const lg: Arrow = { from: { kind: 'bond', atoms: [3, 4] }, to: { kind: 'atom', atom: 4 } };
     const [g1, g2] = arrowGeometries([sn2, lg], canvas);
