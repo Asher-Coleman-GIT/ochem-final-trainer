@@ -21,9 +21,10 @@ import { checkArrow, meanBondPx, pairProblem, HEAD_ANGLE_MAX, BOND_APPROACH_MAX,
 import { glyphBoxes } from './drawcheck';
 import { arrowKey } from '../engine/grade-mechanism';
 import type { Arrow, MechanismProblem, Problem, Step } from '../engine/types';
+import { isProblemFile } from '../engine/content-files';
 
 const dir = path.resolve(__dirname, '../../content');
-const problems = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
+const problems = fs.readdirSync(dir).filter(isProblemFile).sort()
   .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Problem[])
   .filter((p): p is MechanismProblem => p.type === 'mechanism');
 

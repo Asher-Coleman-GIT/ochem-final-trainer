@@ -3,6 +3,7 @@ import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, arrowGeometries
 import type { MolGraph } from '../engine/molgraph';
 import { arrowKey } from '../engine/grade-mechanism';
 import type { Arrow } from '../engine/types';
+import { isProblemFile } from '../engine/content-files';
 
 // O(1) ... C(3)–Br(4) laid out on a line; H(5) on C
 const atoms: AtomPos[] = [
@@ -267,7 +268,7 @@ describe('arrowGeometries cost (laid out on every tap and render: it must stay i
   const { getRDKit } = await import('../engine/rdkit');
   const { renderMol } = await import('./molsvg');
   const dir = path.resolve(__dirname, '../../content');
-  const steps = fs.readdirSync(dir).filter((f) => f.endsWith('.json'))
+  const steps = fs.readdirSync(dir).filter(isProblemFile)
     .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as import('../engine/types').Problem[])
     .flatMap((p) => (p.type === 'mechanism' ? p.steps.map((s, i) => ({ id: `${p.id} step${i + 1}`, ...s })) : []))
     .filter((s) => s.arrows.length);

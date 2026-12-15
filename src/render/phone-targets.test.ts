@@ -14,6 +14,7 @@ import { renderMol, type RenderedMol } from './molsvg';
 import { rowMaxForWidth } from './layout';
 import { ensureMapped } from '../modes/questions/SmilesView';
 import type { Problem, Step } from '../engine/types';
+import { isProblemFile } from '../engine/content-files';
 
 const PHONE_CSS_W = 360;
 const PHONE_VH = 844;
@@ -34,7 +35,7 @@ function nearest(mol: RenderedMol): number {
 
 const problems: Problem[] = fs
   .readdirSync(path.resolve(__dirname, '../../content'))
-  .filter((f) => f.endsWith('.json'))
+  .filter(isProblemFile)
   .sort()
   .flatMap((f) => JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../content', f), 'utf8')) as Problem[]);
 

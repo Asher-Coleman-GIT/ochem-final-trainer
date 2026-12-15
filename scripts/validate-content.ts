@@ -2,7 +2,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { getRDKit } from '../src/engine/rdkit';
 import { validateBank } from '../src/engine/validate';
+import { validateReactions } from '../src/engine/reactions';
 import type { Problem } from '../src/engine/types';
+import { isProblemFile } from '../src/engine/content-files';
 
 /** Content-target categories (CLAUDE.md §6.3). Each problem counts in the FIRST matching category. */
 const CATEGORIES: { name: string; target: number; match: (p: Problem) => boolean }[] = [
@@ -37,7 +39,7 @@ async function main() {
   const dir = join(process.cwd(), 'content');
   const problems: Problem[] = [];
   const errors: string[] = [];
-  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
+  for (const f of readdirSync(dir).filter(isProblemFile).sort()) {
     try {
       const data = JSON.parse(readFileSync(join(dir, f), 'utf8'));
       if (!Array.isArray(data)) errors.push(`${f}: top level must be an array of problems`);
@@ -49,12 +51,21 @@ async function main() {
   if (process.argv.includes('--stats')) printStats(problems);
   const rd = await getRDKit();
   errors.push(...validateBank(rd, problems));
+  // Reaction reference (content/reactions.json): not a problem file; its practice links must resolve.
+  let reactions = 0;
+  try {
+    const rx = JSON.parse(readFileSync(join(dir, 'reactions.json'), 'utf8'));
+    reactions = Array.isArray(rx) ? rx.length : 0;
+    errors.push(...validateReactions(rd, rx, new Set(problems.map((p) => p.id))));
+  } catch (e) {
+    errors.push(`reactions.json: ${e instanceof Error ? e.message : String(e)}`);
+  }
   if (errors.length) {
     for (const e of errors) console.error(`✗ ${e}`);
     console.error(`\n${errors.length} error(s) in ${problems.length} problems`);
     process.exit(1);
   }
-  console.log(`✓ ${problems.length} problems valid`);
+  console.log(`✓ ${problems.length} problems valid; ${reactions} reaction-sheet entries valid`);
 }
 main().catch((e) => {
   console.error(e);

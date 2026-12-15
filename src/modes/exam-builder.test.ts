@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildExam, comparePartOrder } from './exam-builder';
 import type { Problem } from '../engine/types';
+import { isProblemFile } from '../engine/content-files';
 
 function mulberry(seed: number) {
   let t = seed >>> 0;
@@ -99,7 +100,7 @@ describe('buildExam on the real content bank', () => {
     const fs = await import('node:fs');
     const path = await import('node:path');
     const dir = path.resolve(__dirname, '../../content');
-    const bank = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
+    const bank = fs.readdirSync(dir).filter(isProblemFile).sort()
       .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Problem[]);
     for (let seed = 1; seed <= 10; seed++) {
       const ex = buildExam(bank, mulberry(seed));
@@ -129,7 +130,7 @@ describe('buildExam families (I2)', () => {
     const fs = await import('node:fs');
     const path = await import('node:path');
     const dir = path.resolve(__dirname, '../../content');
-    const bank = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
+    const bank = fs.readdirSync(dir).filter(isProblemFile).sort()
       .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Problem[]);
     expect(bank.some((p) => p.group?.startsWith('ALL_REACTIONS_ANSWERS'))).toBe(false);
     for (let seed = 1; seed <= 20; seed++) {

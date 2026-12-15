@@ -17,9 +17,10 @@ import { drawingProblems, glyphBoxes } from './drawcheck';
 import { ROW_MAX_W } from './layout';
 import { ensureMapped } from '../modes/questions/SmilesView';
 import type { Problem, Step } from '../engine/types';
+import { isProblemFile } from '../engine/content-files';
 
 const dir = path.resolve(__dirname, '../../content');
-const problems: Problem[] = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
+const problems: Problem[] = fs.readdirSync(dir).filter(isProblemFile).sort()
   .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Problem[]);
 
 const allSteps = (steps: Step[]): Step[] => steps.flatMap((s) => [s, ...(s.branches ?? []).flatMap((b) => allSteps(b.steps))]);
