@@ -29,6 +29,12 @@ export interface ArrowCheck {
    */
   headAngle: number;
   /**
+   * Set when, going along the head's axis from the tip, some other atom comes within HEAD_AXIS_PERP bond
+   * lengths of the axis before the target does (or the target never does): the head reads as pointing at
+   * (or between it and) that atom. Unlike headAngle this does not follow from how the curve is built.
+   */
+  headAxisFirst?: string;
+  /**
    * Heterolysis (bond A–B → B) only: angle (degrees) between the head's direction and the bond direction
    * A→B. The textbook arc bulges off the bond and lands beside B heading into it roughly along the bond,
    * not hooking back up onto it from below. 0 for other arrows.
@@ -69,6 +75,8 @@ export const BOND_APPROACH_MAX = 65;
 
 /** Largest accepted headAngle. */
 export const HEAD_ANGLE_MAX = 35;
+/** headAxisFirst: how close to the head's axis (bond lengths) an atom must be to count as "in its line". */
+export const HEAD_AXIS_PERP = 0.3;
 
 const dist = (p: Pt, q: Pt) => Math.hypot(p.x - q.x, p.y - q.y);
 
@@ -171,6 +179,26 @@ export function checkArrow(mol: RenderedMol, arrow: Arrow, g: ArrowGeom, bondPx 
   const wv = { x: target.p.x - g.end.x, y: target.p.y - g.end.y };
   const cosA = (tv.x * wv.x + tv.y * wv.y) / ((Math.hypot(tv.x, tv.y) * Math.hypot(wv.x, wv.y)) || 1);
   const headAngle = (Math.acos(Math.max(-1, Math.min(1, cosA))) * 180) / Math.PI;
+  // along the axis ray from the tip: the first point within HEAD_AXIS_PERP of it must be the target
+  let headAxisFirst: string | undefined;
+  {
+    const tn = Math.hypot(tv.x, tv.y) || 1;
+    const u = { x: tv.x / tn, y: tv.y / tn };
+    const onAxis = (p: Pt) => {
+      const along = (p.x - tip.x) * u.x + (p.y - tip.y) * u.y;
+      const perp = Math.abs((p.x - tip.x) * u.y - (p.y - tip.y) * u.x);
+      return along > 0 && perp < HEAD_AXIS_PERP * bondPx ? along : Infinity;
+    };
+    const tAlong = onAxis(target.p);
+    let first: { name: string; along: number } | null = null;
+    for (const a of mol.atoms) {
+      if (a.map === target.atom) continue;
+      const along = onAxis(a);
+      if (along < tAlong && (!first || along < first.along)) first = { name: sym(a.map), along };
+    }
+    if (first) headAxisFirst = first.name;
+    else if (tAlong === Infinity) headAxisFirst = 'nothing';
+  }
   let bondApproach = 0;
   if (arrow.from.kind === 'bond' && arrow.to.kind === 'atom' && arrow.from.atoms.includes(arrow.to.atom)) {
     const t = atom(arrow.to.atom);
@@ -212,7 +240,7 @@ export function checkArrow(mol: RenderedMol, arrow: Arrow, g: ArrowGeom, bondPx 
     if (rival) headNearBond = `bond ${sym(rival.a)}-${sym(rival.b)}`;
     tailMidOffset = dist(g.start, m) / Math.max(1, dist(pa, pb));
   }
-  return { endDist, headOk, headNearest, tailOk, tailNearest, clipPx, overLabels, headAngle, bondApproach, shaftOffset: shaft, turn, inflection, ringInside, headNearBond, tailMidOffset };
+  return { endDist, headOk, headNearest, tailOk, tailNearest, clipPx, overLabels, headAngle, headAxisFirst, bondApproach, shaftOffset: shaft, turn, inflection, ringInside, headNearBond, tailMidOffset };
 }
 
 function sharedAtoms(mol: RenderedMol, a: Arrow, b: Arrow): Pt[] {
