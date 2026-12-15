@@ -206,9 +206,9 @@ export default function MechanismPlayer({
           {finished ? 'Final species' : <>Step <span className="num">{idx + 1}</span> of <span className="num">{lastIdx}</span></>}
           {step.label && !finished ? <span className="mech-label"> · {step.label}</span> : ''}
         </span>
-        <ol className="pips" aria-label={`Step progress: ${results.length} of ${lastIdx} done`}>
+        {lastIdx > 1 && <ol className="pips" aria-label={`Step progress: ${results.length} of ${lastIdx} done`}>
           {pips.map((p, i) => <li key={i} className={`pip pip-${p}`} title={`Step ${i + 1}: ${p}`} />)}
-        </ol>
+        </ol>}
       </div>
       <div className={`bench${status === 'correct' ? ' bench-correct' : status === 'revealed' ? ' bench-revealed' : ''}`}>
         <MoleculeView mol={mol} maxScale={1.8} maxVh={55}>

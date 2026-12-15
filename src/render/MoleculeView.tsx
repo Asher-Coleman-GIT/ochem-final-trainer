@@ -6,7 +6,7 @@ import type { RenderedMol } from './molsvg';
  * same viewBox so overlay coordinates equal RDKit pixel coordinates. `maxScale` caps the enlargement
  * (×drawing size) and `maxVh` the height as a share of the viewport, so a large canvas still fits on screen.
  */
-export default function MoleculeView({ mol, children, maxScale = 1.6, maxVh }: { mol: RenderedMol; children?: ReactNode; maxScale?: number; maxVh?: number }) {
+export default function MoleculeView({ mol, children, maxScale = 1.25, maxVh }: { mol: RenderedMol; children?: ReactNode; maxScale?: number; maxVh?: number }) {
   // Make RDKit's fixed-size svg responsive.
   const svg = mol.svg.replace(/width='[\d.]+px' height='[\d.]+px'/, "width='100%' height='100%'");
   const capW = `${Math.round(mol.width * maxScale)}px`;

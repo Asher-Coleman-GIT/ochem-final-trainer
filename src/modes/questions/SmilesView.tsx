@@ -44,7 +44,7 @@ export default function SmilesView({
   smiles, width = 260, height = 170, lonePairs = false, overlay, maxScale,
 }: {
   smiles: string; width?: number; height?: number; lonePairs?: boolean;
-  /** Cap on enlargement beyond the drawing size (MoleculeView default 1.6). */
+  /** Cap on enlargement beyond the drawing size (MoleculeView default 1.25). */
   maxScale?: number;
   overlay?: (mol: RenderedMol) => ReactNode;
 }) {
