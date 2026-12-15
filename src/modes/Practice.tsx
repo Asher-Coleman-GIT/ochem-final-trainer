@@ -14,7 +14,10 @@ import { IconKeyboard, IconNext, IconPrev, IconShuffle } from '../ui/icons';
 const EXAMS: Problem['exam'][] = [1, 2, 3, 'final'];
 
 /** Practice: filter by exam / topic / type, immediate feedback, every answer recorded for Review. */
-export default function Practice({ problems, store, active = true }: { problems: Problem[]; store: Store; active?: boolean }) {
+/** Restricts Practice to a fixed set of problem ids (opened from a reaction on the Reactions tab). */
+export interface PracticeFocus { ids: string[]; label: string }
+
+export default function Practice({ problems, store, active = true, focus = null }: { problems: Problem[]; store: Store; active?: boolean; focus?: PracticeFocus | null }) {
   const [exam, setExam] = useState('all');
   const [topic, setTopic] = useState('all');
   const [type, setType] = useState('all');
@@ -38,10 +41,27 @@ export default function Practice({ problems, store, active = true }: { problems:
 
   const topics = useMemo(() => [...new Set(problems.flatMap((p) => p.topic))].sort((a, b) => topicLabel(a).localeCompare(topicLabel(b))), [problems]);
   const types = useMemo(() => [...new Set(problems.map((p) => p.type))].sort(), [problems]);
-  const list = useMemo(() => problems.filter((p) =>
-    (exam === 'all' || String(p.exam) === exam) &&
-    (topic === 'all' || p.topic.includes(topic)) &&
-    (type === 'all' || p.type === type)), [problems, exam, topic, type]);
+  const focusKey = focus ? focus.ids.join(',') : '';
+  // A new focus starts from the first of its problems with the other filters cleared.
+  const [seenFocus, setSeenFocus] = useState(focusKey);
+  if (seenFocus !== focusKey) {
+    setSeenFocus(focusKey);
+    setExam('all'); setTopic('all'); setType('all'); setIdx(0); setView((v) => v + 1); setGraded(false);
+  }
+  const focusIds = useMemo(() => (focusKey ? new Set(focusKey.split(',')) : null), [focusKey]);
+  const list = useMemo(() => {
+    const l = problems.filter((p) =>
+      (!focusIds || focusIds.has(p.id)) &&
+      (exam === 'all' || String(p.exam) === exam) &&
+      (topic === 'all' || p.topic.includes(topic)) &&
+      (type === 'all' || p.type === type));
+    // A reaction's problems come in the order the reaction lists them (worked mechanism / product pick first).
+    if (focusKey) {
+      const order = focusKey.split(',');
+      l.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    }
+    return l;
+  }, [problems, exam, topic, type, focusIds, focusKey]);
   const stats = useMemo(() => topicStats(store.state, problems), [store.state, problems]);
   const cov = useMemo(() => coverage(store.state, problems), [store.state, problems]);
 
@@ -133,6 +153,12 @@ export default function Practice({ problems, store, active = true }: { problems:
         </details>
       )}
 
+      {focus && (
+        <div className="focus-chip" role="status">
+          <span>Practising: {focus.label}</span>
+          <button type="button" onClick={() => { window.location.hash = '#/practice'; }} aria-label={`Stop practising ${focus.label}; show all problems`} title="Show all problems">×</button>
+        </div>
+      )}
       <header className="ph">
         <nav className="crumbs" aria-label="Active filters">
           {crumbs.map((c, k) => <span key={k} className={k === 0 ? 'crumb-root' : undefined}>{c}</span>)}

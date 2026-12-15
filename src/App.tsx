@@ -5,6 +5,8 @@ import { RailSlot, useDesktop } from './ui/layout';
 import Practice from './modes/Practice';
 import Exam from './modes/Exam';
 import Review from './modes/Review';
+import Reactions from './modes/Reactions';
+import { parsePracticeFocus } from './engine/reactions';
 import ProgressPanel from './ui/ProgressPanel';
 import { ThemeCycle } from './ui/ThemeToggle';
 import { useTheme } from './ui/theme';
@@ -13,11 +15,13 @@ const TABS = [
   { id: 'practice', label: 'Practice' },
   { id: 'exam', label: 'Exam' },
   { id: 'review', label: 'Review' },
+  { id: 'reactions', label: 'Reactions' },
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
 
 const tabFromHash = (): Tab => {
-  const h = window.location.hash.replace(/^#\/?/, '');
+  // "#/practice?ids=a,b" → "practice": the query belongs to the mode.
+  const h = window.location.hash.replace(/^#\/?/, '').split('?')[0];
   return (TABS.find((t) => t.id === h)?.id ?? 'practice') as Tab;
 };
 
@@ -33,11 +37,15 @@ export default function App() {
   const [tab, setTab] = useState<Tab>(tabFromHash);
   // Modes stay mounted once visited, so an exam in progress survives a tab switch.
   const [visited, setVisited] = useState<Set<Tab>>(() => new Set([tabFromHash()]));
+  // Practice opened from a reaction ("#/practice?ids=…&label=…"). Kept while visiting other tabs; a plain
+  // "#/practice" (nav link, chip dismiss) clears it.
+  const [focus, setFocus] = useState(() => (tabFromHash() === 'practice' ? parsePracticeFocus(window.location.hash) : null));
 
   useEffect(() => {
     const on = () => {
       const t = tabFromHash();
       setTab(t);
+      if (t === 'practice') setFocus(parsePracticeFocus(window.location.hash));
       setVisited((v) => (v.has(t) ? v : new Set(v).add(t)));
     };
     window.addEventListener('hashchange', on);
@@ -93,9 +101,10 @@ export default function App() {
       </aside>
       <RailSlot.Provider value={desktop ? slot : null}>
         <main className="main">
-          {visited.has('practice') && <div data-mode="practice" hidden={tab !== 'practice'}><Practice problems={problems} store={store} active={tab === 'practice'} /></div>}
+          {visited.has('practice') && <div data-mode="practice" hidden={tab !== 'practice'}><Practice problems={problems} store={store} active={tab === 'practice'} focus={focus} /></div>}
           {visited.has('exam') && <div data-mode="exam" hidden={tab !== 'exam'}><Exam problems={problems} store={store} /></div>}
           {tab === 'review' && <div data-mode="review"><Review problems={problems} store={store} /></div>}
+          {visited.has('reactions') && <div data-mode="reactions" hidden={tab !== 'reactions'}><Reactions active={tab === 'reactions'} /></div>}
           {!desktop && <footer className="main-foot"><ProgressPanel state={state} onApply={applyImported} known={byId} /></footer>}
         </main>
       </RailSlot.Provider>
