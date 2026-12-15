@@ -85,6 +85,10 @@ describe('searchReactions', () => {
   });
   it('requires every term', () => expect(searchReactions(list, 'mcpba lindlar')).toEqual([]));
   it('folds subscripts', () => expect(foldText('H₂O₂')).toBe('h2o2'));
+  it('ranks name/reagent/alias hits above notes-only hits', () => {
+    const l = [entry({ id: 'halohydrin', reagents: 'Br₂, H₂O', notes: 'Same epoxide as mCPBA' }), list[2]];
+    expect(searchReactions(l, 'mcpba').map((e) => e.id)).toEqual(['mcpba', 'halohydrin']);
+  });
 });
 
 describe('practice deep link', () => {

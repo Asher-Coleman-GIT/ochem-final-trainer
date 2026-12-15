@@ -82,10 +82,15 @@ export function foldText(s: string): string {
 export function searchReactions<T extends ReactionEntry>(entries: readonly T[], query: string): T[] {
   const terms = foldText(query).split(/\s+/).filter(Boolean);
   if (!terms.length) return [...entries];
-  return entries.filter((e) => {
-    const hay = foldText([e.name, e.reagents, e.group, e.notes, e.regio, e.stereo, e.intermediate, ...(e.aliases ?? [])].filter(Boolean).join(' \u0001 '));
-    return terms.every((t) => hay.includes(t));
-  });
+  const text = (xs: (string | undefined)[]) => foldText(xs.filter(Boolean).join(' \u0001 '));
+  const scored: { e: T; direct: boolean }[] = [];
+  for (const e of entries) {
+    const core = text([e.name, e.reagents, e.group, ...(e.aliases ?? [])]);
+    const all = core + ' \u0001 ' + text([e.notes, e.regio, e.stereo, e.intermediate]);
+    if (terms.every((t) => all.includes(t))) scored.push({ e, direct: terms.every((t) => core.includes(t)) });
+  }
+  // Direct hits (name / reagents / group / aliases) first, then matches only in the descriptive fields; sheet order within each.
+  return [...scored.filter((x) => x.direct), ...scored.filter((x) => !x.direct)].map((x) => x.e);
 }
 
 /** Practice deep link for a reaction's problems. */

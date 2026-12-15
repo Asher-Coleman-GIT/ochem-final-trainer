@@ -23,7 +23,7 @@
     "intermediate": "radical: Br• adds first to give the more substituted C radical",
     "source": "ALL_REACTIONS_ANSWERS p1",
     "aliases": ["peroxide effect", "radical addition", "ROOR"],
-    "problems": ["final-alkenes-hbr-roor-explain", "final-alkenes-hbr-roor-pick", "gen-reagents-alkene-anti-markovnikov-br"]
+    "problems": ["final-alkenes-hbr-roor-pick", "final-alkenes-hbr-roor-explain", "gen-reagents-alkene-anti-markovnikov-br"]
   },
   {
     "id": "alkene-hydration",
@@ -278,7 +278,7 @@
     "notes": "Poisoned catalyst stops at the alkene.",
     "source": "ALL_REACTIONS_ANSWERS p5",
     "aliases": ["Lindlar", "poisoned catalyst", "cis alkene", "Z alkene"],
-    "problems": ["final-alkynes-lindlar-explain", "final-alkynes-lindlar-pick", "gen-reagents-alkyne-cis-alkene"]
+    "problems": ["final-alkynes-lindlar-pick", "final-alkynes-lindlar-explain", "gen-reagents-alkyne-cis-alkene"]
   },
   {
     "id": "alkyne-na-nh3",
@@ -290,7 +290,7 @@
     "intermediate": "radical anion → vinyl radical → trans vinyl anion (dissolving metal)",
     "source": "ALL_REACTIONS_ANSWERS p5",
     "aliases": ["dissolving metal", "Birch-type", "sodium ammonia", "trans alkene", "E alkene"],
-    "problems": ["final-alkynes-na-nh3-explain", "final-alkynes-na-nh3-pick", "gen-reagents-alkyne-trans-alkene"]
+    "problems": ["final-alkynes-na-nh3-pick", "final-alkynes-na-nh3-explain", "gen-reagents-alkyne-trans-alkene"]
   },
   {
     "id": "alcohol-tscl",
@@ -409,7 +409,7 @@
     "notes": "Stops at the aldehyde (no water, so no hydrate to oxidise further). Needs an α-H on the carbinol C.",
     "source": "ALL_REACTIONS_ANSWERS p8",
     "aliases": ["Swern", "DMSO", "oxalyl chloride", "oxidation", "aldehyde"],
-    "problems": ["final-alcohols-swern-primary-mech", "final-alcohols-swern-primary-pick", "gen-reagents-alcohol-aldehyde", "final-alcohols-swern-vs-jones-explain"]
+    "problems": ["final-alcohols-swern-primary-mech", "final-alcohols-swern-primary-pick", "final-alcohols-swern-vs-jones-explain", "gen-reagents-alcohol-aldehyde"]
   },
   {
     "id": "alcohol-jones-primary",
@@ -519,7 +519,7 @@
     "notes": "Two hydrides add; EtOH is the other product. LiAlH₄ reduces any carbonyl (aldehydes, ketones, acids, esters, amides).",
     "source": "ALL_REACTIONS_ANSWERS p10",
     "aliases": ["lithium aluminum hydride", "LAH", "LiAlH4", "reduction", "hydride", "primary alcohol"],
-    "problems": ["final-epoxides-carbonyls-lialh4-ester-mech", "final-epoxides-carbonyls-lialh4-ester-explain", "final-epoxides-carbonyls-lialh4-ester-pick"]
+    "problems": ["final-epoxides-carbonyls-lialh4-ester-mech", "final-epoxides-carbonyls-lialh4-ester-pick", "final-epoxides-carbonyls-lialh4-ester-explain"]
   },
   {
     "id": "carbonyl-nabh4-aldehyde",
@@ -543,7 +543,7 @@
     "notes": "The ring O ends up as the second OH → a diol.",
     "source": "ALL_REACTIONS_ANSWERS p10",
     "aliases": ["lithium aluminum hydride", "LAH", "LiAlH4", "reduction", "lactone", "diol"],
-    "problems": ["final-epoxides-carbonyls-lialh4-lactone-mech", "final-epoxides-carbonyls-lialh4-lactone-explain", "final-epoxides-carbonyls-lialh4-lactone-pick"]
+    "problems": ["final-epoxides-carbonyls-lialh4-lactone-mech", "final-epoxides-carbonyls-lialh4-lactone-pick", "final-epoxides-carbonyls-lialh4-lactone-explain"]
   },
   {
     "id": "carbonyl-grignard-ketone",
