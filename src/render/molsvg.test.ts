@@ -207,3 +207,59 @@ describe('ensureMapped', () => {
     expect(ensureMapped(rd, 'Oc1ccccc1.CC(=O)[O-]').indexOf('[O-')).toBeGreaterThan(ensureMapped(rd, 'Oc1ccccc1.CC(=O)[O-]').indexOf('c'));
   });
 });
+
+describe('renderMol drawing defects (drawfix)', () => {
+  const opts = { width: 360, height: 260, lonePairs: true, autoSize: true };
+  it('lone-pair dots clear the drawn label (Br⁻, OH, OsO₄, NH₂⁻, N–H) and every bond', async () => {
+    const { drawingProblems } = await import('./drawcheck');
+    const rd = await getRDKit();
+    for (const smi of [
+      '[CH3:21][CH2:20][Br:22].[NH2-:10]',
+      '[Br-:1]',
+      '[CH3:1][O:2][H:3]',
+      '[O:20]=[Os:21](=[O:22])(=[O:23])=[O:24]',
+      '[CH3:20][CH2:21][CH2:22][NH:23][H:24]',
+    ]) {
+      const r = renderMol(rd, smi, opts);
+      const d = drawingProblems(r.svg, 1);
+      expect(d.dotOnLabel, smi).toBe(0);
+      expect(d.dotOnBond, smi).toBe(0);
+    }
+  });
+  it('keeps the four pairs of a lone I⁻ well off its one-stroke glyph', async () => {
+    const { glyphBoxes, lonePairDotsOf, rectDist } = await import('./drawcheck');
+    const rd = await getRDKit();
+    const r = renderMol(rd, '[I-:16]', opts);
+    const glyphs = [...glyphBoxes(r.svg).values()].flat();
+    const dots = lonePairDotsOf(r.svg);
+    expect(dots).toHaveLength(8);
+    const iGlyph = glyphs.reduce((a, b) => (b.y1 - b.y0 > a.y1 - a.y0 ? b : a));
+    const h = iGlyph.y1 - iGlyph.y0;
+    for (const d of dots) for (const g of glyphs) expect(rectDist(d.x, d.y, g)).toBeGreaterThan(d.r + 2);
+    // pairs ring the symbol at >= ~0.6 of its height instead of hugging the stroke
+    for (const p of r.atoms[0].lpPos) expect(Math.hypot(p.x - r.atoms[0].x, p.y - r.atoms[0].y)).toBeGreaterThanOrEqual(0.55 * h);
+  });
+  it('NaBH₄ final species: no stray "C" label on the ethyl CH₂ (chain not bent near-linear)', async () => {
+    const { glyphBoxes } = await import('./drawcheck');
+    const rd = await getRDKit();
+    const r = renderMol(rd, '[CH3:1][CH2:2][C@:3]([H:20])([O:7][H:42])[CH:4]([CH3:5])[CH3:6].[BH3:21].[CH3:41][O-:40]', opts);
+    const idx = r.atoms.findIndex((a) => a.map === 2);
+    expect(glyphBoxes(r.svg).has(idx)).toBe(false);
+  });
+  it('α-pinene and its bromonium / bornyl products: CH₃ labels neither stacked nor on bonds (depiction templates)', async () => {
+    const { drawingProblems } = await import('./drawcheck');
+    const rd = await getRDKit();
+    for (const smi of [
+      '[CH3:8][C:2]1=[CH:3][CH2:4][CH:5]2[CH2:7][CH:1]1[C:6]2([CH3:9])[CH3:10].[Br:11][Br:12]',
+      '[CH3:8][C:2]13[CH:3]([Br+:11]3)[CH2:4][CH:5]2[CH2:7][CH:1]1[C:6]2([CH3:9])[CH3:10].[Br-:12]',
+      '[CH3:8][C:2]12[CH:3]([Br:11])[CH2:4][CH:5]([CH2:7][CH+:1]1)[C:6]2([CH3:9])[CH3:10].[Br-:12]',
+      '[CH3:8][C:2]12[CH:3]([Br:11])[CH2:4][CH:5]([CH2:7][CH:1]1[Br:12])[C:6]2([CH3:9])[CH3:10]',
+    ]) {
+      const r = renderMol(rd, smi, opts);
+      expect(r.stereoKept, smi).toBe(true);
+      const lens = r.bonds.map((b) => { const p = r.atoms.find((a) => a.map === b.a)!; const q = r.atoms.find((a) => a.map === b.b)!; return Math.hypot(p.x - q.x, p.y - q.y); });
+      const d = drawingProblems(r.svg, 0.5, lens.reduce((s, x) => s + x, 0) / lens.length, r.atoms);
+      expect({ ...d, smi }).toMatchObject({ labelOnLabel: 0, labelOnBond: 0, labelCrowd: 0, dotOnLabel: 0 });
+    }
+  });
+});

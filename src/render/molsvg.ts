@@ -1,5 +1,7 @@
 import type { RDKitModule } from '../engine/rdkit';
 import { parseMapped, lonePairCount, type MolGraph } from '../engine/molgraph';
+import { DEPICTION_TEMPLATES } from './templates';
+import { glyphBoxes, bondSegments, drawingProblems, labelSideGlyphs, rectDist, segDist, type Rect, type Seg } from './drawcheck';
 import { arrangeFragments, clashScore, relieveClashes, CLASH_GAP, FRAG_GAP, ROW_MARGIN, ROW_MAX_W, type P } from './layout';
 
 export interface RenderedAtom {
@@ -117,7 +119,7 @@ type Laid = { mb: string[]; stereoKept: boolean; size: { w: number; h: number; L
  * (a translation, stereo-safe), else RDKit's layout. `alt` (lazily computed CoordGen layout) is tried
  * when RDKit's layout still has a bad contact (bridged rings) and used only if clearly better.
  */
-function relayout(rd: RDKitModule, mb: string[], alt: () => string[] | null, gap = FRAG_GAP, rowMax = ROW_MAX_W, pad?: number[]): Laid {
+function relayout(rd: RDKitModule, mb: string[], alt: () => string[] | null, gap = FRAG_GAP, rowMax = ROW_MAX_W, pad?: number[], labelAware = true): Laid {
   const ref = isoSmiles(rd, mb.join('\n'));
   const best = (m: string[]): Laid | null => {
     const { pos, bonds } = molblockGeometry(m);
@@ -129,7 +131,7 @@ function relayout(rd: RDKitModule, mb: string[], alt: () => string[] | null, gap
     };
     const score = (p: P[]) => clashScore(p, bonds, gap);
     const sep = arrangeFragments(pos, bonds, rowMax, gap, pad);
-    const full = arrangeFragments(relieveClashes(sep, bonds, gap), bonds, rowMax, gap, pad);
+    const full = arrangeFragments(relieveClashes(sep, bonds, gap, labelAware ? pad : undefined), bonds, rowMax, gap, pad);
     for (const cand of [full, sep]) {
       const out = withCoords(m, cand);
       if (ref !== null && isoSmiles(rd, out.join('\n')) === ref) return { mb: out, stereoKept: true, size: size(cand), score: score(cand) };
@@ -148,57 +150,115 @@ function relayout(rd: RDKitModule, mb: string[], alt: () => string[] | null, gap
   return { mb, stereoKept: false, size: { w: (Math.max(...xs) - Math.min(...xs)) / 1.5, h: (Math.max(...ys) - Math.min(...ys)) / 1.5, L: 1.5 }, score: clashScore(pos, bonds, CLASH_GAP) };
 }
 
+/** The molecule laid out on the first matching depiction template (templates.ts), as a molblock; null if none matches. */
+function templated(rd: RDKitModule, mb: string): string[] | null {
+  for (const t of DEPICTION_TEMPLATES) {
+    const q = rd.get_mol(t);
+    const m = rd.get_mol(mb, JSON.stringify({ removeHs: false }));
+    try {
+      if (!q || !m || !m.is_valid()) continue;
+      const res = m.generate_aligned_coords(q, JSON.stringify({ useCoordGen: false, acceptFailure: false }));
+      if (res && res !== '{}') return m.get_molblock().split('\n');
+    } finally {
+      q?.delete();
+      m?.delete();
+    }
+  }
+  return null;
+}
+
 const TAU = Math.PI * 2;
 const angDist = (a: number, b: number) => {
   const d = Math.abs(((a - b) % TAU + TAU) % TAU);
   return Math.min(d, TAU - d);
 };
 
+/** Dot radius and the half-distance between the two dots of a pair, for a drawn bond length. */
+const dotRadius = (bondPx: number) => Math.max(1.6, bondPx * 0.04);
+const dotSep = (bondPx: number) => bondPx * 0.075;
+/** The two dot centres of a pair centred at distance t along angle a from (x, y). */
+function pairDots(x: number, y: number, a: number, t: number, bondPx: number): [P, P] {
+  const cx = x + t * Math.cos(a);
+  const cy = y + t * Math.sin(a);
+  const dx = -Math.sin(a) * dotSep(bondPx);
+  const dy = Math.cos(a) * dotSep(bondPx);
+  return [{ x: cx + dx, y: cy + dy }, { x: cx - dx, y: cy - dy }];
+}
+
 /**
- * Place `n` lone pairs around an atom, away from bonds, the implicit-H label and the charge sign.
- * Angles are in screen space (y down).
+ * Place `n` lone pairs around an atom, outside its drawn label and away from bonds. Angles are in
+ * screen space (y down).
+ *
+ * `glyphs` are the boxes of the label RDKit actually drew for this atom ("Br", "OH", "NH₂", the charge sign,
+ * H subscripts; see drawcheck.glyphBoxes). In each of 36 directions a pair is pushed out until both dots
+ * clear every glyph box by a margin. Pairs then go where they are farthest (in angle) from bonds and the
+ * pairs already placed, penalised when the rest of the label (H, H₂, charge) pushes them away from the
+ * element symbol, when they would sit on another atom's label or any bond (`obstacles`), or crowd a pair
+ * already placed.
  */
-function placeLonePairs(
-  atom: { x: number; y: number; symbol: string; charge: number; implicitH: number },
+export function placeLonePairs(
+  atom: { x: number; y: number; symbol?: string },
+  glyphs: Rect[],
   neighbors: { x: number; y: number }[],
   n: number,
   bondPx: number,
+  obstacles: { rects: Rect[]; segs: Seg[] } = { rects: [], segs: [] },
 ): { x: number; y: number }[] {
   if (n <= 0) return [];
+  const r = dotRadius(bondPx);
+  const margin = Math.max(2, bondPx * 0.06);
+  const own = glyphs.length ? glyphs : [{ x0: atom.x - 0.15 * bondPx, y0: atom.y - 0.2 * bondPx, x1: atom.x + 0.15 * bondPx, y1: atom.y + 0.2 * bondPx }];
+  // The element symbol's glyph is the one on (or nearest) the atom position; H, H₂ and charge glyphs sit
+  // beside it and mark their direction as taken, like a bond.
+  const main = own.reduce((b, g) => (rectDist(atom.x, atom.y, g) < rectDist(atom.x, atom.y, b) ? g : b));
   const occupied: number[] = neighbors.map((p) => Math.atan2(p.y - atom.y, p.x - atom.x));
-  if (atom.implicitH > 0) {
-    // RDKit puts the H label on the side opposite the bonds (left when there are none).
-    const meanX = neighbors.reduce((s, p) => s + (p.x - atom.x), 0);
-    occupied.push(neighbors.length > 0 && meanX < 0 ? 0 : Math.PI);
-  }
-  if (atom.charge !== 0) occupied.push(-Math.PI / 4);
-  const candidates = Array.from({ length: 24 }, (_, i) => (i * TAU) / 24 - Math.PI / 2);
+  for (const g of labelSideGlyphs(atom, glyphs)) occupied.push(Math.atan2((g.y0 + g.y1) / 2 - atom.y, (g.x0 + g.x1) / 2 - atom.x));
+  const clearOf = (d: P[], rects: Rect[], m: number) => d.every((q) => rects.every((g) => rectDist(q.x, q.y, g) >= r + m));
+  // Pairs keep at least ~0.6 of the symbol's height from its centre even beside a narrow glyph ("I", "l"),
+  // so four pairs do not swamp a one-stroke letter.
+  const tStart = Math.max(0.2 * bondPx, 0.6 * (main.y1 - main.y0));
+  const pushOut = (a: number, rects: Rect[]) => {
+    let t = tStart;
+    while (t < 1.2 * bondPx && !clearOf(pairDots(atom.x, atom.y, a, t, bondPx), rects, margin)) t += 0.5;
+    return t;
+  };
+  const N = 36;
+  const cands = Array.from({ length: N }, (_, i) => {
+    const a = (i * TAU) / N - Math.PI / 2;
+    const t = pushOut(a, own);
+    const dots = pairDots(atom.x, atom.y, a, t, bondPx);
+    const blocked = !clearOf(dots, obstacles.rects, margin) || dots.some((q) => obstacles.segs.some((sg) => segDist(q.x, q.y, sg) < r + margin));
+    // how far the rest of the label (H, H₂, charge) pushes the pair beyond the element symbol
+    return { a, t, beside: t - pushOut(a, [main]), dots, blocked };
+  });
+  const tMin = Math.min(...cands.map((c) => c.t));
   const out: { x: number; y: number }[] = [];
-  const rx = (atom.symbol.length > 1 ? 0.42 : 0.3) * bondPx;
-  const ry = 0.3 * bondPx;
+  const placed: P[] = [];
   for (let k = 0; k < n; k++) {
-    let best = candidates[0];
-    let bestD = -1;
-    for (const c of candidates) {
-      const d = occupied.length ? Math.min(...occupied.map((o) => angDist(o, c))) : Math.PI;
-      if (d > bestD + 1e-9) { best = c; bestD = d; }
+    let best = cands[0];
+    let bestS = -Infinity;
+    for (const c of cands) {
+      const sep = occupied.length ? Math.min(...occupied.map((o) => angDist(o, c.a))) : Math.PI;
+      const crowd = c.dots.some((q) => placed.some((d) => Math.hypot(q.x - d.x, q.y - d.y) < 3 * dotSep(bondPx)));
+      const s = sep - (3 * c.beside + 0.8 * (c.t - tMin)) / bondPx - (c.blocked ? 3 : 0) - (crowd ? 1.5 : 0);
+      if (s > bestS + 1e-9) { best = c; bestS = s; }
     }
-    occupied.push(best);
-    out.push({ x: atom.x + rx * Math.cos(best), y: atom.y + ry * Math.sin(best) });
+    occupied.push(best.a);
+    placed.push(...best.dots);
+    out.push({ x: atom.x + best.t * Math.cos(best.a), y: atom.y + best.t * Math.sin(best.a) });
   }
   return out;
 }
 
 function lonePairDots(atom: { x: number; y: number }, lp: { x: number; y: number }[], bondPx: number): string {
-  const r = Math.max(1.6, bondPx * 0.04);
-  const sep = bondPx * 0.075;
+  const r = dotRadius(bondPx);
   return lp
     .map((p) => {
-      const a = Math.atan2(p.y - atom.y, p.x - atom.x) + Math.PI / 2;
-      const dx = Math.cos(a) * sep;
-      const dy = Math.sin(a) * sep;
-      return `<circle class='lp' cx='${(p.x + dx).toFixed(1)}' cy='${(p.y + dy).toFixed(1)}' r='${r.toFixed(1)}' fill='#1B2230'/>` +
-        `<circle class='lp' cx='${(p.x - dx).toFixed(1)}' cy='${(p.y - dy).toFixed(1)}' r='${r.toFixed(1)}' fill='#1B2230'/>`;
+      const a = Math.atan2(p.y - atom.y, p.x - atom.x);
+      const t = Math.hypot(p.x - atom.x, p.y - atom.y);
+      return pairDots(atom.x, atom.y, a, t, bondPx)
+        .map((q) => `<circle class='lp' cx='${q.x.toFixed(1)}' cy='${q.y.toFixed(1)}' r='${r.toFixed(1)}' fill='#1B2230'/>`)
+        .join('');
     })
     .join('');
 }
@@ -229,49 +289,97 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
   }
   const maps = molblockMaps(mb);
   const cg = coordgen;
-  const laid = relayout(rd, stripMaps(mb).split('\n'), () => (cg && molblockMaps(cg).join() === maps.join() ? stripMaps(cg).split('\n') : null), opts.plus ? PLUS_GAP : LABEL_GAP, opts.maxRowWidth ?? ROW_MAX_W, labelPads(maps, graph));
-  let width = opts.width;
-  let height = opts.height;
-  if (opts.autoSize) {
-    // Padding of ~1.6 bond lengths around the drawing (RDKit's margins + labels).
-    const needW = MIN_AUTO_BOND * (laid.size.w + ROW_MARGIN);
-    width = Math.round(Math.min(MAX_AUTO_W, Math.max(opts.width, needW)));
-    const bond = Math.min(bondPx, width / (laid.size.w + ROW_MARGIN));
-    const fit = bond * (laid.size.h + ROW_MARGIN);
-    // A canvas widened for a row of fragments is cut to the row's height (>= 120 px), not padded to opts.height.
-    const minH = width > opts.width ? Math.min(opts.height, Math.max(120, fit)) : opts.height;
-    height = Math.round(Math.min(width * 1.3, Math.max(minH, fit)));
+  const gap = opts.plus ? PLUS_GAP : LABEL_GAP;
+  const rowMax = opts.maxRowWidth ?? ROW_MAX_W;
+  const pads = labelPads(maps, graph);
+  // A depiction template (templates.ts) wins when one matches and the stereo it implies is unchanged.
+  const tpl = templated(rd, mb.join('\n'));
+  const layout = (labelAware: boolean): Laid => {
+    if (tpl && molblockMaps(tpl).join() === maps.join()) {
+      const t = stripMaps(tpl).split('\n');
+      const ref = isoSmiles(rd, stripMaps(mb));
+      const r = ref !== null && isoSmiles(rd, t.join('\n')) === ref ? relayout(rd, t, () => null, gap, rowMax, pads, labelAware) : null;
+      if (r?.stereoKept) return r;
+    }
+    return relayout(rd, stripMaps(mb).split('\n'), () => (cg && molblockMaps(cg).join() === maps.join() ? stripMaps(cg).split('\n') : null), gap, rowMax, pads, labelAware);
+  };
+  const atomLabels: Record<string, string> = {};
+  maps.forEach((m, i) => {
+    const a = graph.atoms.get(m);
+    if (a && a.symbol === '*') atomLabels[String(i)] = a.charge < 0 ? 'B<sup>-</sup>' : 'A';
+  });
+  const draw = (laid: Laid) => {
+    let width = opts.width;
+    let height = opts.height;
+    if (opts.autoSize) {
+      // Padding of ~1.6 bond lengths around the drawing (RDKit's margins + labels).
+      const needW = MIN_AUTO_BOND * (laid.size.w + ROW_MARGIN);
+      width = Math.round(Math.min(MAX_AUTO_W, Math.max(opts.width, needW)));
+      const bond = Math.min(bondPx, width / (laid.size.w + ROW_MARGIN));
+      const fit = bond * (laid.size.h + ROW_MARGIN);
+      // A canvas widened for a row of fragments is cut to the row's height (>= 120 px), not padded to opts.height.
+      const minH = width > opts.width ? Math.min(opts.height, Math.max(120, fit)) : opts.height;
+      height = Math.round(Math.min(width * 1.3, Math.max(minH, fit)));
+    }
+    const drawMol = rd.get_mol(laid.mb.join('\n'), JSON.stringify({ removeHs: false }));
+    if (!drawMol || !drawMol.is_valid()) {
+      drawMol?.delete();
+      throw new Error(`could not re-read molblock for ${smiles}`);
+    }
+    try {
+      const n = drawMol.get_num_atoms();
+      const raw = drawMol.get_svg_with_highlights(
+        JSON.stringify({
+          width,
+          height,
+          atoms: Array.from({ length: n }, (_, i) => i),
+          bonds: [],
+          atomHighlightsAreCircles: true,
+          highlightColour: [1, 1, 1, 0],
+          fixedBondLength: bondPx,
+          explicitMethyl: true,
+          atomLabels,
+          clearBackground: false,
+        }),
+      );
+      return { laid, raw, width, height };
+    } finally {
+      drawMol.delete();
+    }
+  };
+  /** Label defects RDKit's drawing of a layout has (labels on labels or bonds, a bond out through an H). */
+  const defects = (raw: string) => {
+    const centers: { x: number; y: number; symbol: string }[] = [];
+    for (const m of raw.matchAll(/<ellipse cx='([-\d.]+)' cy='([-\d.]+)'[^>]*class='atom-(\d+)'[^>]*\/>/g)) {
+      centers[Number(m[3])] = { x: Number(m[1]), y: Number(m[2]), symbol: graph.atoms.get(maps[Number(m[3])])?.symbol ?? '' };
+    }
+    const d = drawingProblems(raw, 0.5, undefined, centers);
+    return d.labelOnLabel + d.labelOnBond + d.bondIntoLabel;
+  };
+  // Label-aware clash relief (layout.ts) moves substituents by estimated label boxes; RDKit decides where
+  // the H of "NH⁺" actually goes. If the drawing shows a label defect, try the plain relief, then CoordGen's
+  // depiction, and keep whichever draws with the fewest.
+  let drawn = draw(layout(true));
+  let bad = defects(drawn.raw);
+  const alternatives: (() => Laid | null)[] = [
+    () => layout(false),
+    // CoordGen's depiction, when RDKit's own still has a defect (stereo checked by relayout as usual)
+    () => {
+      if (tpl || !cg || molblockMaps(cg).join() !== maps.join()) return null;
+      const r = relayout(rd, stripMaps(cg).split('\n'), () => null, gap, rowMax, pads);
+      return r.stereoKept && isoSmiles(rd, r.mb.join('\n')) === isoSmiles(rd, stripMaps(mb)) ? r : null;
+    },
+  ];
+  for (const alt of alternatives) {
+    if (bad === 0) break;
+    const l = alt();
+    if (!l) continue;
+    const d = draw(l);
+    const n = defects(d.raw);
+    if (n < bad) { drawn = d; bad = n; }
   }
-  const drawMol = rd.get_mol(laid.mb.join('\n'), JSON.stringify({ removeHs: false }));
-  if (!drawMol || !drawMol.is_valid()) {
-    drawMol?.delete();
-    throw new Error(`could not re-read molblock for ${smiles}`);
-  }
-  let raw: string;
-  try {
-    const n = drawMol.get_num_atoms();
-    const atomLabels: Record<string, string> = {};
-    maps.forEach((m, i) => {
-      const a = graph.atoms.get(m);
-      if (a && a.symbol === '*') atomLabels[String(i)] = a.charge < 0 ? 'B<sup>-</sup>' : 'A';
-    });
-    raw = drawMol.get_svg_with_highlights(
-      JSON.stringify({
-        width,
-        height,
-        atoms: Array.from({ length: n }, (_, i) => i),
-        bonds: [],
-        atomHighlightsAreCircles: true,
-        highlightColour: [1, 1, 1, 0],
-        fixedBondLength: bondPx,
-        explicitMethyl: true,
-        atomLabels,
-        clearBackground: false,
-      }),
-    );
-  } finally {
-    drawMol.delete();
-  }
+  const { raw, width, height } = drawn;
+  const laid = drawn.laid;
 
   const pos = new Map<number, { x: number; y: number }>();
   for (const m of raw.matchAll(/<ellipse cx='([-\d.]+)' cy='([-\d.]+)'[^>]*class='atom-(\d+)'[^>]*\/>/g)) {
@@ -295,9 +403,12 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
   });
   const drawnBond = lens.length ? lens.reduce((s, x) => s + x, 0) / lens.length : bondPx;
 
+  // The label glyphs RDKit drew (by molblock atom index) and the bond strokes: dots go outside both.
+  const glyphs = glyphBoxes(raw);
+  const strokes = bondSegments(raw);
   const atoms: RenderedAtom[] = [];
   let dots = '';
-  for (const m of maps) {
+  for (const [idx, m] of maps.entries()) {
     const g = graph.atoms.get(m)!;
     const p = pos.get(m)!;
     const lp = lonePairCount(graph, m);
@@ -306,7 +417,8 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
       .map((b) => pos.get(b.a === m ? b.b : b.a)!);
     const symbol = g.symbol === '*' ? (g.charge < 0 ? 'B' : 'A') : g.symbol;
     // Dummy base "B:" draws its pair; the RDKit label already carries its charge sign.
-    const lpPos = placeLonePairs({ ...p, symbol, charge: g.charge, implicitH: g.implicitH }, neighbors, lp, drawnBond);
+    const others = { rects: [...glyphs].filter(([i]) => i !== idx).flatMap(([, rs]) => rs), segs: strokes };
+    const lpPos = placeLonePairs({ ...p, symbol }, glyphs.get(idx) ?? [], neighbors, lp, drawnBond, others);
     if (opts.lonePairs) dots += lonePairDots(p, lpPos, drawnBond);
     atoms.push({ map: m, x: p.x, y: p.y, symbol, lonePairs: lp, charge: g.charge, lpPos });
   }
