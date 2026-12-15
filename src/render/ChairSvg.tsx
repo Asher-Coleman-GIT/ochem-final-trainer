@@ -49,7 +49,7 @@ export default function ChairSvg({
 }) {
   const { G, minX, minY, W, H, CLABEL } = flipped ? LAYOUTS.B : LAYOUTS.A;
   return (
-    <svg viewBox={`${minX} ${minY} ${W} ${H}`} width="100%" style={{ maxWidth: W, display: 'block', margin: '0 auto', touchAction: 'manipulation', WebkitTapHighlightColor: 'transparent' }}
+    <svg className="drawing-svg" viewBox={`${minX} ${minY} ${W} ${H}`} width="100%" style={{ maxWidth: W, display: 'block', margin: '0 auto', touchAction: 'manipulation', WebkitTapHighlightColor: 'transparent' }}
       role="group" aria-label={title ?? 'chair cyclohexane'}>
       {/* ring */}
       <polygon points={G.map((c) => `${c.x},${c.y}`).join(' ')} fill="none" stroke="#1B2230" strokeWidth={2.5} strokeLinejoin="round" />

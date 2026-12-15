@@ -34,7 +34,7 @@ export default function NewmanSvg({ option, size = 200 }: { option: NewmanOption
     );
   };
   return (
-    <svg viewBox={`${-half} ${-half} ${2 * half} ${2 * half}`} width="100%" style={{ maxWidth: size, display: 'block', margin: '0 auto' }}
+    <svg className="drawing-svg" viewBox={`${-half} ${-half} ${2 * half} ${2 * half}`} width="100%" style={{ maxWidth: size, display: 'block', margin: '0 auto' }}
       role="img" aria-label={`Newman projection, ${option.dihedralOffset === 60 ? 'staggered' : 'eclipsed'}: front ${option.front.join(', ')}; back ${option.back.join(', ')}`}>
       {/* back carbon bonds first (behind the circle) */}
       {back.map((deg, j) => {
