@@ -336,6 +336,7 @@ details.disclosure[open] > summary::before { transform: rotate(90deg); }
 
 /* option cards */
 .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.opt-grid-wide { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 .opt {
   display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-height: 80px; padding: 8px 10px 10px;
   border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); color: var(--ink);
@@ -353,20 +354,21 @@ details.disclosure[open] > summary::before { transform: rotate(90deg); }
   background: var(--paper); border: 1px solid var(--line); font-family: var(--font-mono); font-weight: 500; font-size: 13px; color: var(--ink-2);
 }
 .opt[aria-checked='true'] .opt-letter { background: var(--n); border-color: var(--n); color: #fff; }
-.opt-text { display: block; padding: 2px 4px; text-align: left; line-height: 1.4; }
+.opt-text { display: block; padding: 2px 4px; text-align: left; line-height: 1.4; overflow-wrap: anywhere; }
 .opt-pre { white-space: pre-wrap; font-size: var(--fs-xs); }
 .opt:disabled .molecule-view, .opt-static .molecule-view { opacity: 1; }
 
 /* reactions / molecules */
 .rxn { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0 14px; }
 .rxn-vertical { flex-direction: column; gap: 0; }
-.rxn-mol { flex: 1 1 160px; min-width: 140px; max-width: 340px; }
+.rxn-mol { flex: 1 1 160px; min-width: 140px; max-width: 420px; }
 .rxn-vertical .rxn-mol { width: 100%; }
 .rxn-arrow { font-size: 26px; color: var(--ink-2); }
 .rxn-reagents { margin: 2px 0 6px; text-align: center; font-size: var(--fs-sm); font-weight: 500; color: var(--ink); }
 .rxn-reagents span { color: var(--muted); margin-right: 4px; }
 .mol-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.mol-cell { flex: 1 1 200px; min-width: 0; max-width: 400px; }
+.mol-cell { flex: 1 1 300px; min-width: 0; max-width: 400px; margin: 0; }
+.mol-caption { margin: 0 0 6px; text-align: center; }
 .mol-loading { padding: 20px 0; text-align: center; }
 .molecule-view { position: relative; width: 100%; margin: 0 auto; }
 .molecule-svg, .overlay-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -570,6 +572,7 @@ table.nmr td, table.nmr th { padding: 6px 14px 6px 6px; }
 .key-steps .molecule-view { margin: 4px 0; }
 @media (max-width: 640px) {
   .opt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .opt-grid-wide { grid-template-columns: minmax(0, 1fr); }
   .opt { padding: 6px 6px 8px; }
   .tile-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
   .tile { padding: 14px 2px; }

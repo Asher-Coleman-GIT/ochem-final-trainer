@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useDraft } from './useDraft';
 import type { Option } from '../../engine/types';
-import { seededShuffle } from '../../engine/shuffle';
-import SmilesView from './SmilesView';
+import { displayOrder } from '../option-order';
+import SmilesView, { optionGridClass, optionPlus, optionRowMax } from './SmilesView';
 import { optionIndexFromKey, useShortcuts } from '../../ui/shortcuts';
 
 /** Single-choice picker for pick_faster / pick_product / pick_reagents. Options show smiles and/or text. */
@@ -12,7 +12,7 @@ export default function PickOptions({
   const [sel, setSel] = useState<string | null>(null);
   useDraft(sel !== null, () => onDraft?.(sel!), [sel]);
   // Deterministic shuffle so the key is not positionally predictable. Letters shown are display positions.
-  const shown = useMemo(() => seededShuffle(options, seed), [options, seed]);
+  const shown = useMemo(() => displayOrder(options, seed), [options, seed]);
   useShortcuts(shortcuts && !locked, (k) => {
     const i = optionIndexFromKey(k, shown.length);
     if (i !== null) { setSel(shown[i].id); return true; }
@@ -39,7 +39,7 @@ export function OptionGrid({
   onPick: (id: string) => void; render?: (o: { id: string }) => React.ReactNode;
 }) {
   return (
-    <div role="radiogroup" aria-label="Options" className="opt-grid">
+    <div role="radiogroup" aria-label="Options" className={optionGridClass(options)}>
       {options.map((o, i) => {
         const key = correctId === o.id;
         const wrong = correctId !== undefined && sel === o.id && !key;
@@ -52,7 +52,7 @@ export function OptionGrid({
               {wrong && <span className="badge badge-bad">your pick</span>}
             </span>
             {render ? render(o) : (<>
-              {o.smiles && <SmilesView smiles={o.smiles} width={220} height={150} />}
+              {o.smiles && <SmilesView smiles={o.smiles} width={220} height={150} rowMax={optionRowMax(options.length)} plus={optionPlus(o, options)} />}
               {o.text && <span className="opt-text">{o.text}</span>}
             </>)}
           </button>

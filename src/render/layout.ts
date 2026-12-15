@@ -1,9 +1,10 @@
 /**
  * Clash relief for RDKit 2-D depictions (pure geometry, no RDKit).
  *
- * RDKit packs disconnected fragments (substrate, reagent, H–A, B:) about one bond length apart and can
- * place a substituent label on top of another (CBD: the isopropenyl CH3 on the phenol OH). Two moves:
- *  1. fragments are pushed apart (pure translation) until every inter-fragment pair is >= FRAG_GAP bond lengths;
+ * RDKit packs disconnected fragments (substrate, reagent, H–A, B:) about one bond length apart, in no
+ * particular direction, and can place a substituent label on top of another (CBD: the isopropenyl CH3 on
+ * the phenol OH). Two moves:
+ *  1. fragments are laid out in a row in SMILES order (pure translation), FRAG_GAP bond lengths apart;
  *  2. inside a fragment, the smaller side of an acyclic bond u–v is rotated about u (or reflected across
  *     the u–v axis) when that increases the closest non-bonded distance, until it is >= CLASH_GAP.
  * Callers must check that stereo perceived from the new coordinates is unchanged (renderMol does).
@@ -12,6 +13,11 @@ export interface P { x: number; y: number }
 
 export const FRAG_GAP = 1.5;
 export const CLASH_GAP = 1.0;
+/**
+ * Widest fragment row, in bond lengths (labels included), before arrangeFragments wraps to a second row.
+ * At 1280 px a molecule canvas is shown 775–860 px wide, so 20 (+1.6 margin) keeps bonds >= ~36 px.
+ */
+export const ROW_MAX_W = 20;
 
 function meanBond(pos: P[], bonds: [number, number][]): number {
   if (!bonds.length) return 1.5;
@@ -57,50 +63,67 @@ export function closestNonBonded(pos: P[], bonds: [number, number][]): { intra: 
   return { intra, inter };
 }
 
-/** Push fragments apart by translation only. Returns new positions. */
-export function separateFragments(pos0: P[], bonds: [number, number][]): P[] {
+/**
+ * Lay disconnected fragments out in a row, left → right in SMILES order (a fragment's rank is its lowest
+ * atom index, which follows the SMILES string), each moved by a pure translation, bounding boxes
+ * vertically centred on one baseline and FRAG_GAP bond lengths apart.
+ *
+ * Wrap rule: when the row is wider than ROW_MAX_W bond lengths, the fragments are split, still in order, into the fewest rows that each fit
+ * (a fragment wider than the limit gets its own row), choosing the split with the narrowest widest row.
+ * Rows read top → bottom, are centred horizontally and FRAG_GAP bond lengths apart. `gapBonds` sets the
+ * gap (wider leaves room for a '+'); `pad[i]` is atom i's label half-width in bond lengths ("CH3", "HO⁻"),
+ * so boxes, and therefore gaps and row widths, are measured from the drawn labels. Coordinates are
+ * RDKit's (y up), so "below" is smaller y.
+ */
+export function arrangeFragments(pos0: P[], bonds: [number, number][], maxRowW = ROW_MAX_W, gapBonds = FRAG_GAP, pad?: number[]): P[] {
   const pos = pos0.map((p) => ({ ...p }));
   const n = pos.length;
-  const L = meanBond(pos, bonds);
   const adj: number[][] = Array.from({ length: n }, () => []);
   for (const [a, b] of bonds) { adj[a].push(b); adj[b].push(a); }
   const comp = components(n, adj);
   const nc = Math.max(-1, ...comp) + 1;
   if (nc < 2) return pos;
+  const L = meanBond(pos, bonds);
+  // components() numbers components in order of their lowest atom index: that is SMILES order.
   const members = Array.from({ length: nc }, (_, c) => comp.map((x, i) => (x === c ? i : -1)).filter((i) => i >= 0));
-  // Largest fragment stays put; others move away from it (and from each other).
-  const order = members.map((m, c) => c).sort((a, b) => members[b].length - members[a].length);
-  const centroid = (c: number) => {
-    const m = members[c];
-    return { x: m.reduce((s, i) => s + pos[i].x, 0) / m.length, y: m.reduce((s, i) => s + pos[i].y, 0) / m.length };
-  };
-  for (let pass = 0; pass < 60; pass++) {
-    let moved = false;
-    for (let oi = 1; oi < order.length; oi++) {
-      const c = order[oi];
-      for (let oj = 0; oj < oi; oj++) {
-        const d0 = order[oj];
-        let min = Infinity;
-        let pi = -1;
-        let pj = -1;
-        for (const i of members[c]) for (const j of members[d0]) {
-          const d = Math.hypot(pos[i].x - pos[j].x, pos[i].y - pos[j].y);
-          if (d < min) { min = d; pi = i; pj = j; }
-        }
-        if (min >= FRAG_GAP * L - 1e-6) continue;
-        const a = centroid(d0);
-        const b = centroid(c);
-        let vx = b.x - a.x;
-        let vy = b.y - a.y;
-        let vl = Math.hypot(vx, vy);
-        if (vl < 1e-6) { vx = pos[pi].x - pos[pj].x; vy = pos[pi].y - pos[pj].y; vl = Math.hypot(vx, vy); }
-        if (vl < 1e-6) { vx = 0; vy = -1; vl = 1; }
-        const step = Math.max(0.25 * L, FRAG_GAP * L - min);
-        for (const i of members[c]) { pos[i].x += (vx / vl) * step; pos[i].y += (vy / vl) * step; }
-        moved = true;
-      }
+  const boxes = members.map((m) => {
+    const xs = m.flatMap((i) => [pos[i].x - (pad?.[i] ?? 0) * L, pos[i].x + (pad?.[i] ?? 0) * L]);
+    const ys = m.map((i) => pos[i].y);
+    return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  });
+  const gap = gapBonds * L;
+  const w = boxes.map((b) => b.x1 - b.x0);
+  const rowW = (i: number, j: number) => w.slice(i, j).reduce((s, x) => s + x, 0) + gap * (j - i - 1);
+  const limit = Math.max(maxRowW * L, ...w);
+  // best[i] = fewest rows, then narrowest widest row, for fragments i..nc-1
+  const best: { rows: number; widest: number; next: number }[] = new Array(nc + 1);
+  best[nc] = { rows: 0, widest: 0, next: nc };
+  for (let i = nc - 1; i >= 0; i--) {
+    let pick: { rows: number; widest: number; next: number } | null = null;
+    for (let j = i + 1; j <= nc; j++) {
+      const rw = rowW(i, j);
+      if (rw > limit + 1e-9 && j > i + 1) break;
+      const cand = { rows: best[j].rows + 1, widest: Math.max(rw, best[j].widest), next: j };
+      if (!pick || cand.rows < pick.rows || (cand.rows === pick.rows && cand.widest < pick.widest - 1e-9)) pick = cand;
     }
-    if (!moved) break;
+    best[i] = pick!;
+  }
+  const rows: number[][] = [];
+  for (let i = 0; i < nc; i = best[i].next) rows.push(Array.from({ length: best[i].next - i }, (_, k) => i + k));
+  const widest = Math.max(...rows.map((r) => rowW(r[0], r[r.length - 1] + 1)));
+  let top = 0;
+  for (const r of rows) {
+    const h = Math.max(...r.map((c) => boxes[c].y1 - boxes[c].y0));
+    const mid = top - h / 2;
+    let x = (widest - rowW(r[0], r[r.length - 1] + 1)) / 2;
+    for (const c of r) {
+      const b = boxes[c];
+      const dx = x - b.x0;
+      const dy = mid - (b.y0 + b.y1) / 2;
+      for (const i of members[c]) { pos[i].x += dx; pos[i].y += dy; }
+      x += w[c] + gap;
+    }
+    top -= h + gap;
   }
   return pos;
 }

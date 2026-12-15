@@ -67,7 +67,7 @@ export default function QuestionView({ problem, onGraded, showFeedback, onDraft,
     case 'pick_product':
       body = (
         <PickOptions key={problem.id} shortcuts={keys} onDraft={pickDraft} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })}
-          header={<div className="rxn rxn-vertical"><div className="rxn-mol"><SmilesView smiles={problem.reactant} width={300} height={170} /></div><p className="rxn-reagents"><span aria-hidden="true">↓</span> {problem.reagents}</p></div>} />
+          header={<div className="rxn rxn-vertical"><div className="rxn-mol"><SmilesView smiles={problem.reactant} width={300} height={170} plus /></div><p className="rxn-reagents"><span aria-hidden="true">↓</span> {problem.reagents}</p></div>} />
       );
       break;
     case 'pick_reagents':

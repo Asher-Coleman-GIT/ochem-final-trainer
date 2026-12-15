@@ -1,12 +1,13 @@
 import type { ChairPos, MechanismProblem, Option, Problem, Step } from '../engine/types';
-import SmilesView, { ReactionView } from './questions/SmilesView';
+import SmilesView, { ReactionView, optionGridClass, optionPlus, optionRowMax } from './questions/SmilesView';
 import ArrowLayer from '../render/ArrowLayer';
 import type { RenderedMol } from '../render/molsvg';
 import ClickAtom from './questions/ClickAtom';
 import Chair from './questions/Chair';
 import Newman from './questions/Newman';
 import Spectro from './questions/Spectro';
-import { seededShuffle } from '../engine/shuffle';
+import { structureCaption } from './questions/Classify';
+import { displayOrder } from './option-order';
 
 const noop = () => {};
 
@@ -50,15 +51,15 @@ function MechanismKey({ p }: { p: MechanismProblem }) {
 /** Options in the same seeded order and letters the student saw; `chosen` marks the student's pick (Exam results). */
 function Options({ options, correct, seed, chosen }: { options: Option[]; correct: string; seed: string; chosen?: string }) {
   return (
-    <div className="opt-grid">
-      {seededShuffle(options, seed).map((o, i) => (
+    <div className={optionGridClass(options)}>
+      {displayOrder(options, seed).map((o, i) => (
         <div key={o.id} data-option={o.id} className={`opt opt-static${o.id === correct ? ' opt-key' : ''}${o.id === chosen && o.id !== correct ? ' opt-wrong' : ''}`}>
           <span className="opt-head">
             <span className="opt-letter">{String.fromCharCode(65 + i)}</span>
             {o.id === correct ? <span className="badge badge-ok">✓ key</span> : <span className="caption">distractor</span>}
             {o.id === chosen && <span className={`badge ${o.id === correct ? 'badge-ok' : 'badge-bad'}`}>your pick</span>}
           </span>
-          {o.smiles && <SmilesView smiles={o.smiles} width={220} height={150} />}
+          {o.smiles && <SmilesView smiles={o.smiles} width={220} height={150} rowMax={optionRowMax(options.length)} plus={optionPlus(o, options)} />}
           {o.text && <span className="opt-text">{o.text}</span>}
         </div>
       ))}
@@ -81,7 +82,7 @@ function KeyBody({ p, chosen }: { p: Problem; chosen?: string }) {
     case 'pick_faster': return <Options options={p.options} correct={p.correct} seed={p.id} chosen={chosen} />;
     case 'pick_product':
       return (<div>
-        <SmilesView smiles={p.reactant} width={300} height={170} />
+        <SmilesView smiles={p.reactant} width={300} height={170} plus />
         <p className="rxn-reagents">↓ {p.reagents}</p>
         <Options options={p.options} correct={p.correct} seed={p.id} chosen={chosen} />
       </div>);
@@ -109,7 +110,10 @@ function KeyBody({ p, chosen }: { p: Problem; chosen?: string }) {
       </div>);
     case 'classify':
       return (<div>
-        {p.smiles && <div className="mol-row">{p.smiles.map((s, i) => <div key={i} className="mol-cell"><SmilesView smiles={s} width={300} height={200} /></div>)}</div>}
+        {p.smiles && <div className="mol-row">{p.smiles.map((s, i, all) => (
+          <figure key={i} className="mol-cell"><SmilesView smiles={s} width={300} height={200} />
+            {structureCaption(i, all.length) && <figcaption className="caption mol-caption">{structureCaption(i, all.length)}</figcaption>}</figure>
+        ))}</div>}
         <table className="simple"><tbody>{p.items.map((it) => (
           <tr key={it.id}><td>{it.label}</td><td><strong className="tone-strong">{it.correct}</strong> <span className="muted">of {it.choices.join(' / ')}</span></td></tr>
         ))}</tbody></table>

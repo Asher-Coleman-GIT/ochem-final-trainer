@@ -122,3 +122,90 @@ describe('renderMol layout (I6: crowded mechanisms on phones)', () => {
     expect(small.height).toBe(260);
   });
 });
+
+describe('renderMol fragment row (SMILES order, left → right)', () => {
+  const xs = (r: ReturnType<typeof renderMol>, maps: number[]) => r.atoms.filter((a) => maps.includes(a.map)).map((a) => a.x);
+  const ys = (r: ReturnType<typeof renderMol>, maps: number[]) => r.atoms.filter((a) => maps.includes(a.map)).map((a) => a.y);
+  it('CH3Li + H2O: the fragment written first is drawn on the left, both on one baseline', async () => {
+    const rd = await getRDKit();
+    for (const smi of ['[CH3:1][Li:2].[OH2:3]', '[OH2:3].[CH3:1][Li:2]']) {
+      const r = renderMol(rd, smi, { width: 300, height: 170, lonePairs: false });
+      const first = smi.startsWith('[OH2') ? [3] : [1, 2];
+      const second = smi.startsWith('[OH2') ? [1, 2] : [3];
+      expect(Math.max(...xs(r, first))).toBeLessThan(Math.min(...xs(r, second)));
+      const cy = (m: number[]) => (Math.max(...ys(r, m)) + Math.min(...ys(r, m))) / 2;
+      expect(Math.abs(cy(first) - cy(second))).toBeLessThan(1);
+    }
+  });
+  it('three bases in a series keep their order and stereo is kept for a drawn racemate', async () => {
+    const rd = await getRDKit();
+    const r = renderMol(rd, '[cH:1]1[cH:2][cH:3][n:4][cH:5][cH:6]1.[CH2:7]1[CH2:8][CH2:9][NH:10][CH2:11][CH2:12]1.[cH:13]1[cH:14][cH:15][c:16]([NH2:19])[cH:17][cH:18]1', { width: 360, height: 260, lonePairs: false });
+    const a = xs(r, [1, 2, 3, 4, 5, 6]);
+    const b = xs(r, [7, 8, 9, 10, 11, 12]);
+    const c = xs(r, [13, 14, 15, 16, 17, 18, 19]);
+    expect(Math.max(...a)).toBeLessThan(Math.min(...b));
+    expect(Math.max(...b)).toBeLessThan(Math.min(...c));
+    const rac = renderMol(rd, '[CH3:1][C@@H:2]1[CH2:3][CH2:4][CH2:5][CH2:6][C@H:7]1[OH:8].[CH3:11][C@H:12]1[CH2:13][CH2:14][CH2:15][CH2:16][C@@H:17]1[OH:18]', { width: 220, height: 150, lonePairs: false });
+    expect(rac.stereoKept).toBe(true);
+  });
+  it('mechanism step: substrate, B: and H–A in order; atom tap targets on a 390 px phone stay >= 36 CSS px', async () => {
+    const rd = await getRDKit();
+    const r = renderMol(rd, '[CH3:1][CH2:2][CH2:3][OH:4].[*-:900].[H:901][Br:902]', { width: 360, height: 260, lonePairs: true, autoSize: true });
+    const sub = xs(r, [1, 2, 3, 4]);
+    expect(Math.max(...sub)).toBeLessThan(Math.min(...xs(r, [900])));
+    expect(Math.max(...xs(r, [900]))).toBeLessThan(Math.min(...xs(r, [901, 902])));
+    // a 390 px phone shows the canvas ~360 px wide: scale = drawing px per CSS px; radius rule max(18*scale, nn/2)
+    const scale = r.width / 360;
+    for (const a of r.atoms) expect(hitTest(r.atoms, a.x + 17.5 * Math.max(1, scale), a.y, 18 * Math.max(1, scale))).toBe(a.map);
+  });
+  it('wraps a long row of reagents into two rows rather than shrinking bonds below ~30 px', async () => {
+    const rd = await getRDKit();
+    const big = 'CCCCCCC(=O)OCC.CCCCCCC(=O)OCC.CCCCCCC(=O)OCC';
+    const { ensureMapped } = await import('../modes/questions/SmilesView');
+    const r = renderMol(rd, ensureMapped(rd, big), { width: 360, height: 260, lonePairs: false, autoSize: true });
+    const L = r.bonds.reduce((s, b) => {
+      const p = r.atoms.find((a) => a.map === b.a)!;
+      const q = r.atoms.find((a) => a.map === b.b)!;
+      return s + Math.hypot(p.x - q.x, p.y - q.y);
+    }, 0) / r.bonds.length;
+    expect(L).toBeGreaterThanOrEqual(30);
+  });
+});
+
+describe('renderMol maxRowWidth (narrow option cards)', () => {
+  it('stacks a racemic pair (first enantiomer on top) when the row limit is 7 bond lengths, and keeps stereo', async () => {
+    const rd = await getRDKit();
+    const { ensureMapped } = await import('../modes/questions/SmilesView');
+    const smi = ensureMapped(rd, 'CC[C@@H](Br)[C@@H](C)Br.CC[C@H](Br)[C@H](C)Br');
+    const r = renderMol(rd, smi, { width: 220, height: 150, lonePairs: false, autoSize: true, maxRowWidth: 7 });
+    expect(r.stereoKept).toBe(true);
+    const first = r.atoms.filter((a) => a.map <= 7);
+    const second = r.atoms.filter((a) => a.map > 7);
+    expect(Math.max(...first.map((a) => a.y))).toBeLessThan(Math.min(...second.map((a) => a.y)));
+    const wide = renderMol(rd, smi, { width: 220, height: 150, lonePairs: false, autoSize: true });
+    expect(Math.max(...wide.atoms.filter((a) => a.map <= 7).map((a) => a.x))).toBeLessThan(Math.min(...wide.atoms.filter((a) => a.map > 7).map((a) => a.x)));
+  });
+});
+
+describe('renderMol plus signs', () => {
+  it("draws one '+' between each pair of neighbouring reactants, in the gap, only when asked", async () => {
+    const rd = await getRDKit();
+    const smi = '[OH:1][c:2]1[cH:3][cH:4][cH:5][cH:6][cH:7]1.[CH3:8][C:9](=[O:10])[O-:11]';
+    const r = renderMol(rd, smi, { width: 300, height: 170, lonePairs: false, plus: true });
+    const signs = [...r.svg.matchAll(/<text class='plus' x='([\d.]+)'/g)].map((m) => Number(m[1]));
+    expect(signs).toHaveLength(1);
+    const xs = (maps: number[]) => r.atoms.filter((a) => maps.includes(a.map)).map((a) => a.x);
+    expect(signs[0]).toBeGreaterThan(Math.max(...xs([1, 2, 3, 4, 5, 6, 7])));
+    expect(signs[0]).toBeLessThan(Math.min(...xs([8, 9, 10, 11])));
+    expect(renderMol(rd, smi, { width: 300, height: 170, lonePairs: false }).svg).not.toContain("class='plus'");
+  });
+});
+
+describe('ensureMapped', () => {
+  it('keeps fragment order (no canonical reordering)', async () => {
+    const rd = await getRDKit();
+    const { ensureMapped } = await import('../modes/questions/SmilesView');
+    expect(ensureMapped(rd, 'C[Li].O')).toMatch(/^\[CH3:\d+\]\[Li:\d+\]\.\[OH2:\d+\]$/);
+    expect(ensureMapped(rd, 'Oc1ccccc1.CC(=O)[O-]').indexOf('[O-')).toBeGreaterThan(ensureMapped(rd, 'Oc1ccccc1.CC(=O)[O-]').indexOf('c'));
+  });
+});

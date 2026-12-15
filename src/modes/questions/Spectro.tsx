@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useDraft } from './useDraft';
 import type { SpectroProblem } from '../../engine/types';
 import { seededShuffle } from '../../engine/shuffle';
-import SmilesView from './SmilesView';
+import SmilesView, { optionRowMax } from './SmilesView';
 import { OptionGrid } from './PickOptions';
 
 /**
@@ -54,7 +54,7 @@ export default function Spectro({
         render={(o) => {
           const c = shown.find((x) => x.id === o.id)!;
           return (<>
-            {c.smiles && <SmilesView smiles={c.smiles} width={220} height={150} />}
+            {c.smiles && <SmilesView smiles={c.smiles} width={220} height={150} rowMax={optionRowMax(problem.candidates.length)} />}
             {c.text && <span className="opt-text opt-pre">{c.text}</span>}
           </>);
         }} />

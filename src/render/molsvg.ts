@@ -1,6 +1,6 @@
 import type { RDKitModule } from '../engine/rdkit';
 import { parseMapped, lonePairCount, type MolGraph } from '../engine/molgraph';
-import { closestNonBonded, relieveClashes, separateFragments, CLASH_GAP, FRAG_GAP, type P } from './layout';
+import { arrangeFragments, closestNonBonded, relieveClashes, CLASH_GAP, FRAG_GAP, ROW_MAX_W, type P } from './layout';
 
 export interface RenderedAtom {
   map: number;
@@ -28,6 +28,30 @@ export interface RenderOpts {
    * targets scale with it (pickTarget's `scale`).
    */
   autoSize?: boolean;
+  /** Draw '+' between neighbouring fragments of a row (reactants of one side of a reaction). */
+  plus?: boolean;
+  /** Wrap the fragment row beyond this many bond lengths (default ROW_MAX_W); narrow option cards use less. */
+  maxRowWidth?: number;
+}
+/** Gap between fragments' drawn labels, in bond lengths (LABEL_GAP), and with a '+' between them (PLUS_GAP). */
+const LABEL_GAP = 1.2;
+const PLUS_GAP = 1.8;
+
+/**
+ * Approximate half-width (bond lengths) of each atom's drawn label, in molblock atom order: none for a
+ * skeletal carbon, ~0.3 per letter, more for an H count ("CH3", "HO") and a charge sign.
+ */
+function labelPads(maps: number[], graph: MolGraph): number[] {
+  const deg = new Map<number, number>();
+  for (const k of graph.bonds.keys()) for (const m of k.split('-').map(Number)) deg.set(m, (deg.get(m) ?? 0) + 1);
+  return maps.map((m) => {
+    const a = graph.atoms.get(m);
+    if (!a) return 0;
+    const d = deg.get(m) ?? 0;
+    if (a.symbol === 'C' && d >= 2 && a.charge === 0) return 0;
+    const letters = a.symbol === '*' ? 1 : a.symbol.length;
+    return 0.3 * letters + (a.implicitH > 0 ? (a.implicitH > 1 ? 0.65 : 0.45) : 0) + (a.charge !== 0 ? 0.25 : 0);
+  });
 }
 const MIN_AUTO_BOND = 34;
 const MAX_AUTO_W = 620;
@@ -84,13 +108,13 @@ const isoSmiles = (rd: RDKitModule, mb: string): string | null => {
 type Laid = { mb: string[]; stereoKept: boolean; size: { w: number; h: number; L: number }; score: number };
 
 /**
- * Relieve RDKit's depiction clashes (fragments packed ~1 bond apart, substituent labels on top of each
- * other; see layout.ts). A relieved layout is used only if the stereo perceived from the moved
- * coordinates (wedges are re-read with them) is unchanged; otherwise fragment separation alone
+ * Lay fragments out in a row in SMILES order and relieve RDKit's depiction clashes (substituent labels
+ * on top of each other; see layout.ts). A relieved layout is used only if the stereo perceived from the moved
+ * coordinates (wedges are re-read with them) is unchanged; otherwise the fragment row alone
  * (a translation, stereo-safe), else RDKit's layout. `alt` (lazily computed CoordGen layout) is tried
  * when RDKit's layout still has a bad contact (bridged rings) and used only if clearly better.
  */
-function relayout(rd: RDKitModule, mb: string[], alt: () => string[] | null): Laid {
+function relayout(rd: RDKitModule, mb: string[], alt: () => string[] | null, gap = FRAG_GAP, rowMax = ROW_MAX_W, pad?: number[]): Laid {
   const ref = isoSmiles(rd, mb.join('\n'));
   const best = (m: string[]): Laid | null => {
     const { pos, bonds } = molblockGeometry(m);
@@ -101,8 +125,8 @@ function relayout(rd: RDKitModule, mb: string[], alt: () => string[] | null): La
       return { w: (Math.max(...xs) - Math.min(...xs)) / L, h: (Math.max(...ys) - Math.min(...ys)) / L, L };
     };
     const score = (p: P[]) => { const c = closestNonBonded(p, bonds); return Math.min(c.intra, c.inter * (CLASH_GAP / FRAG_GAP)); };
-    const sep = separateFragments(pos, bonds);
-    const full = separateFragments(relieveClashes(sep, bonds), bonds);
+    const sep = arrangeFragments(pos, bonds, rowMax, gap, pad);
+    const full = arrangeFragments(relieveClashes(sep, bonds), bonds, rowMax, gap, pad);
     for (const cand of [full, sep]) {
       const out = withCoords(m, cand);
       if (ref !== null && isoSmiles(rd, out.join('\n')) === ref) return { mb: out, stereoKept: true, size: size(cand), score: score(cand) };
@@ -203,7 +227,7 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
   }
   const maps = molblockMaps(mb);
   const cg = coordgen;
-  const laid = relayout(rd, stripMaps(mb).split('\n'), () => (cg && molblockMaps(cg).join() === maps.join() ? stripMaps(cg).split('\n') : null));
+  const laid = relayout(rd, stripMaps(mb).split('\n'), () => (cg && molblockMaps(cg).join() === maps.join() ? stripMaps(cg).split('\n') : null), opts.plus ? PLUS_GAP : LABEL_GAP, opts.maxRowWidth ?? ROW_MAX_W, labelPads(maps, graph));
   let width = opts.width;
   let height = opts.height;
   if (opts.autoSize) {
@@ -211,7 +235,10 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
     const needW = MIN_AUTO_BOND * (laid.size.w + 1.6);
     width = Math.round(Math.min(MAX_AUTO_W, Math.max(opts.width, needW)));
     const bond = Math.min(bondPx, width / (laid.size.w + 1.6));
-    height = Math.round(Math.min(width * 1.3, Math.max(opts.height, bond * (laid.size.h + 1.6))));
+    const fit = bond * (laid.size.h + 1.6);
+    // A canvas widened for a row of fragments is cut to the row's height (>= 120 px), not padded to opts.height.
+    const minH = width > opts.width ? Math.min(opts.height, Math.max(120, fit)) : opts.height;
+    height = Math.round(Math.min(width * 1.3, Math.max(minH, fit)));
   }
   const drawMol = rd.get_mol(laid.mb.join('\n'), JSON.stringify({ removeHs: false }));
   if (!drawMol || !drawMol.is_valid()) {
@@ -282,7 +309,51 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
     atoms.push({ map: m, x: p.x, y: p.y, symbol, lonePairs: lp, charge: g.charge, lpPos });
   }
   if (dots) svg = svg.replace(/<\/svg>\s*$/, `<g class='lone-pairs'>${dots}</g></svg>`);
+  if (opts.plus) {
+    const plus = plusSigns(maps, pos, bondList, graph, drawnBond);
+    if (plus) svg = svg.replace(/<\/svg>\s*$/, `<g class='plus-signs'>${plus}</g></svg>`);
+  }
   return { svg, atoms, bonds: bondList, graph, width, height, stereoKept: laid.stereoKept };
+}
+
+/**
+ * '+' between neighbouring fragments of the same row, centred in the gap between their drawn extents
+ * (atom labels approximated: a heteroatom/CH3 label reaches ~0.35 bond lengths, an H count ~0.5 more).
+ * Fragments are taken in atom order (= SMILES order = left → right, see arrangeFragments).
+ */
+function plusSigns(maps: number[], pos: Map<number, { x: number; y: number }>, bonds: RenderedBond[], graph: MolGraph, L: number): string {
+  const parent = new Map(maps.map((m) => [m, m]));
+  const find = (m: number): number => (parent.get(m) === m ? m : find(parent.get(m)!));
+  for (const b of bonds) parent.set(find(b.a), find(b.b));
+  const deg = new Map<number, number>();
+  for (const b of bonds) { deg.set(b.a, (deg.get(b.a) ?? 0) + 1); deg.set(b.b, (deg.get(b.b) ?? 0) + 1); }
+  const frags: { x0: number; x1: number; y0: number; y1: number }[] = [];
+  const index = new Map<number, number>();
+  for (const m of maps) {
+    const root = find(m);
+    if (!index.has(root)) { index.set(root, frags.length); frags.push({ x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity }); }
+    const f = frags[index.get(root)!];
+    const p = pos.get(m)!;
+    const g = graph.atoms.get(m)!;
+    const labelled = g.symbol !== 'C' || (deg.get(m) ?? 0) <= 1;
+    const half = labelled ? 0.35 * L : 0;
+    const h = labelled && g.implicitH > 0 ? 0.5 * L : 0;
+    f.x0 = Math.min(f.x0, p.x - half - h);
+    f.x1 = Math.max(f.x1, p.x + half + h);
+    f.y0 = Math.min(f.y0, p.y);
+    f.y1 = Math.max(f.y1, p.y);
+  }
+  const size = Math.max(14, 0.55 * L);
+  let out = '';
+  for (let i = 1; i < frags.length; i++) {
+    const a = frags[i - 1];
+    const b = frags[i];
+    if (b.x0 <= a.x1 || b.y0 > a.y1 + 1 || a.y0 > b.y1 + 1) continue; // next row
+    const cx = (a.x1 + b.x0) / 2;
+    const cy = ((a.y0 + a.y1) / 2 + (b.y0 + b.y1) / 2) / 2;
+    out += `<text class='plus' x='${cx.toFixed(1)}' y='${cy.toFixed(1)}' text-anchor='middle' dominant-baseline='central' font-size='${size.toFixed(0)}' font-family='sans-serif' fill='#1B2230'>+</text>`;
+  }
+  return out;
 }
 
 /**
