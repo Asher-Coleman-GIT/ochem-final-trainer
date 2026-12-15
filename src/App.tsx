@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { loadAllProblems } from './engine/content';
-import { loadState, recordAttempt, saveState, type AppState, type Flag } from './modes/store';
+import { dueForReview, isEligible, loadState, recordAttempt, saveState, type AppState, type Flag } from './modes/store';
+import { RailSlot, useDesktop } from './ui/layout';
 import Practice from './modes/Practice';
 import Exam from './modes/Exam';
 import Review from './modes/Review';
@@ -60,20 +61,39 @@ export default function App() {
     }),
   }), [state, update]);
 
+  const desktop = useDesktop();
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const byId = useMemo(() => new Map(problems.map((p) => [p.id, p])), [problems]);
+  const counts: Partial<Record<Tab, number>> = {
+    review: dueForReview(state, Date.now()).filter((id) => { const p = byId.get(id); return p && isEligible(p, state.flags); }).length,
+    audit: problems.filter((p) => (p.source === 'generated' || p.needs_review) && !state.flags[p.id]).length,
+  };
+
   return (
-    <div className="app">
-      <header className="topbar">
-        <h1>OChem Final Trainer <span className="muted" style={{ fontWeight: 400, fontSize: 13 }}>CHEM 2311</span></h1>
-        <nav className="tabs">
+    <div className="shell">
+      <aside className="rail" aria-label="App navigation">
+        <a className="brand" href="#/practice">
+          <span className="brand-mark" aria-hidden="true">C</span>
+          <span><span className="brand-title">OChem Final</span><span className="brand-sub">CHEM 2311 · Klein 5e</span></span>
+        </a>
+        <nav className="nav" aria-label="Modes">
           {TABS.map((t) => (
-            <a key={t.id} href={`#/${t.id}`} aria-current={tab === t.id ? 'page' : undefined}>{t.label}</a>
+            <a key={t.id} className="nav-item" href={`#/${t.id}`} aria-current={tab === t.id ? 'page' : undefined}>
+              <span>{t.label}</span>
+              {counts[t.id] ? <span className="nav-count" aria-label={`${counts[t.id]} ${t.id === 'review' ? 'due' : 'pending'}`}>{counts[t.id]}</span> : null}
+            </a>
           ))}
         </nav>
-      </header>
-      {visited.has('practice') && <div data-mode="practice" hidden={tab !== 'practice'}><Practice problems={problems} store={store} /></div>}
-      {visited.has('exam') && <div data-mode="exam" hidden={tab !== 'exam'}><Exam problems={problems} store={store} /></div>}
-      {tab === 'review' && <div data-mode="review"><Review problems={problems} store={store} /></div>}
-      {tab === 'audit' && <div data-mode="audit"><Audit problems={problems} store={store} /></div>}
+        {desktop && <div className="rail-slot" ref={setSlot} />}
+      </aside>
+      <RailSlot.Provider value={desktop ? slot : null}>
+        <main className="main">
+          {visited.has('practice') && <div data-mode="practice" hidden={tab !== 'practice'}><Practice problems={problems} store={store} active={tab === 'practice'} /></div>}
+          {visited.has('exam') && <div data-mode="exam" hidden={tab !== 'exam'}><Exam problems={problems} store={store} /></div>}
+          {tab === 'review' && <div data-mode="review"><Review problems={problems} store={store} /></div>}
+          {tab === 'audit' && <div data-mode="audit"><Audit problems={problems} store={store} /></div>}
+        </main>
+      </RailSlot.Provider>
     </div>
   );
 }

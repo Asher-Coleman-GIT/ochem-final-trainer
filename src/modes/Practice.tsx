@@ -1,14 +1,20 @@
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import type { Problem } from '../engine/types';
 import type { Store } from '../App';
 import QuestionView from './QuestionView';
 import ProblemMeta, { TYPE_LABELS, examLabel } from './ProblemMeta';
 import { firstAttemptRecorder } from './store';
+import { RailPortal, useDesktop } from '../ui/layout';
+import TopicTiles from '../ui/TopicTiles';
+import ShortcutHelp from '../ui/ShortcutHelp';
+import { coverage, topicLabel, topicStats } from '../ui/topics';
+import { useShortcuts } from '../ui/shortcuts';
+import { IconKeyboard, IconNext, IconPrev, IconShuffle } from '../ui/icons';
 
 const EXAMS: Problem['exam'][] = [1, 2, 3, 'final'];
 
 /** Practice: filter by exam / topic / type, immediate feedback, every answer recorded for Review. */
-export default function Practice({ problems, store }: { problems: Problem[]; store: Store }) {
+export default function Practice({ problems, store, active = true }: { problems: Problem[]; store: Store; active?: boolean }) {
   const [exam, setExam] = useState('all');
   const [topic, setTopic] = useState('all');
   const [type, setType] = useState('all');
@@ -17,70 +23,143 @@ export default function Practice({ problems, store }: { problems: Problem[]; sto
   const [graded, setGraded] = useState(false);
   // A "view" changes on every navigation / filter change, not on Try again.
   const [view, setView] = useState(0);
+  const [help, setHelp] = useState(false);
   const shouldRecord = useRef(firstAttemptRecorder()).current;
+  const desktop = useDesktop();
 
-  const topics = useMemo(() => [...new Set(problems.flatMap((p) => p.topic))].sort(), [problems]);
+  const topics = useMemo(() => [...new Set(problems.flatMap((p) => p.topic))].sort((a, b) => topicLabel(a).localeCompare(topicLabel(b))), [problems]);
   const types = useMemo(() => [...new Set(problems.map((p) => p.type))].sort(), [problems]);
   const list = useMemo(() => problems.filter((p) =>
     (exam === 'all' || String(p.exam) === exam) &&
     (topic === 'all' || p.topic.includes(topic)) &&
     (type === 'all' || p.type === type)), [problems, exam, topic, type]);
+  const stats = useMemo(() => topicStats(store.state, problems), [store.state, problems]);
+  const cov = useMemo(() => coverage(store.state, problems), [store.state, problems]);
 
-  const go = (i: number) => { setIdx(((i % list.length) + list.length) % list.length); setAttempt((a) => a + 1); setView((v) => v + 1); setGraded(false); };
-  const onFilter = (set: (v: string) => void) => (e: React.ChangeEvent<HTMLSelectElement>) => { set(e.target.value); setIdx(0); setView((v) => v + 1); setGraded(false); };
+  const go = (i: number) => { if (!list.length) return; setIdx(((i % list.length) + list.length) % list.length); setAttempt((a) => a + 1); setView((v) => v + 1); setGraded(false); };
+  const random = () => go(Math.floor(Math.random() * list.length));
+  const setFilter = (set: (v: string) => void, v: string) => { set(v); setIdx(0); setView((x) => x + 1); setGraded(false); };
+  const onFilter = (set: (v: string) => void) => (e: React.ChangeEvent<HTMLSelectElement>) => setFilter(set, e.target.value);
+  const pickTopic = (t: string) => setFilter(setTopic, topic === t ? 'all' : t);
+  const closeHelp = useCallback(() => setHelp(false), []);
 
-  const p = list[Math.min(idx, list.length - 1)];
+  useShortcuts(active, (k) => {
+    if (k === 'arrowleft') { go(idx - 1); return true; }
+    if (k === 'arrowright') { go(idx + 1); return true; }
+    if (k === 'r') { random(); return true; }
+    if (k === '?') { setHelp((h) => !h); return true; }
+    return false;
+  });
+
+  const i = Math.min(idx, list.length - 1);
+  const p = list[i];
+
+  const examSelect = (
+    <label className="field">Exam
+      <select className="select" value={exam} onChange={onFilter(setExam)} aria-label="Exam filter">
+        <option value="all">All exams</option>
+        {EXAMS.map((e) => <option key={e} value={String(e)}>{examLabel(e)}</option>)}
+      </select>
+    </label>
+  );
+  const typeSelect = (
+    <label className="field">Question type
+      <select className="select" value={type} onChange={onFilter(setType)} aria-label="Type filter">
+        <option value="all">All types</option>
+        {types.map((t) => <option key={t} value={t}>{TYPE_LABELS[t]}</option>)}
+      </select>
+    </label>
+  );
+  const topicSelect = (label: string) => (
+    <label className="field">{label}
+      <select className="select" value={topic} onChange={onFilter(setTopic)} aria-label="Topic filter">
+        <option value="all">All topics</option>
+        {topics.map((t) => <option key={t} value={t}>{topicLabel(t)}</option>)}
+      </select>
+    </label>
+  );
+  const meter = (
+    <div className="meter-wrap" data-testid="coverage">
+      <div className="meter-label"><span>Covered <span className="num">{cov.covered} / {cov.total}</span></span>
+        <span className="num">{cov.covered ? `${Math.round(cov.firstTry * 100)}% first-try` : '—'}</span></div>
+      <div className="meter" role="progressbar" aria-label="Problems covered" aria-valuemin={0} aria-valuemax={cov.total} aria-valuenow={cov.covered}>
+        <div className="meter-fill" style={{ width: `${cov.total ? (100 * cov.covered) / cov.total : 0}%` }} />
+      </div>
+    </div>
+  );
+  const examsShown = exam === 'all' ? undefined : [(exam === 'final' ? 'final' : Number(exam)) as Problem['exam']];
+
+  const crumbs = ['Practice', type === 'all' ? 'All types' : TYPE_LABELS[type as Problem['type']], exam === 'all' ? 'All exams' : examLabel(examsShown![0])];
+  if (topic !== 'all') crumbs.push(topicLabel(topic));
+  const filtered = exam !== 'all' || type !== 'all' || topic !== 'all';
+
   return (
     <div>
-      <div className="filters">
-        <label>Exam
-          <select value={exam} onChange={onFilter(setExam)} aria-label="Exam filter">
-            <option value="all">All exams</option>
-            {EXAMS.map((e) => <option key={e} value={String(e)}>{examLabel(e)}</option>)}
-          </select>
-        </label>
-        <label>Topic
-          <select value={topic} onChange={onFilter(setTopic)} aria-label="Topic filter">
-            <option value="all">All topics</option>
-            {topics.map((t) => <option key={t} value={t}>{t}</option>)}
-          </select>
-        </label>
-        <label>Type
-          <select value={type} onChange={onFilter(setType)} aria-label="Type filter">
-            <option value="all">All types</option>
-            {types.map((t) => <option key={t} value={t}>{TYPE_LABELS[t]}</option>)}
-          </select>
-        </label>
-      </div>
+      <RailPortal active={active && desktop}>
+        <div className="rail-filters">
+          <div className="row row-between"><span className="eyebrow">Filters</span>
+            {filtered && <button className="btn btn-ghost btn-xs" onClick={() => { setExam('all'); setType('all'); setFilter(setTopic, 'all'); }}>Clear</button>}</div>
+          {examSelect}
+          {typeSelect}
+        </div>
+        {meter}
+        <TopicTiles compact stats={stats} selected={topic} onPick={pickTopic} exams={examsShown} />
+        {topicSelect('All topics')}
+      </RailPortal>
+
+      {!desktop && (
+        <details className="disclosure filters-disclosure card card-tight">
+          <summary>Filters{filtered ? <span className="badge badge-type">{crumbs.slice(1).filter((c) => !c.startsWith('All')).join(' · ')}</span> : null}</summary>
+          <div className="filters-grid">
+            {examSelect}
+            {typeSelect}
+            {topicSelect('Topic')}
+          </div>
+          {meter}
+        </details>
+      )}
+
+      <header className="ph">
+        <nav className="crumbs" aria-label="Active filters">
+          {crumbs.map((c, k) => <span key={k} className={k === 0 ? 'crumb-root' : undefined}>{c}</span>)}
+        </nav>
+        <div className="ph-controls">
+          <span className="counter num" aria-live="polite">{p ? `${i + 1} / ${list.length}` : `0 / 0`}</span>
+          <button className="btn btn-icon" onClick={() => go(idx - 1)} disabled={!p} aria-label="Previous problem" title="Previous problem (←)"><IconPrev /></button>
+          <button className="btn btn-icon" onClick={() => go(idx + 1)} disabled={!p} aria-label="Next problem" title="Next problem (→)"><IconNext /></button>
+          <button className="btn btn-icon" onClick={random} disabled={!p} aria-label="Random problem" title="Random problem (R)"><IconShuffle /></button>
+          <span className="popover-anchor kbd-hint">
+            <button className="btn btn-icon btn-ghost" data-shortcut-toggle aria-expanded={help} onClick={() => setHelp((h) => !h)} aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><IconKeyboard /></button>
+            <ShortcutHelp open={help} onClose={closeHelp} />
+          </span>
+        </div>
+      </header>
+
       {!p ? (
-        <p className="muted">No problems match these filters.</p>
+        <div className="card empty">
+          <p className="h-sec">No problems match these filters.</p>
+          <p className="muted">Try another exam or question type, or clear the topic.</p>
+          <button className="btn btn-primary" onClick={() => { setExam('all'); setType('all'); setFilter(setTopic, 'all'); }}>Clear filters</button>
+        </div>
       ) : (
-        <>
-          <div className="row" style={{ justifyContent: 'space-between' }}>
-            <span className="muted">Problem {Math.min(idx, list.length - 1) + 1} of {list.length}</span>
-            <div className="row">
-              <button className="btn" onClick={() => go(idx - 1)} aria-label="Previous problem">‹ Prev</button>
-              <button className="btn" onClick={() => go(Math.floor(Math.random() * list.length))}>Random</button>
-              <button className="btn" onClick={() => go(idx + 1)} aria-label="Next problem">Next ›</button>
+        <article className="card problem-card">
+          <ProblemMeta problem={p} flag={store.state.flags[p.id]} />
+          <QuestionView
+            key={`${p.id}#${attempt}`}
+            problem={p}
+            showFeedback
+            shortcuts={active}
+            onGraded={(r) => { if (shouldRecord(`${p.id}@${view}`)) store.record(p.id, r.score); setGraded(true); }}
+          />
+          {graded && (
+            <div className="after-row">
+              <button className="btn" title="Retries are for practice; only your first attempt is recorded for Review." onClick={() => { setAttempt((a) => a + 1); setGraded(false); }}>Try again</button>
+              <span className="caption">Only the first attempt counts toward Review.</span>
+              <span className="spacer" />
+              <button className="btn btn-primary" onClick={() => go(idx + 1)}>Next problem <span aria-hidden="true">›</span></button>
             </div>
-          </div>
-          <div className="card">
-            <ProblemMeta problem={p} flag={store.state.flags[p.id]} />
-            <QuestionView
-              key={`${p.id}#${attempt}`}
-              problem={p}
-              showFeedback
-              onGraded={(r) => { if (shouldRecord(`${p.id}@${view}`)) store.record(p.id, r.score); setGraded(true); }}
-            />
-            {graded && (
-              <div className="row">
-                <button className="btn" title="Retries are for practice; only your first attempt is recorded for Review." onClick={() => { setAttempt((a) => a + 1); setGraded(false); }}>Try again</button>
-                <span className="muted" style={{ fontSize: 13 }}>Only the first attempt counts toward Review.</span>
-                <button className="btn btn-primary" onClick={() => go(idx + 1)}>Next problem ›</button>
-              </div>
-            )}
-          </div>
-        </>
+          )}
+        </article>
       )}
     </div>
   );
