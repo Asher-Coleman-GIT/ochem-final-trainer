@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, hitArrow, flipPivot, type AtomPos } from './interaction';
+import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, arrowGeometries, hitArrow, flipPivot, HEAD, type AtomPos, type ArrowGeom } from './interaction';
 import type { MolGraph } from '../engine/molgraph';
 import { arrowKey } from '../engine/grade-mechanism';
 import type { Arrow } from '../engine/types';
@@ -102,10 +102,95 @@ describe('arrowGeometry / hitArrow', () => {
   it('draws a curve and is tappable along its middle only', () => {
     const g = arrowGeometry({ from: { kind: 'lone_pair', atom: 1 }, to: { kind: 'new_bond', atoms: [1, 3] } }, atoms);
     expect(g.d.startsWith('M ')).toBe(true);
-    expect(g.end.x).toBeCloseTo(70);
     const mid = { x: 0.25 * g.start.x + 0.5 * g.ctrl.x + 0.25 * g.end.x, y: 0.25 * g.start.y + 0.5 * g.ctrl.y + 0.25 * g.end.y };
     expect(hitArrow([g], mid.x, mid.y)).toBe(0);
     expect(hitArrow([g], g.start.x, g.start.y)).toBeNull();
+  });
+});
+
+// Geometry rules (display only): heads stop a fixed distance before their target, whatever the arrow's length.
+describe('arrowGeometries', () => {
+  const L = 50;
+  const A = (map: number, x: number, y: number, lonePairs = 0): AtomPos => ({ map, x, y, lonePairs });
+  const tipOf = (g: { end: { x: number; y: number }; ctrl: { x: number; y: number } }) => {
+    const n = Math.hypot(g.end.x - g.ctrl.x, g.end.y - g.ctrl.y);
+    return { x: g.end.x + ((g.end.x - g.ctrl.x) / n) * HEAD.tip, y: g.end.y + ((g.end.y - g.ctrl.y) / n) * HEAD.tip };
+  };
+  const pts = (g: ArrowGeom) => Array.from({ length: 41 }, (_, i) => {
+    const t = i / 40;
+    return { x: (1 - t) ** 2 * g.start.x + 2 * (1 - t) * t * g.ctrl.x + t * t * g.end.x, y: (1 - t) ** 2 * g.start.y + 2 * (1 - t) * t * g.ctrl.y + t * t * g.end.y };
+  });
+  // nucleophile O(1) at the left of a wide row, electrophile C(3) bonded to Br(4) six bond lengths away
+  const far = [A(1, 40, 130, 3), A(2, 40 + L, 130), A(3, 40 + 6 * L, 130), A(4, 40 + 7 * L, 130, 3)];
+  const farBonds = [{ a: 1, b: 2, x: 40 + L / 2, y: 130 }, { a: 3, b: 4, x: 40 + 6.5 * L, y: 130 }];
+  const canvas = { atoms: far, bonds: farBonds, width: 460, height: 260 };
+  const sn2: Arrow = { from: { kind: 'lone_pair', atom: 1 }, to: { kind: 'new_bond', atoms: [1, 3] } };
+
+  it('new_bond: the head stops a fixed short distance before a far electrophile (not a fraction of the length)', () => {
+    const [g] = arrowGeometries([sn2], canvas);
+    const tip = tipOf(g!);
+    const d = Math.hypot(tip.x - far[2].x, tip.y - far[2].y);
+    expect(d).toBeGreaterThan(0.1 * L);
+    expect(d).toBeLessThan(0.45 * L);
+  });
+  it('the arrowhead points into its target (end tangent aims at the atom)', () => {
+    const [g] = arrowGeometries([sn2], canvas);
+    const t = { x: g!.end.x - g!.ctrl.x, y: g!.end.y - g!.ctrl.y };
+    const v = { x: far[2].x - g!.end.x, y: far[2].y - g!.end.y };
+    const cos = (t.x * v.x + t.y * v.y) / Math.hypot(t.x, t.y) / Math.hypot(v.x, v.y);
+    expect(cos).toBeGreaterThan(0.99);
+  });
+  it('bend is capped in bond lengths, not proportional to the arrow length', () => {
+    const [g] = arrowGeometries([sn2], canvas);
+    const bulge = Math.max(...pts(g!).map((p) => Math.abs(p.y - 130)));
+    expect(bulge).toBeLessThan(1.5 * L);
+  });
+  it('stays inside the canvas: an arrow along the top edge bends down, not out', () => {
+    const top = { atoms: far.map((a) => ({ ...a, y: 20 })), bonds: farBonds.map((b) => ({ ...b, y: 20 })), width: 460, height: 260 };
+    const top2 = { ...top, atoms: top.atoms, bonds: top.bonds };
+    for (const c of [top2, { ...top2, atoms: top2.atoms.map((a) => ({ ...a, y: 240 })), bonds: top2.bonds.map((b) => ({ ...b, y: 240 })) }]) {
+      const [g] = arrowGeometries([sn2], c);
+      for (const p of pts(g!)) {
+        expect(p.y).toBeGreaterThanOrEqual(1);
+        expect(p.y).toBeLessThanOrEqual(259);
+      }
+    }
+  });
+  it('bends away from an unrelated atom label lying beside the straight path', () => {
+    const blocker = A(9, 40 + 3 * L, 130 - 0.5 * L, 3);
+    const c = { ...canvas, atoms: [...far, blocker] };
+    const g = arrowGeometries([sn2], c)[0]!;
+    const near = Math.min(...pts(g).map((p) => Math.hypot(p.x - blocker.x, p.y - blocker.y)));
+    expect(near).toBeGreaterThan(0.45 * L);
+  });
+  it('atom sink (heterolysis): the head lands nearest the leaving atom', () => {
+    const lg: Arrow = { from: { kind: 'bond', atoms: [3, 4] }, to: { kind: 'atom', atom: 4 } };
+    const g = arrowGeometries([sn2, lg], canvas)[1]!;
+    const tip = tipOf(g);
+    const ds = far.map((a) => Math.hypot(a.x - tip.x, a.y - tip.y));
+    expect(ds.indexOf(Math.min(...ds))).toBe(3);
+  });
+  it('two arrows of one step do not cross', () => {
+    const lg: Arrow = { from: { kind: 'bond', atoms: [3, 4] }, to: { kind: 'atom', atom: 4 } };
+    const [g1, g2] = arrowGeometries([sn2, lg], canvas);
+    const p = pts(g1!), q = pts(g2!);
+    const cross = (a: { x: number; y: number }, b: { x: number; y: number }, c: { x: number; y: number }, d: { x: number; y: number }) => {
+      const o = (p1: typeof a, p2: typeof a, p3: typeof a) => (p2.x - p1.x) * (p3.y - p1.y) - (p2.y - p1.y) * (p3.x - p1.x);
+      return o(c, d, a) * o(c, d, b) < 0 && o(a, b, c) * o(a, b, d) < 0;
+    };
+    let n = 0;
+    for (let i = 0; i < 40; i++) for (let j = 0; j < 40; j++) if (cross(p[i], p[i + 1], q[j], q[j + 1])) n++;
+    expect(n).toBe(0);
+  });
+  it('hitArrow uses the same joint geometry the layer draws', () => {
+    const geoms = arrowGeometries([sn2], canvas).map((g) => g!);
+    const m = pts(geoms[0])[20];
+    expect(hitArrow(geoms, m.x, m.y)).toBe(0);
+  });
+  it('an arrow to an atom that is not drawn gives null (the layer skips it)', () => {
+    const bad: Arrow = { from: { kind: 'lone_pair', atom: 1 }, to: { kind: 'new_bond', atoms: [1, 77] } };
+    expect(arrowGeometries([bad, sn2], canvas)[0]).toBeNull();
+    expect(arrowGeometries([bad, sn2], canvas)[1]).not.toBeNull();
   });
 });
 
