@@ -1,4 +1,5 @@
 import { scoreMechanism } from '../engine/grade-mechanism';
+import type { Step } from '../engine/types';
 
 /**
  * Whether MechanismPlayer should report completion now. Completion is reported at most once per
@@ -21,4 +22,17 @@ export function partialMechanismScore(
   const done = results.slice(0, totalSteps);
   const pad = Array.from({ length: totalSteps - done.length }, () => ({ correct: false, hintsUsed: 0, revealed: false }));
   return scoreMechanism([...done, ...pad]);
+}
+
+/** A branch taken in a mechanism: `branch` of main-path step `at`. */
+export interface MechPath { at: number; branch: number }
+
+/**
+ * The steps the player walks: the main path, or — once a branch was matched at step `at` — the main
+ * path up to and including `at`, then that branch's steps. Same length either way.
+ */
+export function pathSteps(steps: Step[], path: MechPath | null): Step[] {
+  const b = path ? steps[path.at]?.branches?.[path.branch] : undefined;
+  if (!path || !b) return steps;
+  return [...steps.slice(0, path.at + 1), ...b.steps];
 }

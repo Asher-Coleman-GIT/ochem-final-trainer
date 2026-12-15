@@ -4,7 +4,7 @@ import { getRDKit, type RDKitModule } from '../engine/rdkit';
 import { gradeStep, nextHint, scoreMechanism, arrowKey } from '../engine/grade-mechanism';
 import { renderMol, type RenderedMol } from '../render/molsvg';
 import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, hitArrow, flipPivot } from '../render/interaction';
-import { shouldReportDone, partialMechanismScore } from './player-state';
+import { shouldReportDone, partialMechanismScore, pathSteps, type MechPath } from './player-state';
 import { useDraft } from './questions/useDraft';
 import MoleculeView from '../render/MoleculeView';
 import ArrowLayer, { type ArrowTone } from '../render/ArrowLayer';
@@ -41,6 +41,8 @@ export default function MechanismPlayer({
   const [status, setStatus] = useState<Status>('drawing');
   const [hints, setHints] = useState(0);
   const [results, setResults] = useState<StepResult[]>([]);
+  // Branch the student took (an accepted alternative path); null = main path.
+  const [path, setPath] = useState<MechPath | null>(null);
   // Which problem the step state above belongs to, and which problem onDone was last reported for.
   const [runFor, setRunFor] = useState(problem.id);
   const sentFor = useRef<string | null>(null);
@@ -54,12 +56,13 @@ export default function MechanismPlayer({
   const fresh = runFor === problem.id;
   if (!fresh) {
     setRunFor(problem.id);
-    setIdx(0); setDrawn([]); setSelected(null); setFeedback([]); setStatus('drawing'); setHints(0); setResults([]);
+    setIdx(0); setDrawn([]); setSelected(null); setFeedback([]); setStatus('drawing'); setHints(0); setResults([]); setPath(null);
   }
 
-  const lastIdx = problem.steps.length - 1;
+  const steps = useMemo(() => pathSteps(problem.steps, fresh ? path : null), [problem.steps, path, fresh]);
+  const lastIdx = steps.length - 1;
   const finished = fresh && idx >= lastIdx;
-  const step = problem.steps[Math.min(fresh ? idx : 0, lastIdx)];
+  const step = steps[Math.min(fresh ? idx : 0, lastIdx)];
 
   const mol = useMemo<RenderedMol | string | null>(() => {
     if (!rd) return null;
@@ -119,12 +122,17 @@ export default function MechanismPlayer({
 
   const check = () => {
     // The next step's species lets the grader accept symmetry-equivalent / mirror-image depictions.
-    const g = gradeStep(userArrows, step, mol.graph, rd ? { rd, next: problem.steps[idx + 1].smiles } : undefined);
+    const g = gradeStep(userArrows, step, mol.graph, rd ? { rd, next: steps[idx + 1].smiles } : undefined);
+    // An accepted alternative path: continue on that branch's intermediates (same number of steps).
+    if (g.correct && g.branch !== undefined && !path) setPath({ at: idx, branch: g.branch });
     if (!immediateFeedback) {
       advance({ correct: g.correct, hintsUsed: 0, revealed: false });
       return;
     }
-    if (g.correct) { setStatus('correct'); setFeedback(['Correct!']); }
+    if (g.correct) {
+      setStatus('correct');
+      setFeedback(g.branch !== undefined && !path ? ['Correct!', 'This is an accepted alternative path — the mechanism continues from your intermediate.'] : ['Correct!']);
+    }
     else setFeedback(g.feedback);
   };
 

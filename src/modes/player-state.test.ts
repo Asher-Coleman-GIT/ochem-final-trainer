@@ -30,3 +30,23 @@ describe('partialMechanismScore', () => {
     expect(partialMechanismScore([{ correct: true, hintsUsed: 1, revealed: false }], 1)).toBeCloseTo(0.75);
   });
 });
+
+import { pathSteps } from './player-state';
+import type { Step } from '../engine/types';
+describe('pathSteps (mechanism branches)', () => {
+  const s = (smiles: string, extra: Partial<Step> = {}): Step => ({ smiles, arrows: [], ...extra });
+  const branchSteps = [s('B2'), s('B3')];
+  const main: Step[] = [s('M0'), s('M1', { branches: [{ arrows: [], steps: branchSteps }] }), s('M2'), s('M3')];
+  it('is the main path when no branch was taken', () => {
+    expect(pathSteps(main, null)).toBe(main);
+  });
+  it('switches to the branch after the branching step, keeping the same length', () => {
+    const p = pathSteps(main, { at: 1, branch: 0 });
+    expect(p.map((x) => x.smiles)).toEqual(['M0', 'M1', 'B2', 'B3']);
+    expect(p.length).toBe(main.length);
+  });
+  it('falls back to the main path for a path that does not exist', () => {
+    expect(pathSteps(main, { at: 0, branch: 0 })).toBe(main);
+    expect(pathSteps(main, { at: 1, branch: 3 })).toBe(main);
+  });
+});
