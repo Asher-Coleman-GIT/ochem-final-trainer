@@ -1,6 +1,7 @@
-import type { ChairPos, MechanismProblem, Option, Problem } from '../engine/types';
+import type { ChairPos, MechanismProblem, Option, Problem, Step } from '../engine/types';
 import SmilesView, { ReactionView } from './questions/SmilesView';
 import ArrowLayer from '../render/ArrowLayer';
+import type { RenderedMol } from '../render/molsvg';
 import ClickAtom from './questions/ClickAtom';
 import Chair from './questions/Chair';
 import Newman from './questions/Newman';
@@ -10,21 +11,39 @@ import { seededShuffle } from '../engine/shuffle';
 const noop = () => {};
 const keyBox = { border: '2px solid #16a34a', background: '#f0fdf4' } as const;
 
+const keyArrows = (arrows: Step['arrows']) => (mol: RenderedMol) =>
+  <ArrowLayer mol={mol} arrows={arrows.map((arrow) => ({ arrow, tone: 'key' as const }))} selected={null} />;
+
 /** Every step of a mechanism key: structure (with lone pairs) and the key's arrows, read-only. */
 function MechanismKey({ p }: { p: MechanismProblem }) {
   const last = p.steps.length - 1;
+  const branches = p.steps.flatMap((s, n) => (s.branches ?? []).map((b, k) => ({ n, k, b, from: s })));
   return (
     <ol style={{ paddingLeft: 20, margin: 0 }}>
       {p.steps.map((s, i) => (
         <li key={i} style={{ margin: '8px 0' }} data-step={i}>
           <div className="muted">{i < last ? `Step ${i + 1}${s.label ? ` · ${s.label}` : ''}` : 'Final species'}
-            {s.alternates?.length ? ` · ${s.alternates.length} alternate depiction(s) accepted` : ''}</div>
-          <SmilesView smiles={s.smiles} width={360} height={260} lonePairs
-            overlay={(mol) => <ArrowLayer mol={mol} arrows={s.arrows.map((arrow) => ({ arrow, tone: 'key' as const }))} selected={null} />} />
+            {s.alternates?.length ? ` · ${s.alternates.length} alternate depiction(s) accepted` : ''}
+            {s.branches?.length ? ` · ${s.branches.length} alternative path(s) accepted` : ''}</div>
+          <SmilesView smiles={s.smiles} width={360} height={260} lonePairs overlay={keyArrows(s.arrows)} />
           {s.hint && <div className="muted" style={{ fontSize: 13 }}>Hint: {s.hint}</div>}
         </li>
       ))}
       <li style={{ listStyle: 'none', marginTop: 4 }}><span className="muted">Stated product SMILES:</span> <code style={{ wordBreak: 'break-all' }}>{p.product}</code></li>
+      {branches.map(({ n, k, b, from }) => {
+        const chain: Step[] = [{ ...from, arrows: b.arrows }, ...b.steps];
+        return (
+          <li key={`b${n}-${k}`} style={{ listStyle: 'none', marginTop: 12, borderLeft: '3px solid #93c5fd', paddingLeft: 8 }} data-branch={`${n}-${k}`}>
+            <div><strong>Alternative path {k + 1} from step {n + 1}</strong></div>
+            {chain.map((s, j) => (
+              <div key={j} style={{ margin: '6px 0' }}>
+                <div className="muted">{j < chain.length - 1 ? `Step ${n + j + 1}${s.label ? ` · ${s.label}` : ''}` : 'Final species'}</div>
+                <SmilesView smiles={s.smiles} width={300} height={200} lonePairs overlay={keyArrows(s.arrows)} />
+              </div>
+            ))}
+          </li>
+        );
+      })}
     </ol>
   );
 }
