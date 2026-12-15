@@ -167,6 +167,13 @@ export default function Practice({ problems, store, active = true }: { problems:
             onWork={setWork}
             onGraded={(r) => { if (shouldRecord(`${p.id}@${view}`)) store.record(p.id, r.score); setGraded(true); }}
           />
+          {!graded && (
+            <div className="after-row skip-row">
+              <span className="caption">Skipping doesn't count against you or add it to Review.</span>
+              <span className="spacer" />
+              <button className="btn" onClick={() => go(idx + 1)} title="Skip to the next problem (→)">Skip <span aria-hidden="true">›</span></button>
+            </div>
+          )}
           {graded && (
             <div className="after-row">
               <button className="btn" title="Retries are for practice; only your first attempt is recorded for Review." onClick={() => { setAttempt((a) => a + 1); setGraded(false); }}>Try again</button>
