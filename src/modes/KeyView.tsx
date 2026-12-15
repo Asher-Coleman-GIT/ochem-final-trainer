@@ -69,7 +69,7 @@ function Options({ options, correct, seed, chosen }: { options: Option[]; correc
 const placements = (m: Partial<Record<ChairPos, string>>) =>
   Object.entries(m).filter(([, v]) => v).map(([k, v]) => `C${k.slice(0, 1)}-${k.slice(1)}: ${v}`).join(', ') || '(none)';
 
-/** Read-only rendering of a problem's answer key (Audit; Exam results pass the student's `chosen` option). */
+/** Read-only rendering of a problem's answer key (Exam results pass the student's `chosen` option). */
 export default function KeyView({ problem, chosen }: { problem: Problem; chosen?: string }) {
   // Read-only: the reused question widgets' Submit rows and tap instructions are hidden by .key-view CSS.
   return <div className="key-view"><KeyBody p={problem} chosen={chosen} /></div>;

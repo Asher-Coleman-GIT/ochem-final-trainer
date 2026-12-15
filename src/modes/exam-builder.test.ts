@@ -34,14 +34,14 @@ const mechPts = (ps: Problem[]) => ps.filter((p) => p.type === 'mechanism').redu
 describe('buildExam', () => {
   it('small pool: returns all 3 problems (30 pts) plus a notice, without throwing', () => {
     const pool = [mk('a', 'mechanism', 10), mk('b', 'pick_product', 10), mk('c', 'rank', 10)];
-    const ex = buildExam(pool, mulberry(1), {});
+    const ex = buildExam(pool, mulberry(1));
     expect(ex.problems.map((p) => p.id).sort()).toEqual(['a', 'b', 'c']);
     expect(ex.totalPoints).toBe(30);
     expect(ex.notice).toBeTruthy();
   });
 
   it('empty pool: empty exam with notice', () => {
-    const ex = buildExam([], mulberry(1), {});
+    const ex = buildExam([], mulberry(1));
     expect(ex.problems).toEqual([]);
     expect(ex.totalPoints).toBe(0);
     expect(ex.notice).toBeTruthy();
@@ -50,7 +50,7 @@ describe('buildExam', () => {
   it('rich pool: 100–150 pts, 5–8 groups, mechanism share in [0.25, 0.40], no notice (many seeds)', () => {
     const pool = richPool();
     for (let seed = 1; seed <= 25; seed++) {
-      const ex = buildExam(pool, mulberry(seed), {});
+      const ex = buildExam(pool, mulberry(seed));
       const total = ex.problems.reduce((s, p) => s + p.points, 0);
       expect(ex.totalPoints).toBe(total);
       expect(total).toBeGreaterThanOrEqual(100);
@@ -67,7 +67,7 @@ describe('buildExam', () => {
 
   it('keeps every part of a chosen group together', () => {
     const pool = richPool();
-    const ex = buildExam(pool, mulberry(7), {});
+    const ex = buildExam(pool, mulberry(7));
     for (const g of groupsOf(ex.problems)) {
       const want = pool.filter((p) => (p.group ?? p.id) === g).map((p) => p.id).sort();
       const got = ex.problems.filter((p) => (p.group ?? p.id) === g).map((p) => p.id).sort();
@@ -75,29 +75,21 @@ describe('buildExam', () => {
     }
   });
 
-  it('never includes flagged ids or unapproved needs_review items; approved needs_review is eligible', () => {
+  it('never includes needs_review items', () => {
     const pool = richPool();
-    const flags: Record<string, 'approved' | 'flagged'> = {};
-    for (let i = 0; i < 10; i++) flags[`m${i}`] = 'flagged';
-    flags['g0a'] = 'flagged';
     pool.push(mk('nr1', 'mechanism', 10, { needs_review: true }));
     pool.push(mk('nr2', 'mechanism', 10, { needs_review: true }));
-    flags['nr2'] = 'approved';
-    let sawApproved = false;
     for (let seed = 1; seed <= 40; seed++) {
-      const ex = buildExam(pool, mulberry(seed), flags);
-      const ids = ex.problems.map((p) => p.id);
-      for (const id of Object.keys(flags).filter((k) => flags[k] === 'flagged')) expect(ids).not.toContain(id);
+      const ids = buildExam(pool, mulberry(seed)).problems.map((p) => p.id);
       expect(ids).not.toContain('nr1');
-      if (ids.includes('nr2')) sawApproved = true;
+      expect(ids).not.toContain('nr2');
     }
-    expect(sawApproved).toBe(true);
   });
 
   it('is deterministic for a given rng seed', () => {
     const pool = richPool();
-    const a = buildExam(pool, mulberry(3), {}).problems.map((p) => p.id);
-    const b = buildExam(pool, mulberry(3), {}).problems.map((p) => p.id);
+    const a = buildExam(pool, mulberry(3)).problems.map((p) => p.id);
+    const b = buildExam(pool, mulberry(3)).problems.map((p) => p.id);
     expect(a).toEqual(b);
   });
 });
@@ -110,7 +102,7 @@ describe('buildExam on the real content bank', () => {
     const bank = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
       .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Problem[]);
     for (let seed = 1; seed <= 10; seed++) {
-      const ex = buildExam(bank, mulberry(seed), {});
+      const ex = buildExam(bank, mulberry(seed));
       expect(ex.notice).toBeUndefined();
       expect(ex.problems.some((p) => p.needs_review)).toBe(false);
     }
@@ -127,7 +119,7 @@ describe('buildExam families (I2)', () => {
     }
     for (let i = 0; i < 10; i++) pool.push(mk(`x${i}`, 'pick_faster', 20));
     for (let seed = 1; seed <= 30; seed++) {
-      const ex = buildExam(pool, mulberry(seed), {});
+      const ex = buildExam(pool, mulberry(seed));
       const fams = ex.problems.map((p) => p.family).filter(Boolean);
       expect(new Set(fams).size).toBe(fams.length);
       expect(ex.notice).toBeUndefined();
@@ -141,7 +133,7 @@ describe('buildExam families (I2)', () => {
       .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Problem[]);
     expect(bank.some((p) => p.group?.startsWith('ALL_REACTIONS_ANSWERS'))).toBe(false);
     for (let seed = 1; seed <= 20; seed++) {
-      const fams = buildExam(bank, mulberry(seed), {}).problems.map((p) => p.family).filter(Boolean);
+      const fams = buildExam(bank, mulberry(seed)).problems.map((p) => p.family).filter(Boolean);
       expect(new Set(fams).size).toBe(fams.length);
     }
   });
@@ -166,7 +158,7 @@ describe('part order within a group (I3)', () => {
       mk('q9z', 'explain', 3, { group: 'Q9', source: 'whatever', part: 2 }),
       mk('q9y', 'explain', 3, { group: 'Q9', source: 'whatever', part: 1 }),
     ];
-    const ex = buildExam(pool, mulberry(1), {});
+    const ex = buildExam(pool, mulberry(1));
     const ids = ex.problems.map((p) => p.id);
     const sub = (g: string[]) => ids.filter((x) => g.includes(x));
     expect(sub(['q3a', 'q3b'])).toEqual(['q3a', 'q3b']);

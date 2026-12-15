@@ -117,11 +117,9 @@ describe('dueForReview / topicAccuracy', () => {
 
 describe('isEligible', () => {
   const p = (x: Partial<Problem>) => ({ id: 'x', ...x }) as Problem;
-  it('excludes flagged and unapproved needs_review; approval overrides needs_review', () => {
-    expect(isEligible(p({}), {})).toBe(true);
-    expect(isEligible(p({}), { x: 'flagged' })).toBe(false);
-    expect(isEligible(p({ needs_review: true }), {})).toBe(false);
-    expect(isEligible(p({ needs_review: true }), { x: 'approved' })).toBe(true);
+  it('excludes only problems still marked needs_review in content', () => {
+    expect(isEligible(p({}))).toBe(true);
+    expect(isEligible(p({ needs_review: true }))).toBe(false);
   });
 });
 

@@ -17,14 +17,14 @@ const when = (ms: number) => {
 };
 
 /**
- * Review: Leitner queue of due items (unverified / flagged excluded), per-topic accuracy as element tiles
+ * Review: Leitner queue of due items (unverified excluded), per-topic accuracy as element tiles
  * (click a tile to work through that topic's missed items), and the accuracy table under a disclosure.
  */
 export default function Review({ problems, store }: { problems: Problem[]; store: Store }) {
   const { state } = store;
   const byId = useMemo(() => new Map(problems.map((p) => [p.id, p])), [problems]);
   const [now, setNow] = useState(() => Date.now());
-  const due = dueForReview(state, now).filter((id) => { const p = byId.get(id); return p && isEligible(p, state.flags); });
+  const due = dueForReview(state, now).filter((id) => { const p = byId.get(id); return p && isEligible(p); });
   // Session: null = overview; 'due' = the Leitner queue; a topic tag = that topic's missed items.
   const [session, setSession] = useState<null | 'due' | { topic: string }>(null);
   // Topic sessions walk each missed item once (a skipped / still-missed item would otherwise come straight back).
@@ -54,7 +54,7 @@ export default function Review({ problems, store }: { problems: Problem[]; store
   const stop = () => { setSession(null); setCurrentId(null); setGraded(false); setNow(Date.now()); };
 
   const upcoming = Object.entries(state.review)
-    .filter(([id, r]) => r.due > now && byId.has(id) && isEligible(byId.get(id)!, state.flags))
+    .filter(([id, r]) => r.due > now && byId.has(id) && isEligible(byId.get(id)!))
     .sort((a, b) => a[1].due - b[1].due);
 
   const stats = useMemo(() => topicStats(state, problems), [state, problems]);
@@ -99,7 +99,7 @@ export default function Review({ problems, store }: { problems: Problem[]; store
             </div>
           ) : (
             <>
-              <ProblemMeta problem={current} flag={state.flags[current.id]} />
+              <ProblemMeta problem={current} />
               <QuestionView key={`${current.id}@${now}`} problem={current} showFeedback shortcuts onWork={setWork} onGraded={(r) => {
                 setCurrentId(current.id);
                 setGraded(true);

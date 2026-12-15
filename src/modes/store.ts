@@ -102,11 +102,13 @@ export function topicAccuracy(s: AppState, problems: Problem[]): Record<string, 
   return Object.fromEntries(Object.entries(acc).map(([t, e]) => [t, { n: e.n, mean: e.sum / e.n }]));
 }
 
-/** Exam/Review eligibility: not flagged, and not needs_review unless approved in Audit. */
-export function isEligible(p: Problem, flags: Record<string, Flag>): boolean {
-  const f = flags[p.id];
-  if (f === 'flagged') return false;
-  return !p.needs_review || f === 'approved';
+/**
+ * Exam/Review eligibility: every problem except one still marked needs_review in content.
+ * (The Audit tab and its approve/flag buttons were retired once every key was verified; any flags
+ * left in saved state are ignored.)
+ */
+export function isEligible(p: Problem): boolean {
+  return !p.needs_review;
 }
 
 /**

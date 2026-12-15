@@ -1,5 +1,5 @@
 import type { Problem } from '../engine/types';
-import { isEligible, type Flag } from './store';
+import { isEligible } from './store';
 
 export const EXAM_RULES = { minPts: 100, maxPts: 150, minGroups: 5, maxGroups: 8, minMech: 0.25, maxMech: 0.4 };
 
@@ -51,7 +51,7 @@ function penalty(sel: Group[]): number {
 
 /**
  * Picks 5–8 groups (problems sharing `group` = one multi-part question) totalling 100–150 points with
- * 25–40% of points from mechanisms. Excludes flagged items and unapproved needs_review items, never
+ * 25–40% of points from mechanisms. Excludes needs_review items, never
  * picks two groups that share a `family` (e.g. a reaction-sheet mechanism and its pick_product), and
  * lists each group's parts in printed order (comparePartOrder).
  * Randomised local search (restarts + add/remove/swap moves), deterministic for a given rng; if no
@@ -60,11 +60,10 @@ function penalty(sel: Group[]): number {
 export function buildExam(
   problems: Problem[],
   rng: () => number,
-  flags: Record<string, Flag>,
 ): { problems: Problem[]; totalPoints: number; notice?: string } {
   const map = new Map<string, Group>();
   problems.forEach((p, i) => {
-    if (!isEligible(p, flags)) return;
+    if (!isEligible(p)) return;
     const key = p.group ?? p.id;
     let g = map.get(key);
     if (!g) map.set(key, (g = { key, problems: [], pts: 0, mech: 0, order: i, families: [] }));
@@ -78,7 +77,7 @@ export function buildExam(
   // Two groups clash when they share a family (they would give each other's answer away).
   const clash = (a: Group, b: Group) => a !== b && a.families.some((f) => b.families.includes(f));
   const fits = (sel: Group[], g: Group) => !sel.some((s) => clash(s, g));
-  if (groups.length === 0) return { problems: [], totalPoints: 0, notice: 'No eligible problems (all flagged or awaiting review in Audit).' };
+  if (groups.length === 0) return { problems: [], totalPoints: 0, notice: 'No eligible problems.' };
 
   const pick = <T>(xs: T[]) => xs[Math.floor(rng() * xs.length) % xs.length];
   let best: Group[] = [];

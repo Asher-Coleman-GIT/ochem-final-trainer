@@ -135,7 +135,7 @@ export function tileAriaLabel(tag: string, st: TopicStat): string {
 
 /** Eligible problems in `topic` whose latest attempt scored below full credit, most recent miss first. */
 export function missedInTopic(s: AppState, problems: Problem[], topic: string): string[] {
-  const inTopic = new Map(problems.filter((p) => p.topic.includes(topic) && isEligible(p, s.flags)).map((p) => [p.id, p]));
+  const inTopic = new Map(problems.filter((p) => p.topic.includes(topic) && isEligible(p)).map((p) => [p.id, p]));
   const latest = new Map<string, { score: number; at: number }>();
   for (const a of s.attempts) {
     if (!inTopic.has(a.id)) continue;

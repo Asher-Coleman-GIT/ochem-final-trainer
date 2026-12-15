@@ -92,6 +92,7 @@ describe('missedInTopic', () => {
   it('lists eligible problems in the topic whose latest attempt was not fully correct, most recent miss first', () => {
     expect(missedInTopic(st, ps, 'sn1')).toEqual(['c', 'b']);
     expect(missedInTopic(st, ps, 'e2')).toEqual(['d']);
-    expect(missedInTopic({ ...st, flags: { d: 'flagged' } }, ps, 'e2')).toEqual([]);
+    // Leftover flags in saved state (from the retired Audit tab) no longer hide problems.
+    expect(missedInTopic({ ...st, flags: { d: 'flagged' } }, ps, 'e2')).toEqual(['d']);
   });
 });

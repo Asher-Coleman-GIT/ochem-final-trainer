@@ -20,11 +20,11 @@ export default function ArrowLayer({
   mol: RenderedMol;
   arrows: { arrow: Arrow; tone: ArrowTone }[];
   selected: ElectronSource | null;
-  /** Omit for a read-only (non-interactive) overlay, e.g. the Audit key view. */
+  /** Omit for a read-only (non-interactive) overlay, e.g. an answer-key view. */
   /** x, y in drawing (viewBox) px; scale = drawing px per on-screen CSS px. */
   onTap?: (x: number, y: number, scale: number) => void;
 }) {
-  // Marker ids must be unique per instance: several layers can share one page (Audit, Exam).
+  // Marker ids must be unique per instance: several layers can share one page (Exam results).
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const markerId = (t: ArrowTone) => `head-${t}-${uid}`;
   const handle = (e: PointerEvent<SVGSVGElement>) => {

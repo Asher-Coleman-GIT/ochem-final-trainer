@@ -339,37 +339,6 @@
     "explanation": "Right side favored. The 4-cyanophenoxide is stabilized by resonance: the negative charge delocalizes through the ring onto the nitrile N (O=C6H4=C=N⁻ form). A meta-CN cannot accept the charge by resonance. The more stable anion forms. (No pKa values were printed, so this is a two-choice side pick rather than a numeric Keq item.)"
   },
   {
-    "id": "pq1key-p3-q3c",
-    "exam": 1,
-    "topic": [
-      "acid-base",
-      "equilibrium",
-      "resonance",
-      "induction"
-    ],
-    "points": 4,
-    "source": "PracticeQuiz1Key p3 Q3c",
-    "group": "PracticeQuiz1Key Q3 equilibria",
-    "difficulty": 3,
-    "type": "pick_faster",
-    "needs_review": true,
-    "prompt": "For the equilibrium below, which side is favored? 2-methoxypyridine + 2-pentylpyridinium ⇌ 2-methoxypyridinium + 2-pentylpyridine.",
-    "options": [
-      {
-        "id": "left",
-        "smiles": "COc1ccccn1.CCCCCc1cccc[nH+]1",
-        "text": "Left side"
-      },
-      {
-        "id": "right",
-        "smiles": "COc1cccc[nH+]1.CCCCCc1ccccn1",
-        "text": "Right side"
-      }
-    ],
-    "correct": "right",
-    "explanation": "The key circles the RIGHT side, reasoning that 2-methoxypyridinium is \"stabilized ⊕ by resonance\" (an O lone pair donates into the ring, putting + on O). NEEDS REVIEW: measured pKa values disagree with this key. 2-Methoxypyridinium has pKa ≈ 3.3 and 2-alkylpyridinium ions have pKa ≈ 6 (inductive withdrawal by O near N outweighs resonance donation), which would favor the LEFT side. (No pKa values were printed, so this is a two-choice side pick rather than a numeric Keq item.)"
-  },
-  {
     "id": "pq1key-p3-q3d",
     "exam": 1,
     "topic": [

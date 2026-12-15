@@ -158,7 +158,7 @@ export default function Practice({ problems, store, active = true }: { problems:
         </div>
       ) : (
         <article className="card problem-card">
-          <ProblemMeta problem={p} flag={store.state.flags[p.id]} />
+          <ProblemMeta problem={p} />
           <QuestionView
             key={`${p.id}#${attempt}`}
             problem={p}

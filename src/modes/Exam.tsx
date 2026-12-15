@@ -47,7 +47,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
   const questions = useMemo(() => (exam ? questionsOf(exam.problems) : []), [exam]);
 
   const start = () => {
-    const built = buildExam(problems, Math.random, store.state.flags);
+    const built = buildExam(problems, Math.random);
     setExam(built);
     setChecked({}); setDrafts({}); setAnswers({}); setFinal({});
     submitted.current = false;
@@ -80,7 +80,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
   useEffect(() => { if (timeUp) submit(); });   // auto-submit when the timer runs out
 
   const R = EXAM_RULES;
-  const eligible = useMemo(() => problems.filter((p) => isEligible(p, store.state.flags)), [problems, store.state.flags]);
+  const eligible = useMemo(() => problems.filter((p) => isEligible(p)), [problems]);
 
   if (phase === 'setup' || !exam) {
     const presetOn = (m: number | null) => !custom && (m === null ? !minutes.trim() : Number(minutes) === m);
@@ -93,9 +93,8 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
             <div><dt>Questions</dt><dd className="num">{R.minGroups}–{R.maxGroups}</dd><span className="caption">multi-part</span></div>
             <div><dt>Points</dt><dd className="num">{R.minPts}–{R.maxPts}</dd><span className="caption">total</span></div>
             <div><dt>Mechanisms</dt><dd className="num">{Math.round(R.minMech * 100)}–{Math.round(R.maxMech * 100)}%</dd><span className="caption">of points</span></div>
-            <div><dt>Pool</dt><dd className="num">{eligible.length}</dd><span className="caption">eligible problems</span></div>
+            <div><dt>Pool</dt><dd className="num">{eligible.length}</dd><span className="caption">problems</span></div>
           </dl>
-          <p className="caption">Unverified and flagged problems are left out (approve them in Audit to include them).</p>
           <hr className="divider" />
           <div className="field-block">
             <span className="eyebrow" id="timer-label">Timer</span>

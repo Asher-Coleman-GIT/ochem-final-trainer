@@ -567,24 +567,7 @@ table.nmr td, table.nmr th { padding: 6px 14px 6px 6px; }
 .section-head .caption { margin: 2px 0 0; }
 .table-disclosure { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 8px; }
 
-/* ==========================================================================
-   Audit
-   ========================================================================== */
-.audit-filters { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; margin: 0 0 14px; }
-.audit-selects { display: flex; gap: 10px; }
-.audit-selects .field { min-width: 150px; }
-.pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 14px; }
-.audit-item { border-left: 4px solid var(--line-strong); }
-.audit-approved { border-left-color: var(--cl); }
-.audit-flagged { border-left-color: var(--o); }
-.audit-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-.audit-id { font-size: 12px; color: var(--muted); word-break: break-all; }
-.audit-topics { margin-top: 6px; }
-.audit-key { margin-top: 12px; padding: 12px 14px; border-radius: var(--r); background: var(--paper); }
-.audit-key > .eyebrow { display: block; margin-bottom: 6px; }
-.audit-key .molecule-view { background: var(--surface); border-radius: var(--r-sm); }
 .key-steps .molecule-view { margin: 4px 0; }
-.audit-expl { border-top: 0; padding-top: 0; }
 @media (max-width: 640px) {
   .opt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .opt { padding: 6px 6px 8px; }
@@ -595,8 +578,6 @@ table.nmr td, table.nmr th { padding: 6px 14px 6px 6px; }
   .tile-num, .tile-acc { font-size: 10px; }
 }
 @media (max-width: 1023px) {
-  .audit-selects { width: 100%; }
-  .audit-selects .field { flex: 1; min-width: 0; }
   .lede { font-size: var(--fs-sm); }
   .h-mode { font-size: 26px; }
   .big-figure { font-size: 56px; }
