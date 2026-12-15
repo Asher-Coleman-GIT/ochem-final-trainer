@@ -148,15 +148,13 @@ describe('renderMol fragment row (SMILES order, left → right)', () => {
     const rac = renderMol(rd, '[CH3:1][C@@H:2]1[CH2:3][CH2:4][CH2:5][CH2:6][C@H:7]1[OH:8].[CH3:11][C@H:12]1[CH2:13][CH2:14][CH2:15][CH2:16][C@@H:17]1[OH:18]', { width: 220, height: 150, lonePairs: false });
     expect(rac.stereoKept).toBe(true);
   });
-  it('mechanism step: substrate, B: and H–A in order; atom tap targets on a 390 px phone stay >= 36 CSS px', async () => {
+  // Phone tap-target sizes are checked content-wide in phone-targets.test.ts.
+  it('mechanism step: substrate, B: and H–A in order', async () => {
     const rd = await getRDKit();
     const r = renderMol(rd, '[CH3:1][CH2:2][CH2:3][OH:4].[*-:900].[H:901][Br:902]', { width: 360, height: 260, lonePairs: true, autoSize: true });
     const sub = xs(r, [1, 2, 3, 4]);
     expect(Math.max(...sub)).toBeLessThan(Math.min(...xs(r, [900])));
     expect(Math.max(...xs(r, [900]))).toBeLessThan(Math.min(...xs(r, [901, 902])));
-    // a 390 px phone shows the canvas ~360 px wide: scale = drawing px per CSS px; radius rule max(18*scale, nn/2)
-    const scale = r.width / 360;
-    for (const a of r.atoms) expect(hitTest(r.atoms, a.x + 17.5 * Math.max(1, scale), a.y, 18 * Math.max(1, scale))).toBe(a.map);
   });
   it('wraps a long row of reagents into two rows rather than shrinking bonds below ~30 px', async () => {
     const rd = await getRDKit();

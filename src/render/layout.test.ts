@@ -143,3 +143,31 @@ describe('relieveClashes', () => {
     expect(relieveClashes(pos, [[0, 1], [1, 2]])).toEqual(pos);
   });
 });
+
+describe('rowMaxForWidth', () => {
+  it('fits the row to the displayed width so a bond stays >= 36 CSS px', async () => {
+    const { rowMaxForWidth } = await import('./layout');
+    expect(rowMaxForWidth(360)).toBe(8); // phone: 360/36 − 1.6 margin
+    expect(rowMaxForWidth(860)).toBe(ROW_MAX_W); // laptop: unchanged, capped at ROW_MAX_W
+    expect(rowMaxForWidth(775)).toBe(ROW_MAX_W);
+    expect(rowMaxForWidth(100)).toBeGreaterThanOrEqual(5); // never below a usable floor
+    expect(rowMaxForWidth(0)).toBe(ROW_MAX_W); // not measured yet
+  });
+});
+
+describe('clashScore', () => {
+  it('measures inter-fragment contacts against the gap actually used, so a correct 1.2 gap is not a clash', async () => {
+    const { clashScore } = await import('./layout');
+    // two ethanes laid out with a 1.2 bond-length gap between plain carbons
+    const p: P[] = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2.2, y: 0 }, { x: 3.2, y: 0 }];
+    const b: [number, number][] = [[0, 1], [2, 3]];
+    expect(clashScore(p, b, 1.2)).toBeCloseTo(1, 5);
+    expect(clashScore(p, b, 1.2)).toBeGreaterThanOrEqual(0.8);
+    expect(clashScore(p, b, 2.4)).toBeCloseTo(0.5, 5); // half the intended gap is a clash
+  });
+  it('relieveClashes takes the gap in use and leaves a correctly spaced row alone', () => {
+    const p: P[] = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1.5, y: Math.sqrt(3) / 2 }, { x: 2.7, y: Math.sqrt(3) / 2 }, { x: 3.7, y: Math.sqrt(3) / 2 }];
+    const b: [number, number][] = [[0, 1], [1, 2], [3, 4]];
+    expect(relieveClashes(p, b, 1.2)).toEqual(p);
+  });
+});

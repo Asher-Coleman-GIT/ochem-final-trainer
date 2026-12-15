@@ -4,7 +4,8 @@
  * RDKit packs disconnected fragments (substrate, reagent, H–A, B:) about one bond length apart, in no
  * particular direction, and can place a substituent label on top of another (CBD: the isopropenyl CH3 on
  * the phenol OH). Two moves:
- *  1. fragments are laid out in a row in SMILES order (pure translation), FRAG_GAP bond lengths apart;
+ *  1. fragments are laid out in a row in SMILES order (pure translation), a set gap apart (renderMol uses
+ *     1.2 bond lengths between drawn labels, 1.8 with a '+'; FRAG_GAP when no label sizes are given);
  *  2. inside a fragment, the smaller side of an acyclic bond u–v is rotated about u (or reflected across
  *     the u–v axis) when that increases the closest non-bonded distance, until it is >= CLASH_GAP.
  * Callers must check that stereo perceived from the new coordinates is unchanged (renderMol does).
@@ -16,8 +17,24 @@ export const CLASH_GAP = 1.0;
 /**
  * Widest fragment row, in bond lengths (labels included), before arrangeFragments wraps to a second row.
  * At 1280 px a molecule canvas is shown 775–860 px wide, so 20 (+1.6 margin) keeps bonds >= ~36 px.
+ * Narrower displays use rowMaxForWidth.
  */
 export const ROW_MAX_W = 20;
+
+/** Canvas margin in bond lengths (RDKit's padding + labels); autoSize in molsvg uses the same 1.6. */
+export const ROW_MARGIN = 1.6;
+const ROW_MIN_W = 5;
+
+/**
+ * Row width limit (bond lengths) for a molecule shown `cssPx` CSS px wide, chosen so that a row that
+ * fills the width is drawn with bonds >= `bondCss` CSS px (phone tap targets, CLAUDE.md §7):
+ * round(cssPx / bondCss − ROW_MARGIN), between ROW_MIN_W and ROW_MAX_W. 360 px → 8, >= ~770 px → 20.
+ * `cssPx` <= 0 (not measured yet) gives ROW_MAX_W.
+ */
+export function rowMaxForWidth(cssPx: number, bondCss = 36): number {
+  if (!(cssPx > 0)) return ROW_MAX_W;
+  return Math.min(ROW_MAX_W, Math.max(ROW_MIN_W, Math.round(cssPx / bondCss - ROW_MARGIN)));
+}
 
 function meanBond(pos: P[], bonds: [number, number][]): number {
   if (!bonds.length) return 1.5;
@@ -44,6 +61,15 @@ function components(n: number, adj: number[][], skip?: [number, number]): number
 }
 
 /** Smallest distance (in bond lengths) between two atoms that are not directly bonded, within each fragment and across fragments. */
+/**
+ * Layout quality in bond lengths: the closest contact inside a fragment, or between fragments scaled
+ * by CLASH_GAP / fragGap (the gap actually used), whichever is worse. >= 1 is clash-free.
+ */
+export function clashScore(pos: P[], bonds: [number, number][], fragGap: number): number {
+  const c = closestNonBonded(pos, bonds);
+  return Math.min(c.intra, c.inter * (CLASH_GAP / fragGap));
+}
+
 export function closestNonBonded(pos: P[], bonds: [number, number][]): { intra: number; inter: number } {
   const L = meanBond(pos, bonds);
   const n = pos.length;
@@ -66,11 +92,11 @@ export function closestNonBonded(pos: P[], bonds: [number, number][]): { intra: 
 /**
  * Lay disconnected fragments out in a row, left → right in SMILES order (a fragment's rank is its lowest
  * atom index, which follows the SMILES string), each moved by a pure translation, bounding boxes
- * vertically centred on one baseline and FRAG_GAP bond lengths apart.
+ * vertically centred on one baseline and `gapBonds` bond lengths apart.
  *
- * Wrap rule: when the row is wider than ROW_MAX_W bond lengths, the fragments are split, still in order, into the fewest rows that each fit
+ * Wrap rule: when the row is wider than `maxRowW` bond lengths (default ROW_MAX_W; see rowMaxForWidth), the fragments are split, still in order, into the fewest rows that each fit
  * (a fragment wider than the limit gets its own row), choosing the split with the narrowest widest row.
- * Rows read top → bottom, are centred horizontally and FRAG_GAP bond lengths apart. `gapBonds` sets the
+ * Rows read top → bottom, are centred horizontally and `gapBonds` bond lengths apart. `gapBonds` sets the
  * gap (wider leaves room for a '+'); `pad[i]` is atom i's label half-width in bond lengths ("CH3", "HO⁻"),
  * so boxes, and therefore gaps and row widths, are measured from the drawn labels. Coordinates are
  * RDKit's (y up), so "below" is smaller y.
@@ -130,16 +156,16 @@ export function arrangeFragments(pos0: P[], bonds: [number, number][], maxRowW =
 
 /**
  * Closest non-bonded contact in bond lengths. Contacts between different fragments count as
- * d × CLASH_GAP / FRAG_GAP, so a move that relieves one clash by pushing a substituent into another
- * fragment (a reagent, B:, H–A) is not an improvement.
+ * d × CLASH_GAP / fragGap (fragGap = the gap the fragments were laid out with), so a move that relieves one
+ * clash by pushing a substituent into another fragment (a reagent, B:, H–A) is not an improvement.
  */
-function contactScore(pos: P[], bonded: Set<string>, comp: number[], L: number): number {
+function contactScore(pos: P[], bonded: Set<string>, comp: number[], L: number, fragGap: number): number {
   let min = Infinity;
   for (let i = 0; i < pos.length; i++) {
     for (let j = i + 1; j < pos.length; j++) {
       if (bonded.has(`${i},${j}`)) continue;
       let d = Math.hypot(pos[i].x - pos[j].x, pos[i].y - pos[j].y) / L;
-      if (comp[i] !== comp[j]) d *= CLASH_GAP / FRAG_GAP;
+      if (comp[i] !== comp[j]) d *= CLASH_GAP / fragGap;
       min = Math.min(min, d);
     }
   }
@@ -147,7 +173,7 @@ function contactScore(pos: P[], bonded: Set<string>, comp: number[], L: number):
 }
 
 /** Rotate / reflect substituents about acyclic bonds to relieve close contacts inside a fragment. */
-export function relieveClashes(pos0: P[], bonds: [number, number][]): P[] {
+export function relieveClashes(pos0: P[], bonds: [number, number][], fragGap = FRAG_GAP): P[] {
   let pos = pos0.map((p) => ({ ...p }));
   const n = pos.length;
   const L = meanBond(pos, bonds);
@@ -167,7 +193,7 @@ export function relieveClashes(pos0: P[], bonds: [number, number][]): P[] {
     else sides.push({ pivot: b, head: a, atoms: sa });
   }
   const ANGLES = [15, -15, 30, -30, 45, -45, 60, -60].map((d) => (d * Math.PI) / 180);
-  let score = contactScore(pos, bonded, comp, L);
+  let score = contactScore(pos, bonded, comp, L, fragGap);
   for (let pass = 0; pass < 6 && score < CLASH_GAP; pass++) {
     let best: { pos: P[]; score: number } | null = null;
     for (const s of sides) {
@@ -199,7 +225,7 @@ export function relieveClashes(pos0: P[], bonds: [number, number][]): P[] {
       }
       cands.push(refl);
       for (const np of cands) {
-        const sc = contactScore(np, bonded, comp, L);
+        const sc = contactScore(np, bonded, comp, L, fragGap);
         if (sc > score + 0.02 && (!best || sc > best.score + 1e-9)) best = { pos: np, score: sc };
       }
     }

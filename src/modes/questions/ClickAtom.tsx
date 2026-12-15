@@ -15,7 +15,7 @@ export default function ClickAtom({
     <div>
       <p className="caption key-hide">{mode === 'any' ? 'Tap one atom.' : 'Tap every correct atom; tap again to deselect.'}</p>
       <SmilesView
-        smiles={smiles} width={W} height={H}
+        smiles={smiles} width={W} height={H} fit
         overlay={(mol) => (
           <svg
             viewBox={`0 0 ${mol.width} ${mol.height}`}

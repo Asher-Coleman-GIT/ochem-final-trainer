@@ -7,6 +7,7 @@ import { pickTarget, sourceFromTap, arrowFromTap, arrowGeometry, hitArrow, flipP
 import { shouldReportDone, partialMechanismScore, pathSteps, type MechPath } from './player-state';
 import { useDraft } from './questions/useDraft';
 import MoleculeView from '../render/MoleculeView';
+import { useFitRowMax } from '../render/useFitRowMax';
 import ArrowLayer, { type ArrowTone } from '../render/ArrowLayer';
 import Feedback from '../ui/Feedback';
 import { stepPips } from '../ui/progress';
@@ -57,6 +58,8 @@ export default function MechanismPlayer({
   // Which problem the step state above belongs to, and which problem onDone was last reported for.
   const [runFor, setRunFor] = useState(problem.id);
   const sentFor = useRef<string | null>(null);
+  // Fragment row width fitted to the bench's CSS width, so phone tap targets stay >= 36 px (CLAUDE.md §7).
+  const [benchRef, rowMax] = useFitRowMax<HTMLDivElement>();
 
   useEffect(() => {
     getRDKit().then(setRd, (e) => setLoadError(String(e)));
@@ -78,11 +81,11 @@ export default function MechanismPlayer({
   const mol = useMemo<RenderedMol | string | null>(() => {
     if (!rd) return null;
     try {
-      return renderMol(rd, step.smiles, { width: VIEW_W, height: VIEW_H, lonePairs: true, autoSize: true });
+      return renderMol(rd, step.smiles, { width: VIEW_W, height: VIEW_H, lonePairs: true, autoSize: true, maxRowWidth: rowMax });
     } catch (e) {
       return `Could not render this step: ${(e as Error).message}`;
     }
-  }, [rd, step.smiles]);
+  }, [rd, step.smiles, rowMax]);
 
   const score = finished ? scoreMechanism(results) : 0;
   // Keyboard handler reads the latest closures through this ref (set below once the step has rendered).
@@ -217,7 +220,7 @@ export default function MechanismPlayer({
           {pips.map((p, i) => <li key={i} className={`pip pip-${p}`} title={`Step ${i + 1}: ${p}`} />)}
         </ol>}
       </div>
-      <div className={`bench${status === 'correct' ? ' bench-correct' : status === 'revealed' ? ' bench-revealed' : ''}`}>
+      <div ref={benchRef} className={`bench${status === 'correct' ? ' bench-correct' : status === 'revealed' ? ' bench-revealed' : ''}`}>
         <MoleculeView mol={mol} maxScale={1.8} maxVh={55}>
           <ArrowLayer mol={mol} arrows={drawn} selected={selected} onTap={onTap} />
         </MoleculeView>

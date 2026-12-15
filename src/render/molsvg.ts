@@ -1,6 +1,6 @@
 import type { RDKitModule } from '../engine/rdkit';
 import { parseMapped, lonePairCount, type MolGraph } from '../engine/molgraph';
-import { arrangeFragments, closestNonBonded, relieveClashes, CLASH_GAP, FRAG_GAP, ROW_MAX_W, type P } from './layout';
+import { arrangeFragments, clashScore, relieveClashes, CLASH_GAP, FRAG_GAP, ROW_MARGIN, ROW_MAX_W, type P } from './layout';
 
 export interface RenderedAtom {
   map: number;
@@ -30,7 +30,10 @@ export interface RenderOpts {
   autoSize?: boolean;
   /** Draw '+' between neighbouring fragments of a row (reactants of one side of a reaction). */
   plus?: boolean;
-  /** Wrap the fragment row beyond this many bond lengths (default ROW_MAX_W); narrow option cards use less. */
+  /**
+   * Wrap the fragment row beyond this many bond lengths (default ROW_MAX_W). Narrow option cards use less;
+   * interactive views pass rowMaxForWidth(their CSS width) so phone tap targets stay >= 36 px.
+   */
   maxRowWidth?: number;
 }
 /** Gap between fragments' drawn labels, in bond lengths (LABEL_GAP), and with a '+' between them (PLUS_GAP). */
@@ -124,9 +127,9 @@ function relayout(rd: RDKitModule, mb: string[], alt: () => string[] | null, gap
       const L = bonds.length ? bonds.reduce((s, [a, b]) => s + Math.hypot(p[a].x - p[b].x, p[a].y - p[b].y), 0) / bonds.length : 1.5;
       return { w: (Math.max(...xs) - Math.min(...xs)) / L, h: (Math.max(...ys) - Math.min(...ys)) / L, L };
     };
-    const score = (p: P[]) => { const c = closestNonBonded(p, bonds); return Math.min(c.intra, c.inter * (CLASH_GAP / FRAG_GAP)); };
+    const score = (p: P[]) => clashScore(p, bonds, gap);
     const sep = arrangeFragments(pos, bonds, rowMax, gap, pad);
-    const full = arrangeFragments(relieveClashes(sep, bonds), bonds, rowMax, gap, pad);
+    const full = arrangeFragments(relieveClashes(sep, bonds, gap), bonds, rowMax, gap, pad);
     for (const cand of [full, sep]) {
       const out = withCoords(m, cand);
       if (ref !== null && isoSmiles(rd, out.join('\n')) === ref) return { mb: out, stereoKept: true, size: size(cand), score: score(cand) };
@@ -140,10 +143,9 @@ function relayout(rd: RDKitModule, mb: string[], alt: () => string[] | null, gap
   if (other && (!main || other.score > main.score + 0.15)) return other;
   if (main) return main;
   const { pos, bonds } = molblockGeometry(mb);
-  const c = closestNonBonded(pos, bonds);
   const xs = pos.map((q) => q.x);
   const ys = pos.map((q) => q.y);
-  return { mb, stereoKept: false, size: { w: (Math.max(...xs) - Math.min(...xs)) / 1.5, h: (Math.max(...ys) - Math.min(...ys)) / 1.5, L: 1.5 }, score: Math.min(c.intra, c.inter) };
+  return { mb, stereoKept: false, size: { w: (Math.max(...xs) - Math.min(...xs)) / 1.5, h: (Math.max(...ys) - Math.min(...ys)) / 1.5, L: 1.5 }, score: clashScore(pos, bonds, CLASH_GAP) };
 }
 
 const TAU = Math.PI * 2;
@@ -232,10 +234,10 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
   let height = opts.height;
   if (opts.autoSize) {
     // Padding of ~1.6 bond lengths around the drawing (RDKit's margins + labels).
-    const needW = MIN_AUTO_BOND * (laid.size.w + 1.6);
+    const needW = MIN_AUTO_BOND * (laid.size.w + ROW_MARGIN);
     width = Math.round(Math.min(MAX_AUTO_W, Math.max(opts.width, needW)));
-    const bond = Math.min(bondPx, width / (laid.size.w + 1.6));
-    const fit = bond * (laid.size.h + 1.6);
+    const bond = Math.min(bondPx, width / (laid.size.w + ROW_MARGIN));
+    const fit = bond * (laid.size.h + ROW_MARGIN);
     // A canvas widened for a row of fragments is cut to the row's height (>= 120 px), not padded to opts.height.
     const minH = width > opts.width ? Math.min(opts.height, Math.max(120, fit)) : opts.height;
     height = Math.round(Math.min(width * 1.3, Math.max(minH, fit)));
@@ -310,7 +312,7 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
   }
   if (dots) svg = svg.replace(/<\/svg>\s*$/, `<g class='lone-pairs'>${dots}</g></svg>`);
   if (opts.plus) {
-    const plus = plusSigns(maps, pos, bondList, graph, drawnBond);
+    const plus = plusSigns(maps, pos, bondList, labelPads(maps, graph), drawnBond);
     if (plus) svg = svg.replace(/<\/svg>\s*$/, `<g class='plus-signs'>${plus}</g></svg>`);
   }
   return { svg, atoms, bonds: bondList, graph, width, height, stereoKept: laid.stereoKept };
@@ -318,31 +320,26 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
 
 /**
  * '+' between neighbouring fragments of the same row, centred in the gap between their drawn extents
- * (atom labels approximated: a heteroatom/CH3 label reaches ~0.35 bond lengths, an H count ~0.5 more).
+ * (atom label half-widths from labelPads, the same estimate arrangeFragments spaced the row with).
  * Fragments are taken in atom order (= SMILES order = left → right, see arrangeFragments).
  */
-function plusSigns(maps: number[], pos: Map<number, { x: number; y: number }>, bonds: RenderedBond[], graph: MolGraph, L: number): string {
+function plusSigns(maps: number[], pos: Map<number, { x: number; y: number }>, bonds: RenderedBond[], pads: number[], L: number): string {
   const parent = new Map(maps.map((m) => [m, m]));
   const find = (m: number): number => (parent.get(m) === m ? m : find(parent.get(m)!));
   for (const b of bonds) parent.set(find(b.a), find(b.b));
-  const deg = new Map<number, number>();
-  for (const b of bonds) { deg.set(b.a, (deg.get(b.a) ?? 0) + 1); deg.set(b.b, (deg.get(b.b) ?? 0) + 1); }
   const frags: { x0: number; x1: number; y0: number; y1: number }[] = [];
   const index = new Map<number, number>();
-  for (const m of maps) {
+  maps.forEach((m, i) => {
     const root = find(m);
     if (!index.has(root)) { index.set(root, frags.length); frags.push({ x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity }); }
     const f = frags[index.get(root)!];
     const p = pos.get(m)!;
-    const g = graph.atoms.get(m)!;
-    const labelled = g.symbol !== 'C' || (deg.get(m) ?? 0) <= 1;
-    const half = labelled ? 0.35 * L : 0;
-    const h = labelled && g.implicitH > 0 ? 0.5 * L : 0;
-    f.x0 = Math.min(f.x0, p.x - half - h);
-    f.x1 = Math.max(f.x1, p.x + half + h);
+    const half = pads[i] * L;
+    f.x0 = Math.min(f.x0, p.x - half);
+    f.x1 = Math.max(f.x1, p.x + half);
     f.y0 = Math.min(f.y0, p.y);
     f.y1 = Math.max(f.y1, p.y);
-  }
+  });
   const size = Math.max(14, 0.55 * L);
   let out = '';
   for (let i = 1; i < frags.length; i++) {

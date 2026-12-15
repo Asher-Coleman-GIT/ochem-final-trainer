@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { getRDKit, type RDKitModule } from '../../engine/rdkit';
 import { renderMol, type RenderedMol } from '../../render/molsvg';
 import MoleculeView from '../../render/MoleculeView';
+import { useFitRowMax } from '../../render/useFitRowMax';
 
 /** Loads RDKit once per component; returns null until ready. */
 export function useRDKit(): { rd: RDKitModule | null; error: string | null } {
@@ -63,29 +64,34 @@ export const optionPlus = (o: { id: string; text?: string }, all: { id: string }
 
 /** Static (non-interactive) structure for a SMILES; `children(mol)` renders an overlay in the same viewBox. */
 export default function SmilesView({
-  smiles, width = 260, height = 170, lonePairs = false, overlay, maxScale, plus = false, rowMax,
+  smiles, width = 260, height = 170, lonePairs = false, overlay, maxScale, plus = false, rowMax, fit = false,
 }: {
   smiles: string; width?: number; height?: number; lonePairs?: boolean;
   /** Draw '+' between the fragments (reactants of one side of a reaction). */
   plus?: boolean;
   /** Widest fragment row in bond lengths before wrapping (renderMol's maxRowWidth); see optionRowMax. */
   rowMax?: number;
+  /** Fit the row width to this view's CSS width (useFitRowMax): for tappable structures (ClickAtom). Overrides rowMax. */
+  fit?: boolean;
   /** Cap on enlargement beyond the drawing size (MoleculeView default 1.25). */
   maxScale?: number;
   overlay?: (mol: RenderedMol) => ReactNode;
 }) {
   const { rd, error } = useRDKit();
+  const [fitRef, fitRowMax] = useFitRowMax<HTMLDivElement>();
+  const rowLimit = fit ? fitRowMax : rowMax;
   const mol = useMemo<RenderedMol | string | null>(() => {
     if (!rd) return null;
     // autoSize: a row of fragments or a large/tall molecule (amoxicillin) gets a bigger canvas instead of
     // being shrunk below ~34 px bonds; width/height are minimums.
-    try { return renderMol(rd, ensureMapped(rd, smiles), { width, height, lonePairs, plus, maxRowWidth: rowMax, autoSize: true }); }
+    try { return renderMol(rd, ensureMapped(rd, smiles), { width, height, lonePairs, plus, maxRowWidth: rowLimit, autoSize: true }); }
     catch (e) { return `Could not render ${smiles}: ${(e as Error).message}`; }
-  }, [rd, smiles, width, height, lonePairs, plus, rowMax]);
+  }, [rd, smiles, width, height, lonePairs, plus, rowLimit]);
   if (error) return <p role="alert">RDKit failed to load: {error}</p>;
   if (!mol) return <p className="caption mol-loading">Loading structure…</p>;
   if (typeof mol === 'string') return <p role="alert">{mol}</p>;
-  return <MoleculeView mol={mol} maxScale={maxScale}>{overlay?.(mol)}</MoleculeView>;
+  const view = <MoleculeView mol={mol} maxScale={maxScale}>{overlay?.(mol)}</MoleculeView>;
+  return fit ? <div ref={fitRef} className="mol-fit">{view}</div> : view;
 }
 
 /** Reaction SMILES "A.B>>C.D" drawn as left side, arrow glyph, right side. */
