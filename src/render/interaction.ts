@@ -187,6 +187,21 @@ function segPointDist(p: Pt, a: Pt, b: Pt): number {
   return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
 }
 
+/**
+ * Sideways distance from the head's axis (the end tangent) of the curve point 1.3 head-lengths back from
+ * the end (or of the start, if the curve is shorter).
+ */
+export function shaftOffset(S: Pt, ctrl: Pt, end: Pt): number {
+  const tv = { x: end.x - ctrl.x, y: end.y - ctrl.y };
+  const tn = Math.hypot(tv.x, tv.y) || 1;
+  const off = (q: Pt) => Math.abs(((q.x - end.x) * tv.y - (q.y - end.y) * tv.x) / tn);
+  for (let i = 200; i >= 0; i--) {
+    const q = bez(S, ctrl, end, i / 200);
+    if (dist(q, end) >= HEAD.back * 1.3) return off(q);
+  }
+  return off(S);
+}
+
 /** Typical drawn bond length: mean bond length, else the median nearest-neighbour distance, else 50. */
 function bondLength(c: ArrowCanvas): number {
   const pos = new Map(c.atoms.map((a) => [a.map, a]));
@@ -242,16 +257,8 @@ function candidates(arrow: Arrow, c: ArrowCanvas, L: number): Cand[] | null {
   } else {
     const [x, y] = arrow.from.atoms;
     const m = mid(pos.get(x)!, pos.get(y)!);
-    if (heterolysis) {
-      // tail just off the bond's middle, on the side the arc bulges to
-      const t = pos.get(sinkAtom)!;
-      const o = pos.get(x === t.map ? y : x)!;
-      const bl = Math.max(1, dist(t, o));
-      const n = { x: -(t.y - o.y) / bl, y: (t.x - o.x) / bl };
-      starts = [1, -1].map((side) => ({ p: { x: m.x + n.x * 0.12 * bl * side, y: m.y + n.y * 0.12 * bl * side }, cost: 0, side }));
-    } else {
-      starts = [{ p: m, cost: 0 }];
-    }
+    // heterolysis tails are placed with their shapes below
+    starts = heterolysis ? [] : [{ p: m, cost: 0 }];
   }
 
   // how far before the target the tip stops
@@ -275,89 +282,141 @@ function candidates(arrow: Arrow, c: ArrowCanvas, L: number): Cand[] | null {
     const q = pos.get(b.b);
     return p && q ? [{ p: p as Pt, q: q as Pt, key: `b${Math.min(b.a, b.b)}-${Math.max(b.a, b.b)}` }] : [];
   });
+  // tail rivals: every atom's lone-pair dots (keyed like sourceKey) and bond midpoints
+  const lpDots = c.atoms.flatMap((a) => (a.lpPos ?? []).map((p) => ({ key: `l${a.map}`, p: p as Pt })));
+  const srcKey = arrow.from.kind === 'lone_pair' && !(pos.get(arrow.from.atom)!.lpPos?.length) ? '' : sourceKey(arrow);
   const out: Cand[] = [];
-  for (const st of starts) {
-    const S = st.p;
-    const chord = dist(S, T.p);
-    const n = chord > 1e-6 ? { x: -(T.p.y - S.y) / chord, y: (T.p.x - S.x) / chord } : { x: 0, y: -1 };
-    const bends = heterolysis ? [0.6, 0.9, 1.2] : [0.35, 0.6, 0.9, 1.3, ...(chord > 3 * L ? [2, 2.8] : [])];
-    const pref = heterolysis ? 0.9 : Math.min(0.9, Math.max(0.45, (0.3 * chord) / L));
-    for (const side of st.side ? [st.side] : [1, -1]) {
-      for (const k of bends) for (const f of heterolysis ? [0.5] : [0.5, 0.3, 0.7]) {
-        const h = k * L * side;
-        // control point over the chord's middle, or nearer the tail / head (the curve hooks in from a side)
-        const m = { x: S.x + (T.p.x - S.x) * f, y: S.y + (T.p.y - S.y) * f };
-        const ctrl = { x: m.x + n.x * h, y: m.y + n.y * h };
-        const ul = Math.max(1e-6, dist(ctrl, T.p));
-        const u = { x: (T.p.x - ctrl.x) / ul, y: (T.p.y - ctrl.y) / ul };
+  // Shapes to score: tail S, control point, head direction u (the head ends `r` before the target along u).
+  type Shape = { S: Pt; ctrl: Pt; u: Pt; r: number; cost: number };
+  const shapes: Shape[] = [];
+  if (heterolysis) {
+    // Textbook heterolysis: a short arc bulging off one side of the bond, landing beside the receiving atom
+    // and heading into it at 30–60° to the bond (from the bulge side), never hooking back onto it.
+    const [fa, fb] = (arrow.from as { atoms: [number, number] }).atoms;
+    const o = pos.get(fa === sinkAtom ? fb : fa)!;
+    const bl = Math.max(1, dist(T.p, o));
+    const d = { x: (T.p.x - o.x) / bl, y: (T.p.y - o.y) / bl };
+    const n = { x: -d.y, y: d.x };
+    const m = mid(T.p, o);
+    for (const side of [1, -1]) for (const sh of [0.1, 0.25]) {
+      // tail just off the bond's middle on the bulge side, nudged toward the bond's other atom
+      const S = { x: m.x - d.x * sh * bl + n.x * side * 0.1 * bl, y: m.y - d.y * sh * bl + n.y * side * 0.1 * bl };
+      for (const deg of [50, 40, 60]) for (const k of [0, 0.25]) {
+        const th = (deg * Math.PI) / 180;
+        const u = { x: d.x * Math.cos(th) - n.x * side * Math.sin(th), y: d.y * Math.cos(th) - n.y * side * Math.sin(th) };
         const r = tipGap(u) + HEAD.tip;
         const end = { x: T.p.x - u.x * r, y: T.p.y - u.y * r };
-        const tip = { x: end.x + u.x * HEAD.tip, y: end.y + u.y * HEAD.tip };
-        const samples = Array.from({ length: N_SAMPLES + 1 }, (_, i) => bez(S, ctrl, end, i / N_SAMPLES));
-        const base = { x: end.x - u.x * HEAD.back, y: end.y - u.y * HEAD.back };
-        const head = [tip, { x: base.x - u.y * HEAD.half, y: base.y + u.x * HEAD.half }, { x: base.x + u.y * HEAD.half, y: base.y - u.x * HEAD.half }];
-
-        let cost = st.cost + (2 * Math.abs(k - pref)) + (side === 1 ? 0 : 0.5) + (f === 0.5 ? 0 : 1.5);
-        // inside the canvas (stroke and arrowhead included)
-        if (W !== undefined && H !== undefined) {
-          let outPx = 0;
-          for (const q of [...samples, ...head]) outPx = Math.max(outPx, 1.5 - q.x, q.x + 1.5 - W, 1.5 - q.y, q.y + 1.5 - H);
-          if (outPx > 0) cost += 1000 + 50 * outPx;
-        }
-        // the tip must be nearer its target than any other atom (or bond midpoint, for a π target)
-        const rival = arrow.to.kind === 'bond'
-          ? Math.min(...c.atoms.map((a) => dist(a, tip)), ...bondMids.filter((b) => b.key !== T.key).map((b) => dist(b.p, tip)))
-          : Math.min(...c.atoms.filter((a) => a.map !== T.atom).map((a) => dist(a, tip)));
-        if (rival <= dist(T.p, tip)) cost += 500;
-        else if (rival < dist(T.p, tip) + 0.25 * L) cost += 20;
-        // unrelated labels and atoms under the curve or the head
-        const body = samples.slice(2);
-        for (const a of others) {
-          const rs = rects(a.map);
-          if (rs.length) {
-            const hits = body.filter((q) => rs.some((rr) => inRect(q, rr, 0.12 * L))).length + head.filter((q) => rs.some((rr) => inRect(q, rr, 0.06 * L))).length;
-            if (hits) cost += 60 + 2 * hits;
-          } else if (body.some((q) => dist(q, a) < 0.22 * L)) cost += 12;
-        }
-        // crossing drawn bonds (away from the arrow's own ends) reads as "the arrow goes through that molecule"
-        let crossings = 0;
-        for (let i = 0; i < N_SAMPLES; i++) {
-          const q = samples[i];
-          if (dist(q, S) < 0.35 * L || dist(q, end) < 0.35 * L) continue;
-          for (const sg of segs) if (segCross(q, samples[i + 1], sg.p, sg.q)) crossings++;
-        }
-        cost += 8 * crossings;
-        // a head lying on a bond line is ambiguous about which atom it points at
-        const headMid = { x: end.x - u.x * HEAD.back * 0.5, y: end.y - u.y * HEAD.back * 0.5 };
-        if (segs.some((sg) => sg.key !== T.key && (segPointDist(tip, sg.p, sg.q) < 0.12 * L || segPointDist(headMid, sg.p, sg.q) < 0.12 * L))) cost += 25;
-        // nor should it come in along one of the target atom's bonds (it would seem to point at the neighbour)
-        if (T.atom !== undefined) {
-          const ta = T.atom;
-          for (const b of c.bonds ?? []) {
-            if (b.a !== ta && b.b !== ta) continue;
-            const nb = pos.get(b.a === ta ? b.b : b.a);
-            if (!nb) continue;
-            const bl = Math.max(1e-6, dist(nb, T.p));
-            const cos = (-u.x * (nb.x - T.p.x) - u.y * (nb.y - T.p.y)) / bl;
-            if (cos > Math.cos((35 * Math.PI) / 180)) cost += 25;
-          }
-        }
-        // own labels: don't loop back over the source's label or run along the target's
-        if (arrow.from.kind === 'lone_pair') {
-          const rs = rects(arrow.from.atom);
-          if (samples.slice(Math.ceil(N_SAMPLES * 0.2)).some((q) => rs.some((rr) => inRect(q, rr, 0.04 * L)))) cost += 25;
-        }
-        if (T.atom !== undefined) {
-          const rs = rects(T.atom);
-          if (samples.slice(0, Math.floor(N_SAMPLES * 0.8)).some((q) => rs.some((rr) => inRect(q, rr, 0.04 * L)))) cost += 25;
-        }
-        const fx = (v: number) => v.toFixed(1);
-        out.push({
-          g: { start: S, end, ctrl, d: `M ${fx(S.x)} ${fx(S.y)} Q ${fx(ctrl.x)} ${fx(ctrl.y)} ${fx(end.x)} ${fx(end.y)}` },
-          cost, tip, samples, target: T.key, source: sourceKey(arrow), atoms: ownPos,
-        });
+        // control point far enough behind the head that the shaft runs into the head's base
+        const back = Math.max(0.55 * L, 2 * HEAD.back) + k * L;
+        const ctrl = { x: end.x - u.x * back, y: end.y - u.y * back };
+        // ...but not behind the tail along the bond, or the arc folds back on itself
+        if ((ctrl.x - S.x) * d.x + (ctrl.y - S.y) * d.y < -0.05 * bl) continue;
+        const t0 = { x: ctrl.x - S.x, y: ctrl.y - S.y };
+        const turn = (Math.acos(Math.max(-1, Math.min(1, (t0.x * u.x + t0.y * u.y) / (Math.hypot(t0.x, t0.y) || 1)))) * 180) / Math.PI;
+        shapes.push({ S, ctrl, u, r, cost: Math.abs(deg - 50) / 10 + 2 * k + (sh === 0.1 ? 0 : 0.5) + (side === 1 ? 0 : 0.5) + Math.max(0, turn - 130) / 5 });
       }
     }
+  } else {
+    for (const st of starts) {
+      const S = st.p;
+      const chord = dist(S, T.p);
+      const n = chord > 1e-6 ? { x: -(T.p.y - S.y) / chord, y: (T.p.x - S.x) / chord } : { x: 0, y: -1 };
+      const bends = [0.35, 0.6, 0.9, 1.3, ...(chord > 3 * L ? [2, 2.8] : [])];
+      const pref = Math.min(0.9, Math.max(0.45, (0.3 * chord) / L));
+      for (const side of [1, -1]) {
+        for (const k of bends) for (const f of [0.5, 0.3, 0.7]) {
+          const h = k * L * side;
+          // control point over the chord's middle, or nearer the tail / head (the curve hooks in from a side)
+          const m = { x: S.x + (T.p.x - S.x) * f, y: S.y + (T.p.y - S.y) * f };
+          const ctrl = { x: m.x + n.x * h, y: m.y + n.y * h };
+          const ul = Math.max(1e-6, dist(ctrl, T.p));
+          const u = { x: (T.p.x - ctrl.x) / ul, y: (T.p.y - ctrl.y) / ul };
+          const r = tipGap(u) + HEAD.tip;
+          // the head must stay before the control point, or the curve overshoots and hooks back
+          if (ul < r + 0.15 * L) continue;
+          shapes.push({ S, ctrl, u, r, cost: st.cost + 2 * Math.abs(k - pref) + (side === 1 ? 0 : 0.5) + (f === 0.5 ? 0 : 1.5) });
+        }
+      }
+    }
+  }
+  for (const sh of shapes) {
+    const { S, ctrl, u, r } = sh;
+    const end = { x: T.p.x - u.x * r, y: T.p.y - u.y * r };
+    const tip = { x: end.x + u.x * HEAD.tip, y: end.y + u.y * HEAD.tip };
+    const samples = Array.from({ length: N_SAMPLES + 1 }, (_, i) => bez(S, ctrl, end, i / N_SAMPLES));
+    const base = { x: end.x - u.x * HEAD.back, y: end.y - u.y * HEAD.back };
+    const head = [tip, { x: base.x - u.y * HEAD.half, y: base.y + u.x * HEAD.half }, { x: base.x + u.y * HEAD.half, y: base.y - u.x * HEAD.half }];
+
+    let cost = sh.cost;
+    // the tail must sit nearest its own source: its lone-pair dots, or its bond's midpoint
+    const nearestSrc = [...lpDots, ...bondMids.map((b) => ({ key: b.key, p: b.p }))].reduce((best, q) => (dist(q.p, S) < dist(best.p, S) ? q : best), { key: '', p: { x: Infinity, y: Infinity } });
+    if (srcKey && nearestSrc.key && nearestSrc.key !== srcKey) cost += 500;
+    // no folded hooks: the curve should turn well under 180° from tail to head
+    {
+      const t0 = { x: ctrl.x - S.x, y: ctrl.y - S.y };
+      const turn = (Math.acos(Math.max(-1, Math.min(1, (t0.x * u.x + t0.y * u.y) / (Math.hypot(t0.x, t0.y) || 1)))) * 180) / Math.PI;
+      if (turn > 150) cost += 100 + (turn - 150) * 5;
+    }
+    // the shaft must enter the head through its base: a tight hook makes the triangle read as pointing elsewhere
+    if (shaftOffset(S, ctrl, end) > HEAD.half * 0.5) cost += 200;
+    // inside the canvas (stroke and arrowhead included)
+    if (W !== undefined && H !== undefined) {
+      let outPx = 0;
+      for (const q of [...samples, ...head]) outPx = Math.max(outPx, 1.5 - q.x, q.x + 1.5 - W, 1.5 - q.y, q.y + 1.5 - H);
+      if (outPx > 0) cost += 1000 + 50 * outPx;
+    }
+    // the tip must be nearer its target than any other atom (or bond midpoint, for a π target)
+    const rival = arrow.to.kind === 'bond'
+      ? Math.min(...c.atoms.map((a) => dist(a, tip)), ...bondMids.filter((b) => b.key !== T.key).map((b) => dist(b.p, tip)))
+      : Math.min(...c.atoms.filter((a) => a.map !== T.atom).map((a) => dist(a, tip)));
+    if (rival <= dist(T.p, tip)) cost += 500;
+    else if (rival < dist(T.p, tip) + 0.25 * L) cost += 20;
+    // unrelated labels and atoms under the curve or the head
+    const body = samples.slice(2);
+    for (const a of others) {
+      const rs = rects(a.map);
+      if (rs.length) {
+        const hits = body.filter((q) => rs.some((rr) => inRect(q, rr, 0.12 * L))).length + head.filter((q) => rs.some((rr) => inRect(q, rr, 0.06 * L))).length;
+        if (hits) cost += 60 + 2 * hits;
+      } else if (body.some((q) => dist(q, a) < 0.22 * L)) cost += 12;
+    }
+    // crossing drawn bonds (away from the arrow's own ends) reads as "the arrow goes through that molecule"
+    let crossings = 0;
+    for (let i = 0; i < N_SAMPLES; i++) {
+      const q = samples[i];
+      if (dist(q, S) < 0.35 * L || dist(q, end) < 0.35 * L) continue;
+      for (const sg of segs) if (segCross(q, samples[i + 1], sg.p, sg.q)) crossings++;
+    }
+    cost += 8 * crossings;
+    // a head lying on a bond line is ambiguous about which atom it points at
+    const headMid = { x: end.x - u.x * HEAD.back * 0.5, y: end.y - u.y * HEAD.back * 0.5 };
+    if (segs.some((sg) => sg.key !== T.key && (segPointDist(tip, sg.p, sg.q) < 0.12 * L || segPointDist(headMid, sg.p, sg.q) < 0.12 * L))) cost += 25;
+    // nor should it come in along one of the target atom's bonds (it would seem to point at the neighbour)
+    if (T.atom !== undefined) {
+      const ta = T.atom;
+      for (const b of c.bonds ?? []) {
+        if (b.a !== ta && b.b !== ta) continue;
+        const nb = pos.get(b.a === ta ? b.b : b.a);
+        if (!nb) continue;
+        const bl = Math.max(1e-6, dist(nb, T.p));
+        const cos = (-u.x * (nb.x - T.p.x) - u.y * (nb.y - T.p.y)) / bl;
+        if (cos > Math.cos((35 * Math.PI) / 180)) cost += 25;
+      }
+    }
+    // own labels: don't loop back over the source's label or run along the target's
+    if (arrow.from.kind === 'lone_pair') {
+      const rs = rects(arrow.from.atom);
+      if (samples.slice(Math.ceil(N_SAMPLES * 0.2)).some((q) => rs.some((rr) => inRect(q, rr, 0.04 * L)))) cost += 25;
+    }
+    if (T.atom !== undefined) {
+      const rs = rects(T.atom);
+      if (samples.slice(0, Math.floor(N_SAMPLES * 0.8)).some((q) => rs.some((rr) => inRect(q, rr, 0.04 * L)))) cost += 25;
+    }
+    const fx = (v: number) => v.toFixed(1);
+    out.push({
+      g: { start: S, end, ctrl, d: `M ${fx(S.x)} ${fx(S.y)} Q ${fx(ctrl.x)} ${fx(ctrl.y)} ${fx(end.x)} ${fx(end.y)}` },
+      cost, tip, samples, target: T.key, source: sourceKey(arrow), atoms: ownPos,
+    });
   }
   return out;
 }
@@ -399,7 +458,7 @@ function pairCost(a: Cand, b: Cand, L: number): number {
     }
   }
   if (crossed) cost += 60;
-  else if (curvesTouch(a, b, 0.25 * L, [...a.atoms].filter(([m]) => b.atoms.has(m)).map(([, p]) => p), 0.6 * L)) cost += 30;
+  else if (curvesTouch(a, b, 0.25 * L, [...a.atoms].filter(([m]) => b.atoms.has(m)).map(([, p]) => p), 0.6 * L)) cost += 80;
   // a head sitting on the other arrow's curve
   if (b.samples.slice(0, -3).some((q) => dist(q, a.tip) < HEAD.half)) cost += 15;
   if (a.samples.slice(0, -3).some((q) => dist(q, b.tip) < HEAD.half)) cost += 15;

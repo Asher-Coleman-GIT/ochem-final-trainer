@@ -170,6 +170,22 @@ describe('arrowGeometries', () => {
     const ds = far.map((a) => Math.hypot(a.x - tip.x, a.y - tip.y));
     expect(ds.indexOf(Math.min(...ds))).toBe(3);
   });
+  it('heterolysis: a short arc off the bond, head beside the leaving atom heading into it along the bond', () => {
+    const lg: Arrow = { from: { kind: 'bond', atoms: [3, 4] }, to: { kind: 'atom', atom: 4 } };
+    for (const c of [canvas, { ...canvas, atoms: far.map((a) => ({ ...a, y: 20 })), bonds: farBonds.map((b) => ({ ...b, y: 20 })) }]) {
+      const g = arrowGeometries([lg], c)[0]!;
+      const T = c.atoms[3];
+      const tv = { x: g.end.x - g.ctrl.x, y: g.end.y - g.ctrl.y };
+      const ang = (v: { x: number; y: number }) => (Math.acos(Math.min(1, (tv.x * v.x + tv.y * v.y) / Math.hypot(tv.x, tv.y) / Math.hypot(v.x, v.y))) * 180) / Math.PI;
+      expect(ang({ x: T.x - g.end.x, y: T.y - g.end.y })).toBeLessThan(35); // points into Br
+      expect(ang({ x: 1, y: 0 })).toBeLessThan(65); // C→Br direction, not hooking up from below
+      const side = Math.sign(g.ctrl.y - T.y);
+      expect(side).not.toBe(0);
+      expect(Math.sign(g.end.y - T.y)).toBe(side); // head on the side the arc bulges to
+      expect(g.end.x).toBeLessThan(T.x); // not past the atom
+      for (const p of pts(g)) expect(p.y).toBeGreaterThan(0);
+    }
+  });
   it('two arrows of one step do not cross', () => {
     const lg: Arrow = { from: { kind: 'bond', atoms: [3, 4] }, to: { kind: 'atom', atom: 4 } };
     const [g1, g2] = arrowGeometries([sn2, lg], canvas);
