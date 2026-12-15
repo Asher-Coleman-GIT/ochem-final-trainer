@@ -1130,7 +1130,6 @@
     "source": "ALL_REACTIONS_ANSWERS p7 HBr SN1 with 1,2-alkyl shift",
     "family": "rxn:p7 SN1 alkyl shift",
     "difficulty": 3,
-    "needs_review": true,
     "prompt": "1-Cyclobutylethan-1-ol is treated with HBr. Push arrows for the formation of 1-bromo-2-methylcyclopentane.",
     "steps": [
       {
@@ -1251,7 +1250,6 @@
     "source": "ALL_REACTIONS_ANSWERS p7 HBr SN1 with 1,2-alkyl shift",
     "family": "rxn:p7 SN1 alkyl shift",
     "difficulty": 2,
-    "needs_review": true,
     "prompt": "Choose the product shown on the reaction sheet for 1-cyclobutylethan-1-ol with HBr.",
     "reactant": "CC(O)C1CCC1",
     "reagents": "HBr",

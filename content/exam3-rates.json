@@ -222,7 +222,6 @@
     "source": "Quizzaam_3_Practice p2 Q1B",
     "group": "Quizzaam_3_Practice Q1 faster",
     "difficulty": 3,
-    "needs_review": true,
     "type": "pick_faster",
     "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both substrates are heated with NaCN (substitution of Br by CN).",
     "options": [

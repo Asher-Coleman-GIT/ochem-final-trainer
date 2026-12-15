@@ -654,7 +654,6 @@
     "source": "Quizzaam_3_Practice p5 Q4-4",
     "group": "Quizzaam_3_Practice Q4 products",
     "type": "pick_product",
-    "needs_review": true,
     "id": "pq3-p5-q4-4",
     "topic": [
       "tosylate",

@@ -553,7 +553,6 @@
     "source": "Quiz_3_Key p5 Q5c",
     "group": "Quiz_3_Key Q5 bromination",
     "difficulty": 3,
-    "needs_review": true,
     "type": "mechanism",
     "prompt": "When α-pinene is treated with Br2 in diethyl ether, 2,6-dibromobornane is the only product (not the expected 1,2-dibromide). Push arrows for the selective formation of 2,6-dibromobornane.",
     "steps": [
@@ -996,7 +995,6 @@
     "source": "Quizzaam_3_Practice p9 Q6 step 1",
     "group": "Quizzaam_3_Practice Q6 sequence",
     "difficulty": 1,
-    "needs_review": true,
     "type": "mechanism",
     "prompt": "Sequence: diol → 1. TsCl, Et3N; 2. NaH; 3. HBr, Et2O; 4. NaOMe, MeOH. Step 1: push arrows for the reaction with TsCl/Et3N (Et3N shown as the base B:).",
     "steps": [
@@ -1087,7 +1085,6 @@
     "source": "Quizzaam_3_Practice p9 Q6 step 2",
     "group": "Quizzaam_3_Practice Q6 sequence",
     "difficulty": 3,
-    "needs_review": true,
     "type": "mechanism",
     "prompt": "Step 2 of the sequence: the allylic tosylate is treated with NaH (hydride shown as B:). Push arrows for this step. NOTE: the printed product shows the gem-dimethyl carbon bonded to the spiro carbon and the ring O bonded to CH2; that connectivity cannot arise from this starting material. The chemically consistent product (O between the spiro carbon and CMe2, i.e. 2,2,6-trimethyl-1-oxaspiro[4.5]dec-6-ene) is used here — confirm with the instructor.",
     "steps": [
@@ -1193,7 +1190,6 @@
     "source": "Quizzaam_3_Practice p9 Q6 step 3",
     "group": "Quizzaam_3_Practice Q6 sequence",
     "difficulty": 1,
-    "needs_review": true,
     "type": "mechanism",
     "prompt": "Step 3 of the sequence: the exocyclic-methylene spiro ether is treated with HBr in Et2O. Push arrows for this step. NOTE: the printed product shows the gem-dimethyl carbon bonded to the spiro carbon and the ring O bonded to CH2; that connectivity cannot arise from this starting material. The chemically consistent product (O between the spiro carbon and CMe2, i.e. 2,2,6-trimethyl-1-oxaspiro[4.5]dec-6-ene) is used here — confirm with the instructor.",
     "steps": [
@@ -1273,7 +1269,6 @@
     "source": "Quizzaam_3_Practice p9 Q6 step 4",
     "group": "Quizzaam_3_Practice Q6 sequence",
     "difficulty": 2,
-    "needs_review": true,
     "type": "mechanism",
     "prompt": "Step 4 of the sequence: the tertiary bromide is treated with NaOMe in MeOH. Push arrows for this step. NOTE: the printed product shows the gem-dimethyl carbon bonded to the spiro carbon and the ring O bonded to CH2; that connectivity cannot arise from this starting material. The chemically consistent product (O between the spiro carbon and CMe2, i.e. 2,2,6-trimethyl-1-oxaspiro[4.5]dec-6-ene) is used here — confirm with the instructor.",
     "steps": [
