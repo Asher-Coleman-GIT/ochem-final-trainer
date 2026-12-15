@@ -192,7 +192,6 @@
     "source": "Quizzaam_3_Practice p2 Q1A",
     "group": "Quizzaam_3_Practice Q1 faster",
     "difficulty": 1,
-    "needs_review": true,
     "type": "pick_faster",
     "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both substrates are heated in methanol (solvolysis to the methyl ether).",
     "options": [
@@ -253,7 +252,6 @@
     "source": "Quizzaam_3_Practice p2 Q1C",
     "group": "Quizzaam_3_Practice Q1 faster",
     "difficulty": 1,
-    "needs_review": true,
     "type": "pick_faster",
     "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both tertiary alcohols are treated with H2SO4 in MeOH (OH → OMe).",
     "options": [
@@ -284,7 +282,6 @@
     "source": "Quizzaam_3_Practice p2 Q1D",
     "group": "Quizzaam_3_Practice Q1 faster",
     "difficulty": 1,
-    "needs_review": true,
     "type": "pick_faster",
     "prompt": "For the following pair of reactions, choose the reaction that will undergo the indicated transformation FASTER. Both substrates are treated with ethanol (solvolysis to the ethyl ether).",
     "options": [

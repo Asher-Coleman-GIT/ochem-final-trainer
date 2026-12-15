@@ -43,7 +43,6 @@
     "source": "Quiz_2_KEY p4 Q1a (why)",
     "group": "Quiz_2_KEY Q2 anomers",
     "difficulty": 3,
-    "needs_review": true,
     "type": "explain",
     "prompt": "Why is chair A (C1–OMe axial, C5–Me equatorial) the favored structure in the 2-methoxy-5-methyltetrahydropyran equilibrium?",
     "keyAnswer": "Two reasons. (1) The methyl group is equatorial in A, so it avoids 1,3-diaxial interactions; B and D have an axial Me. (2) The axial C1–OMe bond enjoys anomeric stabilization. A ring-oxygen lone pair is antiperiplanar to the axial C–O bond and donates into its σ* orbital (n → σ* hyperconjugation). An equatorial OMe (B, C) is not aligned for this donation.",
@@ -53,7 +52,7 @@
       "Ring-O lone pair donates into σ* of the axial C–OMe bond (n → σ*)",
       "Equatorial OMe (C) lacks the antiperiplanar overlap, so it loses that stabilization"
     ],
-    "explanation": "Flagged: the key's red text labels reason 1 \"Me group is axial\", but its own drawing of A (and the chemistry) has the Me equatorial. The answer here uses equatorial; please confirm."
+    "explanation": "The key's red label for reason 1 reads \"Me group is axial\", but its own drawing of A shows the Me equatorial (B and D, the Me-axial chairs, are the disfavored ones), so the answer uses equatorial."
   },
   {
     "exam": 2,
@@ -306,7 +305,6 @@
     "source": "Practice_Quiz_2 p2 Q1a",
     "group": "Practice_Quiz_2 Q1 anomeric chloride",
     "difficulty": 2,
-    "needs_review": true,
     "type": "classify",
     "prompt": "Heating hemiacetal A (2-hydroxy-4,6-dimethyltetrahydropyran; both methyls dashed, OH wedged at C1) with SnCl4 in ether gives a 90:10 mixture of B and B′, which are diastereomers at C1 (2-chloro-4,6-dimethyltetrahydropyran). The two C1 diastereomers are shown as the first and second structure (the app may draw them from the opposite face). Classify them.",
     "smiles": [
@@ -359,7 +357,6 @@
     "source": "Practice_Quiz_2 p2 Q1b",
     "group": "Practice_Quiz_2 Q1 anomeric chloride",
     "difficulty": 3,
-    "needs_review": true,
     "type": "classify",
     "prompt": "Draw both C1 diastereomers of 2-chloro-4,6-dimethyltetrahydropyran (methyls cis, both dashed) in their lowest-energy chair. Give the position of each group in that chair.",
     "smiles": [
@@ -420,7 +417,6 @@
     "source": "Practice_Quiz_2 p2 Q1c",
     "group": "Practice_Quiz_2 Q1 anomeric chloride",
     "difficulty": 3,
-    "needs_review": true,
     "type": "classify",
     "prompt": "Which diastereomer of 2-chloro-4,6-dimethyltetrahydropyran is favored (90% of the mixture)?",
     "smiles": [
@@ -452,7 +448,6 @@
     "source": "Practice_Quiz_2 p2 Q1c (why)",
     "group": "Practice_Quiz_2 Q1 anomeric chloride",
     "difficulty": 3,
-    "needs_review": true,
     "type": "explain",
     "prompt": "Explain why the Cl-axial diastereomer of 2-chloro-4,6-dimethyltetrahydropyran is 90% of the equilibrium mixture.",
     "keyAnswer": "Under SnCl4 the C1–Cl (or C1–OH) bond ionizes to a ring oxocarbenium ion, so C1 equilibrates and the ratio reflects stability. In both isomers the two cis CH3 groups are equatorial, so they cost nothing. The difference is at C1. An axial C–Cl bond is antiperiplanar to a ring-oxygen lone pair, which donates into σ*(C–Cl) (anomeric effect, n → σ* hyperconjugation), and the C–O and C–Cl dipoles are less aligned. That outweighs the small steric cost of an axial Cl, so the trans (Cl-axial) isomer dominates.",
@@ -476,7 +471,6 @@
     "source": "Practice_Quiz_2 p4 Q3a",
     "group": "Practice_Quiz_2 Q3 myo-inositol",
     "difficulty": 3,
-    "needs_review": true,
     "type": "chair",
     "prompt": "Klein 4.58: draw both chairs of myo-inositol and pick the more stable. Use the quiz drawing's numbering on the template (C1 = right-hand tip of chair A, clockwise). On the quiz drawing (viewed from the top face): OH up (wedge) on C1, C3, C4, C5; OH down (dash) on C2 and C6. The app's 2-D rendering may be drawn from the other face.",
     "smiles": "O[C@H]1[C@H](O)[C@@H](O)[C@H](O)[C@@H](O)[C@H]1O",

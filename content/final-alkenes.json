@@ -2098,7 +2098,6 @@
     "source": "ALL_REACTIONS_ANSWERS p3 O3/Me2S ozonolysis (cyclohexene)",
     "family": "rxn:p3 ozonolysis cyclohexene",
     "difficulty": 3,
-    "needs_review": true,
     "prompt": "Cyclohexene is treated with 1. O3, MeOH; 2. Me2S. Push arrows for formation of the molozonide, its fragmentation, and recombination to the ozonide (as Klein depicts it). Me2S then reduces the ozonide to the carbonyl products; that step is not drawn.",
     "steps": [
       {
@@ -2254,7 +2253,7 @@
       }
     ],
     "product": "C1CCC2OOC(C1)O2",
-    "explanation": "Sheet: ozonolysis cuts the C=C; in a ring the two new C=O stay in one molecule, giving hexanedial after the Me2S workup. O3 adds across the alkene (molozonide), which fragments to an aldehyde and a carbonyl oxide that recombine (the other way round) to the ozonide, the graded end point here. The reductive Me2S workup keeps the aldehyde C–H bonds (no carboxylic acid). The mechanism ends at the ozonide (the steps Klein draws); Me2S then reduces the ozonide to the two C=O groups and is itself oxidized to DMSO. NEEDS REVIEW: confirm the course expects the molozonide → carbonyl oxide → ozonide arrows."
+    "explanation": "Sheet: ozonolysis cuts the C=C; in a ring the two new C=O stay in one molecule, giving hexanedial after the Me2S workup. O3 adds across the alkene (molozonide), which fragments to an aldehyde and a carbonyl oxide that recombine (the other way round) to the ozonide, the graded end point here. The reductive Me2S workup keeps the aldehyde C–H bonds (no carboxylic acid). The mechanism ends at the ozonide (the steps Klein draws); Me2S then reduces the ozonide to the two C=O groups and is itself oxidized to DMSO."
   },
   {
     "exam": "final",
@@ -2316,7 +2315,6 @@
     "source": "ALL_REACTIONS_ANSWERS p3 O3/Me2S ozonolysis (cis-2-pentene)",
     "family": "rxn:p3 ozonolysis cis-2-pentene",
     "difficulty": 3,
-    "needs_review": true,
     "prompt": "(Z)-Pent-2-ene is treated with 1. O3, MeOH; 2. Me2S. Push arrows for formation of the molozonide, its fragmentation, and recombination to the ozonide (as Klein depicts it). Me2S then reduces the ozonide to the carbonyl products; that step is not drawn.",
     "steps": [
       {
@@ -2472,7 +2470,7 @@
       }
     ],
     "product": "CCC1OOC(C)O1",
-    "explanation": "Sheet: the C=C is cut into acetaldehyde (from C1–C2) and propanal (from C3–C5). O3 cycloaddition → molozonide → acetaldehyde + carbonyl oxide → ozonide (the graded end point; no stereochemistry is assigned to it). Me2S then reduces the ozonide to the two aldehydes and becomes DMSO. The cis/trans geometry of the alkene is lost. The mechanism ends at the ozonide (the steps Klein draws); Me2S then reduces the ozonide to the two C=O groups and is itself oxidized to DMSO. NEEDS REVIEW: confirm the course expects the molozonide → carbonyl oxide → ozonide arrows."
+    "explanation": "Sheet: the C=C is cut into acetaldehyde (from C1–C2) and propanal (from C3–C5). O3 cycloaddition → molozonide → acetaldehyde + carbonyl oxide → ozonide (the graded end point; no stereochemistry is assigned to it). Me2S then reduces the ozonide to the two aldehydes and becomes DMSO. The cis/trans geometry of the alkene is lost. The mechanism ends at the ozonide (the steps Klein draws); Me2S then reduces the ozonide to the two C=O groups and is itself oxidized to DMSO."
   },
   {
     "exam": "final",

@@ -428,7 +428,6 @@
     "source": "Quizzaam_3_Practice p3 Q2",
     "group": "Quizzaam_3_Practice Q2 neomenthyl",
     "difficulty": 2,
-    "needs_review": true,
     "type": "pick_product",
     "prompt": "Neomenthyl chloride (Me up, Cl and isopropyl down) is treated with NaOEt in EtOH, giving two products A (78%) and B (22%), both C10H18. Product A ¹H NMR (read from the printed spectrum): δ ~5.37 (1H, m); ~2.5 (1H, septet-like m); ~1.7–2.1 (5H, m); ~1.5 (2H, m); ~1.04 (6H, d); ~0.95 (3H, d). Which structure is A?",
     "reactant": "CC(C)[C@@H]1CC[C@@H](C)C[C@@H]1Cl",
@@ -472,7 +471,6 @@
     "source": "Quizzaam_3_Practice p3 Q2",
     "group": "Quizzaam_3_Practice Q2 neomenthyl",
     "difficulty": 2,
-    "needs_review": true,
     "type": "pick_product",
     "prompt": "Neomenthyl chloride (Me up, Cl and isopropyl down) is treated with NaOEt in EtOH, giving two products A (78%) and B (22%), both C10H18. Product B ¹H NMR (read from the printed spectrum): δ ~5.5–5.9 (2H, m); ~2.15 (1H, m); ~1.75–1.95 (4H, m); ~1.5 (2H, m); ~1.08 (3H, d); ~0.92 (6H, d). Which structure is B?",
     "reactant": "CC(C)[C@@H]1CC[C@@H](C)C[C@@H]1Cl",
@@ -515,7 +513,6 @@
     "points": 15,
     "source": "Quizzaam_3_Practice p4 Q3",
     "difficulty": 3,
-    "needs_review": true,
     "type": "explain",
     "prompt": "Conversely, when menthyl chloride (Me up, Cl up, isopropyl down: the C–Cl epimer of neomenthyl chloride) is treated with NaOEt in EtOH, product B (p-menth-2-ene) is formed in 100% yield. Provide a rationale for this selectivity. A comprehensive conformational analysis is required for full credit.",
     "keyAnswer": "E2 needs the C–H and C–Cl bonds anti-periplanar, which on a cyclohexane means both axial (trans-diaxial). In menthyl chloride the most stable chair has all three groups (Me, iPr, Cl) equatorial, so Cl is equatorial and cannot eliminate. E2 must go through the ring-flipped chair in which Me, iPr and Cl are all axial (high energy, small population, so the reaction is slow). In that chair, C2 (the CH2 next to C–Cl on the Me side) has an axial H anti to Cl, but C4 (the CH bearing iPr) has its axial position occupied by iPr; its H is equatorial and not anti-periplanar. So only the C2–H can be removed, and only p-menth-2-ene (B, disubstituted, non-Zaitsev) forms. Neomenthyl chloride, by contrast, has Cl axial in its stable all-equatorial-alkyl chair, with axial H on both C2 and C4, so it reacts fast and gives mainly the Zaitsev product p-menth-3-ene (A).",
@@ -534,7 +531,6 @@
     "source": "Quizzaam_3_Practice p5 Q4-1",
     "group": "Quizzaam_3_Practice Q4 products",
     "type": "pick_product",
-    "needs_review": true,
     "id": "pq3-p5-q4-1",
     "topic": [
       "sn2",
@@ -575,7 +571,6 @@
     "source": "Quizzaam_3_Practice p5 Q4-2",
     "group": "Quizzaam_3_Practice Q4 products",
     "type": "pick_product",
-    "needs_review": true,
     "id": "pq3-p5-q4-2",
     "topic": [
       "e1",
@@ -618,7 +613,6 @@
     "source": "Quizzaam_3_Practice p5 Q4-3",
     "group": "Quizzaam_3_Practice Q4 products",
     "type": "pick_product",
-    "needs_review": true,
     "id": "pq3-p5-q4-3",
     "topic": [
       "e2",
@@ -703,7 +697,6 @@
     "source": "Quizzaam_3_Practice p5 Q4-5",
     "group": "Quizzaam_3_Practice Q4 products",
     "type": "pick_product",
-    "needs_review": true,
     "id": "pq3-p5-q4-5",
     "topic": [
       "hcl-addition",
@@ -746,7 +739,6 @@
     "source": "Quizzaam_3_Practice p5 Q4-6",
     "group": "Quizzaam_3_Practice Q4 products",
     "type": "pick_product",
-    "needs_review": true,
     "id": "pq3-p5-q4-6",
     "topic": [
       "halonium",
@@ -797,7 +789,6 @@
     "source": "Quizzaam_3_Practice p7-8 Q5b",
     "group": "Quizzaam_3_Practice Q5 epoxide",
     "difficulty": 3,
-    "needs_review": true,
     "type": "spectro",
     "prompt": "Unfortunately the researchers isolated a different product from the H2SO4/H2O reaction of 2-(3,3-dimethyloxiran-2-yl)ethan-1-ol. MS: m/z 116 (5.00%), 117 (0.335%). IR: 3400, 2980, 1720 (strong), 1350, 1225, 1115 cm⁻¹. Propose the structure, then assign each ¹H signal. (¹H shifts read from the printed spectrum.)",
     "formula": "C6H12O2",

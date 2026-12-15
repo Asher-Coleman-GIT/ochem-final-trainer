@@ -728,7 +728,6 @@
     "source": "Quizzaam_3_Practice p6 Q5a",
     "group": "Quizzaam_3_Practice Q5 epoxide",
     "difficulty": 2,
-    "needs_review": true,
     "type": "mechanism",
     "prompt": "Researchers tried to make 2,2-dimethyltetrahydrofuran-3-ol by an acid-catalyzed cyclization of 2-(3,3-dimethyloxiran-2-yl)ethan-1-ol (H2SO4, H2O). Push arrows for the formation of this anticipated product. (H–A = the acid; A⁻ serves as the base.)",
     "steps": [
@@ -852,7 +851,6 @@
     "source": "Quizzaam_3_Practice p8 Q5c",
     "group": "Quizzaam_3_Practice Q5 epoxide",
     "difficulty": 3,
-    "needs_review": true,
     "type": "mechanism",
     "prompt": "Push arrows for the formation of the isolated product, 1-hydroxy-4-methylpentan-3-one, from 2-(3,3-dimethyloxiran-2-yl)ethan-1-ol with H2SO4/H2O. (H–A = the acid; A⁻ serves as the base.)",
     "steps": [
