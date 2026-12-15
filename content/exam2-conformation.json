@@ -358,7 +358,7 @@
     "group": "Practice_Quiz_2 Q1 anomeric chloride",
     "difficulty": 3,
     "type": "classify",
-    "prompt": "Draw both C1 diastereomers of 2-chloro-4,6-dimethyltetrahydropyran (methyls cis, both dashed) in their lowest-energy chair. Give the position of each group in that chair.",
+    "prompt": "Draw both C1 diastereomers of 2-chloro-4,6-dimethyltetrahydropyran (methyls cis; the app may draw a structure from the opposite face, so its methyls can appear wedged rather than dashed) in their lowest-energy chair. Give the position of each group in that chair.",
     "smiles": [
       "C[C@@H]1C[C@H](C)O[C@@H](Cl)C1",
       "C[C@H]1C[C@@H](Cl)O[C@@H](C)C1"

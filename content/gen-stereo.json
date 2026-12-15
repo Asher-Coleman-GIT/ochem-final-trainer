@@ -543,7 +543,7 @@
     ],
     "points": 4,
     "difficulty": 2,
-    "prompt": "Assign R or S to the stereocenter of each structure (shown in order 1–4).",
+    "prompt": "Assign R or S to the stereocenter of each structure (captioned first to fourth structure).",
     "smiles": [
       "CC[C@@H](C)Br",
       "C[C@H](N)C(=O)O",
@@ -553,7 +553,7 @@
     "items": [
       {
         "id": "s1",
-        "label": "Structure 1 (2-bromobutane)",
+        "label": "First structure (2-bromobutane)",
         "choices": [
           "R",
           "S"
@@ -562,7 +562,7 @@
       },
       {
         "id": "s2",
-        "label": "Structure 2 (alanine)",
+        "label": "Second structure (alanine)",
         "choices": [
           "R",
           "S"
@@ -571,7 +571,7 @@
       },
       {
         "id": "s3",
-        "label": "Structure 3 (ibuprofen)",
+        "label": "Third structure (ibuprofen)",
         "choices": [
           "R",
           "S"
@@ -580,7 +580,7 @@
       },
       {
         "id": "s4",
-        "label": "Structure 4 (3-methylcyclohexanone)",
+        "label": "Fourth structure (3-methylcyclohexanone)",
         "choices": [
           "R",
           "S"

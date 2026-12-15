@@ -429,7 +429,7 @@
     "group": "Quizzaam_3_Practice Q2 neomenthyl",
     "difficulty": 2,
     "type": "pick_product",
-    "prompt": "Neomenthyl chloride (Me up, Cl and isopropyl down) is treated with NaOEt in EtOH, giving two products A (78%) and B (22%), both C10H18. Product A ¹H NMR (read from the printed spectrum): δ ~5.37 (1H, m); ~2.5 (1H, septet-like m); ~1.7–2.1 (5H, m); ~1.5 (2H, m); ~1.04 (6H, d); ~0.95 (3H, d). Which structure is A?",
+    "prompt": "Neomenthyl chloride (Me on one face of the ring, Cl and isopropyl on the other) is treated with NaOEt in EtOH, giving two products A (78%) and B (22%), both C10H18. Product A ¹H NMR (read from the printed spectrum): δ ~5.37 (1H, m); ~2.5 (1H, septet-like m); ~1.7–2.1 (5H, m); ~1.5 (2H, m); ~1.04 (6H, d); ~0.95 (3H, d). Which structure is product A (the 78% product)?",
     "reactant": "CC(C)[C@@H]1CC[C@@H](C)C[C@@H]1Cl",
     "reagents": "NaOEt, EtOH",
     "options": [
@@ -472,7 +472,7 @@
     "group": "Quizzaam_3_Practice Q2 neomenthyl",
     "difficulty": 2,
     "type": "pick_product",
-    "prompt": "Neomenthyl chloride (Me up, Cl and isopropyl down) is treated with NaOEt in EtOH, giving two products A (78%) and B (22%), both C10H18. Product B ¹H NMR (read from the printed spectrum): δ ~5.5–5.9 (2H, m); ~2.15 (1H, m); ~1.75–1.95 (4H, m); ~1.5 (2H, m); ~1.08 (3H, d); ~0.92 (6H, d). Which structure is B?",
+    "prompt": "Neomenthyl chloride (Me on one face of the ring, Cl and isopropyl on the other) is treated with NaOEt in EtOH, giving two products A (78%) and B (22%), both C10H18. Product B ¹H NMR (read from the printed spectrum): δ ~5.5–5.9 (2H, m); ~2.15 (1H, m); ~1.75–1.95 (4H, m); ~1.5 (2H, m); ~1.08 (3H, d); ~0.92 (6H, d). Which structure is product B (the 22% product)?",
     "reactant": "CC(C)[C@@H]1CC[C@@H](C)C[C@@H]1Cl",
     "reagents": "NaOEt, EtOH",
     "options": [

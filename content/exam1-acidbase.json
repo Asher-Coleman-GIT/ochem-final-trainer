@@ -13,7 +13,7 @@
     "difficulty": 1,
     "type": "pick_product",
     "prompt": "What is the strongest base that is present after methyllithium (CH3–Li) is treated with water?",
-    "reactant": "C[Li].O",
+    "reactant": "C[Li]",
     "reagents": "H2O",
     "options": [
       {

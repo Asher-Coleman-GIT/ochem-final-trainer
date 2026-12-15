@@ -296,7 +296,7 @@
     "group": "Practice_Quiz_2 Q2",
     "difficulty": 3,
     "type": "classify",
-    "prompt": "Two Newman projections (each carbon carries Me/Et/Cl and Br/Me/Ph):\nLeft (staggered): front carbon Me (top), Et (lower left), Cl (lower right); back carbon Br (upper left), Me (upper right), Ph (bottom).\nRight (eclipsed): front carbon Ph (top), Me (lower left), Br (lower right); back carbon Et (upper left), Me (right), Cl (lower left).\nThe 2-D structures (from the projections) are shown as first and second structure. State their relationship. Would they have the same melting point?",
+    "prompt": "Two Newman projections (each carbon carries Me/Et/Cl and Br/Me/Ph):\nLeft (staggered): front carbon Me (top), Et (lower left), Cl (lower right); back carbon Br (upper left), Me (upper right), Ph (bottom).\nRight (eclipsed): front carbon Ph (top), Me (lower left), Br (lower right); back carbon Et (upper left), Me (right), Cl (lower left).\nThe 2-D structures of the two projections are shown as the first structure (left projection) and the second structure (right projection). State their relationship. Would they have the same melting point?",
     "smiles": [
       "CC[C@@](C)(Cl)[C@](C)(Br)c1ccccc1",
       "CC[C@](C)(Cl)[C@@](C)(Br)c1ccccc1"
@@ -380,7 +380,7 @@
     "group": "Practice_Quiz_2 Q2",
     "difficulty": 2,
     "type": "classify",
-    "prompt": "Two substituted tetrahydropyran chairs (2-D connectivity shown; ring stereochemistry omitted because it does not affect the answer):\nLeft: Cl (axial) on the C next to O, Br (equatorial) on the other C next to O, Me on C4.\nRight: Me and Br on the two carbons next to O, Cl on C4.\nState their relationship. Would they have the same boiling point?",
+    "prompt": "Two substituted tetrahydropyran chairs (2-D connectivity shown: first structure = left chair, second structure = right chair; ring stereochemistry omitted because it does not affect the answer):\nLeft: Cl (axial) on the C next to O, Br (equatorial) on the other C next to O, Me on C4.\nRight: Me and Br on the two carbons next to O, Cl on C4.\nState their relationship. Would they have the same boiling point?",
     "smiles": [
       "CC1CC(Br)OC(Cl)C1",
       "CC1CC(Cl)CC(Br)O1"

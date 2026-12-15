@@ -583,10 +583,10 @@
     "prompt": "Classify each species as aromatic, antiaromatic or nonaromatic (assume planar geometry only if the molecule can adopt it).",
     "smiles": [
       "[cH-]1cccc1",
-      "C1=CC=CC=CC=C1",
-      "c1cc[nH]c1",
       "[CH+]1C=CC=C1",
-      "c1cc[cH+]ccc1"
+      "c1cc[cH+]ccc1",
+      "C1=CC=CC=CC=C1",
+      "c1cc[nH]c1"
     ],
     "items": [
       {
