@@ -263,3 +263,53 @@ describe('renderMol drawing defects (drawfix)', () => {
     }
   });
 });
+
+describe('renderMol drawing review fixes', () => {
+  const opts = { width: 360, height: 260, lonePairs: true, autoSize: true };
+  const pairsOf = (svg: string) => {
+    const dots = [...svg.matchAll(/<circle class='lp' cx='([-\d.]+)' cy='([-\d.]+)' r='([-\d.]+)'/g)].map((m) => ({ x: +m[1], y: +m[2], r: +m[3] }));
+    const pairs: { x: number; y: number; r: number }[][] = [];
+    for (let i = 0; i < dots.length; i += 2) pairs.push([dots[i], dots[i + 1]]);
+    return pairs;
+  };
+  it('an isolated ion with four pairs gets top/right/bottom/left slots, clearly separated pairs', async () => {
+    const rd = await getRDKit();
+    for (const smi of ['[I-:16]', '[Br-:1]', '[CH3:13][CH2:12][CH2:11][CH2:10][H:6].[I-:16]', '[Cl-:3].[Na+:4]']) {
+      const r = renderMol(rd, smi, opts);
+      const ion = r.atoms.find((a) => a.lonePairs === 4)!;
+      const pairs = pairsOf(r.svg).slice(-4);
+      expect(pairs, smi).toHaveLength(4);
+      const centres = pairs.map(([a, b]) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }));
+      const ang = centres.map((c) => Math.atan2(c.y - ion.y, c.x - ion.x)).sort((a, b) => a - b);
+      for (let i = 0; i < 4; i++) {
+        const d = ((ang[(i + 1) % 4] - ang[i] + 2 * Math.PI) % (2 * Math.PI)) * 180 / Math.PI;
+        expect(d, smi).toBeCloseTo(90, 0);
+      }
+      const intra = Math.hypot(pairs[0][0].x - pairs[0][1].x, pairs[0][0].y - pairs[0][1].y);
+      // dots of a pair do not touch, and neighbouring pairs are further apart than a pair's own dots (2 × dotSep)
+      expect(intra, smi).toBeGreaterThan(2 * pairs[0][0].r + 0.5);
+      for (let i = 0; i < 4; i++) {
+        for (let j = i + 1; j < 4; j++) {
+          const gap = Math.min(...pairs[i].flatMap((p) => pairs[j].map((q) => Math.hypot(p.x - q.x, p.y - q.y))));
+          expect(gap, smi).toBeGreaterThanOrEqual(1.1 * intra - 0.2);
+        }
+      }
+    }
+  });
+  it('2,6-dibromobornane: both Br hang down from their carbons, as on the Quiz 3 key', async () => {
+    const rd = await getRDKit();
+    const r = renderMol(rd, '[CH3:8][C:2]12[CH:3]([Br:11])[CH2:4][CH:5]([CH2:7][CH:1]1[Br:12])[C:6]2([CH3:9])[CH3:10]', opts);
+    const at = (m: number) => r.atoms.find((a) => a.map === m)!;
+    expect(at(11).y).toBeGreaterThan(at(3).y); // screen y grows downwards
+    expect(at(12).y).toBeGreaterThan(at(1).y);
+    expect(at(12).y).toBeGreaterThan(at(6).y); // C6-Br points away from the CMe2 bridge
+    expect(at(11).y).toBeGreaterThan(at(6).y);
+  });
+  it('pinane: the CH2 bridge sits clearly apart from the folded CMe2 bridge (an obvious 4-membered ring)', async () => {
+    const rd = await getRDKit();
+    const r = renderMol(rd, '[CH3:8][C:2]1=[CH:3][CH2:4][CH:5]2[CH2:7][CH:1]1[C:6]2([CH3:9])[CH3:10]', opts);
+    const at = (m: number) => r.atoms.find((a) => a.map === m)!;
+    const L = Math.hypot(at(2).x - at(3).x, at(2).y - at(3).y);
+    expect(Math.hypot(at(6).x - at(7).x, at(6).y - at(7).y) / L).toBeGreaterThanOrEqual(0.8);
+  });
+});

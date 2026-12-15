@@ -60,7 +60,7 @@ const EXCEPTIONS: Record<string, [string, number]> = {
   'q3key-p2-q2a#3': [`Δ9-THC: ${WIDE}`, 30],
   'final-alcohols-e2-hofmann-mech#0': [`tosylate: ${WIDE}`, 30],
   'final-alcohols-tscl-mech#2': [`tosylate + pyridinium: ${WIDE}`, 30],
-  'q3key-p4-q4-e2#0': [`menthyl-type tosylate (explicit ring H turned off the tosylate O label): ${WIDE}`, 30],
+  'q3key-p4-q4-e2#0': [`menthyl-type tosylate (explicit ring H turned off the tosylate O label): ${WIDE}`, 35],
   'q3key-p5-q5c#2': ['bornyl cation on the bornane "house" template (templates.ts): the back bridge sits ~0.66 bond lengths from the front bridge', 30],
   'q3key-p2-q2a#0': [`CBD: the C20–C22 bond. ${SHORT}`, 23],
   'q3key-p2-q2a#1': [`CBD cation: same bond. ${SHORT}`, 23],

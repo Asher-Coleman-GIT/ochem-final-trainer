@@ -1,6 +1,6 @@
 import type { RDKitModule } from '../engine/rdkit';
 import { parseMapped, lonePairCount, type MolGraph } from '../engine/molgraph';
-import { DEPICTION_TEMPLATES } from './templates';
+import { DEPICTION_TEMPLATES, mayMatchTemplate } from './templates';
 import { glyphBoxes, bondSegments, drawingProblems, labelSideGlyphs, rectDist, segDist, type Rect, type Seg } from './drawcheck';
 import { arrangeFragments, clashScore, relieveClashes, CLASH_GAP, FRAG_GAP, ROW_MARGIN, ROW_MAX_W, type P } from './layout';
 
@@ -150,17 +150,29 @@ function relayout(rd: RDKitModule, mb: string[], alt: () => string[] | null, gap
   return { mb, stereoKept: false, size: { w: (Math.max(...xs) - Math.min(...xs)) / 1.5, h: (Math.max(...ys) - Math.min(...ys)) / 1.5, L: 1.5 }, score: clashScore(pos, bonds, CLASH_GAP) };
 }
 
+/** Template query mols, parsed once per RDKit module (they live as long as the page). */
+let templateMols: { rd: RDKitModule; mols: ReturnType<RDKitModule['get_mol']>[] } | null = null;
+
 /** The molecule laid out on the first matching depiction template (templates.ts), as a molblock; null if none matches. */
-function templated(rd: RDKitModule, mb: string): string[] | null {
-  for (const t of DEPICTION_TEMPLATES) {
-    const q = rd.get_mol(t);
-    const m = rd.get_mol(mb, JSON.stringify({ removeHs: false }));
+function templated(rd: RDKitModule, mb: string[]): string[] | null {
+  // cheap gate: heavy atoms and ring count (bonds − atoms + fragments) from the molblock
+  const n = parseInt(mb[3].slice(0, 3), 10);
+  const { bonds } = molblockGeometry(mb);
+  const heavy = mb.slice(4, 4 + n).filter((l) => l.slice(31, 34).trim() !== 'H').length;
+  const parent = Array.from({ length: n }, (_, i) => i);
+  const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  for (const [a, b] of bonds) parent[find(a)] = find(b);
+  const frags = new Set(parent.map((_, i) => find(i))).size;
+  if (!mayMatchTemplate(heavy, bonds.length - n + frags)) return null;
+  if (templateMols?.rd !== rd) templateMols = { rd, mols: DEPICTION_TEMPLATES.map((t) => rd.get_mol(t)) };
+  for (const q of templateMols.mols) {
+    if (!q) continue;
+    const m = rd.get_mol(mb.join('\n'), JSON.stringify({ removeHs: false }));
     try {
-      if (!q || !m || !m.is_valid()) continue;
+      if (!m || !m.is_valid()) continue;
       const res = m.generate_aligned_coords(q, JSON.stringify({ useCoordGen: false, acceptFailure: false }));
       if (res && res !== '{}') return m.get_molblock().split('\n');
     } finally {
-      q?.delete();
       m?.delete();
     }
   }
@@ -175,7 +187,8 @@ const angDist = (a: number, b: number) => {
 
 /** Dot radius and the half-distance between the two dots of a pair, for a drawn bond length. */
 const dotRadius = (bondPx: number) => Math.max(1.6, bondPx * 0.04);
-const dotSep = (bondPx: number) => bondPx * 0.075;
+// half the centre distance of a pair's dots; at small bond lengths the dots would otherwise touch
+const dotSep = (bondPx: number) => Math.max(bondPx * 0.075, dotRadius(bondPx) * 1.6);
 /** The two dot centres of a pair centred at distance t along angle a from (x, y). */
 function pairDots(x: number, y: number, a: number, t: number, bondPx: number): [P, P] {
   const cx = x + t * Math.cos(a);
@@ -213,6 +226,7 @@ export function placeLonePairs(
   const main = own.reduce((b, g) => (rectDist(atom.x, atom.y, g) < rectDist(atom.x, atom.y, b) ? g : b));
   const occupied: number[] = neighbors.map((p) => Math.atan2(p.y - atom.y, p.x - atom.x));
   for (const g of labelSideGlyphs(atom, glyphs)) occupied.push(Math.atan2((g.y0 + g.y1) / 2 - atom.y, (g.x0 + g.x1) / 2 - atom.x));
+  if (n === 4 && neighbors.length === 0) return ionSlots(atom, own, main, occupied, bondPx, margin);
   const clearOf = (d: P[], rects: Rect[], m: number) => d.every((q) => rects.every((g) => rectDist(q.x, q.y, g) >= r + m));
   // Pairs keep at least ~0.6 of the symbol's height from its centre even beside a narrow glyph ("I", "l"),
   // so four pairs do not swamp a one-stroke letter.
@@ -248,6 +262,34 @@ export function placeLonePairs(
     out.push({ x: atom.x + best.t * Math.cos(best.a), y: atom.y + best.t * Math.sin(best.a) });
   }
   return out;
+}
+
+/**
+ * An isolated ion with four pairs (I⁻, Br⁻, Cl⁻): top / right / bottom / left slots, turned (by up to 40°)
+ * so the charge sign falls between two slots, at >= 0.75 of the symbol's height, clear of the label.
+ * A free-form placement packs eight dots into an irregular ring that reads badly on a phone.
+ */
+function ionSlots(atom: P, own: Rect[], main: Rect, taken: number[], bondPx: number, margin: number): P[] {
+  const r = dotRadius(bondPx);
+  let turn = 0;
+  let bestSep = -1;
+  for (let deg = -40; deg <= 40; deg += 5) {
+    const t = (deg * Math.PI) / 180;
+    const slots = [0, 1, 2, 3].map((k) => t - Math.PI / 2 + (k * Math.PI) / 2);
+    const sep = taken.length ? Math.min(...taken.flatMap((o) => slots.map((a) => angDist(o, a)))) : Math.PI;
+    if (sep > bestSep + 1e-9 || (Math.abs(sep - bestSep) < 1e-9 && Math.abs(deg) < Math.abs((turn * 180) / Math.PI))) { bestSep = sep; turn = t; }
+  }
+  // and far enough out that neighbouring pairs (90° apart) are >= 1.1 × a pair's own dot spacing apart
+  const t0 = Math.max(0.75 * (main.y1 - main.y0), dotSep(bondPx) * (1 + 1.1 * Math.SQRT2));
+  const angles = [0, 1, 2, 3].map((k) => turn - Math.PI / 2 + (k * Math.PI) / 2);
+  const dist = angles.map((a) => {
+    let t = t0;
+    while (t < 1.5 * bondPx && !pairDots(atom.x, atom.y, a, t, bondPx).every((q) => own.every((g) => rectDist(q.x, q.y, g) >= r + margin))) t += 0.5;
+    return t;
+  });
+  // one radius for all four, so the pairs form a regular cross
+  const t = Math.max(...dist);
+  return angles.map((a) => ({ x: atom.x + t * Math.cos(a), y: atom.y + t * Math.sin(a) }));
 }
 
 function lonePairDots(atom: { x: number; y: number }, lp: { x: number; y: number }[], bondPx: number): string {
@@ -293,7 +335,7 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
   const rowMax = opts.maxRowWidth ?? ROW_MAX_W;
   const pads = labelPads(maps, graph);
   // A depiction template (templates.ts) wins when one matches and the stereo it implies is unchanged.
-  const tpl = templated(rd, mb.join('\n'));
+  const tpl = templated(rd, mb);
   const layout = (labelAware: boolean): Laid => {
     if (tpl && molblockMaps(tpl).join() === maps.join()) {
       const t = stripMaps(tpl).split('\n');
@@ -358,7 +400,9 @@ export function renderMol(rd: RDKitModule, smiles: string, opts: RenderOpts): Re
   };
   // Label-aware clash relief (layout.ts) moves substituents by estimated label boxes; RDKit decides where
   // the H of "NH⁺" actually goes. If the drawing shows a label defect, try the plain relief, then CoordGen's
-  // depiction, and keep whichever draws with the fewest.
+  // depiction, and keep whichever draws with the fewest. The defects depend on the fragment row width
+  // (maxRowWidth), so crossing the phone/laptop breakpoint can switch a molecule between these candidates
+  // and change its internal layout, not just its fragment row.
   let drawn = draw(layout(true));
   let bad = defects(drawn.raw);
   const alternatives: (() => Laid | null)[] = [
