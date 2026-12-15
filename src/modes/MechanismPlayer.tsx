@@ -29,6 +29,7 @@ export default function MechanismPlayer({
   onProgress,
   immediateFeedback,
   shortcuts = false,
+  onActivity,
 }: {
   problem: MechanismProblem;
   onDone: (score: number) => void;
@@ -37,6 +38,8 @@ export default function MechanismPlayer({
   immediateFeedback: boolean;
   /** Keyboard shortcuts (Enter / H / U / Esc); only one player on the page may enable them. */
   shortcuts?: boolean;
+  /** Reports whether there is unsubmitted work (arrows drawn / a source selected / steps begun, not finished). */
+  onActivity?: (active: boolean) => void;
 }) {
   const [rd, setRd] = useState<RDKitModule | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -85,6 +88,10 @@ export default function MechanismPlayer({
   // Keyboard handler reads the latest closures through this ref (set below once the step has rendered).
   const keyRef = useRef<(k: string) => boolean>(() => false);
   useShortcuts(shortcuts && immediateFeedback && !finished, (k) => keyRef.current(k));
+  const active = fresh && !finished && (drawn.length > 0 || selected !== null || results.length > 0);
+  const activityRef = useRef(onActivity);
+  activityRef.current = onActivity;
+  useEffect(() => { activityRef.current?.(active); }, [active]);
   useDraft(fresh && results.length > 0, () => onProgress?.(partialMechanismScore(results, lastIdx)), [results]);
   useEffect(() => {
     if (shouldReportDone({ finished, runFor, problemId: problem.id, sentFor: sentFor.current })) {

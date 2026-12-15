@@ -9,7 +9,7 @@ import KeyView from './KeyView';
 import { answerSummary } from './answer-summary';
 import { isEligible } from './store';
 import Feedback from '../ui/Feedback';
-import { TIMER_PRESETS, feedbackTone, formatClock, timerTone } from '../ui/progress';
+import { TIMER_PRESETS, feedbackTone, formatClock, scrollToId, timerTone } from '../ui/progress';
 
 interface Built { problems: Problem[]; totalPoints: number; notice?: string }
 type Phase = 'setup' | 'taking' | 'results';
@@ -143,7 +143,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
                 const pts = q.parts.reduce((s, p) => s + p.points, 0);
                 const got = q.parts.reduce((s, p) => s + score(p.id) * p.points, 0);
                 const qp = pts ? Math.round((100 * got) / pts) : 0;
-                return <tr key={q.key}><td><a href={`#exam-r-${qi}`} onClick={(e) => { e.preventDefault(); document.getElementById(`exam-r-${qi}`)?.scrollIntoView({ behavior: 'smooth' }); }}>Q{qi + 1}</a></td>
+                return <tr key={q.key}><td><a href={`#exam-r-${qi}`} onClick={(e) => { e.preventDefault(); scrollToId(`exam-r-${qi}`); }}>Q{qi + 1}</a></td>
                   <td className={`num tone-${qp >= 85 ? 'strong' : qp >= 60 ? 'mid' : 'weak'}`}>{qp}%</td><td className="num">{round1(got)} / {pts}</td></tr>;
               })}
             </tbody>
@@ -213,7 +213,7 @@ export default function Exam({ problems, store }: { problems: Problem[]; store: 
             return (
               <li key={q.key}>
                 <button type="button" className={`qpip qpip-${st}`} aria-label={`Question ${qi + 1}: ${st}`} title={`Question ${qi + 1}: ${st}`}
-                  onClick={() => document.getElementById(`exam-q-${qi}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{qi + 1}</button>
+                  onClick={() => scrollToId(`exam-q-${qi}`)}>{qi + 1}</button>
               </li>
             );
           })}

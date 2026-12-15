@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Problem } from '../engine/types';
 import type { Store } from '../App';
 import QuestionView from './QuestionView';
@@ -8,7 +8,7 @@ import { RailPortal, useDesktop } from '../ui/layout';
 import TopicTiles from '../ui/TopicTiles';
 import ShortcutHelp from '../ui/ShortcutHelp';
 import { coverage, topicLabel, topicStats } from '../ui/topics';
-import { useShortcuts } from '../ui/shortcuts';
+import { confirmGate, useShortcuts } from '../ui/shortcuts';
 import { IconKeyboard, IconNext, IconPrev, IconShuffle } from '../ui/icons';
 
 const EXAMS: Problem['exam'][] = [1, 2, 3, 'final'];
@@ -24,6 +24,15 @@ export default function Practice({ problems, store, active = true }: { problems:
   // A "view" changes on every navigation / filter change, not on Try again.
   const [view, setView] = useState(0);
   const [help, setHelp] = useState(false);
+  // Unsubmitted work on screen: navigation keys then need a second press (buttons still act at once).
+  const [work, setWork] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  const gate = useRef(confirmGate(3000)).current;
+  useEffect(() => {
+    if (!note) return;
+    const t = setTimeout(() => setNote(null), 3000);
+    return () => clearTimeout(t);
+  }, [note]);
   const shouldRecord = useRef(firstAttemptRecorder()).current;
   const desktop = useDesktop();
 
@@ -43,10 +52,15 @@ export default function Practice({ problems, store, active = true }: { problems:
   const pickTopic = (t: string) => setFilter(setTopic, topic === t ? 'all' : t);
   const closeHelp = useCallback(() => setHelp(false), []);
 
+  const guarded = (k: string, label: string, run: () => void) => {
+    if (gate(k, work, Date.now()) === 'warn') { setNote(`Submit or clear your answer first — press ${label} again to leave it.`); return; }
+    setNote(null);
+    run();
+  };
   useShortcuts(active, (k) => {
-    if (k === 'arrowleft') { go(idx - 1); return true; }
-    if (k === 'arrowright') { go(idx + 1); return true; }
-    if (k === 'r') { random(); return true; }
+    if (k === 'arrowleft') { guarded(k, '←', () => go(idx - 1)); return true; }
+    if (k === 'arrowright') { guarded(k, '→', () => go(idx + 1)); return true; }
+    if (k === 'r') { guarded(k, 'R', random); return true; }
     if (k === '?') { setHelp((h) => !h); return true; }
     return false;
   });
@@ -104,7 +118,7 @@ export default function Practice({ problems, store, active = true }: { problems:
         </div>
         {meter}
         <TopicTiles compact stats={stats} selected={topic} onPick={pickTopic} exams={examsShown} />
-        {topicSelect('All topics')}
+        {topicSelect('Topic')}
       </RailPortal>
 
       {!desktop && (
@@ -128,6 +142,7 @@ export default function Practice({ problems, store, active = true }: { problems:
           <button className="btn btn-icon" onClick={() => go(idx - 1)} disabled={!p} aria-label="Previous problem" title="Previous problem (←)"><IconPrev /></button>
           <button className="btn btn-icon" onClick={() => go(idx + 1)} disabled={!p} aria-label="Next problem" title="Next problem (→)"><IconNext /></button>
           <button className="btn btn-icon" onClick={random} disabled={!p} aria-label="Random problem" title="Random problem (R)"><IconShuffle /></button>
+          {note && <span className="toast" role="status">{note}</span>}
           <span className="popover-anchor kbd-hint">
             <button className="btn btn-icon btn-ghost" data-shortcut-toggle aria-expanded={help} onClick={() => setHelp((h) => !h)} aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><IconKeyboard /></button>
             <ShortcutHelp open={help} onClose={closeHelp} />
@@ -149,6 +164,7 @@ export default function Practice({ problems, store, active = true }: { problems:
             problem={p}
             showFeedback
             shortcuts={active}
+            onWork={setWork}
             onGraded={(r) => { if (shouldRecord(`${p.id}@${view}`)) store.record(p.id, r.score); setGraded(true); }}
           />
           {graded && (

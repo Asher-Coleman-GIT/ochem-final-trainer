@@ -47,3 +47,17 @@ export type FeedbackTone = 'correct' | 'partial' | 'incorrect';
 export function feedbackTone(correct: boolean, score: number): FeedbackTone {
   return correct ? 'correct' : score > 0 ? 'partial' : 'incorrect';
 }
+
+/** Scroll animation honouring prefers-reduced-motion. */
+export function scrollBehavior(reducedMotion: boolean): ScrollBehavior {
+  return reducedMotion ? 'auto' : 'smooth';
+}
+
+const reduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/** Scroll an element (or the page top) into view, smoothly unless the user prefers reduced motion. */
+export function scrollToId(id: string | null, block: ScrollLogicalPosition = 'start'): void {
+  const behavior = scrollBehavior(reduced());
+  if (id === null) { window.scrollTo({ top: 0, behavior }); return; }
+  document.getElementById(id)?.scrollIntoView({ behavior, block });
+}

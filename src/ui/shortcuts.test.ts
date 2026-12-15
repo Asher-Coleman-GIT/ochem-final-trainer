@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isTypingTarget, shortcutKey, optionIndexFromKey } from './shortcuts';
+import { isTypingTarget, shortcutKey, optionIndexFromKey, defersToNative, confirmGate, focusOriginTracker } from './shortcuts';
 
 const el = (tagName: string, extra: Record<string, unknown> = {}) => ({ tagName, isContentEditable: false, ...extra });
 
@@ -58,5 +58,64 @@ describe('optionIndexFromKey', () => {
     expect(optionIndexFromKey('f', 6)).toBeNull();
     expect(optionIndexFromKey('0', 4)).toBeNull();
     expect(optionIndexFromKey('enter', 4)).toBeNull();
+  });
+});
+
+describe('defersToNative', () => {
+  it('leaves Enter to a button, link or summary that was focused by keyboard', () => {
+    expect(defersToNative('enter', el('BUTTON'), true)).toBe(true);
+    expect(defersToNative('enter', el('A'), true)).toBe(true);
+    expect(defersToNative('enter', el('SUMMARY'), true)).toBe(true);
+  });
+  it('runs the shortcut when the element only has focus from a mouse click', () => {
+    expect(defersToNative('enter', el('BUTTON'), false)).toBe(false);
+    expect(defersToNative('enter', el('A'), false)).toBe(false);
+  });
+  it('only concerns Enter on those elements', () => {
+    expect(defersToNative('h', el('BUTTON'), true)).toBe(false);
+    expect(defersToNative('enter', el('DIV'), true)).toBe(false);
+    expect(defersToNative('enter', el('BODY'), true)).toBe(false);
+    expect(defersToNative('enter', null, true)).toBe(false);
+  });
+});
+
+describe('focusOriginTracker', () => {
+  it('marks focus after a pointerdown as pointer focus', () => {
+    const t = focusOriginTracker();
+    t.pointerdown(); t.focusin();
+    expect(t.keyboardFocused()).toBe(false);
+  });
+  it('marks Tab / programmatic focus as keyboard focus', () => {
+    const t = focusOriginTracker();
+    t.focusin();
+    expect(t.keyboardFocused()).toBe(true);
+    t.pointerdown(); t.focusin();
+    t.keydown(); t.focusin();      // Tab to the next control
+    expect(t.keyboardFocused()).toBe(true);
+  });
+  it('a pointerdown on something unfocusable, then Tab, is still keyboard focus', () => {
+    const t = focusOriginTracker();
+    t.pointerdown(); t.keydown(); t.focusin();
+    expect(t.keyboardFocused()).toBe(true);
+  });
+});
+
+describe('confirmGate', () => {
+  it('lets the action through immediately when nothing would be lost', () => {
+    const g = confirmGate(3000);
+    expect(g('r', false, 0)).toBe('go');
+  });
+  it('blocks the first press with unsaved work and allows a repeat of the same key within the window', () => {
+    const g = confirmGate(3000);
+    expect(g('r', true, 1000)).toBe('warn');
+    expect(g('r', true, 2500)).toBe('go');
+    expect(g('r', true, 2600)).toBe('warn');   // a fresh confirmation is needed after it went through
+  });
+  it('needs the same key again, and expires', () => {
+    const g = confirmGate(3000);
+    expect(g('arrowright', true, 0)).toBe('warn');
+    expect(g('r', true, 100)).toBe('warn');
+    expect(g('r', true, 5000)).toBe('warn');
+    expect(g('r', true, 5100)).toBe('go');
   });
 });

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useDraft } from './useDraft';
 import type { EquilibriumProblem } from '../../engine/types';
 import { ReactionView } from './SmilesView';
@@ -9,6 +9,7 @@ export default function Equilibrium({
 }: { problem: EquilibriumProblem; onSubmit: (side: 'left' | 'right', logK: number) => void; onDraft?: (side: 'left' | 'right', logK: number) => void; locked: boolean }) {
   const [side, setSide] = useState<'left' | 'right' | null>(null);
   const [text, setText] = useState('');
+  const labelId = useId();
   const logK = parseLogK(text);
   const valid = Number.isFinite(logK);
   // A side with no (or an unparseable) log K is drafted with NaN: side credit only.
@@ -24,18 +25,19 @@ export default function Equilibrium({
           </button>
         ))}
       </div>
-      <label className="logk-row">
-        <span>log<sub>10</sub> K <span className="caption">(signed: + right / − left)</span></span>
+      {/* Not a <label>: it would wrap the ± button, so clicking the caption would flip the sign. */}
+      <div className="logk-row">
+        <span id={labelId}>log<sub>10</sub> K <span className="caption">(signed: + right / − left)</span></span>
         <span className="logk-input">
         {/* iOS decimal keypads have no minus key: the ± button flips the sign; U+2212 / dashes are accepted too. */}
         <button type="button" aria-label="Toggle sign" disabled={locked} onClick={() => setText(toggleSign(text))}
           className="btn btn-icon">±</button>
         <input
           type="text" inputMode="decimal" value={text} disabled={locked} onChange={(e) => setText(e.target.value)}
-          aria-label="log K" className="input num logk-field"
+          aria-labelledby={labelId} className="input num logk-field"
         />
         </span>
-      </label>
+      </div>
       {text.trim() !== '' && !valid && <p role="alert" className="field-error">Enter a number, e.g. −3 or 2.5.</p>}
       <p className="submit-row"><button className="btn btn-primary" disabled={locked || side === null || !valid} onClick={() => side && onSubmit(side, logK)}>Submit</button></p>
     </div>

@@ -70,7 +70,6 @@ code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
 a { color: var(--n); }
 :focus-visible { outline: 2px solid var(--n); outline-offset: 2px; border-radius: var(--r-sm); }
 [hidden] { display: none !important; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- text helpers ---------- */
 .muted { color: var(--muted); }
@@ -88,9 +87,6 @@ a { color: var(--n); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .row-between { justify-content: space-between; }
 .spacer { flex: 1 1 auto; }
-.stack > * + * { margin-top: 12px; }
-.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.flex-cell { flex: 1 1 160px; min-width: 0; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px 22px; margin: 0 0 16px; box-shadow: var(--shadow); }
 .card-tight { padding: 14px 16px; }
 .divider { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
@@ -135,7 +131,8 @@ a { color: var(--n); }
 }
 .seg button:hover { background: var(--n-tint); color: var(--ink); }
 .seg button[aria-pressed='true'] { background: var(--n); color: #fff; }
-@media (max-width: 1023px) { .seg button { min-height: 38px; } }
+@media (max-width: 1023px) { .seg button { min-height: var(--btn-h); } }
+@media (max-width: 640px) { .seg { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; } }
 
 /* chips */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -187,7 +184,7 @@ table.simple td.num, table.simple th.num { text-align: right; }
 
 /* disclosure */
 details.disclosure > summary {
-  display: flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 8px; min-height: var(--btn-h); cursor: pointer; list-style: none;
   font-weight: 600; font-size: var(--fs-sm); color: var(--ink-2);
 }
 details.disclosure > summary::-webkit-details-marker { display: none; }
@@ -260,7 +257,8 @@ details.disclosure[open] > summary::before { transform: rotate(90deg); }
 }
 .tile:hover { border-color: var(--ink-2); box-shadow: 0 2px 6px rgba(27, 34, 48, 0.08); }
 .tile:active { transform: translateY(1px); }
-.tile[aria-pressed='true'] { outline: 2px solid var(--n); outline-offset: 1px; border-color: var(--n); }
+.tile[aria-pressed='true'] { border-color: var(--n); box-shadow: inset 0 0 0 2px var(--n); }
+.tile[aria-pressed='true'] .tile-sym { color: var(--n-strong); }
 .tile-num { position: absolute; top: 5px; left: 7px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; line-height: 1; }
 .tile-of { color: var(--muted); }
 .tile-sym { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: -0.02em; }
@@ -289,6 +287,7 @@ details.disclosure[open] > summary::before { transform: rotate(90deg); }
 .meter-label { display: flex; justify-content: space-between; font-size: var(--fs-xs); color: var(--ink-2); }
 .meter { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
 .meter-fill { height: 100%; background: var(--n); border-radius: 999px; transition: width 300ms ease; }
+@media (prefers-reduced-motion: reduce) { .meter-fill { transition: none; } }
 
 /* ==========================================================================
    Practice
@@ -393,7 +392,7 @@ details.disclosure[open] > summary::before { transform: rotate(90deg); }
 .table-scroll { overflow-x: auto; margin: 0 0 12px; }
 table.nmr { width: auto; min-width: 280px; }
 table.nmr td, table.nmr th { padding: 6px 14px 6px 6px; }
-.nmr-select { width: auto; min-width: 80px; min-height: 36px; }
+.nmr-select { width: auto; min-width: 80px; min-height: var(--btn-h); }
 .key-miss { color: var(--o-text); margin-left: 8px; font-size: var(--fs-xs); font-weight: 600; }
 .rank-dir { color: var(--ink); }
 .rank-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
@@ -509,7 +508,7 @@ table.nmr td, table.nmr th { padding: 6px 14px 6px 6px; }
 .exam-bar-title { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); line-height: 1.1; }
 .qnav { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 0; padding: 0; }
 .qpip {
-  width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface);
+  min-width: 40px; height: 40px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface);
   font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--ink-2); cursor: pointer; transition: border-color var(--ease);
 }
 .qpip:hover { border-color: var(--n); }
@@ -539,12 +538,13 @@ table.nmr td, table.nmr th { padding: 6px 14px 6px 6px; }
 @media (max-width: 1023px) {
   .exam-bar {
     position: fixed; top: auto; bottom: 0; left: 0; right: 0; margin: 0; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--line); border-bottom: 0; background: rgba(255, 255, 255, 0.97); box-shadow: 0 -4px 16px rgba(27, 34, 48, 0.08); gap: 8px 10px;
+    border-top: 1px solid var(--line); border-bottom: 0; background: var(--surface); box-shadow: 0 -4px 16px rgba(27, 34, 48, 0.08); gap: 8px 10px;
   }
   .exam-taking { padding-bottom: 120px; }
   .exam-bar-info { display: none; }
-  .qnav { flex: 1 1 100%; order: -1; }
-  .qpip { width: 36px; height: 36px; }
+  .qnav { flex: 1 1 100%; order: -1; gap: 4px; flex-wrap: nowrap; }
+  .qnav li { flex: 1 1 0; min-width: 0; }
+  .qpip { width: 100%; min-width: 0; height: var(--btn-h); padding: 0; }
   .exam-bar .btn { margin-left: auto; }
   .exam-q { scroll-margin-top: 100px; }
   .results-hero { grid-template-columns: 1fr; }
@@ -602,4 +602,11 @@ table.nmr td, table.nmr th { padding: 6px 14px 6px 6px; }
   .big-figure { font-size: 56px; }
 }
 .key-view .submit-row, .key-view .key-hide { display: none; }
-@media (max-width: 1023px) { .btn-xs { min-height: 40px; padding: 0 10px; } }
+@media (max-width: 1023px) { .btn-xs { min-height: var(--btn-h); padding: 0 12px; } }
+
+/* transient note (e.g. "press again to leave this answer") */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 40; transform: translateX(-50%); max-width: min(92vw, 520px); margin: 0;
+  padding: 10px 16px; border-radius: var(--r); background: var(--ink); color: #fff; font-size: var(--fs-xs); line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(27, 34, 48, 0.2); animation: fade-in 140ms ease-out;
+}

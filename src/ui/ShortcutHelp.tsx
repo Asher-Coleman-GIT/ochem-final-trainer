@@ -12,10 +12,12 @@ export default function ShortcutHelp({ open, onClose }: { open: boolean; onClose
   useEffect(() => {
     if (!open) return;
     const down = (e: PointerEvent) => { if (ref.current && !ref.current.contains(e.target as Node) && !(e.target as Element).closest?.('[data-shortcut-toggle]')) onClose(); };
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    // Capture phase + preventDefault: the popover consumes Escape, so shortcut handlers (which skip
+    // already-handled events) don't also cancel a half-drawn arrow.
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); onClose(); } };
     window.addEventListener('pointerdown', down);
-    window.addEventListener('keydown', key);
-    return () => { window.removeEventListener('pointerdown', down); window.removeEventListener('keydown', key); };
+    window.addEventListener('keydown', key, true);
+    return () => { window.removeEventListener('pointerdown', down); window.removeEventListener('keydown', key, true); };
   }, [open, onClose]);
   if (!open) return null;
   return (

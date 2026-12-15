@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { GradeResult, Problem } from '../engine/types';
 import { grade, type Answer } from '../engine/grade';
 import MechanismPlayer from './MechanismPlayer';
@@ -27,14 +27,23 @@ export interface QuestionViewProps {
   onDraft?: (a: Answer) => void;
   /** Enable keyboard shortcuts (Practice / Review only; Exam shows many questions at once). */
   shortcuts?: boolean;
+  /** Whether the student has unsubmitted work here (an answer drafted, arrows drawn); false once graded. */
+  onWork?: (hasWork: boolean) => void;
 }
 
 /** Renders any problem type, grades the submitted answer, and (if showFeedback) shows feedback + explanation. */
-export default function QuestionView({ problem, onGraded, showFeedback, onDraft, shortcuts = false }: QuestionViewProps) {
+export default function QuestionView({ problem, onGraded, showFeedback, onDraft, shortcuts = false, onWork }: QuestionViewProps) {
   const [result, setResult] = useState<GradeResult | null>(null);
   const [forId, setForId] = useState(problem.id);
-  if (forId !== problem.id) { setForId(problem.id); setResult(null); }
+  const [drafted, setDrafted] = useState(false);
+  if (forId !== problem.id) { setForId(problem.id); setResult(null); setDrafted(false); }
   const locked = result !== null;
+  const [mechActive, setMechActive] = useState(false);
+  const hasWork = !locked && (drafted || mechActive);
+  const workRef = useRef(onWork);
+  workRef.current = onWork;
+  useEffect(() => { workRef.current?.(hasWork); }, [hasWork]);
+  useEffect(() => () => workRef.current?.(false), []);
 
   const submit = (a: Answer) => {
     if (locked) return;
@@ -43,14 +52,14 @@ export default function QuestionView({ problem, onGraded, showFeedback, onDraft,
     onGraded(r, a);
   };
 
-  const draft = (a: Answer) => { if (!locked) onDraft?.(a); };
+  const draft = (a: Answer) => { if (!locked) { setDrafted(true); onDraft?.(a); } };
   const pickDraft = (optionId: string) => draft({ type: 'pick', optionId });
   const keys = shortcuts && !locked;
 
   let body: React.ReactNode;
   switch (problem.type) {
     case 'mechanism':
-      body = <MechanismPlayer problem={problem} shortcuts={shortcuts} immediateFeedback={showFeedback} onProgress={(score) => draft({ type: 'mechanism', score })} onDone={(score) => submit({ type: 'mechanism', score })} />;
+      body = <MechanismPlayer problem={problem} shortcuts={shortcuts} onActivity={setMechActive} immediateFeedback={showFeedback} onProgress={(score) => draft({ type: 'mechanism', score })} onDone={(score) => submit({ type: 'mechanism', score })} />;
       break;
     case 'pick_faster':
       body = <PickOptions key={problem.id} shortcuts={keys} onDraft={pickDraft} seed={problem.id} correctId={locked && showFeedback ? problem.correct : undefined} options={problem.options} locked={locked} onSubmit={(optionId) => submit({ type: 'pick', optionId })} />;

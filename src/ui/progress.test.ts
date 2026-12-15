@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { timerTone, formatClock, stepPips, feedbackTone, TIMER_PRESETS } from './progress';
+import { timerTone, formatClock, stepPips, feedbackTone, TIMER_PRESETS, scrollBehavior } from './progress';
 
 describe('timerTone', () => {
   it('is normal at 10 min or more, warn under 10 min, danger under 2 min', () => {
@@ -48,5 +48,12 @@ describe('feedbackTone', () => {
     expect(feedbackTone(true, 1)).toBe('correct');
     expect(feedbackTone(false, 0.5)).toBe('partial');
     expect(feedbackTone(false, 0)).toBe('incorrect');
+  });
+});
+
+describe('scrollBehavior', () => {
+  it('jumps instead of animating when reduced motion is preferred', () => {
+    expect(scrollBehavior(true)).toBe('auto');
+    expect(scrollBehavior(false)).toBe('smooth');
   });
 });
