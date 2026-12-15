@@ -6,7 +6,7 @@ import Practice from './modes/Practice';
 import Exam from './modes/Exam';
 import Review from './modes/Review';
 import ProgressPanel from './ui/ProgressPanel';
-import { ThemeCycle, ThemeSwitch } from './ui/ThemeToggle';
+import { ThemeCycle } from './ui/ThemeToggle';
 import { useTheme } from './ui/theme';
 
 const TABS = [
@@ -74,7 +74,7 @@ export default function App() {
             <span className="brand-mark" aria-hidden="true">C</span>
             <span><span className="brand-title">OChem Final</span><span className="brand-sub">CHEM 2311 · Klein 5e</span></span>
           </a>
-          {!desktop && <ThemeCycle theme={theme} onChange={setTheme} />}
+          <ThemeCycle theme={theme} onChange={setTheme} />
         </div>
         <nav className="nav" aria-label="Modes">
           {TABS.map((t) => (
@@ -87,8 +87,7 @@ export default function App() {
         {desktop && <div className="rail-slot" ref={setSlot} />}
         {desktop && (
           <div className="rail-foot">
-            <ThemeSwitch theme={theme} onChange={setTheme} />
-            <ProgressPanel state={state} onApply={applyImported} />
+            <ProgressPanel state={state} onApply={applyImported} known={byId} />
           </div>
         )}
       </aside>
@@ -97,7 +96,7 @@ export default function App() {
           {visited.has('practice') && <div data-mode="practice" hidden={tab !== 'practice'}><Practice problems={problems} store={store} active={tab === 'practice'} /></div>}
           {visited.has('exam') && <div data-mode="exam" hidden={tab !== 'exam'}><Exam problems={problems} store={store} /></div>}
           {tab === 'review' && <div data-mode="review"><Review problems={problems} store={store} /></div>}
-          {!desktop && <footer className="main-foot"><ProgressPanel state={state} onApply={applyImported} /></footer>}
+          {!desktop && <footer className="main-foot"><ProgressPanel state={state} onApply={applyImported} known={byId} /></footer>}
         </main>
       </RailSlot.Provider>
     </div>

@@ -1,14 +1,20 @@
 import { useRef, useState } from 'react';
 import type { AppState } from '../modes/store';
-import { exportEnvelope, exportFilename, mergeStates, parseProgressFile, problemCount } from '../modes/progress-io';
+import { exportEnvelope, exportFilename, mergeStates, parseProgressFile, problemIds } from '../modes/progress-io';
 
 type Pending = { state: AppState; fileName: string };
 
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
-const describe = (s: AppState) => `${plural(problemCount(s), 'problem')}, ${plural(s.attempts.length, 'attempt')}`;
 
 /** Quiet "Your progress" section: export to a JSON file, import from one (replace or merge, with a confirm step). */
-export default function ProgressPanel({ state, onApply }: { state: AppState; onApply: (next: AppState) => void }) {
+export default function ProgressPanel({ state, onApply, known }: { state: AppState; onApply: (next: AppState) => void; known?: ReadonlyMap<string, unknown> }) {
+  // Counts only problems that still exist in the app; ids from deleted problems are reported separately.
+  const describe = (s: AppState) => {
+    const ids = [...problemIds(s)];
+    const live = known ? ids.filter((id) => known.has(id)).length : ids.length;
+    const stale = ids.length - live;
+    return `${plural(live, 'problem')}${stale ? ` (${stale} no longer in the app)` : ''}, ${plural(s.attempts.length, 'attempt')}`;
+  };
   const fileRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
@@ -56,8 +62,7 @@ export default function ProgressPanel({ state, onApply }: { state: AppState; onA
         <button type="button" className="btn btn-ghost btn-xs" onClick={() => fileRef.current?.click()}>Import progress</button>
         <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => void onFile(e.target.files?.[0])} aria-label="Progress file to import" />
       </div>
-      <p className="caption progress-help">Saved in this browser only.</p>
-      {error && <p className="field-error" role="alert">{error}</p>}
+            {error && <p className="field-error" role="alert">{error}</p>}
       {note && <p className="caption progress-note" role="status">{note}</p>}
       {pending && (
         <div className="progress-confirm" role="group" aria-label="Confirm import">

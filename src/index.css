@@ -86,7 +86,7 @@
   --paper: #0F131A;
   --surface: #181D27;
   --line: #2A3242;
-  --line-strong: #46506A;
+  --line-strong: #6B7794;
   --hover-bg: #202737;
   --hover-wash: rgba(232, 236, 243, 0.07);
   --hairline: rgba(232, 236, 243, 0.14);
@@ -680,11 +680,9 @@ table.nmr td, table.nmr th { padding: 6px 14px 6px 6px; }
 :root[data-theme='dark'] .bench :focus-visible { outline-color: #2B50C8; }
 
 /* ---------- theme switch + progress panel ---------- */
-.rail-foot { margin-top: auto; position: sticky; bottom: -24px; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding: 14px 0 24px; margin-bottom: -24px; background: var(--paper); }
-.theme-switch { display: flex; flex-direction: column; gap: 4px; }
-.theme-switch .seg button { min-height: 28px; font-size: var(--fs-xs); }
-.theme-switch .seg { display: flex; flex-wrap: nowrap; }
-.theme-switch .seg button { flex: 1; padding: 0 6px; }
+.rail-foot { margin-top: auto; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+.theme-cycle .theme-cycle-label { display: none; }
+@media (max-width: 1023px) { .theme-cycle .theme-cycle-label { display: inline; } .brand-sub { display: none; } }
 .theme-cycle { margin-left: auto; min-height: 36px; padding: 0 10px; gap: 6px; font-size: var(--fs-xs); }
 .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .progress-panel { display: flex; flex-direction: column; gap: 6px; }
